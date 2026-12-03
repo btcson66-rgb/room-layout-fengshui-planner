@@ -1,5 +1,5 @@
 ---
-title: "睡眠環境的房間配置：光、聲、溫濕度與床位的可控變因"
+title: "臥室怎麼佈置比較好睡？遮光、噪音、溫濕度與床位逐項調整"
 description: "臥室配置能改善的是環境變因：遮光、噪音路徑、通風與溫濕度、床頭位置與螢幕距離。本文區分哪些能靠配置處理、哪些需要就醫，並提供兩週逐項測試法。"
 date: "2026-06-28"
 updated: "2026-12-03"
@@ -18,7 +18,9 @@ relatedTools: ["/zh/category/bedroom/", "/zh/small-bedroom-layout/", "/zh/bed-de
 relatedPosts: ["bedroom-ceiling-light-feng-shui", "bed-head-against-wall", "humid-bedroom-layout"]
 ---
 
-# 睡眠環境的房間配置：光、聲、溫濕度與床位的可控變因
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
+
+# 臥室怎麼佈置比較好睡？光、聲、溫濕度與床位的可控變因
 
 睡不好的原因很多，其中只有一部分屬於房間配置能處理的範圍。把可控與不可控分開，才不會花大錢改造房間卻沒有改善。
 

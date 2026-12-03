@@ -1,5 +1,5 @@
 ---
-title: "買家具前怎麼量？房間、搬運路線、包裝與使用空間檢查表"
+title: "買家具前要量什麼？房間、電梯、轉角、包裝與使用空間一張表"
 description: "買家具不能只比較房間長寬。本文提供可抄寫的測量卡，逐步核對門框、電梯、轉角、家具包裝、門片抽屜與實際使用空間。"
 date: "2026-06-28"
 updated: "2026-12-03"
@@ -17,6 +17,8 @@ keywords:
 relatedTools: ["/zh/furniture-fit-checker/", "/zh/moving-furniture-size-check/", "/zh/room-layout-planner/"]
 relatedPosts: ["room-circulation-width-guide", "student-room-layout-guide", "bed-head-against-wall"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 買家具前怎麼量？房間、搬運路線、包裝與使用空間檢查表
 

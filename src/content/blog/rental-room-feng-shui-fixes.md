@@ -1,5 +1,5 @@
 ---
-title: "租屋風水怎麼改：不動格局、不鑽孔、退租能復原的 12 種做法"
+title: "租屋房間怎麼改風水？不鑽孔、退租能復原的 12 種做法"
 description: "租屋不能改門窗、不能動隔間，多數風水建議都用不上。本文整理只靠家具位置、可移動物件與布織品就能做到的 12 種改法，全部可逆、退租可復原，並標示各自的成本與實際效果。"
 date: "2026-06-28"
 updated: "2026-09-02"
@@ -17,6 +17,8 @@ keywords:
 relatedTools: ["/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題", "/zh/rental-room-layout/", "/zh/feng-shui-bedroom-checker/", "/zh/room-layout-planner/"]
 relatedPosts: ["renter-no-drill-storage", "toilet-door-facing-bed", "room-circulation-width-guide"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 租屋風水怎麼改：不動格局、不鑽孔、退租能復原的 12 種做法
 

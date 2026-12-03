@@ -1,5 +1,5 @@
 ---
-title: "架高地板與榻榻米房間適合嗎？小房間收納、床位與租屋注意事項"
+title: "架高地板、榻榻米房間好嗎？樓高門檻、防霉與租屋復原"
 description: "架高地板換來的收納是有代價的：抬高 40 公分等於樓高少 40 公分、下方是密閉空間、而且租屋幾乎一定要復原。本文分開談架高地板與榻榻米兩件常被混為一談的事，給出樓高門檻、下方收納的三種形式比較、台灣濕度下的防霉做法，以及不施工的替代方案。"
 date: "2026-06-28"
 updated: "2026-09-03"
@@ -17,6 +17,8 @@ keywords:
 relatedTools: ["/zh/rental-room-layout/#租屋改善先分三級", "/zh/small-bedroom-layout/", "/zh/room-layout-planner/"]
 relatedPosts: ["humid-bedroom-layout", "bed-size-room-guide"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 架高地板與榻榻米房間適合嗎？先把兩件事分開
 

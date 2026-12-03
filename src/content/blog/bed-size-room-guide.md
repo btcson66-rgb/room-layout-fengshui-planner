@@ -1,5 +1,5 @@
 ---
-title: "床尺寸怎麼選？先量走道再挑尺寸，附台灣床墊尺寸對照與外框加值表"
+title: "床尺寸怎麼選？單人 3 尺到雙人加大 6 尺對照，先量走道再買"
 description: "台灣單人 3 尺到雙人加大 6 尺該怎麼選？本文提供床墊尺寸對照、床架外框加值、走道下限與掀床開啟空間檢查，並用 270×350 公分房間示範買床前的地面模擬。"
 date: "2026-06-28"
 updated: "2026-12-03"
@@ -18,6 +18,8 @@ keywords:
 relatedTools: ["/zh/small-bedroom-layout/#床位的四種擺法", "/zh/furniture-fit-checker/", "/zh/small-bedroom-layout/", "/zh/storage-bed-selector/", "/zh/room-layout-planner/"]
 relatedPosts: ["furniture-measurement-checklist", "room-circulation-width-guide", "moving-furniture-checklist"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 床尺寸怎麼選？先量走道再挑尺寸，附台灣床墊尺寸對照與外框加值表
 

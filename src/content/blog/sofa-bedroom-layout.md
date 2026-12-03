@@ -1,5 +1,5 @@
 ---
-title: "房間可以放沙發嗎？臥室、小套房與客廳沙發配置檢查"
+title: "房間可以放沙發嗎？小房間選單椅、小沙發或沙發床的五個檢查"
 description: "房間放沙發最常見的結局是它變成堆衣服的地方。本文給出五個購前檢查點——走道還剩多少、它面對什麼、坐在上面看得到床嗎、你多久會真的坐、以及搬得進來嗎——並比較單椅、雙人小沙發、沙發床三種選擇在不同房型的適用性。"
 date: "2026-06-28"
 updated: "2026-12-03"
@@ -17,6 +17,8 @@ keywords:
 relatedTools: ["/zh/studio-apartment-layout/#不用施工的五種分區方法", "/zh/studio-apartment-layout/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["room-circulation-width-guide", "room-layout-mistakes"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 房間可以放沙發嗎？先誠實回答「你多久會真的坐上去」
 

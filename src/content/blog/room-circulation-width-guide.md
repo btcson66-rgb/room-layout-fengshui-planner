@@ -1,5 +1,5 @@
 ---
-title: "房間走道要留多寬？用門片、抽屜與椅子實測動線"
+title: "房間走道要留多寬？床邊、衣櫃前、書桌椅後怎麼量"
 description: "房間走道不能只看家具之間的空白。本文教你量門片、抽屜、椅子後退與上下床空間，用紙膠帶完成可重複的動線測試。"
 date: "2026-06-28"
 updated: "2026-07-15"
@@ -18,7 +18,9 @@ relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["furniture-measurement-checklist", "student-room-layout-guide", "bed-head-against-wall", "long-narrow-bedroom-layout", "tiny-room-layout-under-5-ping"]
 ---
 
-# 房間走道要留多寬？用門片、抽屜與椅子實測動線
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
+
+# 房間走道要留多寬？床邊、衣櫃前、書桌椅後怎麼量
 
 速答：不要只量「家具邊緣到家具邊緣」的空白。真正需要保留的是人在使用家具時的**動態範圍**：房門要旋轉、衣櫃門要打開、抽屜要拉出、椅子要後退，人還要能上下床、彎腰整理與拿東西。先在平面圖畫出這些範圍，再用紙膠帶在現場走一次，會比套用一個固定走道數字可靠。
 

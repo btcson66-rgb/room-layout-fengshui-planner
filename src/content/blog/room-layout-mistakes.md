@@ -1,5 +1,5 @@
 ---
-title: "房間配置常見 15 個錯誤：放得下但不好住，通常是這些原因"
+title: "房間怎麼擺才好住？15 個常見配置錯誤與修正方法"
 description: "房間放得下卻不好住，問題多半不在坪數。本文整理 15 個高頻錯誤，依「量錯了」「動線被切斷」「機能互相打架」「收納反效果」四類分組，每一項都寫出它造成的實際後果與最小的修正動作，並標出哪些租屋改得動、哪些改不動。"
 date: "2026-06-28"
 updated: "2026-09-03"
@@ -17,6 +17,8 @@ keywords:
 relatedTools: ["/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題", "/zh/small-bedroom-layout/#床位的四種擺法", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["room-circulation-width-guide"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 房間配置常見 15 個錯誤：放得下，不等於好住
 

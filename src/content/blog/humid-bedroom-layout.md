@@ -1,5 +1,5 @@
 ---
-title: "潮濕房間怎麼配置：先分辨滲水與結露，再決定除濕與家具位置"
+title: "房間很潮濕怎麼辦？分辨滲水與結露，再決定除濕機和家具位置"
 description: "房間反潮、牆角發霉、衣櫃有霉味，原因不一定相同。本文教你分辨滲水、結露與通風不足三種成因，並提供家具離牆距離、床下收納與除濕設備擺放的實際作法。"
 date: "2026-06-28"
 updated: "2026-12-03"
@@ -17,6 +17,8 @@ keywords:
 relatedTools: ["/zh/category/bedroom/", "/zh/category/room-planning/", "/zh/room-layout-planner/", "/zh/small-room-storage-planner/", "/zh/rental-room-layout/"]
 relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 潮濕房間怎麼配置：先分辨滲水與結露，再決定除濕與家具位置
 
