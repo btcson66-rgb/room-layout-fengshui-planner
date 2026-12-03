@@ -4,11 +4,14 @@
  * Update this manifest only when an intentional, reviewed route change has
  * provenance. Historical baselines remain in their original evidence files.
  */
+import { CONTENT_CLEANUP_TRANSITION } from './content-cleanup-transition.mjs';
+
 export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
+  contentCleanup001: CONTENT_CLEANUP_TRANSITION,
   buildPages: 189,
   sitemapUrls: 178,
   // 2026-12-03 內容精簡：217 合併、112 移除、1 新文章、2 分類 noindex。
-  // 詳細覆核見 docs/seo-cleanup-review-20261203.md；僅本機分支，未部署。
+  // 詳細覆核見 docs/seo-cleanup-review-20261203.md；已核准發布；部署狀態由線上 readback 驗證。
   // 2026-11-20 美國尺寸答案頁：新增 3 個英文答案頁（10x10 放得下 queen 嗎、10x12 放得下 king 嗎、
   // 300 平方英尺有多大），沿用 src/us-seo/answer-pages.ts 的資料模型。沒有任何網址被移除或轉址。
   // 部署前線上 sitemap 是 categoryHubs001 之後的 515；候選 sitemap 必須剛好多出下面三個網址。

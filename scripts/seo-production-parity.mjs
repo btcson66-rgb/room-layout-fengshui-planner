@@ -8,7 +8,7 @@ const evidenceDir = path.resolve(process.env.ROOMFENG_SEO_EVIDENCE_DIR ?? 'docs/
 const expectedSitemapUrlCount = ROOMFENG_RELEASE_AUTHORITY.sitemapUrls;
 const pendingRepair = ROOMFENG_RELEASE_AUTHORITY.productionRepair001;
 // The transition currently in flight: production still serves the previous release until this one deploys.
-const pendingTransition = ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002;
+const pendingTransition = ROOMFENG_RELEASE_AUTHORITY.contentCleanup001;
 // Earlier transitions that are already deployed; their routes must stay in the sitemap.
 const deployedTransition = ROOMFENG_RELEASE_AUTHORITY.categoryHubs001;
 const requireDeployed = process.env.ROOMFENG_SEO_REQUIRE_DEPLOYED === '1';
@@ -24,7 +24,7 @@ const representatives = [
   { path: '/en/small-bedroom-layout-planner/', canonical: '/en/small-bedroom-layout-planner/', sitemap: true },
   { path: '/zh/studio-apartment-layout/', canonical: '/zh/studio-apartment-layout/', sitemap: true },
   { path: '/en/studio-apartment-layout/', canonical: '/en/studio-apartment-layout/', sitemap: true },
-  { path: '/zh/layout-guides/10x10-bedroom-layout/', canonical: '/zh/layout-guides/10x10-bedroom-layout/', sitemap: true },
+  { path: '/zh/layout-guides/3x3m-bedroom-layout/', canonical: '/zh/layout-guides/3x3m-bedroom-layout/', sitemap: true },
   { path: '/en/layout-guides/10x10-bedroom-layout/', canonical: '/en/layout-guides/10x10-bedroom-layout/', sitemap: true },
   { path: '/zh/moving-new-home-os/', canonical: '/zh/moving-new-home-os/', sitemap: true },
   { path: '/en/moving-new-home-os/', canonical: '/en/moving-new-home-os/', sitemap: true },
@@ -67,7 +67,9 @@ const uniqueSitemapUrls = [...new Set(sitemapUrls)];
 check('sitemap has no duplicate URLs', sitemapUrls.length === uniqueSitemapUrls.length, `${sitemapUrls.length} total`);
 const sitemapSet = new Set(uniqueSitemapUrls);
 const toUrl = (route) => `https://roomfeng.win${route}`;
-const pendingUrls = [...pendingRepair.addedRoutes, ...deployedTransition.addedRoutes, ...pendingTransition.addedRoutes].map(toUrl);
+const removedInCleanup = new Set(pendingTransition.removedRoutes);
+const pendingUrls = [...pendingRepair.addedRoutes, ...deployedTransition.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002.addedRoutes, ...pendingTransition.addedRoutes]
+  .filter((route) => !removedInCleanup.has(route)).map(toUrl);
 const isDeployed = uniqueSitemapUrls.length === expectedSitemapUrlCount;
 const isPreDeploy = uniqueSitemapUrls.length === pendingTransition.previousSitemapUrls;
 check('sitemap count matches deployed or exact pre-deploy authority', isDeployed || isPreDeploy, `${uniqueSitemapUrls.length} vs ${pendingTransition.previousSitemapUrls}/${expectedSitemapUrlCount}`);

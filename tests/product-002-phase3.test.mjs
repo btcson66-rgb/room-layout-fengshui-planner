@@ -4,11 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { redirects } from '../src/data/redirects.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const packageDir = path.join(root, 'product-output', 'RoomFeng-Small-Space-Layout-Vault-v1.0');
 const zip = path.join(root, 'product-output', 'RoomFeng-Small-Space-Layout-Vault-v1.0.zip');
+const redirectBySource = new Map(redirects.map(({ from, to }) => [from, to]));
 
 test('commercial product config is frozen at 17.99 with separate identity and paths', () => {
   const source = read('src/config/products.ts');
@@ -41,31 +43,45 @@ test('package manifest hashes and archive are real', () => {
 });
 
 test('sales pages use honest Product offers and paid route remains noindex', () => {
-  for (const page of ['src/pages/en/small-space-layout-vault.astro', 'src/pages/zh/small-space-layout-vault.astro']) {
+  for (const page of ['src/pages/en/small-space-layout-vault.astro']) {
     const source = read(page);
     assert.match(source, /Product/); assert.match(source, /OnlineOnly/);
     assert.doesNotMatch(source, /aggregateRating|review\s*:/i);
   }
+  assert.equal(fs.existsSync(path.join(root, 'src/pages/zh/small-space-layout-vault.astro')), false);
+  assert.equal(redirectBySource.get('/zh/small-space-layout-vault/'), '/zh/room-size-layout-templates/');
   assert.match(read('src/config/products.ts'), /amount: 17\.99/);
   assert.match(read('src/pages/en/layout-vault.astro'), /noindex/);
   assert.match(read('src/pages/zh/layout-vault.astro'), /noindex/);
 });
 
-test('free preview exposes exactly six real sample layouts and public matcher routes', () => {
+test('free preview keeps the English matcher and redirects its merged Chinese route', () => {
   const component = read('src/components/LayoutVaultPreview.astro');
   assert.match(component, /data-layout-preview/);
-  for (const page of ['src/pages/en/room-layout-matcher.astro', 'src/pages/zh/room-layout-matcher.astro']) {
+  for (const page of ['src/pages/en/room-layout-matcher.astro']) {
     const source = read(page); assert.doesNotMatch(source, /noindex/); assert.match(source, /sampleIds/); assert.match(source, /room-layout-planner/);
   }
+  assert.equal(fs.existsSync(path.join(root, 'src/pages/zh/room-layout-matcher.astro')), false);
+  assert.equal(redirectBySource.get('/zh/room-layout-matcher/'), '/zh/room-size-layout-templates/');
   assert.equal((read('src/pages/en/room-layout-matcher.astro').match(/'BR-|'/g) ?? []).length > 0, true);
 });
 
-test('six SEO guide topics have both localized routes and real layout IDs', () => {
+test('six English guides and two retained Chinese guides keep real layout IDs and merge destinations', () => {
   const en = read('src/pages/en/layout-guides/[slug].astro');
   const zh = read('src/pages/zh/layout-guides/[slug].astro');
   const slugs = ['10x10-bedroom-layout', '10x12-bedroom-queen-desk', '3x3m-bedroom-layout', '3x3-6m-bedroom-layout', 'narrow-bedroom-layout', '300-sq-ft-studio-layout'];
-  for (const slug of slugs) { assert.match(en, new RegExp(slug)); assert.match(zh, new RegExp(slug)); }
-  assert.equal((en.match(/ids: \[/g) ?? []).length, 6); assert.equal((zh.match(/ids: \[/g) ?? []).length, 6);
+  for (const slug of slugs) assert.match(en, new RegExp(slug));
+  for (const slug of ['3x3m-bedroom-layout', '3x3-6m-bedroom-layout']) assert.match(zh, new RegExp(slug));
+  for (const [slug, target] of [
+    ['10x10-bedroom-layout', '/zh/layout-guides/3x3m-bedroom-layout/'],
+    ['10x12-bedroom-queen-desk', '/zh/layout-guides/3x3-6m-bedroom-layout/'],
+    ['narrow-bedroom-layout', '/zh/blog/long-narrow-bedroom-layout/'],
+    ['300-sq-ft-studio-layout', '/zh/studio-apartment-layout/'],
+  ]) {
+    assert.doesNotMatch(zh, new RegExp(slug));
+    assert.equal(redirectBySource.get(`/zh/layout-guides/${slug}/`), target);
+  }
+  assert.equal((en.match(/ids: \[/g) ?? []).length, 6); assert.equal((zh.match(/ids: \[/g) ?? []).length, 2);
   assert.match(en, /renderLayoutSvg/); assert.match(zh, /renderLayoutSvg/);
   assert.doesNotMatch(en, /noindex/); assert.doesNotMatch(zh, /noindex/);
 });

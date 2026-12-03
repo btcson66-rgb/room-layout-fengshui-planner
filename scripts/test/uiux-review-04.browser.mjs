@@ -169,7 +169,7 @@ try {
     await studio.close();
   }
 
-  for (const [locale, route] of [['zh', '/zh/layout-guides/10x10-bedroom-layout/'], ['en', '/en/layout-guides/10x10-bedroom-layout/']]) {
+  for (const [locale, route] of [['zh', '/zh/layout-guides/3x3m-bedroom-layout/'], ['en', '/en/layout-guides/10x10-bedroom-layout/']]) {
     const guide = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     await open(guide, route);
     assert.equal(await guide.locator('h1').count(), 1);
