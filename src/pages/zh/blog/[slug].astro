@@ -134,7 +134,6 @@ const faqBoldMatches = faqHeadingMatches.length
   : [...faqSectionBody.matchAll(/^\*\*Q[：:]\s*(.+?)\*\*\s*\n([\s\S]*?)(?=\n\*\*Q[：:]|$)/gm)];
 const faqMatches = [...faqHeadingMatches, ...faqBoldMatches]
   .filter((match) => match[1] && match[2])
-  .slice(0, 6)
   .map((match) => ({
     q: match[1].trim(),
     a: match[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[#*_`>-]/g, '').trim(),
