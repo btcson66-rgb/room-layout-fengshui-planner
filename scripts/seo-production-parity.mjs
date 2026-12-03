@@ -25,7 +25,7 @@ const representatives = [
   { path: '/zh/studio-apartment-layout/', canonical: '/zh/studio-apartment-layout/', sitemap: true },
   { path: '/en/studio-apartment-layout/', canonical: '/en/studio-apartment-layout/', sitemap: true },
   { path: '/zh/layout-guides/3x3m-bedroom-layout/', canonical: '/zh/layout-guides/3x3m-bedroom-layout/', sitemap: true },
-  { path: '/en/layout-guides/10x10-bedroom-layout/', canonical: '/en/layout-guides/10x10-bedroom-layout/', sitemap: true },
+  { path: '/en/layout-guides/10x10-bedroom-layout/', canonical: '/en/layout-guides/10x10-bedroom-layout/', sitemap: true, deployedHreflang: ['en', 'x-default'] },
   { path: '/zh/moving-new-home-os/', canonical: '/zh/moving-new-home-os/', sitemap: true },
   { path: '/en/moving-new-home-os/', canonical: '/en/moving-new-home-os/', sitemap: true },
 ];
@@ -95,6 +95,10 @@ for (const entry of representatives) {
   const canonicalExpected = absolute(entry.canonical);
   const canonical = canonicalFrom(result.text);
   const hreflang = hreflangFrom(result.text);
+  // A merged Chinese guide is no longer the translation of the retained
+  // English guide. Before deployment production still has its old alternate.
+  const hreflangExpected = isDeployed && entry.deployedHreflang
+    ? entry.deployedHreflang : ['en', 'x-default', 'zh'];
   const isRedirectAlias = entry.redirect === true;
   const record = {
     path: entry.path,
@@ -108,7 +112,8 @@ for (const entry of representatives) {
     robots: robotsFrom(result.text),
     indexable: !/\bnoindex\b/i.test(robotsFrom(result.text)),
     hreflang,
-    hreflangPass: JSON.stringify(hreflang) === JSON.stringify(['en', 'x-default', 'zh']),
+    hreflangExpected,
+    hreflangPass: JSON.stringify(hreflang) === JSON.stringify(hreflangExpected),
     jsonLdCount: jsonLdCount(result.text),
     h1Count: h1Count(result.text),
     internalAnchorCount: internalAnchorCount(result.text),
