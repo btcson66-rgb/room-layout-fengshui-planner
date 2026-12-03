@@ -16,13 +16,8 @@ keywords:
   - 臥室衣櫃擺放
   - 衣櫃鏡子對床
   - 小房間衣櫃動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - wardrobe-placement-bedroom
-  - wardrobe-door-types
-  - mirror-facing-bed-bedroom
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["wardrobe-placement-bedroom", "bedroom-wardrobe-door-opening-clearance-feng-shui", "mirror-facing-bed-bedroom"]
 howToName: "衣櫃與床的開門動線檢查"
 howToTotalTime: "PT45M"
 howToSteps:
@@ -133,7 +128,7 @@ plans:
 
 ### 小房間應該選推門衣櫃嗎？
 
-推門常能減少門片旋出的需求，但櫃前仍需留整理站位，且推門可能讓部分櫃內同時無法取用。把門片、人的站位與床尾外框一起貼出來再選；兩種都放得下時，再看 [衣櫃門型與開啟空間](/zh/blog/wardrobe-door-types/) 比較取用頻率與清潔縫隙。
+推門常能減少門片旋出的需求，但櫃前仍需留整理站位，且推門可能讓部分櫃內同時無法取用。把門片、人的站位與床尾外框一起貼出來再選；兩種都放得下時，再看 [衣櫃門型與開啟空間](/zh/blog/bedroom-wardrobe-door-opening-clearance-feng-shui/#用櫃前走道寬度選門型) 比較取用頻率與清潔縫隙。
 
 ## 參考資料與限制
 

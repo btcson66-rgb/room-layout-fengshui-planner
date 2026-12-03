@@ -16,14 +16,8 @@ keywords:
   - 室內腳踏車運動範圍
   - 室內腳踏車穩定通風
   - 客廳健身器材收納
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - living-room-folding-table-feng-shui
-  - living-room-footstool-feng-shui
-  - living-room-tv-console-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["living-room-coffee-table-feng-shui", "living-room-tv-viewing-distance-feng-shui"]
 howToName: "室內腳踏車運動範圍與客廳動線檢查"
 howToTotalTime: "PT30M"
 howToSteps:

@@ -16,14 +16,8 @@ keywords:
   - 不規則房間設計
   - 房子缺角化解
   - 缺角房間配置
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/room-size-layout-templates/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - l-shaped-room-layout
-  - square-bedroom-layout
-  - tiny-room-layout-under-5-ping
+relatedTools: ["/zh/studio-apartment-layout/", "/zh/room-layout-planner/", "/zh/room-size-layout-templates/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["square-bedroom-layout", "tiny-room-layout-under-5-ping"]
 howToName: "不規則房間缺角與斜角配置檢查"
 howToTotalTime: "PT60M"
 howToSteps:

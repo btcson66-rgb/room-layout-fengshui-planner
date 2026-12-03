@@ -16,14 +16,8 @@ keywords:
   - 正方形臥室
   - 房間家具擺放
   - 正方形房間床位
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/small-bedroom-layout/
-relatedPosts:
-  - room-circulation-width-guide
-  - furniture-measurement-checklist
-  - student-room-layout-guide
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/small-bedroom-layout/"]
+relatedPosts: ["room-circulation-width-guide", "furniture-measurement-checklist", "student-room-layout-guide"]
 howToName: "正方形房間三版配置比較法"
 howToSteps:
   - "依是否有門窗、插座位置、與房門相對關係三個條件選定床頭牆"

@@ -16,15 +16,8 @@ keywords:
   - 鞋櫃擺放位置
   - 小玄關鞋櫃
   - 鞋櫃深度動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/living-room-furniture-layout/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - entryway-mirror-feng-shui
-  - entryway-wet-shoes-feng-shui
-  - entryway-bench-feng-shui
-  - sofa-back-door-window-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/living-room-furniture-layout/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["entryway-mirror-feng-shui", "entryway-umbrella-stand-feng-shui", "entryway-bench-feng-shui", "sofa-back-door-window-feng-shui"]
 howToName: "玄關鞋櫃與大門動線檢查"
 howToTotalTime: "PT45M"
 howToSteps:

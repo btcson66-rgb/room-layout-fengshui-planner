@@ -16,13 +16,8 @@ keywords:
   - 臥室夜間照明防跌
   - 小夜燈眩光與插座
   - 長者臥室夜燈
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/moving-furniture-size-check/
-relatedPosts:
-  - bedroom-bedside-lamp-feng-shui
-  - bedroom-ceiling-light-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/moving-furniture-size-check/"]
+relatedPosts: ["bedroom-ceiling-light-feng-shui"]
 howToName: "臥室小夜燈眩光、插座與夜間走道檢查"
 howToTotalTime: "PT20M"
 howToSteps:
@@ -89,7 +84,7 @@ plans:
 
 幼兒可能把小夜燈當玩具、拉扯電線或碰高溫燈罩；長者需要清楚的腳下照明、容易辨識的開關與不滑的地面。把燈放在成人看起來剛好的高度，對另一位使用者可能太高或太容易碰到。需要陪同夜間起身時，走道要留得出兩個人並行的側向空間。
 
-衛生福利部的居家防跌資料把照明、走道暢通、地面乾燥與雜物收納放在一起：小夜燈照得到腳下、開關找得到、電線不跨路、床邊不堆物。照明只是防跌的一部分；長者反覆跌倒、夜間頭暈或視力突然改變，應尋求醫療評估。床頭檯燈的選擇另見 [臥室床邊檯燈風水](/zh/blog/bedroom-bedside-lamp-feng-shui/)。
+衛生福利部的居家防跌資料把照明、走道暢通、地面乾燥與雜物收納放在一起：小夜燈照得到腳下、開關找得到、電線不跨路、床邊不堆物。照明只是防跌的一部分；長者反覆跌倒、夜間頭暈或視力突然改變，應尋求醫療評估。床頭檯燈的選擇另見 [臥室床邊檯燈風水](/zh/blog/bedroom-ceiling-light-feng-shui/#床頭燈)。
 
 ## 感應、停電與住警器
 

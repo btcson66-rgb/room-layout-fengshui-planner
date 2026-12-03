@@ -15,15 +15,8 @@ keywords:
   - 餐椅後退空間
   - 小餐廳餐桌怎麼擺
   - 餐桌靠牆好嗎
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - dining-table-facing-door-feng-shui
-  - dining-table-beam-feng-shui
-  - dining-chair-feng-shui
-  - dining-room-lighting-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["dining-table-facing-door-feng-shui", "dining-table-beam-feng-shui"]
 howToName: "餐桌椅後退、端菜與餐廳走道檢查"
 howToTotalTime: "PT40M"
 howToSteps:

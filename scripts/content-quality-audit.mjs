@@ -10,7 +10,7 @@ const contentRoot = path.join(root, 'src', 'content', 'blog');
 const distRoot = path.join(root, 'dist');
 const failures = [];
 const checks = [];
-const expectedReviewReadyCount = 411;
+const expectedReviewReadyCount = 92;
 /**
  * 「N 日／N 天／N 晚（觀察、測試）」與「四場景」這類試用期字樣。只比對整個 pattern 就是
  * 這種字樣的情況（例如 /七日/、/7 晚|七晚/、/7 天界線測試/），不會誤傷 /有效日期/、/天窗/。

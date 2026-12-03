@@ -14,14 +14,8 @@ keywords:
   - 學生讀書空間
   - 書桌採光
   - 學生房間收納
-relatedTools:
-  - /zh/bed-desk-wardrobe-layout/
-  - /zh/room-layout-planner/
-  - /zh/small-bedroom-layout/
-relatedPosts:
-  - room-circulation-width-guide
-  - furniture-measurement-checklist
-  - bed-head-against-wall
+relatedTools: ["/zh/bed-desk-wardrobe-layout/", "/zh/room-layout-planner/", "/zh/small-bedroom-layout/"]
+relatedPosts: ["room-circulation-width-guide", "furniture-measurement-checklist", "bed-head-against-wall"]
 ---
 
 # 學生房間怎麼規劃？睡眠、讀書、收納與活動四區實測

@@ -18,14 +18,8 @@ keywords:
   - 床架床墊高度
   - 床面高度
   - 上下床動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - bed-head-against-wall
-  - bed-direction-feng-shui
-  - floor-mattress-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["bed-head-against-wall", "bed-direction-feng-shui", "floor-mattress-feng-shui"]
 howToName: "床墊高度與夜間上下床安全檢查"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -80,7 +74,7 @@ howToSteps:
 
 ## 床下收納與通風：低床、高床各自的維護問題
 
-低床或直接貼地的床墊，長期問題是地面灰塵、潮氣與結露，以及清潔工具進不進得去；落地床墊的除濕另見 [床墊放地上會發霉嗎](/zh/blog/mattress-on-floor/)。床下完全封閉雖減少堆物，但漏水或發霉會晚被發現；床下塞滿收納，則阻礙空氣與清潔。
+低床或直接貼地的床墊，長期問題是地面灰塵、潮氣與結露，以及清潔工具進不進得去；落地床墊的除濕另見 [床墊放地上會發霉嗎](/zh/blog/floor-mattress-feng-shui/#巧拼防潮墊棧板排骨架哪些真的通風)。床下完全封閉雖減少堆物，但漏水或發霉會晚被發現；床下塞滿收納，則阻礙空氣與清潔。
 
 床架高 30 公分以上才適合放抽屜或收納箱；箱子不要塞滿、不突出床框（夜間會踢到）、靠牆側留一條通風縫，每季拉出來檢查一次潮味。棉被、行李箱與換季衣物貼地放時，容器要防潮、能拉出、重量搬得動。不要把延長線、充電器或發熱設備塞到床下。
 

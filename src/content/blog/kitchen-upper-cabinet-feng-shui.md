@@ -15,14 +15,8 @@ keywords:
   - 吊櫃壓爐灶風水
   - 廚房吊櫃收納重量
   - 廚房櫃門動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/moving-furniture-size-check/
-relatedPosts:
-  - kitchen-island-feng-shui
-  - kitchen-range-hood-feng-shui
-  - kitchen-sink-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/moving-furniture-size-check/"]
+relatedPosts: ["kitchen-island-feng-shui", "kitchen-range-hood-feng-shui", "kitchen-sink-feng-shui"]
 howToName: "廚房吊櫃高度與開門取物檢查"
 howToTotalTime: "PT45M"
 howToSteps:

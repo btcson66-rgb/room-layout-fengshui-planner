@@ -15,14 +15,8 @@ keywords:
   - 中島水槽配置
   - 開放式廚房動線
   - 廚房中島尺寸
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - stove-facing-door-feng-shui
-  - dining-table-facing-door-feng-shui
-  - irregular-room-feng-shui-layout
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedPosts: ["stove-facing-door-feng-shui", "dining-table-facing-door-feng-shui", "irregular-room-feng-shui-layout"]
 howToName: "廚房中島與工作動線檢查"
 howToTotalTime: "PT60M"
 howToSteps:

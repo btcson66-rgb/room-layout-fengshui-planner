@@ -18,14 +18,8 @@ keywords:
   - 吹風機插座位置
   - 吹風機散熱清潔
   - 浴室乾髮動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - bathroom-towel-rack-feng-shui
-  - bathroom-shower-stool-feng-shui
-  - bathroom-toilet-ventilation-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["bathroom-towel-rack-feng-shui", "bathroom-shower-doorway-clearance-feng-shui", "bathroom-toilet-ventilation-feng-shui"]
 howToName: "浴室吹風機乾燥與用電動線檢查"
 howToTotalTime: "PT25M"
 howToSteps:

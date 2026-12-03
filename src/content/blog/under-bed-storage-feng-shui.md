@@ -15,13 +15,8 @@ keywords:
   - 床底 放東西
   - 掀床 缺點
   - 床底 除濕
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/small-bedroom-layout/
-relatedPosts:
-  - small-room-storage-zones
-  - renter-no-drill-storage
-  - humid-bedroom-layout
+relatedTools: ["/zh/room-layout-planner/", "/zh/small-bedroom-layout/"]
+relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage", "humid-bedroom-layout"]
 ---
 
 # 床底下可以收納嗎？風水與除濕其實站在同一邊

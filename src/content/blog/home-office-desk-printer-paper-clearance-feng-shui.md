@@ -7,8 +7,8 @@ category: room-planning
 structure: answer-first
 tags: [居家辦公風水, 印表機位置, 書桌動線, 紙張收納]
 keywords: [印表機放書桌哪裡, 印表機靠門風水, 印表機紙張動線, 書桌印表機空間]
-relatedTools: [/zh/room-layout-planner/, /zh/furniture-fit-checker/]
-relatedPosts: [home-office-desk-document-holder-viewing-distance-feng-shui, home-office-desk-monitor-wall-distance-feng-shui, home-office-desk-doorway-sound-privacy-feng-shui, home-office-desk-chair-back-wall-clearance-feng-shui]
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["home-office-monitor-feng-shui", "home-office-desk-doorway-clearance-feng-shui", "desk-placement-wall-support-feng-shui"]
 howToName: 檢查書桌印表機的紙張操作與門口動線
 howToTotalTime: PT30M
 howToSteps:
@@ -92,7 +92,7 @@ OSHA 的工作站資料提醒常用物品要放在容易拿到的地方、桌下
 
 ## 相關工具與參考資料
 
-文章中提到的設備尺寸只是測試數字，不是品牌規格。若桌面文件也造成視線問題，可參考 [書桌文件架視距](/zh/blog/home-office-desk-document-holder-viewing-distance-feng-shui/)；若桌後線材受壓，參考 [螢幕離牆與線材空間](/zh/blog/home-office-desk-monitor-wall-distance-feng-shui/)。
+文章中提到的設備尺寸只是測試數字，不是品牌規格。若桌面文件也造成視線問題，可參考 [書桌文件架視距](/zh/blog/home-office-monitor-feng-shui/)；若桌後線材受壓，參考 [螢幕離牆與線材空間](/zh/blog/home-office-monitor-feng-shui/#書桌太淺螢幕貼牆)。
 
 - [OSHA：Computer Workstations](https://www.osha.gov/etools/computer-workstations/)
 - [OSHA：Computer Workstations—Desks](https://www.osha.gov/etools/computer-workstations/components/desks)

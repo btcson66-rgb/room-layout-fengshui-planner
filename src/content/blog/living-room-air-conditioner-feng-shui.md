@@ -16,14 +16,8 @@ keywords:
   - 冷氣出風口位置
   - 客廳冷氣直吹
   - 客廳冷氣排水配置
-relatedTools:
-  - /zh/living-room-furniture-layout/
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - sofa-back-door-window-feng-shui
-  - west-facing-room-heat
-  - living-room-coffee-table-feng-shui
+relatedTools: ["/zh/category/room-planning/", "/zh/living-room-furniture-layout/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["sofa-back-door-window-feng-shui", "living-room-coffee-table-feng-shui"]
 howToName: "客廳冷氣與座位氣流檢查"
 howToTotalTime: "PT45M"
 howToSteps:

@@ -7,8 +7,8 @@ category: "feng-shui"
 structure: "answer-first"
 tags: [臥室風水, 冷氣位置, 床頭, 出風角度]
 keywords: [冷氣床頭上方風水, 冷氣裝床頭, 冷氣出風方向臥室, 床頭冷氣配置]
-relatedTools: [/zh/room-layout-planner/, /zh/furniture-fit-checker/, /zh/bedroom-feng-shui-layout/]
-relatedPosts: [air-conditioner-bedroom-layout, bedroom-air-conditioner-return-air-clearance-feng-shui]
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/feng-shui-bedroom-checker/"]
+relatedPosts: ["bedroom-air-conditioner-wardrobe-clearance-feng-shui"]
 howToName: "檢查床頭上方冷氣的出風與維修站位"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -22,7 +22,7 @@ howToSteps:
 
 冷氣裝在床頭上方，不一定要移床。冷風會不會吹到頭，取決於出風口的下傾角度：冷風大致落在離牆「出風口到枕頭的高度差 ÷ 下傾角的正切」遠的位置。先把擺葉調成水平或朝上、風量調低，用紙條貼在枕頭、床中段、床尾三處，運轉 10 到 15 分鐘看哪裡在動；落點真的在枕頭，才依序加導風板、調整模式，最後才把床水平移開。冷氣在頭上的「壓頂」說法是民俗，不能用來推導睡眠或健康結果，風水部分見 [免責聲明](/disclaimer/)。
 
-民俗上冷氣在頭上被說成「壓頂煞」，冷風對著頭吹則類比「風煞」，也呼應「睡覺不要讓風直吹頭」的生活經驗。翻成實際狀況，只有三件事：頭肩是否長時間被冷風直吹、局部過冷與乾燥，以及清潔濾網時有沒有地方站。畫床與冷氣的相對位置用 [房間配置工具](/zh/room-layout-planner/)，核對床頭板與站位用 [家具尺寸檢查](/zh/furniture-fit-checker/)，臥室整體配置見 [臥室風水格局檢查](/zh/bedroom-feng-shui-layout/)。
+民俗上冷氣在頭上被說成「壓頂煞」，冷風對著頭吹則類比「風煞」，也呼應「睡覺不要讓風直吹頭」的生活經驗。翻成實際狀況，只有三件事：頭肩是否長時間被冷風直吹、局部過冷與乾燥，以及清潔濾網時有沒有地方站。畫床與冷氣的相對位置用 [房間配置工具](/zh/room-layout-planner/)，核對床頭板與站位用 [家具尺寸檢查](/zh/furniture-fit-checker/)，臥室整體配置見 [臥室風水格局檢查](/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題)。
 
 ## 先算風落在哪：出風角度與落點
 
@@ -55,7 +55,7 @@ howToSteps:
 4. **把床水平移開**：用上面的算法，落點在枕頭，才把床沿牆橫移，讓頭離開風路；移之前確認新床頭不對門、不在窗下，也不要擋住門窗與走道。
 5. **枕頭換到床的另一端**：最後手段，等於讓冷氣變成在床尾，換之前一樣確認新床頭的位置。
 
-不要在冷氣前面掛布或放高櫃擋風：會擋住回風，讓機器效率變差，也讓清潔更難。回風與衣櫃的距離另見 [冷氣回風與衣櫃的留空](/zh/blog/bedroom-air-conditioner-return-air-clearance-feng-shui/)，冷氣與床的整體配置見 [臥室冷氣配置](/zh/blog/air-conditioner-bedroom-layout/)。
+不要在冷氣前面掛布或放高櫃擋風：會擋住回風，讓機器效率變差，也讓清潔更難。回風與衣櫃的距離另見 [冷氣回風與衣櫃的留空](/zh/blog/bedroom-air-conditioner-wardrobe-clearance-feng-shui/#先看說明書的周圍空間再看櫃頂放了什麼)，冷氣與床的整體配置見 [臥室冷氣配置](/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/#冷氣在床側或床尾)。
 
 ## 濾網與維修站位：床頭上方最容易被忽略
 

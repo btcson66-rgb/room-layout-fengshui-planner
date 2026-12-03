@@ -16,14 +16,8 @@ keywords:
   - 離子夾冷卻收納
   - 直髮夾電線整理
   - 臥室梳妝台電器安全
-relatedTools:
-  - /zh/bed-desk-wardrobe-layout/
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - bedroom-floor-lamp-cleaning-feng-shui
-  - bedroom-makeup-brush-storage-feng-shui
-  - bedroom-charging-station-cable-cleaning-feng-shui
+relatedTools: ["/zh/living-room-furniture-layout/", "/zh/bed-desk-wardrobe-layout/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["small-room-storage-zones", "bedside-table-feng-shui"]
 howToName: "離子夾夾板、電線與梳妝台收納檢查"
 howToTotalTime: "PT25M"
 howToSteps:

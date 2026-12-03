@@ -14,13 +14,8 @@ keywords:
   - 房間規劃錯誤
   - 家具擺放錯誤
   - 房間動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - room-circulation-width-guide
-  - bedroom-feng-shui-checklist
-  - small-bedroom-bed-placement
+relatedTools: ["/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題", "/zh/small-bedroom-layout/#床位的四種擺法", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["room-circulation-width-guide"]
 ---
 
 # 房間配置常見 15 個錯誤：放得下，不等於好住
@@ -69,7 +64,7 @@ relatedPosts:
 *修正*：分三層——主燈、工作燈、補角落的間接光。
 
 **12. 床腳正對門。** 進出的人一眼看到床、開門氣流直吹，睡眠感受變差；傳統風水也有相關說法。
-*修正*：多數房間沒有第二個床位可選，用床尾櫃、屏風或矮櫃做阻隔即可，不必硬移床。更多睡眠區的檢查項見[臥室風水檢查清單](/zh/blog/bedroom-feng-shui-checklist/)。
+*修正*：多數房間沒有第二個床位可選，用床尾櫃、屏風或矮櫃做阻隔即可，不必硬移床。更多睡眠區的檢查項見[臥室風水檢查清單](/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題)。
 
 ## 四、收納反效果（3 項）
 
@@ -92,7 +87,7 @@ relatedPosts:
 4. **收納最後**（第 13、14 項）——因為它需要的是減量的決心，不是配置技巧。
 5. **量錯的那幾項**（第 1–4 項）多半只能在下次買家具時避免；已經買錯的，看看能不能換位置而不是硬留。
 
-改之前先用[房間佈局規劃工具](/zh/room-layout-planner/)排一次，比實際搬幾次省力。小房間的床位取捨另見[小房間床位擺放](/zh/blog/small-bedroom-bed-placement/)。
+改之前先用[房間佈局規劃工具](/zh/room-layout-planner/)排一次，比實際搬幾次省力。小房間的床位取捨另見[小房間床位擺放](/zh/small-bedroom-layout/#床位的四種擺法)。
 
 ## 怎麼知道自己中了哪幾項
 

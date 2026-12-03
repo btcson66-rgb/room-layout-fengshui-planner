@@ -16,13 +16,8 @@ keywords:
   - 書桌螢幕反光
   - 螢幕觀看距離
   - 多螢幕書房配置
-relatedTools:
-  - /zh/desk-placement-feng-shui/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - home-office-desk-lamp-feng-shui
-  - desk-placement-wall-support-feng-shui
+relatedTools: ["/zh/desk-placement-feng-shui/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["desk-placement-wall-support-feng-shui"]
 howToName: "書房螢幕視線、反光與工作動線檢查"
 howToTotalTime: "PT30M"
 howToSteps:

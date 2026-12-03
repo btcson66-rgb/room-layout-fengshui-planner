@@ -16,14 +16,8 @@ keywords:
   - 臥室電視怎麼擺
   - 電視櫃對床
   - 電視反光睡眠
-relatedTools:
-  - /zh/feng-shui-bedroom-checker/
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - mirror-facing-bed-bedroom
-  - bed-facing-door-feng-shui
-  - bedroom-lighting-guide
+relatedTools: ["/zh/feng-shui-bedroom-checker/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["mirror-facing-bed-bedroom", "bed-facing-door-feng-shui", "bedroom-ceiling-light-feng-shui"]
 howToName: "臥室電視對床配置檢查"
 howToTotalTime: "P7D"
 howToSteps:

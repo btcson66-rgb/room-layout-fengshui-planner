@@ -14,13 +14,8 @@ keywords:
   - 房間格局
   - 床位門窗
   - 家具配置
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - room-circulation-width-guide
-  - bed-under-window-solutions
-  - desk-window-lighting
+relatedTools: ["/zh/desk-placement-feng-shui/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["room-circulation-width-guide", "bedroom-bed-window-sill-clearance-feng-shui"]
 ---
 
 # 門窗位置怎麼影響房間格局？先算出「不能放東西的地方」
@@ -45,11 +40,11 @@ relatedPosts:
 
 剩下的牆面通常不夠所有家具都放在理想位置，所以要排優先序。
 
-**床先選。** 床是最大、最不能將就的家具，而且它需要一整面完整的牆——最好是**沒有門、沒有窗、也不在門的正對線上**的那面。床頭靠實牆的睡眠感受最穩，這也是[床頭靠窗的處理方式](/zh/blog/bed-under-window-solutions/)之所以是「補救」而不是「首選」的原因。
+**床先選。** 床是最大、最不能將就的家具，而且它需要一整面完整的牆——最好是**沒有門、沒有窗、也不在門的正對線上**的那面。床頭靠實牆的睡眠感受最穩，這也是[床頭靠窗的處理方式](/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/#床頭靠窗的處理順序)之所以是「補救」而不是「首選」的原因。
 
 **衣櫃第二。** 衣櫃需要的是深度（60 公分）與門前的開闔空間（推門 60 公分、拉門幾乎不用）。它不需要採光，所以應該吃掉最暗、最深的那面牆。這也順便解決了暗房間的問題：把最大的量體放在最不需要光的地方。
 
-**書桌最後，但它挑窗。** 書桌是唯一真正受惠於採光的家具，所以它去搶剩下的窗邊位置。要注意的是**窗要在側面、不要在正面**——正對窗會逆光看不清螢幕，背對窗則會反光。桌面與窗的關係細節見[書桌與窗戶採光](/zh/blog/desk-window-lighting/)。
+**書桌最後，但它挑窗。** 書桌是唯一真正受惠於採光的家具，所以它去搶剩下的窗邊位置。要注意的是**窗要在側面、不要在正面**——正對窗會逆光看不清螢幕，背對窗則會反光。桌面與窗的關係細節見[書桌與窗戶採光](/zh/desk-placement-feng-shui/)。
 
 ## 四種常見門窗組合的解法
 

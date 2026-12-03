@@ -16,14 +16,8 @@ keywords:
   - 濕傘收納
   - 玄關防滑動線
   - 雨傘架擺放位置
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - entryway-wet-shoes-feng-shui
-  - entryway-doormat-feng-shui
-  - entryway-coat-rack-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["entryway-doormat-feng-shui", "entryway-coat-rack-feng-shui"]
 howToName: "玄關雨傘架濕氣與開門動線檢查"
 howToTotalTime: "PT25M"
 howToSteps:

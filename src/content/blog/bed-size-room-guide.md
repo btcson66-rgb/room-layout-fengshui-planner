@@ -15,16 +15,8 @@ keywords:
   - 雙人床尺寸
   - 床架尺寸
   - 台灣床墊尺寸
-relatedTools:
-  - /zh/furniture-fit-checker/
-  - /zh/small-bedroom-layout/
-  - /zh/storage-bed-selector/
-  - /zh/room-layout-planner/
-relatedPosts:
-  - small-bedroom-bed-placement
-  - furniture-measurement-checklist
-  - room-circulation-width-guide
-  - moving-furniture-checklist
+relatedTools: ["/zh/small-bedroom-layout/#床位的四種擺法", "/zh/furniture-fit-checker/", "/zh/small-bedroom-layout/", "/zh/storage-bed-selector/", "/zh/room-layout-planner/"]
+relatedPosts: ["furniture-measurement-checklist", "room-circulation-width-guide", "moving-furniture-checklist"]
 ---
 
 # 床尺寸怎麼選？先量走道再挑尺寸，附台灣床墊尺寸對照與外框加值表

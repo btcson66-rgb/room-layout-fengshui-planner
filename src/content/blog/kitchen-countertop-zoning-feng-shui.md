@@ -15,13 +15,8 @@ keywords:
   - 生熟食砧板分開
   - 廚房火水配置
   - 廚房檯面收納
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - kitchen-sink-feng-shui
-  - kitchen-dry-goods-cabinet-feng-shui
-  - kitchen-door-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["kitchen-sink-feng-shui", "kitchen-upper-cabinet-feng-shui", "kitchen-door-feng-shui"]
 howToName: "廚房檯面生熟食、火水與清潔分區"
 howToTotalTime: "PT35M"
 howToSteps:
@@ -138,9 +133,9 @@ howToSteps:
 
 ## 收納、垃圾與檯面復位
 
-每天最後把檯面復位，比買更多收納盒更重要。常用器具放在不用踮腳的位置，刀具用安全方式收納，熱鍋有固定耐熱放置處，垃圾與廚餘不要貼近熟食盛盤。若家中有寵物或幼兒，檯面邊緣的小物、清潔劑和電線都要重新檢查；可參考 [廚房食物容器蓋收納風水](/zh/blog/kitchen-food-container-lid-feng-shui/)整理容器，避免蓋子和食材在檯面上混成一堆。
+每天最後把檯面復位，比買更多收納盒更重要。常用器具放在不用踮腳的位置，刀具用安全方式收納，熱鍋有固定耐熱放置處，垃圾與廚餘不要貼近熟食盛盤。若家中有寵物或幼兒，檯面邊緣的小物、清潔劑和電線都要重新檢查；可參考 [廚房食物容器蓋收納風水](/zh/blog/kitchen-upper-cabinet-feng-shui/)整理容器，避免蓋子和食材在檯面上混成一堆。
 
-檯面旁的門、抽屜和冰箱開啟也要留出手肘與轉身空間。可參考 [廚房儲藏室門風水](/zh/blog/kitchen-pantry-door-feng-shui/)看門扇掃掠與補貨，但不要把儲藏室的乾貨規則直接套到生鮮處理區。每週檢查檯面邊條、矽利康、瀝水孔、砧板和清潔工具；若要改水電、插座或爐台位置，交給合適的裝修與水電專業人員。
+檯面旁的門、抽屜和冰箱開啟也要留出手肘與轉身空間。可參考 [廚房儲藏室門風水](/zh/blog/kitchen-door-feng-shui/)看門扇掃掠與補貨，但不要把儲藏室的乾貨規則直接套到生鮮處理區。每週檢查檯面邊條、矽利康、瀝水孔、砧板和清潔工具；若要改水電、插座或爐台位置，交給合適的裝修與水電專業人員。
 
 小家庭最容易遇到的是「同一塊檯面必須完成所有事情」。這時可用可搬動托盤建立暫時區域：生食進場時托盤只放未處理食材，完成清洗與切割後先移到清潔過的容器，再清潔托盤和檯面，最後才處理熟食。托盤本身也要能清洗、晾乾和辨識，不能只是把污染物從一處搬到另一處。若家人不願依標籤操作，應簡化分區，而不是增加更多難以維持的盒子。
 

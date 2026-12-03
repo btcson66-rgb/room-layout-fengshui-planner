@@ -14,15 +14,8 @@ keywords:
   - 臥室環境
   - 遮光窗簾
   - 房間溫濕度
-relatedTools:
-  - /zh/small-bedroom-layout/
-  - /zh/bed-desk-wardrobe-layout/
-  - /zh/room-layout-planner/
-relatedPosts:
-  - bedroom-lighting-guide
-  - bedroom-soundproofing-diy
-  - humid-bedroom-layout
-  - no-window-bedroom-layout
+relatedTools: ["/zh/category/bedroom/", "/zh/small-bedroom-layout/", "/zh/bed-desk-wardrobe-layout/", "/zh/room-layout-planner/"]
+relatedPosts: ["bedroom-ceiling-light-feng-shui", "bed-head-against-wall", "humid-bedroom-layout"]
 ---
 
 # 睡眠環境的房間配置：光、聲、溫濕度與床位的可控變因
@@ -42,7 +35,7 @@ relatedPosts:
 2. **室內電子產品指示燈**：路由器、延長線開關、空氣清淨機、充電器。這類光點小但位置固定，長期干擾明顯。可用不透光貼紙遮蓋，或把設備移出視線範圍。
 3. **門縫**：走廊燈光從門下滲入。門縫封條能同時處理光與部分聲音。
 
-照明的整體分層作法可參考 [臥室照明三層規劃](/zh/blog/bedroom-lighting-guide/)。
+照明的整體分層作法可參考 [臥室照明三層規劃](/zh/blog/bedroom-ceiling-light-feng-shui/#臥室照明分三層)。
 
 ## 窗簾怎麼選：紗簾、遮光簾、百葉與雙層
 
@@ -64,12 +57,12 @@ relatedPosts:
 - 把床移離共用牆或噪音來源側；
 - 使用背景音遮蔽（風扇、白噪音）改變主觀感受。
 
-詳細作法與限制可參考 [臥室隔音的可行作法](/zh/blog/bedroom-soundproofing-diy/)。要有心理準備：低頻噪音（腳步、車輛、低音喇叭）幾乎無法用租屋等級的處理解決。
+詳細作法與限制可參考 [臥室隔音的可行作法](/zh/blog/bed-head-against-wall/)。要有心理準備：低頻噪音（腳步、車輛、低音喇叭）幾乎無法用租屋等級的處理解決。
 
 ## 溫濕度與通風
 
 - **空氣路徑**：冷氣出風不應直吹床頭。若無法移動冷氣，改變床的位置通常比加裝擋風板有效。
-- **通風**：無窗或通風不良的房間，需靠機械通風維持空氣流通，並注意設備的維護與清潔。無窗房間的整體處理可參考 [沒有窗戶的臥室配置](/zh/blog/no-window-bedroom-layout/)。
+- **通風**：無窗或通風不良的房間，需靠機械通風維持空氣流通，並注意設備的維護與清潔。無窗房間的整體處理可參考 [沒有窗戶的臥室配置](/zh/category/bedroom/)。
 - **濕度**：台灣多數地區的潮濕季節會影響寢具與體感。除濕設備的擺放位置、排水與清潔方式可參考 [潮濕房間的配置與除濕](/zh/blog/humid-bedroom-layout/)。
 
 任何電器的使用、擺放與維護請依產品說明；涉及排水、電源負載與長時間運轉時尤其要確認。

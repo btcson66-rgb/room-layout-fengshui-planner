@@ -16,14 +16,8 @@ keywords:
   - 掃地機器人回充動線
   - 玄關電線收納
   - 掃地機器人清潔
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - entryway-package-drop-zone-feng-shui
-  - entryway-shoe-cabinet-feng-shui
-  - entryway-bicycle-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["entryway-shoe-cabinet-feng-shui"]
 howToName: "掃地機器人充電座與玄關回充動線檢查"
 howToTotalTime: "PT25M"
 howToSteps:

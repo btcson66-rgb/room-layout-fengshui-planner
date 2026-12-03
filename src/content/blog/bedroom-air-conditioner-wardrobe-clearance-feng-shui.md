@@ -7,8 +7,8 @@ category: "feng-shui"
 structure: "answer-first"
 tags: [臥室風水, 冷氣下方衣櫃, 回風, 衣櫃門]
 keywords: [冷氣下可以放衣櫃嗎, 冷氣下方放衣櫃風水, 冷氣衣櫃距離, 衣櫃擋冷氣, 衣櫃上方裝冷氣, 冷氣吹衣櫃]
-relatedTools: [/zh/room-layout-planner/, /zh/furniture-fit-checker/, /zh/bed-desk-wardrobe-layout/]
-relatedPosts: [air-conditioner-bedroom-layout, bedroom-air-conditioner-return-air-clearance-feng-shui, bedroom-air-conditioner-filter-access-feng-shui, bedroom-air-conditioner-bedside-route-feng-shui]
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/bed-desk-wardrobe-layout/"]
+relatedPosts: ["bedroom-air-conditioner-ceiling-direction-feng-shui"]
 howToName: "比較冷氣下方衣櫃的門片與維護空間"
 howToTotalTime: "PT30M"
 howToSteps:

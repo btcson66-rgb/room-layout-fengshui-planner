@@ -16,15 +16,8 @@ keywords:
   - 床頭充電線風水
   - 床頭牆面配置
   - 床頭板與插座距離
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - bed-head-against-wall
-  - bedside-table-feng-shui
-  - bedroom-charging-station-feng-shui
-  - bedroom-night-walkway-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["bed-head-against-wall", "bedside-table-feng-shui", "bedroom-ceiling-light-feng-shui"]
 howToName: "床頭靠牆、插座與充電線安全檢查"
 howToTotalTime: "PT40M"
 howToSteps:

@@ -14,14 +14,8 @@ keywords:
   - 廚房門對大門
   - 廚房拉門風水
   - 廚房隔間油煙
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - stove-facing-door-feng-shui
-  - kitchen-island-feng-shui
-  - kitchen-fridge-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedPosts: ["stove-facing-door-feng-shui", "kitchen-island-feng-shui", "kitchen-fridge-feng-shui"]
 howToName: "廚房門型與油煙動線檢查"
 howToTotalTime: "PT60M"
 howToSteps:

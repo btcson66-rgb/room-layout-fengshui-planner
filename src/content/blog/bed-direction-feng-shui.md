@@ -16,15 +16,8 @@ keywords:
   - 床的方向怎麼看
   - 臥室床位方向
   - 床頭朝東朝西
-relatedTools:
-  - /zh/feng-shui-bedroom-checker/
-  - /zh/room-layout-planner/
-  - /zh/bedroom-feng-shui-layout/
-relatedPosts:
-  - bed-head-against-wall
-  - bed-under-window-solutions
-  - bed-facing-door-feng-shui
-  - bed-head-direction
+relatedTools: ["/zh/feng-shui-bedroom-checker/", "/zh/room-layout-planner/"]
+relatedPosts: ["bed-head-against-wall", "bedroom-bed-window-sill-clearance-feng-shui", "bed-facing-door-feng-shui"]
 howToName: "床頭朝向與臥室配置檢查"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -54,7 +47,7 @@ plans:
 
 床頭朝東、西、南、北有固定答案嗎？沒有。民俗上各派的說法互相矛盾：有人忌朝西，有人說朝西安定；八宅派用出生年算命卦，同一張床對兩個人可能一吉一凶；比較一致的只有床頭要有靠、避開門與窗。這些是民俗說法，沒有證據顯示床頭朝哪個方位會影響睡眠、健康或運勢，風水部分見 [免責聲明](/disclaimer/)。實際要選的是：門窗、噪音、光線、冷氣、插座與離房路線，哪一個方向干擾最少，尤其是租屋或搬家時。
 
-畫房間與床位用 [房間配置工具](/zh/room-layout-planner/)，核對尺寸用 [家具尺寸檢查](/zh/furniture-fit-checker/)，床頭朝向的另一種淘汰法見 [床頭朝向哪邊好](/zh/blog/bed-head-direction/)。
+畫房間與床位用 [房間配置工具](/zh/room-layout-planner/)，核對尺寸用 [家具尺寸檢查](/zh/furniture-fit-checker/)，床頭朝向的另一種淘汰法見 [床頭朝向哪邊好](/zh/blog/bed-direction-feng-shui/#床頭方向的六項優先檢查)。
 
 ## 床頭方向的六項優先檢查
 

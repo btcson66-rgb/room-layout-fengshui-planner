@@ -17,13 +17,8 @@ keywords:
   - 套房 風水
   - 主臥廁所門
   - 套房床對廁所門化解
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/feng-shui-bedroom-checker/
-relatedPosts:
-  - bed-facing-door-feng-shui
-  - rental-room-feng-shui-fixes
-  - bedroom-feng-shui-checklist
+relatedTools: ["/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題", "/zh/room-layout-planner/", "/zh/feng-shui-bedroom-checker/"]
+relatedPosts: ["bed-facing-door-feng-shui", "rental-room-feng-shui-fixes"]
 plans:
   - id: toilet-door-bed
     after: "270 × 360 公分套房：床往旁邊移多少才錯開"
@@ -83,7 +78,7 @@ plans:
 
 ## 床頭不要為了避門改靠浴室隔牆
 
-床頭靠浴室隔牆，看似避開了門，但浴室牆內常有排水管，夜間沖水聲可能貼著枕頭傳來；實際聲音大小因建築而異，可以半夜讓人沖一次水，在床上聽聽看。同樣的，床頭不要為了避門而改到窗下或樑下。床位的檢查順序：床頭靠實牆、避開窗下與樑下、下床側留走道，再比較浴室門。窗下的處理另見 [床頭靠窗怎麼辦](/zh/blog/bed-under-window-solutions/)。
+床頭靠浴室隔牆，看似避開了門，但浴室牆內常有排水管，夜間沖水聲可能貼著枕頭傳來；實際聲音大小因建築而異，可以半夜讓人沖一次水，在床上聽聽看。同樣的，床頭不要為了避門而改到窗下或樑下。床位的檢查順序：床頭靠實牆、避開窗下與樑下、下床側留走道，再比較浴室門。窗下的處理另見 [床頭靠窗怎麼辦](/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/#床頭靠窗的處理順序)。
 
 ## 常見問題
 

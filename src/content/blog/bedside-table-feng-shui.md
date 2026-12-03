@@ -15,13 +15,8 @@ keywords:
   - 床頭櫃要不要成對
   - 床頭燈電線整理
   - 小臥室床邊收納
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - dresser-nightstand-layout
-  - bedroom-ceiling-light-feng-shui
-  - bedroom-foot-of-bed-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["wardrobe-placement-bedroom", "bedroom-ceiling-light-feng-shui", "bedroom-foot-of-bed-feng-shui"]
 howToName: "床頭櫃與夜間起身安全檢查"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -79,7 +74,7 @@ howToSteps:
 
 床頭櫃的抽屜分類也要符合夜間視線。常用物品可以放在不必彎腰的上層，備用物品放在不會被誤碰的下層；藥品、刀具和小型電池則要依家庭狀況安全保存，不要為了「藏得越深越聚氣」而讓需要的東西難以取得。若兩人睡眠時間不同，床頭燈、充電器和書本最好分開控制，避免一人起身時必須摸黑或跨過另一側。
 
-租屋或小臥室的床頭櫃可能不是固定木作，而是推車、窄桌或壁掛層板。可移動家具要檢查腳輪鎖定、桌面承重和靠牆距離；壁掛層板要確認牆面、螺絲和物品重量。任何形式都要保留床單更換、吸塵、檢查插座和搬運床墊的路徑。若現有家具已讓床邊過窄，可先用 [臥室布局工具](/zh/bedroom-feng-shui-layout/) 標出床和走道，再決定要縮小櫃體或取消一側。
+租屋或小臥室的床頭櫃可能不是固定木作，而是推車、窄桌或壁掛層板。可移動家具要檢查腳輪鎖定、桌面承重和靠牆距離；壁掛層板要確認牆面、螺絲和物品重量。任何形式都要保留床單更換、吸塵、檢查插座和搬運床墊的路徑。若現有家具已讓床邊過窄，可先用 [臥室布局工具](/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題) 標出床和走道，再決定要縮小櫃體或取消一側。
 
 床頭櫃也可能與睡眠設備互相影響。加濕器、循環扇、暖氣、香氛機和智慧音箱都需要散熱、清潔與電源；水霧或液體不能直接朝插座和木作噴。若設備有夜間燈光或提示音，應記錄它是否讓人需要翻身、起床或伸手關閉。床邊越多設備，不代表功能越完整，反而要更清楚地分開水、電、熱和可燃物。
 

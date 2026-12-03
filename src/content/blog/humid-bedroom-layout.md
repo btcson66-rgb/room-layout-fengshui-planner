@@ -14,15 +14,8 @@ keywords:
   - 房間發霉
   - 除濕機位置
   - 衣櫃防潮
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/small-room-storage-planner/
-  - /zh/rental-room-layout/
-relatedPosts:
-  - no-window-bedroom-layout
-  - seasonal-room-reset-guide
-  - renter-no-drill-storage
-  - north-facing-room-layout
+relatedTools: ["/zh/category/bedroom/", "/zh/category/room-planning/", "/zh/room-layout-planner/", "/zh/small-room-storage-planner/", "/zh/rental-room-layout/"]
+relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage"]
 ---
 
 # 潮濕房間怎麼配置：先分辨滲水與結露，再決定除濕與家具位置
@@ -81,13 +74,13 @@ relatedPosts:
 4. **櫃門定期開啟**：固定時段打開櫃門，配合房間除濕。
 5. **背板檢查**：每季移開衣物檢查櫃體背板與底板。
 
-換季時的完整處理流程可參考 [換季房間重整](/zh/blog/seasonal-room-reset-guide/)。
+換季時的完整處理流程可參考 [換季房間重整](/zh/blog/small-room-storage-zones/#一年兩次的換季檢查)。
 
 ## 一個常見誤區：把「悶」當成「濕」
 
 房間感覺不舒服時，很多人直接歸因於濕度，但**悶**與**濕**是兩件事。悶通常是換氣不足造成二氧化碳與異味累積，濕度不一定高；此時開除濕機沒有幫助，需要的是換氣。
 
-分辨方式很簡單：用濕度計實測。若相對濕度不高卻仍感到悶，問題在換氣；若濕度持續偏高，才是除濕的範疇。兩者都存在時，先換氣再除濕，順序反過來會讓除濕機一直在處理不斷補入的濕空氣。無窗或換氣不足的房間可一併參考 [沒有窗戶的臥室配置](/zh/blog/no-window-bedroom-layout/)。
+分辨方式很簡單：用濕度計實測。若相對濕度不高卻仍感到悶，問題在換氣；若濕度持續偏高，才是除濕的範疇。兩者都存在時，先換氣再除濕，順序反過來會讓除濕機一直在處理不斷補入的濕空氣。無窗或換氣不足的房間可一併參考 [沒有窗戶的臥室配置](/zh/category/bedroom/)。
 
 ## 材質選擇：哪些東西在潮濕房間會先出事
 
@@ -170,7 +163,7 @@ relatedPosts:
 
 ### 朝北房間一定比較潮濕嗎？
 
-不必然。朝向會影響日照與表面溫度，但實際濕度更取決於通風、建物條件與鄰接空間。朝北房間的其他配置調整可參考 [朝北房間配置](/zh/blog/north-facing-room-layout/)。
+不必然。朝向會影響日照與表面溫度，但實際濕度更取決於通風、建物條件與鄰接空間。朝北房間的其他配置調整可參考 [朝北房間配置](/zh/category/room-planning/)。
 
 ### 臥室可以晾衣服嗎？
 

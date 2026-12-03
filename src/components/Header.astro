@@ -15,7 +15,7 @@ const pathname = Astro.url.pathname;
 const trustPage = pathname.match(/^\/(?:en\/)?(about|privacy|terms|contact|disclaimer|changelog)\/$/)?.[1];
 const zhLocaleHref = trustPage ? `/${trustPage}/` : '/';
 const enLocaleHref = trustPage ? `/en/${trustPage}/` : '/en/';
-const isCurrent = (href: string) => href === homeHref ? pathname === homeHref || (lang === 'zh' && pathname === '/zh/') : pathname === href || pathname.startsWith(href);
+const isCurrent = (href: string) => href === homeHref ? pathname === homeHref || (lang === 'zh' && pathname === '/') : pathname === href || pathname.startsWith(href);
 const navItems = lang === 'zh'
   ? [
       { href: plannerHref, label: '房間規劃' },

@@ -15,13 +15,8 @@ keywords:
   - 床尾對門怎麼辦
   - 床尾走道距離
   - 床尾衣櫃配置
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - bed-facing-door-feng-shui
-  - wardrobe-facing-bed-feng-shui
-  - room-circulation-width-guide
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["bed-facing-door-feng-shui", "wardrobe-facing-bed-feng-shui", "room-circulation-width-guide"]
 howToName: "床尾走道與家具開啟範圍檢查"
 howToTotalTime: "PT45M"
 howToSteps:

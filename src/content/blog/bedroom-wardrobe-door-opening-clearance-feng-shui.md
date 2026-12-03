@@ -15,15 +15,8 @@ keywords:
   - 衣櫃門開啟距離
   - 床和衣櫃怎麼擺
   - 臥室衣櫃走道
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - wardrobe-facing-bed-feng-shui
-  - bedroom-foot-of-bed-feng-shui
-  - bedroom-closet-door-track-dust-cleaning-feng-shui
-  - double-bed-against-wall-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["wardrobe-facing-bed-feng-shui", "bedroom-foot-of-bed-feng-shui", "bedroom-bed-left-wall-access-feng-shui"]
 howToName: "衣櫃門對床的開門、取衣與床邊走道檢查"
 howToTotalTime: "PT45M"
 howToSteps:
@@ -61,7 +54,7 @@ howToSteps:
 
 ### 滑門衣櫃：省門片前伸，仍要保留取衣站位
 
-滑門降低前伸距離，卻可能讓左右門片重疊、櫃內一次只能看到一側，也要檢查軌道、床邊灰塵和推門阻力。若滑門前只剩窄縫，取衣者仍無法轉身；換門型不等於自動增加走道。可參考 [衣櫃門軌道清潔與取衣動線](/zh/blog/bedroom-closet-door-track-dust-cleaning-feng-shui/)，但本頁重點是床、櫃和完整操作範圍。
+滑門降低前伸距離，卻可能讓左右門片重疊、櫃內一次只能看到一側，也要檢查軌道、床邊灰塵和推門阻力。若滑門前只剩窄縫，取衣者仍無法轉身；換門型不等於自動增加走道。可參考 衣櫃門軌道清潔與取衣動線，但本頁重點是床、櫃和完整操作範圍。
 
 ### 開放式櫃體：少門片，增加整理與落塵管理
 
@@ -90,7 +83,7 @@ howToSteps:
 
 ## 衣櫃對床與床頭支撐，要避免互相犧牲
 
-為了讓衣櫃門全開，有人把床旋轉九十度，結果床頭靠窗、冷氣直吹或一側完全貼牆。調整床位後要重新檢查床頭支撐、兩側下床、窗扇、窗簾、插座、房門和床尾動線。可參考 [雙人床靠牆的兩側使用測試](/zh/blog/double-bed-against-wall-feng-shui/)，確認不是用衣櫃問題換成上下床問題。
+為了讓衣櫃門全開，有人把床旋轉九十度，結果床頭靠窗、冷氣直吹或一側完全貼牆。調整床位後要重新檢查床頭支撐、兩側下床、窗扇、窗簾、插座、房門和床尾動線。可參考 [雙人床靠牆的兩側使用測試](/zh/blog/bedroom-bed-left-wall-access-feng-shui/#房寬夠不夠兩邊下床)，確認不是用衣櫃問題換成上下床問題。
 
 若床頭必須靠近衣櫃，保持櫃門、把手和床頭板不互撞；若床側靠牆，確保靠牆側仍可檢查床架和處理牆面潮氣。家具之間的「靠」應是穩定、可維修和不干擾使用，不是把所有大型家具貼成一面牆。
 

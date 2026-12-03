@@ -7,8 +7,8 @@ category: room-planning
 structure: "answer-first"
 tags: [書桌擺放, 書桌靠牆, 房門動線, 房間風水]
 keywords: [書桌背後靠牆, 書桌後面是門風水, 書桌靠牆好嗎, 書桌背後風水]
-relatedTools: [/zh/desk-placement-feng-shui/, /zh/room-layout-planner/, /zh/furniture-fit-checker/]
-relatedPosts: [desk-placement-window-glare-feng-shui, desk-placement-monitor-depth-feng-shui, desk-placement-bed-sleep-separation-feng-shui]
+relatedTools: ["/zh/desk-placement-feng-shui/#螢幕反光讓螢幕和窗戶垂直", "/zh/desk-placement-feng-shui/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["home-office-monitor-feng-shui", "home-office-bedroom-layout"]
 howToName: 測量書桌背後靠牆與出入口路線
 howToTotalTime: PT30M
 howToSteps:

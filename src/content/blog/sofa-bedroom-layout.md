@@ -14,13 +14,8 @@ keywords:
   - 小套房沙發
   - 沙發配置
   - 臥室沙發
-relatedTools:
-  - /zh/studio-apartment-layout/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - studio-zoning-layout
-  - room-circulation-width-guide
-  - room-layout-mistakes
+relatedTools: ["/zh/studio-apartment-layout/#不用施工的五種分區方法", "/zh/studio-apartment-layout/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["room-circulation-width-guide", "room-layout-mistakes"]
 ---
 
 # 房間可以放沙發嗎？先誠實回答「你多久會真的坐上去」
@@ -43,7 +38,7 @@ relatedPosts:
 
 **三、坐在上面看得到床嗎？**
 
-若看得到床（尤其是沒整理的床），這個位置很難放鬆。反過來，如果沙發背對床，它就自成一塊獨立的區域。分區的手法見[小套房怎麼分區](/zh/blog/studio-zoning-layout/)。
+若看得到床（尤其是沒整理的床），這個位置很難放鬆。反過來，如果沙發背對床，它就自成一塊獨立的區域。分區的手法見[小套房怎麼分區](/zh/studio-apartment-layout/#不用施工的五種分區方法)。
 
 **四、你多久會真的坐？**
 

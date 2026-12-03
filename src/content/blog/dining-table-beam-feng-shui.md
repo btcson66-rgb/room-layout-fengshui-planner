@@ -16,14 +16,8 @@ keywords:
   - 餐桌吊燈高度
   - 橫樑下餐桌怎麼辦
   - 小餐廳風水配置
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/living-room-furniture-layout/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - beam-over-desk-bed-layout
-  - bedroom-ceiling-light-feng-shui
-  - dining-table-facing-door-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/living-room-furniture-layout/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["beam-over-desk-bed-layout", "bedroom-ceiling-light-feng-shui", "dining-table-facing-door-feng-shui"]
 howToName: "餐桌與天花樑線檢查"
 howToTotalTime: "PT40M"
 howToSteps:

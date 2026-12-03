@@ -15,14 +15,8 @@ keywords:
   - 門口地墊顏色
   - 玄關腳踏墊防滑
   - 玄關落塵區規劃
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - entryway-screen-feng-shui
-  - entryway-shoe-cabinet-feng-shui
-  - living-room-rug-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedPosts: ["entryway-screen-feng-shui", "entryway-shoe-cabinet-feng-shui", "living-room-coffee-table-feng-shui"]
 howToName: "玄關地墊與進門落塵區檢查"
 howToTotalTime: "PT30M"
 howToSteps:

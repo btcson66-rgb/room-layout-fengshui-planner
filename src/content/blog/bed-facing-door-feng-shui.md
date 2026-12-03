@@ -23,15 +23,8 @@ keywords:
   - 床位風水
   - 臥室風水
   - 床對門化解
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/bed-desk-wardrobe-layout/
-  - /zh/feng-shui-bedroom-checker/
-  - /zh/bed-door-fix-selector/
-relatedPosts:
-  - mirror-facing-bed-bedroom
-  - bed-head-against-wall
-  - bedroom-feng-shui-checklist
+relatedTools: ["/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題", "/zh/room-layout-planner/", "/zh/bed-desk-wardrobe-layout/", "/zh/feng-shui-bedroom-checker/", "/zh/bed-door-fix-selector/"]
+relatedPosts: ["mirror-facing-bed-bedroom", "bed-head-against-wall"]
 plans:
   - id: bed-door-centerline
     after: "280 × 320 公分臥室：門中心線穿過床尾，要平移多少"

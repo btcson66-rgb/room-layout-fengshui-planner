@@ -16,14 +16,8 @@ keywords:
   - 電視螢幕高度
   - 電視櫃散熱防傾倒
   - 沙發電視動線
-relatedTools:
-  - /zh/living-room-furniture-layout/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - living-room-tv-console-feng-shui
-  - living-room-tv-wall-mount-feng-shui
-  - sofa-back-door-window-feng-shui
+relatedTools: ["/zh/living-room-furniture-layout/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["sofa-back-door-window-feng-shui"]
 howToName: "客廳電視觀看距離、穩定與動線檢查"
 howToTotalTime: "PT30M"
 howToSteps:

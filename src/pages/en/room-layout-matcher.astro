@@ -14,7 +14,7 @@ const minSqm = Math.min(...areasSqm).toFixed(1);
 const maxSqm = Math.max(...areasSqm).toFixed(1);
 const jsonLd = [{ '@context': 'https://schema.org', '@type': 'WebApplication', name: title, applicationCategory: 'DesignApplication', operatingSystem: 'Any', url: `https://roomfeng.win${canonical}`, description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://roomfeng.win/en/' }, { '@type': 'ListItem', position: 2, name: 'Room layout matcher', item: `https://roomfeng.win${canonical}` }] }];
 ---
-<Layout title={title} description={description} canonical={canonical} lang="en" alternates={{ en: canonical, zh: '/zh/room-layout-matcher/' }} jsonLd={jsonLd} pageType="tool" showAffiliateRecs={false}>
+<Layout title={title} description={description} canonical={canonical} lang="en" alternates={{ en: canonical, xDefault: canonical }} jsonLd={jsonLd} pageType="tool" showAffiliateRecs={false}>
   <section class="section"><div class="container page-grid">
     <header><p class="layout-sales-kicker">ROOMFENG / FREE PREVIEW</p><h1>What are you trying to fit?</h1><p class="lead">Enter the basics and get one complete, dimension-validated starting point. The preview is local-first, needs no signup, and uses the same real layout records as Layout Vault.</p><p>Want every matching strategy, detailed clearances, comparison and Planner handoff? <a href="/en/small-space-layout-vault/">See Layout Vault</a>.</p></header>
     <LayoutVaultPreview layouts={samples} locale="en" salesHref="/en/small-space-layout-vault/" />

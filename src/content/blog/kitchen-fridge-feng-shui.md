@@ -16,14 +16,8 @@ keywords:
   - 冰箱對爐灶
   - 冰箱正對瓦斯爐距離
   - 冰箱散熱空間
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - stove-facing-door-feng-shui
-  - kitchen-island-feng-shui
-  - entryway-shoe-cabinet-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedPosts: ["stove-facing-door-feng-shui", "kitchen-island-feng-shui", "entryway-shoe-cabinet-feng-shui"]
 howToName: "廚房冰箱位置與開門路線檢查"
 howToTotalTime: "PT60M"
 howToSteps:

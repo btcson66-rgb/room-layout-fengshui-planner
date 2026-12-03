@@ -16,14 +16,8 @@ keywords:
   - 安全帽通風乾燥
   - 安全帽撞擊後更換
   - 玄關出門動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - entryway-bicycle-feng-shui
-  - entryway-electric-bicycle-charging-feng-shui
-  - entryway-shoe-cabinet-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["entryway-shoe-cabinet-feng-shui"]
 howToName: "玄關安全帽通風、收納與出門動線檢查"
 howToTotalTime: "PT30M"
 howToSteps:

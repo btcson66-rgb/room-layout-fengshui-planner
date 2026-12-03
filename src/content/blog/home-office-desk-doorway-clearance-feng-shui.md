@@ -16,15 +16,8 @@ keywords:
   - 書桌椅背門片
   - 書桌風水動線
   - 房門旁書桌怎麼擺
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - desk-facing-door-layout
-  - home-office-bedroom-layout
-  - beam-over-desk-bed-layout
-  - room-circulation-width-guide
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["desk-facing-door-layout", "home-office-bedroom-layout", "beam-over-desk-bed-layout", "room-circulation-width-guide"]
 howToName: "書桌靠近房門的門片、椅背與桌下空間檢查"
 howToTotalTime: "PT35M"
 howToSteps:

@@ -19,14 +19,8 @@ keywords:
   - 臉盆溢水孔堵塞
   - 洗手台排水不順
   - 溢流孔清潔方法
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/bathroom-washbasin-drain-odor-cleaning-feng-shui/
-relatedPosts:
-  - bathroom-washbasin-drain-odor-cleaning-feng-shui
-  - bathroom-cleaning-feng-shui
-  - bathroom-mirror-frame-dust-cleaning-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["bathroom-toilet-ventilation-feng-shui", "bathroom-mirror-frame-dust-cleaning-feng-shui"]
 howToName: "洗手台溢水孔、排水塞、存水彎、檯面水痕與清潔動線檢查"
 howToTotalTime: "PT25M"
 howToSteps:
@@ -40,7 +34,7 @@ howToSteps:
 
 洗手台溢水孔的作用，是在排水塞關著、水位升到盆緣時，把多出來的水導進內部通道、流向下方排水管，避免忘記關水時漫到檯面、櫃內與地板。它平常幾乎沒有水流經過，所以皂垢、牙膏沫、皮脂與毛髮會在孔內慢慢堆積，久了就發臭、長黑點。每 1～2 個月清一次：用細長瓶刷刷出可見污垢，倒入 1～2 大匙小蘇打與一杯熱水，靜置 10 分鐘後用清水沖淨。不要把溢水孔貼死或灌膠封住，那會讓它失去防溢功能，也讓內部潮氣出不來。
 
-風水說法把水口談成進財或漏財，洗手台的水口應該先看溢水安全與衛生，這是民俗常見說法參考，清潔不保證運勢，詳見 [免責聲明](/disclaimer/)。要把洗手台、站位、鏡面與下方存水彎的檢修空間畫進同一張圖，可用 [房間配置工具](/zh/room-layout-planner/) 與 [家具尺寸檢查](/zh/furniture-fit-checker/)；排水異味另見 [洗手台排水異味清潔](/zh/blog/bathroom-washbasin-drain-odor-cleaning-feng-shui/)。
+風水說法把水口談成進財或漏財，洗手台的水口應該先看溢水安全與衛生，這是民俗常見說法參考，清潔不保證運勢，詳見 [免責聲明](/disclaimer/)。要把洗手台、站位、鏡面與下方存水彎的檢修空間畫進同一張圖，可用 [房間配置工具](/zh/room-layout-planner/) 與 [家具尺寸檢查](/zh/furniture-fit-checker/)；排水異味另見 [洗手台排水異味清潔](/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/)。
 
 ## 溢水孔怎麼運作：和排水口、存水彎是三件事
 

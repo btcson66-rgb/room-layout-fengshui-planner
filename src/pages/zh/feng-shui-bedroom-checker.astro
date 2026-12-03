@@ -68,10 +68,10 @@ const questions = [
   },
 ];
 const relatedArticles: { href: string; title: string }[] = [
-  { href: '/zh/blog/bedroom-feng-shui-checklist/', title: '臥室風水檢查清單：逐區查看' },
+  { href: '/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題', title: '臥室風水檢查清單：逐區查看' },
   { href: '/zh/blog/bed-facing-door-feng-shui/', title: '床對門的現場判斷與調整' },
   { href: '/zh/blog/mirror-facing-bed-bedroom/', title: '鏡子對床與側邊反射怎麼分' },
-  { href: '/zh/blog/bed-under-window-solutions/', title: '床頭靠窗怎麼辦：7 晚檢查' },
+  { href: '/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/#床頭靠窗的處理順序', title: '床頭靠窗怎麼辦：7 晚檢查' },
 ];
 const faq = [
   { q: '臥室風水鑑定通常會看哪些項目？', a: '本站先看六個能在房間中直接確認的項目：床與房門的直線、躺下時的鏡面反射、床頭後方、床頭與窗的位置、書桌和門口的關係，以及入口與收納動線。結果同時說明民俗常見說法和實際空間原因。' },
@@ -160,8 +160,8 @@ const faq = [
               <p><strong>民俗常見說法：</strong>{rule.traditionalReason}</p>
               <p><strong>空間舒適度：</strong>{rule.practicalReason}</p>
               <p><strong>可考慮：</strong>{rule.recommendation}</p>
-              <a href={`/zh/blog/${rule.relatedArticleSlug}/`}>
-                {rule.relatedArticleSlug === 'bed-under-window-solutions' ? '床頭靠窗怎麼辦：完整判斷方法' : '閱讀延伸文章'}
+              <a href={rule.relatedArticleHref}>
+                {rule.id === 'bed-under-window' ? '床頭靠窗怎麼辦：完整判斷方法' : '閱讀延伸文章'}
               </a>
             </article>
           ))}
@@ -225,7 +225,7 @@ const faq = [
       </section>
 
       <AffiliateRecs productIds={['nordic-bedroom-rug', 'washable-cushion', 'hopma-monitor-riser']} />
-      <RelatedLinks lang="zh" links={[...toolLinks, { href: '/zh/blog/bedroom-feng-shui-checklist/', title: '臥室風水檢查清單文章' }]} />
+      <RelatedLinks lang="zh" links={[...toolLinks, { href: '/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題', title: '臥室風水檢查清單文章' }]} />
     </div>
   </section>
 
@@ -262,7 +262,7 @@ const faq = [
               <p><strong>民俗參考：</strong>${rule.traditionalReason}</p>
               <p><strong>實用原因：</strong>${rule.practicalReason}</p>
               <p><strong>可考慮調整：</strong>${rule.recommendation}</p>
-              <a ${'href'}="/zh/blog/${rule.relatedArticleSlug}/">${rule.relatedArticleSlug === 'bed-under-window-solutions' ? '床頭靠窗怎麼辦：查看完整判斷方法' : '查看延伸說明'}</a>
+              <a ${'href'}="${rule.relatedArticleHref}">${rule.id === 'bed-under-window' ? '床頭靠窗怎麼辦：查看完整判斷方法' : '查看延伸說明'}</a>
             </article>
           `,
         )

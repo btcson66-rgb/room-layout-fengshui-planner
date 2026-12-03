@@ -13,13 +13,8 @@ keywords:
   - 租屋不能釘牆收納
   - 免釘收納
   - 租屋房間整理
-relatedTools:
-  - /zh/rental-room-layout/
-  - /zh/small-bedroom-layout/
-relatedPosts:
-  - rental-room-layout-planning
-  - under-bed-storage-feng-shui
-  - wardrobe-placement-bedroom
+relatedTools: ["/zh/rental-room-layout/#租屋改善先分三級", "/zh/rental-room-layout/", "/zh/small-bedroom-layout/"]
+relatedPosts: ["under-bed-storage-feng-shui", "wardrobe-placement-bedroom"]
 ---
 
 # 租屋不能釘牆怎麼收納？先想清楚重量由誰承擔
@@ -103,7 +98,7 @@ relatedPosts:
 - **移走落地家具後檢查地板壓痕**——多數會在幾週內回彈，所以要早點搬。
 - **對照入住第一天拍的照片**逐項比對。沒有那些照片，什麼是原有損壞就變成各說各話。
 
-租屋改善的分級與其他不施工做法見[租屋房間配置怎麼規劃](/zh/blog/rental-room-layout-planning/)。
+租屋改善的分級與其他不施工做法見[租屋房間配置怎麼規劃](/zh/rental-room-layout/#租屋改善先分三級)。
 
 ## 常見問題
 

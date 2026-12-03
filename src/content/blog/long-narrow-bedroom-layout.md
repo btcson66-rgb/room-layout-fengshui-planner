@@ -17,14 +17,8 @@ keywords:
   - 長方形房間佈置
   - 長型房間床位
   - 窄房間書桌
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/bed-desk-wardrobe-layout/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - room-circulation-width-guide
-  - furniture-measurement-checklist
-  - small-room-storage-zones
+relatedTools: ["/zh/room-layout-planner/", "/zh/bed-desk-wardrobe-layout/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["room-circulation-width-guide", "furniture-measurement-checklist", "small-room-storage-zones"]
 howToName: "狹長房間三條線配置測試"
 howToTotalTime: "PT45M"
 howToSteps:

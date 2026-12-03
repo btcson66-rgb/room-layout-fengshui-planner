@@ -14,14 +14,8 @@ keywords:
   - 房間配置問題
   - 房間風水問題
   - 家具配置問題
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/small-bedroom-layout/
-relatedPosts:
-  - room-layout-mistakes
-  - bedroom-feng-shui-checklist
-  - room-circulation-width-guide
+relatedTools: ["/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/small-bedroom-layout/"]
+relatedPosts: ["room-layout-mistakes", "room-circulation-width-guide"]
 ---
 
 # 房間規劃常見問題總整理
@@ -68,7 +62,7 @@ relatedPosts:
 從實用面說，床腳正對門會被進出的人直接看見、開門氣流也直吹，睡眠感受確實較差；傳統風水也有相關說法。處理方式不是硬移床（多數房間沒有第二個選擇），而是用床尾櫃、屏風做視覺阻隔。
 
 **Q：風水和實用衝突時怎麼辦？**
-以安全、睡眠、動線、採光、收納為優先。多數風水說法翻譯過來其實就是這幾件事——例如「床底堆物氣不流通」對應的是通風與防霉。其餘的請作為民俗文化與空間舒適度參考，不保證任何結果。更多檢查項見[臥室風水檢查清單](/zh/blog/bedroom-feng-shui-checklist/)。
+以安全、睡眠、動線、採光、收納為優先。多數風水說法翻譯過來其實就是這幾件事——例如「床底堆物氣不流通」對應的是通風與防霉。其餘的請作為民俗文化與空間舒適度參考，不保證任何結果。更多檢查項見[臥室風水檢查清單](/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題)。
 
 ## 四、收納與採光
 

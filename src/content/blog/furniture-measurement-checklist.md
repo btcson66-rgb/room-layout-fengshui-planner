@@ -14,14 +14,8 @@ keywords:
   - 家具搬運路線
   - 門口尺寸
   - 買家具檢查表
-relatedTools:
-  - /zh/furniture-fit-checker/
-  - /zh/moving-furniture-size-check/
-  - /zh/room-layout-planner/
-relatedPosts:
-  - room-circulation-width-guide
-  - student-room-layout-guide
-  - bed-head-against-wall
+relatedTools: ["/zh/furniture-fit-checker/", "/zh/moving-furniture-size-check/", "/zh/room-layout-planner/"]
+relatedPosts: ["room-circulation-width-guide", "student-room-layout-guide", "bed-head-against-wall"]
 ---
 
 # 買家具前怎麼量？房間、搬運路線、包裝與使用空間檢查表

@@ -16,14 +16,8 @@ keywords:
   - 水槽位置怎麼放
   - 廚房水槽排水異味
   - 水槽備餐動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/moving-furniture-size-check/
-relatedPosts:
-  - stove-facing-door-feng-shui
-  - kitchen-sink-under-cabinet-storage-feng-shui
-  - kitchen-countertop-zoning-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/moving-furniture-size-check/"]
+relatedPosts: ["stove-facing-door-feng-shui", "kitchen-sink-under-cabinet-storage-feng-shui", "kitchen-countertop-zoning-feng-shui"]
 howToName: "廚房水槽位置與洗滌備餐動線檢查"
 howToTotalTime: "PT45M"
 howToSteps:

@@ -21,13 +21,8 @@ keywords:
   - 床頭有靠
   - 床位風水
   - 床頭靠窗
-relatedTools:
-  - /zh/bed-desk-wardrobe-layout/
-  - /zh/room-layout-planner/
-relatedPosts:
-  - room-circulation-width-guide
-  - furniture-measurement-checklist
-  - student-room-layout-guide
+relatedTools: ["/zh/bed-desk-wardrobe-layout/", "/zh/room-layout-planner/"]
+relatedPosts: ["room-circulation-width-guide", "furniture-measurement-checklist", "student-room-layout-guide"]
 plans:
   - id: bed-side-window
     after: "300 × 340 公分臥室：床側靠窗，單人與雙人怎麼放"

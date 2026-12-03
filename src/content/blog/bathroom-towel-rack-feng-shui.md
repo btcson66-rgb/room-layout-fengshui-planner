@@ -16,14 +16,8 @@ keywords:
   - 濕毛巾浴室通風
   - 浴室毛巾架固定
   - 毛巾架靠淋浴間
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - bathroom-toilet-ventilation-feng-shui
-  - bathroom-shower-doorway-clearance-feng-shui
-  - bathroom-towel-drying-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["bathroom-toilet-ventilation-feng-shui", "bathroom-shower-doorway-clearance-feng-shui"]
 howToName: "浴室毛巾架乾燥與洗澡後動線檢查"
 howToTotalTime: "PT30M"
 howToSteps:

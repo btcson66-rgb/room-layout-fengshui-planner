@@ -16,14 +16,8 @@ keywords:
   - 臥室書桌配置
   - 房間工作區
   - 視訊背景
-relatedTools:
-  - /zh/bed-desk-wardrobe-layout/
-  - /zh/room-layout-planner/
-  - /zh/small-bedroom-layout/
-relatedPosts:
-  - desk-facing-door-layout
-  - room-circulation-width-guide
-  - small-room-storage-zones
+relatedTools: ["/zh/bed-desk-wardrobe-layout/", "/zh/room-layout-planner/", "/zh/small-bedroom-layout/"]
+relatedPosts: ["desk-facing-door-layout", "room-circulation-width-guide", "small-room-storage-zones"]
 howToName: "臥室兼辦公室 7 天界線測試"
 howToTotalTime: "P7D"
 howToSteps:

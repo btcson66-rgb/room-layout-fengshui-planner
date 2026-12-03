@@ -16,14 +16,8 @@ keywords:
   - 玄關掛衣架尺寸
   - 外套包包玄關收納
   - 衣帽架固定防倒
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - entryway-bench-feng-shui
-  - entryway-shoe-cabinet-feng-shui
-  - entryway-package-drop-zone-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["entryway-bench-feng-shui", "entryway-shoe-cabinet-feng-shui"]
 howToName: "玄關衣帽架掛取與進門動線檢查"
 howToTotalTime: "PT30M"
 howToSteps:

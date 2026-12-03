@@ -16,14 +16,8 @@ keywords:
   - 臥室吸頂燈位置
   - 床頭吊燈
   - 臥室燈具配置
-relatedTools:
-  - /zh/feng-shui-bedroom-checker/
-  - /zh/room-layout-planner/
-  - /zh/bedroom-feng-shui-layout/
-relatedPosts:
-  - beam-over-desk-bed-layout
-  - bedroom-lighting-guide
-  - bed-direction-feng-shui
+relatedTools: ["/zh/feng-shui-bedroom-checker/", "/zh/room-layout-planner/"]
+relatedPosts: ["beam-over-desk-bed-layout", "bed-direction-feng-shui"]
 howToName: "床上方燈具與臥室眩光檢查"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -133,4 +127,4 @@ plans:
 
 ## 參考資料與限制
 
-本文的「燈壓床」屬民俗文化整理，不把燈具位置宣稱為健康、睡眠、財運或感情因果。臥室燈光與家具配置應依燈具製造商說明、天花板與電路條件、使用者視覺需求及現場安全評估；涉及吊掛、配線或固定時，請使用合格專業服務。臥室燈光分工也可看 [臥室燈光規劃](/zh/blog/bedroom-lighting-guide/)，風水檢查用 [臥室風水格局檢查](/zh/feng-shui-bedroom-checker/)。
+本文的「燈壓床」屬民俗文化整理，不把燈具位置宣稱為健康、睡眠、財運或感情因果。臥室燈光與家具配置應依燈具製造商說明、天花板與電路條件、使用者視覺需求及現場安全評估；涉及吊掛、配線或固定時，請使用合格專業服務。臥室燈光分工也可看 [臥室燈光規劃](/zh/blog/bedroom-ceiling-light-feng-shui/#臥室照明分三層)，風水檢查用 [臥室風水格局檢查](/zh/feng-shui-bedroom-checker/)。

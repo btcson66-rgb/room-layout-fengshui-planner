@@ -16,14 +16,8 @@ keywords:
   - 投影機濾網清潔
   - 投影機散熱與電視櫃
   - 客廳投影設備動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - living-room-tv-console-feng-shui
-  - living-room-speaker-placement-feng-shui
-  - living-room-air-purifier-outlet-cleaning-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["living-room-tv-viewing-distance-feng-shui"]
 howToName: "投影機鏡頭、濾網與客廳投影區清潔檢查"
 howToTotalTime: "PT30M"
 howToSteps:

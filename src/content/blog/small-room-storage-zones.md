@@ -15,16 +15,8 @@ keywords:
   - 門口收納
   - 房間整理
   - 收納分區
-relatedTools:
-  - /zh/small-room-storage-planner/
-  - /zh/small-bedroom-layout/
-  - /zh/rental-room-layout/
-  - /zh/room-layout-planner/
-relatedPosts:
-  - furniture-measurement-checklist
-  - room-circulation-width-guide
-  - student-room-layout-guide
-  - tiny-room-layout-under-5-ping
+relatedTools: ["/zh/small-room-storage-planner/", "/zh/small-bedroom-layout/", "/zh/rental-room-layout/", "/zh/room-layout-planner/"]
+relatedPosts: ["furniture-measurement-checklist", "room-circulation-width-guide", "student-room-layout-guide", "tiny-room-layout-under-5-ping"]
 ---
 
 # 小房間收納分區：先盤點 30 件物品，再規劃五個存放區

@@ -14,15 +14,8 @@ keywords:
   - 床邊走道
   - 衣櫃前空間
   - 書桌椅後方空間
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - furniture-measurement-checklist
-  - student-room-layout-guide
-  - bed-head-against-wall
-  - long-narrow-bedroom-layout
-  - tiny-room-layout-under-5-ping
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["furniture-measurement-checklist", "student-room-layout-guide", "bed-head-against-wall", "long-narrow-bedroom-layout", "tiny-room-layout-under-5-ping"]
 ---
 
 # 房間走道要留多寬？用門片、抽屜與椅子實測動線

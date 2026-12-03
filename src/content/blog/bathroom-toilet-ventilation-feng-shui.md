@@ -15,14 +15,8 @@ keywords:
   - 浴室異味怎麼辦
   - 浴室濕氣排除
   - 浴室門通風動線
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/moving-furniture-size-check/
-relatedPosts:
-  - bathroom-shower-door-feng-shui
-  - bathroom-mirror-feng-shui
-  - toilet-door-facing-living-room-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/moving-furniture-size-check/"]
+relatedPosts: ["bathroom-shower-doorway-clearance-feng-shui", "bathroom-mirror-feng-shui", "toilet-door-facing-bed"]
 howToName: "浴室排風與乾濕動線檢查"
 howToTotalTime: "PT45M"
 howToSteps:
@@ -70,7 +64,7 @@ howToSteps:
 
 浴室門縫也要和排風設備一起評估。門關上時，如果空氣沒有補入，排風機可能只是在管道內製造聲音；門打開時，如果濕氣直接流向臥室或客廳，則會讓相鄰空間的牆面和織品受潮。可用輕薄紙條觀察門縫附近的氣流，但不能把紙條飄動當成完整換氣證明。若是無窗浴室，還要確認管道末端和外牆出口是否有雨水、昆蟲或逆風回流的問題。
 
-清潔用品和晾衣物也會影響通風。洗衣籃、拖把、浴巾和清潔劑若長期堆在排風口附近，可能遮住進氣或增加異味；拖把未乾就放進窄櫃，濕氣會重新回到室內。可以把洗澡後擦乾、擰乾、晾掛和清空地面列成固定流程，並保留能擦拭天花板外蓋與牆角的工具。若要改造無窗浴室，先比較 [浴室淋浴門的乾濕分離條件](/zh/blog/bathroom-shower-door-feng-shui/)，再決定門片和排風的優先順序。
+清潔用品和晾衣物也會影響通風。洗衣籃、拖把、浴巾和清潔劑若長期堆在排風口附近，可能遮住進氣或增加異味；拖把未乾就放進窄櫃，濕氣會重新回到室內。可以把洗澡後擦乾、擰乾、晾掛和清空地面列成固定流程，並保留能擦拭天花板外蓋與牆角的工具。若要改造無窗浴室，先比較 [浴室淋浴門的乾濕分離條件](/zh/blog/bathroom-shower-doorway-clearance-feng-shui/)，再決定門片和排風的優先順序。
 
 ## 180 × 240 公分浴室通風案例
 

@@ -16,14 +16,8 @@ keywords:
   - 洗衣機對門風水
   - 洗衣房通風排水
   - 洗衣區收納規劃
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - bathroom-shower-doorway-clearance-feng-shui
-  - kitchen-fridge-feng-shui
-  - seasonal-room-reset-guide
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["bathroom-shower-doorway-clearance-feng-shui", "kitchen-fridge-feng-shui", "small-room-storage-zones"]
 howToName: "洗衣區水氣與家務動線檢查"
 howToTotalTime: "PT45M"
 howToSteps:

@@ -14,13 +14,8 @@ keywords:
   - 搬家前檢查
   - 家具搬得進去
   - 新家家具配置
-relatedTools:
-  - /zh/moving-furniture-size-check/
-  - /zh/room-layout-planner/
-relatedPosts:
-  - floor-plan-before-moving-guide
-  - rental-room-layout-planning
-  - room-circulation-width-guide
+relatedTools: ["/zh/rental-room-layout/#租屋改善先分三級", "/zh/moving-furniture-size-check/", "/zh/room-layout-planner/"]
+relatedPosts: ["room-circulation-width-guide"]
 ---
 
 # 搬家家具尺寸檢查清單：三關，順序不能顛倒
@@ -105,7 +100,7 @@ relatedPosts:
 3. 每個紙箱與每件家具貼上對應編號。
 4. 搬家當天把平面圖印一張貼在新家門口。
 
-這樣搬運人員不需要問，你也不需要一直在現場。平面圖怎麼畫見[搬家前先畫房間平面圖](/zh/blog/floor-plan-before-moving-guide/)。
+這樣搬運人員不需要問，你也不需要一直在現場。平面圖怎麼畫見[搬家前先畫房間平面圖](/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖)。
 
 **搬入順序：大件先進、遠處先放。** 床架、衣櫃這類最大的先進場並就定位，再進小件；同一個房間裡，離門最遠的位置先放。順序反了就會發生「大件進不去因為小件擋路」。
 
@@ -118,7 +113,7 @@ relatedPosts:
 
 ## 租屋搬家的額外提醒
 
-- **舊家退租前的復原**：撕除黏貼物、檢查地板壓痕、對照入住時的照片。做法見[租屋房間配置怎麼規劃](/zh/blog/rental-room-layout-planning/)。
+- **舊家退租前的復原**：撕除黏貼物、檢查地板壓痕、對照入住時的照片。做法見[租屋房間配置怎麼規劃](/zh/rental-room-layout/#租屋改善先分三級)。
 - **新家入住第一天先拍照**：牆面、地板、門窗、既有損壞全部拍下來。
 - **搬家是重新評估家具的最好時機**：那件搬起來很麻煩、下一個房間也不一定合的整體式大家具，這次不帶走，下次搬家就不用再煩惱一次。
 

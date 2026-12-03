@@ -16,14 +16,8 @@ keywords:
   - 行事曆牆面規劃
   - 客廳提醒板位置
   - 家庭行程佈置
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - living-room-room-divider-feng-shui
-  - living-room-reading-nook-feng-shui
-  - living-room-bookshelf-feng-shui
+relatedTools: ["/zh/living-room-furniture-layout/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: []
 howToName: "客廳家庭行事曆可見性、動線與更新檢查"
 howToTotalTime: "PT30M"
 howToSteps:

@@ -7,8 +7,8 @@ category: room-planning
 structure: "answer-first"
 tags: [臥室風水, 床靠窗台, 開窗動線, 窗邊清潔]
 keywords: [床靠窗台風水, 窗台床化解, 床側邊靠窗風水, 床與窗台距離, 臥室窗台配置]
-relatedTools: [/zh/room-layout-planner/, /zh/furniture-fit-checker/]
-relatedPosts: [bedroom-bed-window-curtain-clearance-feng-shui, bed-under-window-solutions, bedroom-window-sill-cleaning-feng-shui, bedroom-window-condensation-feng-shui]
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["bedroom-window-condensation-feng-shui"]
 howToName: 檢查床靠窗台的開窗與清潔動線
 howToTotalTime: PT35M
 howToSteps:
@@ -117,7 +117,7 @@ plans:
 
 ### 窗台床風水怎麼化解？
 
-民俗說法沒有統一標準，本站不提供保證有效的化解法。能做的是實際調整：更換遮光窗簾、讓床頭離玻璃留縫、確保窗戶能開、必要時把床移到窗戶側邊。想了解其他方向，可看 [床下方有窗的處理](/zh/blog/bed-under-window-solutions/)。
+民俗說法沒有統一標準，本站不提供保證有效的化解法。能做的是實際調整：更換遮光窗簾、讓床頭離玻璃留縫、確保窗戶能開、必要時把床移到窗戶側邊。想了解其他方向，可看 [床下方有窗的處理](/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/#床頭靠窗的處理順序)。
 
 ### 床側邊靠窗可以嗎？
 

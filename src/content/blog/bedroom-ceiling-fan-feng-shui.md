@@ -16,14 +16,8 @@ keywords:
   - 吊扇床位怎麼放
   - 吊扇噪音睡眠
   - 臥室風向配置
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/small-bedroom-layout/
-relatedPosts:
-  - bedroom-ceiling-light-feng-shui
-  - bedroom-night-walkway-feng-shui
-  - bedroom-window-condensation-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/small-bedroom-layout/"]
+relatedPosts: ["bedroom-ceiling-light-feng-shui", "bedroom-window-condensation-feng-shui"]
 howToName: "臥室吊扇風向、清潔與睡眠動線檢查"
 howToTotalTime: "PT35M"
 howToSteps:
@@ -95,7 +89,7 @@ plans:
 
 天花板有裂縫、吊扇晃動、螺絲鬆脫、電線老化，要停用並找合格人員，不要用換床單、掛裝飾或貼符紙掩蓋。有燃燒味、電源線過熱、扇葉異常晃動、控制器失靈或固定件鬆動，立即停用檢修。電風扇的使用安全可參考內政部消防署的 [電風扇使用安全](https://www.nfa.gov.tw/cht/index.php?article_id=928&code=list&flag=detail&ids=21)；標準檢驗局的 [電扇選購與使用技巧](https://www.bsmi.gov.tw/wSite/ct?ctNode=9898&xItem=95637) 則提醒，電源線要避免拉扯、壓在重物下方，以免破損短路引發火災，聞到異味或出現火花要立即停用，選購要認明商品檢驗標識。
 
-吊扇下方不要放落地燈、衣帽架或曬衣桿，也不要把長布掛在旋轉範圍附近。遙控器要有固定位置，放枕頭下容易遺失或誤按；牆面開關要確認不用爬高就能操作。夜間路徑可對照 [臥室夜間走道](/zh/blog/bedroom-night-walkway-feng-shui/)，家具配置參考 [床、書桌與衣櫃配置](/zh/bed-desk-wardrobe-layout/)。
+吊扇下方不要放落地燈、衣帽架或曬衣桿，也不要把長布掛在旋轉範圍附近。遙控器要有固定位置，放枕頭下容易遺失或誤按；牆面開關要確認不用爬高就能操作。夜間路徑可對照 [臥室夜間走道](/zh/blog/bedroom-ceiling-light-feng-shui/)，家具配置參考 [床、書桌與衣櫃配置](/zh/bed-desk-wardrobe-layout/)。
 
 ## 常見問題：臥室吊扇風水
 

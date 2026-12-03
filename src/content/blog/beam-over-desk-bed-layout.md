@@ -16,16 +16,8 @@ keywords:
   - 樑壓床頭
   - 樑下床位淨高
   - 床壓樑化解
-relatedTools:
-  - /zh/beam-layout-fix-check/
-  - /zh/feng-shui-bedroom-checker/
-  - /zh/room-layout-planner/
-  - /zh/bed-desk-wardrobe-layout/
-relatedPosts:
-  - beam-over-desk-workspace-guide
-  - bed-head-against-wall
-  - room-circulation-width-guide
-  - dining-table-beam-feng-shui
+relatedTools: ["/zh/beam-layout-fix-check/", "/zh/feng-shui-bedroom-checker/", "/zh/room-layout-planner/", "/zh/bed-desk-wardrobe-layout/"]
+relatedPosts: ["bed-head-against-wall", "room-circulation-width-guide", "dining-table-beam-feng-shui"]
 howToName: "樑下床位淨高三動作測試"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -53,7 +45,7 @@ plans:
 
 書桌在樑下、但人不在樑下，通常不用搬：要看的是椅子與上半身有沒有落在樑的兩條投影線之間，只有桌面延伸到樑下並不算「壓」。床則看枕頭區：床頭往內約 60 公分是頭部最常待的位置，這一段不在兩條投影線之間，就算避開了；床尾或床中段留在樑下，風險小得多。為了形式上避樑而堵住門、窗或衣櫃，換來的問題比樑本身更多。
 
-民俗上「壓樑」被說成會帶來壓迫、頭痛或工作不順，這是常見的民俗說法，不保證睡眠、健康、感情或財運，詳見 [免責聲明](/disclaimer/)。能量的是淨高、投影位置與動線。直接算出往哪一側移、還差幾公分，用 [樑下配置化解檢查器](/zh/beam-layout-fix-check/)；書桌的完整處理見 [橫樑壓書桌完整指南](/zh/blog/beam-over-desk-workspace-guide/)。
+民俗上「壓樑」被說成會帶來壓迫、頭痛或工作不順，這是常見的民俗說法，不保證睡眠、健康、感情或財運，詳見 [免責聲明](/disclaimer/)。能量的是淨高、投影位置與動線。直接算出往哪一側移、還差幾公分，用 [樑下配置化解檢查器](/zh/beam-layout-fix-check/)；書桌的完整處理見 [橫樑壓書桌完整指南](/zh/blog/beam-over-desk-bed-layout/#樑下書桌椅子往後退和起身才是關鍵)。
 
 ## 先畫樑的兩條投影線
 

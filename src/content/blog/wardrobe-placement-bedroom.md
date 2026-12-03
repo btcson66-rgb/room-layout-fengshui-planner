@@ -15,13 +15,8 @@ keywords:
   - 衣櫃擺放
   - 臥室衣櫃
   - 衣櫃開門距離
-relatedTools:
-  - /zh/bed-desk-wardrobe-layout/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - wardrobe-door-types
-  - room-circulation-width-guide
-  - bed-size-room-guide
+relatedTools: ["/zh/bed-desk-wardrobe-layout/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["bedroom-wardrobe-door-opening-clearance-feng-shui", "room-circulation-width-guide", "bed-size-room-guide"]
 howToName: "臥室衣櫃位置與前方淨空檢查"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -60,7 +55,7 @@ plans:
 
 ## 前方淨空：門型決定
 
-下表是經驗值，不是法規：衣櫃本體深 60 公分，開門型門片開闔約 60 公分加人站立約 40 公分，前方總淨空約 100 公分；推拉門不用開闔空間，只要站立的 40 公分；摺疊門門片約 30 公分加站立 40 公分，約 70 公分。開門型與推拉門差 60 公分，在小房間常是放得下與放不下的分界。門型比較見 [衣櫃門怎麼選](/zh/blog/wardrobe-door-types/)。
+下表是經驗值，不是法規：衣櫃本體深 60 公分，開門型門片開闔約 60 公分加人站立約 40 公分，前方總淨空約 100 公分；推拉門不用開闔空間，只要站立的 40 公分；摺疊門門片約 30 公分加站立 40 公分，約 70 公分。開門型與推拉門差 60 公分，在小房間常是放得下與放不下的分界。門型比較見 [衣櫃門怎麼選](/zh/blog/bedroom-wardrobe-door-opening-clearance-feng-shui/#用櫃前走道寬度選門型)。
 
 ## 衣櫃與窗、床的關係
 
