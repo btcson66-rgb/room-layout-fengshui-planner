@@ -1,5 +1,7 @@
 # RoomFeng 內容精簡覆核
 
+> 後續狀態：step8 已補文並通過完整 preflight，TODO 已核對為 18 處；本檔保留 step7 當時的歷史結果。最新核對見 [step8 覆核](seo-cleanup-step8-review-20261203.md)。
+
 日期：2026-12-03（Asia/Taipei）
 
 指定清理驗收：**0 ERROR、0 WARN，錨點 WARN 0**。分支 `seo-cleanup`，只在本機提交，未 push、未部署。
@@ -55,7 +57,7 @@
 | step4: redirects | `1d6c948` | 1 | 0 |
 | step5: links and noindex | `d740404` | 116 | 0 |
 | step6: rewrites, titles, category intros | `0894684` | 23 | 0 |
-| step7: validation and review | 本報告所屬提交（最後 hash 於交付訊息列出） | 以 git show --stat 為準 | 0 |
+| step7: validation and review | `725cbb3` | 18 | 0 |
 
 步驟 0 為唯讀來源調查與 build，沒有為它建立空 commit。步驟 1 的 217 個網址包含共用動態模板中的路由項目，所以刪除的網址數不等於刪除的實體檔數。
 

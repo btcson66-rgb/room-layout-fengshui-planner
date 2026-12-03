@@ -1,0 +1,227 @@
+﻿編號,類型,位置,處理／判斷,依據／原因,原文／識別碼
+1,保守處理,src/content/blog/living-room-family-calendar-feng-shui.md,"step7 的 1,771 字元文章先保留、不轉址、不放寬門檻；step8 改為加入本次使用者逐字提供的段落。",供稿鎖定原則；本次明確補文指示。,
+2,保守處理,src/content/blog/bedroom-ceiling-fan-feng-shui.md,plan 外且基底不存在的 bedroom-window-condensation-feng-shui 連結拆成純文字，移除 relatedPosts；沒有猜測新頁／轉址。,不自創 plan 外的承接頁。,
+3,保守處理,src/content/blog/kitchen-upper-cabinet-feng-shui.md,plan 外且基底不存在的 kitchen-range-hood-feng-shui 連結拆成純文字，移除 relatedPosts；沒有猜測新頁／轉址。,不自創 plan 外的承接頁。,
+4,保守處理,分類 bathroom,實際保留 4 篇，工作包註解預估 5 篇；保留原分類與實際動態數量，沒有為湊數移動文章。,plan URL 與實際 front matter 優先。,
+5,保守處理,分類 small-room,實際保留 2 篇，工作包註解預估 4 篇；保留原分類與實際動態數量，沒有為湊數移動文章。,plan URL 與實際 front matter 優先。,
+6,實作判斷,src/content/blog/bedroom-hair-straightener-cleaning-feng-shui.md,依供稿允許的分類調整，選現有 bedroom 分類；slug／URL 不變。,文章路由與 category 無關。,
+7,實作判斷,src/content/blog/balcony-layout-guide.md,新文章 category 沿用陽台來源文章的 feng-shui，未另造分類。,沿用原來源分類。,
+8,實作判斷,src/content/blog/balcony-layout-guide.md,新文章 tags 選陽台配置、曬衣、收納；是模板 metadata 的選擇，並非另寫內文。,沿用文章題目與內容中的詞。,
+9,實作判斷,src/content/blog/balcony-layout-guide.md,新文章 relatedPosts 選 small-room-storage-zones、laundry-room-feng-shui、renter-no-drill-storage。,使用仍存在、與陽台收納／曬衣相關的保留文章。,
+10,實作判斷,所有 content/merge 的參考資料候選,參考資料曾用與新增段落至少 3 個中文字二字組重合做初篩，再刪未搬入數字句及重複來源。這是我自定的初篩方式，並非工作包明訂標準；176 筆實際處理記錄全部附在裁量 CSV。,工作包要求只保留相關候選、移除未搬入數字、避免重複；自定初篩需透明列報。,
+11,保守處理,共用圖片／元件,未發現需要另刪的來源專用 public 圖；英文頁、付費區或其他頁仍使用的共用圖／元件保留。,不能因中文來源合併而誤刪共用資產。,
+12,實作判斷,src/pages/zh/rental-room-layout.astro,供稿指定的 H2 由 MovingOsContextCta 的 heading 產生，因此新增內容插在該元件前。,對應實際渲染的標題位置，不改供稿標題。,
+13,實作判斷,src/pages/zh/blog/[slug].astro,FAQ 解析同時支援原有粗體 Q 與新增 H3，保留可見文字，移除六題上限以納入新增題目。,FAQPage 應與實際新增 FAQ 一致。,
+14,實作判斷,relatedPosts／relatedTools,合併到工具的 relatedPosts 改放 relatedTools；保留完整小節錨點，移除重複與指向自身的項目。,工具路徑不能冒充文章 slug。,
+15,實作判斷,src/content/blog/moving-furniture-checklist.md,同分類只剩一篇，原有補相關文章機制不足；保留 room-circulation-width-guide 並加 furniture-measurement-checklist。,兩篇皆為 keep，且與家具搬運／量測相關。,
+16,實作判斷,src/pages/zh/blog/[slug].astro,"faq 分類頁 noindex,follow 仍可作為 FAQ 文章的真實分類連結；未刪除該分類頁。",noindex 不等於頁面不存在，也不是禁止 follow。,
+17,實作判斷,src/components/BaseHead.astro、Layout.astro,讓 zh alternate 可省略；失去中文翻譯的英文頁刪 zh，x-default 回到英文自身，不把承接頁稱為翻譯。,供稿 hreflang 規則。,
+18,實作判斷,src/pages/zh/layout-guides/[slug].astro,刪四個合併路由的資料／入口／兄弟導覽與不可達分支，只生成兩個保留路由。,共用動態模板無法靠刪單一同名檔案完成。,
+19,實作判斷,src/data/redirects.mjs,將指定 apply_redirects.py 的 906 條最終結果寫回真正來源，保留原 postbuild 產生器與格式／目標檢查。,不能只改 dist 一次性輸出。,
+20,實作判斷,seo-cleanup/run-rewrite.py（未提交）,跳過 redirects.mjs、demandConsolidation.mjs、searchDemandPolicy.mjs 的結構化識別碼；它們不是導覽連結。,避免把 from 識別碼改成目的地、破壞轉址表；歷史資料不作現行輸出來源。,
+21,實作判斷,Header.astro、Footer.astro、src/i18n/en.ts,原腳本把相對 import 的 /zh 尾段誤判成網址；還原三個 import，再在本機執行器加入 URL 左邊界限制。,修正腳本誤判，不改模組語意；提供的工具原檔維持。,
+22,實作判斷,scripts/content-quality-audit.mjs 與六個既有測試,按已核准刪頁更新 8 個指南、4 個 Product、189 HTML／178 sitemap URL 與 244 個退休轉址的斷言；否定句不保證畫質不當成承諾。,讓舊測試驗證新拓撲；字數門檻未降低。,
+23,實作判斷,src/content/blog/bedroom-wardrobe-door-opening-clearance-feng-shui.md,將既有床頭支撐文字連到保留的 bed-head-against-wall，未新增敘述。,補足原稽核要求的有效相關連結，不增加填充內容。,
+24,實作判斷,src/content/blog/balcony-layout-guide.md,第二個人工 TODO 記錄原圖示規格尚未落成的 SVG 示意平面圖要求；不是聲稱工作包原有第二個 literal TODO。,原供稿只有一個 TODO；本次明確要求補成陽台兩個待辦。,
+25,參考資料裁量,/zh/blog/small-room-storage-zones/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,衛生福利部：居家環境檢核表：防滑鞋底、容易上下床、從床上開關燈、地毯踏墊不捲邊、電線收好。
+26,參考資料裁量,/zh/blog/small-room-storage-zones/,刪除候選中的句子,數字沒有搬入新增段落,衛生福利部：跌不償失 老人居家防跌 5 要點：地板乾燥暢通、照明、臥房環境。
+27,參考資料裁量,/zh/blog/small-room-storage-zones/,刪除候選中的句子,數字沒有搬入新增段落,文中的 60 公分落腳區與 50 公分是示意例的假設與算式，不是標準。
+28,參考資料裁量,/zh/blog/small-room-storage-zones/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談平安、防跌或健康的效果。
+29,參考資料裁量,/zh/blog/small-room-storage-zones/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,國立臺灣工藝研究發展中心：金工飾品的保養秘籍（國家工藝檢測修護知識網）：汗水與溫泉水、沾濕擦乾、細纖維布、分別收納、乾燥劑、中性清潔劑。
+30,參考資料裁量,/zh/blog/small-room-storage-zones/,刪除候選中的句子,數字沒有搬入新增段落,文中的 155 公分與 210 公分是用示意例的尺寸算出來的，不是標準。
+31,參考資料裁量,/zh/blog/small-room-storage-zones/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談財運、首飾價值或保養結果的效果。
+32,參考資料裁量,/zh/blog/small-room-storage-zones/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,高雄市政府財政局動產質借所：鑽石辨識及珠寶首飾保養：溫水與溫和肥皂、忌牙膏與漂白水、分開收納、檢查鑲嵌。珠寶的保養請依材質與店家建議。
+33,參考資料裁量,/zh/blog/small-room-storage-zones/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,內政部：地震頻傳，居家應注意家具防震安全！：高櫃用 L 型五金或伸縮撐桿固定、重物放下層、動線通暢。
+34,參考資料裁量,/zh/blog/small-room-storage-zones/,刪除候選中的句子,數字沒有搬入新增段落,國家災害防救科技中心：家庭地震應變計畫指引：地震時 30% 到 50% 的傷患因家具翻倒掉落所致。
+35,參考資料裁量,/zh/blog/small-room-storage-zones/,刪除候選中的句子,數字沒有搬入新增段落,文中的 20 公分、60 公分與 32 公分是用示意例的尺寸算出來的，不是標準。
+36,參考資料裁量,/zh/blog/small-room-storage-zones/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談省空間、收納或財運的保證。
+37,參考資料裁量,/zh/blog/small-room-storage-zones/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,NFPA：Plan Your Home Fire Escape：每個房間兩條出路、門窗不被擋住。
+38,參考資料裁量,/zh/blog/small-room-storage-zones/,略過候選條目,承接頁或已選條目已有相同資料,CPSC：Anchor It!：依說明固定家具與電視、防傾倒五金、移走引誘攀爬的物品。
+39,參考資料裁量,/zh/blog/small-room-storage-zones/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,CPSC：CPSC Approves New Federal Safety Standard for Dressers and Other Clothing Storage Units（新聞稿）：衣物收納家具傾倒風險、穩定度測試條件（多個抽屜打開、攀爬）。美國標準。
+40,參考資料裁量,/zh/blog/small-room-storage-zones/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,NFPA：Plan Your Home Fire Escape（PDF）：每個房間兩個出口、門窗不被擋住。
+41,參考資料裁量,/zh/blog/small-room-storage-zones/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,宜家臺灣：臥室衣物收納系統挑選指南：先量空間、用膠帶標出輪廓模擬、衣櫃前走道至少 60 公分、小臥室優先推拉門。它談衣櫃，沒有談鞋櫃。
+42,參考資料裁量,/zh/blog/small-room-storage-zones/,略過候選條目,與新增段落沒有足夠直接關聯,美國環保署：Care for Your Air: A Guide to Indoor Air Quality：增加新鮮空氣、天候允許時開窗。
+43,參考資料裁量,/zh/blog/bed-head-against-wall/,刪除候選中的句子,數字沒有搬入新增段落,經濟部標準檢驗局臺中分局：電器用電安全：合格標識、閱讀說明書、15 安培、不串接高用電量電器、故障送修。
+44,參考資料裁量,/zh/blog/bed-head-against-wall/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局花蓮分局：如何安全選購及使用家庭常見小電器：避免潮濕環境、勿超載、定期檢查電線插頭機體。
+45,參考資料裁量,/zh/blog/bed-head-against-wall/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,CPSC：Anchor It!：依說明固定家具與電視、防傾倒五金、移走引誘攀爬的物品。
+46,參考資料裁量,/zh/blog/bed-head-against-wall/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,內政部：地震頻傳，居家應注意家具防震安全！（建築研究所）：高櫃以 L 型五金、伸縮撐桿固定。
+47,參考資料裁量,/zh/blog/bed-head-against-wall/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談睡眠、健康、關係或運勢的效果，結構與安全問題請依製造商與專業人員。
+48,參考資料裁量,/zh/blog/bed-head-against-wall/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,U.S. Fire Administration：Home Fire Escape Plans：每個房間找出兩個出口、確認門窗沒被擋住。
+49,參考資料裁量,/zh/blog/bed-head-against-wall/,略過候選條目,承接頁或已選條目已有相同資料,CPSC：Anchor It!：依說明固定家具、防傾倒五金、移走引誘攀爬的物品。
+50,參考資料裁量,/zh/blog/bed-head-against-wall/,略過候選條目,承接頁或已選條目已有相同資料,U.S. Fire Administration：Home Fire Escape Plans：每個房間兩個出口，門窗不被擋住。
+51,參考資料裁量,/zh/blog/bed-head-against-wall/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談睡眠、健康或運勢的效果。
+52,參考資料裁量,/zh/blog/bed-head-against-wall/,略過候選條目,承接頁或已選條目已有相同資料,U.S. Fire Administration：Home Fire Escape Plans：每個房間找出兩個出口、確認門窗沒被擋住。
+53,參考資料裁量,/zh/blog/bed-head-against-wall/,略過候選條目,承接頁或已選條目已有相同資料,內政部：地震頻傳，居家應注意家具防震安全！：高櫃用 L 型五金或伸縮撐桿固定、重物放下層、動線通暢。
+54,參考資料裁量,/zh/blog/bed-head-against-wall/,刪除候選中的句子,數字沒有搬入新增段落,文中的 10 公分、20 公分與 80 公分是用示意例的尺寸算出來的。
+55,參考資料裁量,/zh/blog/bed-head-against-wall/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談財運、感情或睡眠的效果。
+56,參考資料裁量,/zh/blog/bed-head-against-wall/,略過候選條目,與新增段落沒有足夠直接關聯,NFPA：Plan Your Home Fire Escape：每個房間兩條出路、門窗不被擋住。
+57,參考資料裁量,/zh/blog/bed-head-against-wall/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,CPSC：Window Covering Cords：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。
+58,參考資料裁量,/zh/blog/bed-head-against-wall/,略過候選條目,承接頁或已選條目已有相同資料,CPSC：Anchor It!：依說明固定家具、防傾倒五金。
+59,參考資料裁量,/zh/blog/bed-head-against-wall/,刪除候選中的句子,數字沒有搬入新增段落,美國環保署：Care for Your Air：濕度 30% 到 50%、保持清潔乾燥、清掉黴菌。
+60,參考資料裁量,/zh/blog/bed-head-against-wall/,略過候選條目,與新增段落沒有足夠直接關聯,NFPA：Plan Your Home Fire Escape（PDF）：每個房間兩個出口，門窗不被擋住。
+61,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,美國環保署：Improving Indoor Air Quality：污染源控制、通風、空氣清淨與過濾三個策略，污染源控制通常最有效。
+62,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,CPSC：Window Covering Cords：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。
+63,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,美國環保署：What Can I Do to Improve Indoor Air Quality in My Home?：控制濕度、保持在 60% 以下（理想 30% 到 50%）。
+64,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,OSHA：Computer Workstations—Monitors：眩光、螢幕位置與觀看距離背景。
+65,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,本文供空間配置與民俗文化參考，不取代職業安全、視光、設備或電氣專業建議。
+66,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,"EPA：A Brief Guide to Mold, Moisture and Your Home：頁面說明霉菌防治的關鍵是控制水分，並建議在 24 到 48 小時內弄乾受潮的區域與物品；它沒有談冷氣排水管。"
+67,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,20 公分的管線與維修縫、60 公分的床邊站位是示意例的假設，不是標準。
+68,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,本文不提供冷氣排水施工方法或坡度數值，請以設備說明和合格技術人員判斷為準。
+69,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,EPA：Care for Your Air：通風與室內設備維護背景。
+70,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,本文供空間配置與民俗文化參考，不取代電氣、設備或醫療建議。
+71,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,EPA：What is Indoor Air Quality?：溫度、濕度、通風與 HVAC 維護背景。
+72,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,本文供民俗文化與房間配置參考，不取代設備手冊、電氣安全或維修人員判斷。
+73,參考資料裁量,/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,美國環保署：Care for Your Air: A Guide to Indoor Air Quality：增加新鮮空氣、天候允許時開窗、濕度 30% 到 50%、高濕度增加黴菌。
+74,參考資料裁量,/zh/blog/kitchen-countertop-zoning-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局：使用微波爐注意事項：不用密封或金屬容器、延遲噴濺沸騰、帶殼蛋不宜、定期檢查爐門與密封條。
+75,參考資料裁量,/zh/blog/kitchen-countertop-zoning-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,經濟部標準檢驗局臺中分局：電器用電安全：一般插座或延長線最高安全電流約 15 安培、不要同時使用多項高耗電電器。
+76,參考資料裁量,/zh/blog/kitchen-countertop-zoning-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 70 公分與 50 公分是用示意例的尺寸算出來的。
+77,參考資料裁量,/zh/blog/kitchen-countertop-zoning-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談財運、健康或家庭關係；散熱距離與電氣施工依製造商與合格專業人員。
+78,參考資料裁量,/zh/blog/kitchen-countertop-zoning-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 45 公分矮櫃、10 公分後方空間與 30 公分站位間隔，是示意例的假設，不是標準。
+79,參考資料裁量,/zh/blog/kitchen-countertop-zoning-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局臺南分局：開飲機選購及使用指南：機體不得晃動傾斜、與牆壁保持安全距離並通風、排汽孔上方不可覆蓋、加水不超過滿水位、不與其他電器共用延長線、清潔前拔插頭。本文不保證財運、健康或飲水品質結果；接地、漏電保護、檯面承重與維修，依產品說明、所在地規範與合格專業意見為準。
+80,參考資料裁量,/zh/blog/kitchen-countertop-zoning-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中 60 公分、120 公分、240 公分與 8 公分是用示意例的尺寸算出來的，不是標準。
+81,參考資料裁量,/zh/blog/kitchen-countertop-zoning-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局：公布市售「濾(淨)水器」商品檢測結果：選購貼有商品檢驗標識的產品、依標示定期更換濾心、首次使用或久未使用依說明書清洗。本文不保證水質、健康或財運；飲用水濾心與設備仍依產品說明與合格專業人員的判斷。
+82,參考資料裁量,/zh/blog/bed-facing-door-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 10 公分、15 公分與 85 公分是用示意例的尺寸算出來的，不是標準。
+83,參考資料裁量,/zh/blog/bed-facing-door-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文是民俗與空間安排的參考，不保證睡眠或運勢。
+84,參考資料裁量,/zh/blog/bed-facing-door-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,USFA：Home Fire Escape Plans：每個房間找兩條出路、門窗不被擋住。
+85,參考資料裁量,/zh/blog/bed-facing-door-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,美國國家消防協會：居家逃生計畫：房門、窗戶與出口路徑保持可用的檢查。
+86,參考資料裁量,/zh/blog/bedside-table-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,內政部：地震頻傳，居家應注意家具防震安全！：高櫃用 L 型五金或伸縮撐桿固定、重物放下層、動線通暢。
+87,參考資料裁量,/zh/blog/bedside-table-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,國家災害防救科技中心：家庭地震應變計畫指引：地震時 30% 到 50% 的傷患因家具翻倒掉落所致。
+88,參考資料裁量,/zh/blog/bedside-table-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 30 公分與傾倒範圍是用示意例的尺寸算出來的。
+89,參考資料裁量,/zh/blog/bedside-table-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談考運、睡眠或文昌的效果，也不取代防災、家具固定與書籍修護的專業建議。
+90,參考資料裁量,/zh/blog/bedside-table-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,國立臺灣工藝研究發展中心：不讓書籍再受傷！6 個日常翻書小技巧大公開：乾燥、避光、通風、L 型書架支撐、定期清潔、遠離食物與油煙。
+91,參考資料裁量,/zh/blog/bedside-table-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,衛生福利部：跌不償失 老人居家防跌 5 要點（資料來源：國民健康署）：去除地毯及踏墊皺褶與捲起的邊緣、腳踏墊底下加防滑墊、從床上能輕易開關燈。它談的是長者居家環境，不是針對所有人。
+92,參考資料裁量,/zh/blog/bedside-table-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 50 公分、80 公分是用示意例的尺寸算出來的，不是標準。
+93,參考資料裁量,/zh/blog/bedside-table-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談睡眠、防跌或健康的效果。
+94,參考資料裁量,/zh/blog/bedside-table-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,美國環保署 EPA：An Introduction to Indoor Air Quality / The Inside Story：受潮地毯盡快清潔烘乾或考慮更換。
+95,參考資料裁量,/zh/blog/bedside-table-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,衛生福利部：跌不償失 老人居家防跌 5 要點（資料來源：國民健康署）：臥房容易上下床、從床上能開關燈、家具遠離走道。它沒有談垃圾桶。
+96,參考資料裁量,/zh/blog/bedside-table-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,行政院消費者保護會：選購及使用延長線應注意事項：選有商品安全標章、依額定負載使用、高耗電電器不共用不串接、電線不纏繞不重壓不貼近潮濕高熱、握插頭拔除、清除插頭插座灰塵。
+97,參考資料裁量,/zh/blog/bedside-table-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 64 公分與 52 公分是用示意例的尺寸算出來的，不是標準。
+98,參考資料裁量,/zh/blog/bedside-table-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談睡眠、健康或財運結果；充電器規格、故障與住宅電路，依製造商與合格電氣專業人員的判斷。
+99,參考資料裁量,/zh/blog/bedside-table-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局臺中分局：電器用電安全：一般插座或延長線最高安全電流容量約 15 安培，不要同時使用多項高耗電電器。
+100,參考資料裁量,/zh/blog/bedside-table-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,經濟部標準檢驗局臺中分局：電器用電安全：15 安培、不串接高用電量電器、閱讀說明書、故障送修。
+101,參考資料裁量,/zh/blog/bedside-table-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局花蓮分局：如何安全選購及使用家庭常見小電器：避免潮濕與超載、定期檢查、異常停用。
+102,參考資料裁量,/zh/blog/bedside-table-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,CPSC：Home Electrical Safety Checklist（Pub 513，PDF）：電線不放在走道與家具下、不纏繞、破皮要換、插座發燙要找電工、延長線不是永久線路。
+103,參考資料裁量,/zh/blog/bedside-table-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,衛生福利部：跌不償失 老人居家防跌 5 要點（資料來源：國民健康署）：電線靠牆收好、從床上能開關燈。
+104,參考資料裁量,/zh/blog/home-office-monitor-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,經濟部標準檢驗局臺中分局：電器用電安全：15 安培、不串接高用電量電器、閱讀說明書。
+105,參考資料裁量,/zh/blog/home-office-monitor-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局花蓮分局：如何安全選購及使用家庭常見小電器：避免潮濕與超載、定期檢查、異常停用。
+106,參考資料裁量,/zh/blog/home-office-monitor-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,CPSC：Home Electrical Safety Checklist（Pub 513，PDF）：電線不放走道與家具下、不纏繞、破皮要換、插座發燙要找電工、延長線不是永久線路。
+107,參考資料裁量,/zh/living-room-furniture-layout/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,內政部：地震頻傳，居家應注意家具防震安全！（建築研究所新聞稿）：高櫃用 L 型五金或伸縮撐桿固定、重家具靠牆、重物放下層、動線通暢。
+108,參考資料裁量,/zh/living-room-furniture-layout/,刪除候選中的句子,數字沒有搬入新增段落,國家災害防救科技中心：家庭地震應變計畫指引：地震時 30% 到 50% 的傷患因家具翻倒掉落所致。
+109,參考資料裁量,/zh/living-room-furniture-layout/,刪除候選中的句子,數字沒有搬入新增段落,文中的 60 公分轉身空間與 45 公分間距是用示意例的尺寸算出來的，不是標準。
+110,參考資料裁量,/zh/living-room-furniture-layout/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文是民俗文化與空間規劃參考，不談財運、名聲、健康或家庭結果；櫃體、玻璃、牆體與固定工程，依產品規格與合格專業人員的判斷。
+111,參考資料裁量,/zh/living-room-furniture-layout/,略過候選條目,與新增段落沒有足夠直接關聯,美國 EPA：Biological Contaminants and Indoor Air Quality：定期吸塵、微濕布擦硬表面、清洗織品、控制濕氣。
+112,參考資料裁量,/zh/living-room-furniture-layout/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,衛生福利部：長者防跌五部曲與量六力（國民健康署）：保持走道明亮暢通、妥善收納雜物與電線、跌倒風險來自身體與環境多重因素。
+113,參考資料裁量,/zh/living-room-furniture-layout/,刪除候選中的句子,數字沒有搬入新增段落,衛生福利部：跌不償失 老人居家防跌 5 要點：地板乾燥、家具遠離走道、電線靠牆。
+114,參考資料裁量,/zh/blog/bathroom-towel-rack-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,內政部建築研究所：無障礙衛浴設備等標準研訂（PDF）：第 2.1.5 節，衛生紙捲筒設於座式便器側牆、出紙方向與便器垂直、前後各 20 公分、出口離座面 45 到 65 公分、材質防水與不銹鋼配件、安裝牢靠。
+115,參考資料裁量,/zh/blog/bathroom-towel-rack-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,這是針對行動不便者使用的座式馬桶，一般住宅只作參考。
+116,參考資料裁量,/zh/blog/bathroom-towel-rack-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,環境部：維護室內空氣品質篇－清除居家黴菌有撇步（新聞稿）：浴室與磁磚縫等處的錢幣大小黴斑應在 48 小時內清除並保持乾燥、面積超過 60 平方公分可能危害健康、清除時的防護。
+117,參考資料裁量,/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,美國消費品安全委員會：Window Covering Cords：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩、繩擋、環繩固定、2000 年 11 月前的百葉窗。
+118,參考資料裁量,/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,NFPA：Plan Your Home Fire Escape（PDF）：每個房間找出兩個出口，確保門窗沒有被擋住。
+119,參考資料裁量,/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,CPSC：Window Covering Cords：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。
+120,參考資料裁量,/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,美國環保署：Biological Contaminants and Indoor Air Quality：控制濕度與結露、相對濕度 60% 以下、選擇不吸水的材料。
+121,參考資料裁量,/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,NFPA：Plan Your Home Fire Escape（PDF）：每個房間兩個出口，門窗不被擋住。
+122,參考資料裁量,/zh/blog/desk-facing-door-layout/,略過候選條目,與新增段落沒有足夠直接關聯,美國職業安全衛生署：電腦工作站環境：用於視線、窗戶眩光、照明與通風的工作環境檢查。
+123,參考資料裁量,/zh/blog/desk-facing-door-layout/,略過候選條目,與新增段落沒有足夠直接關聯,美國職業安全衛生署：桌面與工作空間：用於螢幕、桌面、桌下腿部空間與工作姿勢。
+124,參考資料裁量,/zh/blog/desk-facing-door-layout/,略過候選條目,與新增段落沒有足夠直接關聯,美國消費品安全委員會：Anchor It!：用於門旁高櫃、層架與家具固定的安全提醒。
+125,參考資料裁量,/zh/blog/desk-facing-door-layout/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,美國國家消防協會：居家逃生計畫：用於房門、窗戶和出口路徑保持可用的檢查。
+126,參考資料裁量,/zh/blog/entryway-shoe-cabinet-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,政府資料開放平臺：臺北市資源回收分類方式（臺北市政府環境保護局）：資料集欄位為大類別、子類別、說明、回收時間。只代表臺北市。
+127,參考資料裁量,/zh/desk-placement-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,美國職業安全衛生署：電腦工作站環境：用於窗戶眩光、窗簾、照明與通風的工作環境檢查。
+128,參考資料裁量,/zh/desk-placement-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,美國職業安全衛生署：桌面與工作空間：用於桌面配置、桌下空間與工作姿勢的延伸資料。
+129,參考資料裁量,/zh/desk-placement-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,美國消費品安全委員會：Window Covering Cords：用於窗簾繩和家具靠窗的安全界線。
+130,參考資料裁量,/zh/desk-placement-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,美國環境保護署：Improving Indoor Air Quality：用於開窗、通風與室內空氣品質的條件說明。
+131,參考資料裁量,/zh/desk-placement-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,OSHA：Computer Workstations — Workstation Environment：窗外亮光與螢幕成直角、窗簾與百葉。
+132,參考資料裁量,/zh/desk-placement-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,OSHA：Computer Workstations — Desks：螢幕在正前方至少 20 英吋、不要把主機放在桌下。
+133,參考資料裁量,/zh/desk-placement-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 60 公分、10 公分、75 公分與 20 公分是示意例的假設，75 到 80 公分的起身距離是經驗值，不是標準。
+134,參考資料裁量,/zh/desk-placement-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,US EPA：Improving Indoor Air Quality：天氣許可時開窗增加通風，污染源控制最有效。本文不保證專注或成果。
+135,參考資料裁量,/zh/desk-placement-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,OSHA：Computer Workstations — Workstation Environment：窗外亮光與螢幕成直角、用百葉或窗簾擋光。
+136,參考資料裁量,/zh/desk-placement-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,OSHA：Computer Workstations — Purchasing Guide：桌面霧面、避免玻璃桌面、依工作選桌燈。
+137,參考資料裁量,/zh/desk-placement-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,OSHA：Computer Workstations — Document Holders：文件上的桌面燈不要在螢幕上造成眩光。
+138,參考資料裁量,/zh/desk-placement-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 54 公分螢幕寬、60 公分窗扇與 43 公分是示意例的假設或算式，不是標準。
+139,參考資料裁量,/zh/desk-placement-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,US EPA：Care for Your Air：天氣許可時開窗增加新鮮空氣。本文不保證專注、升遷或成果；持續的眼睛、頭痛或姿勢不適，請諮詢適當的醫療或職業安全專業。
+140,參考資料裁量,/zh/desk-placement-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,OSHA：Computer Workstations — Monitors：螢幕放在正前方、至少 20 英吋遠、頂端與眼睛同高或略低、與窗戶垂直。
+141,參考資料裁量,/zh/desk-placement-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,OSHA：Computer Workstations — Workstation Environment：減少窗戶與燈具眩光、用百葉或窗簾擋光、東西向窗用直式百葉與南北向窗用橫式百葉、擦螢幕、牆面用不反光塗料、不要坐在空調出風口正下方。文中的 5 公分、60 公分等尺寸取自示意例；OSHA 資料是美國辦公室工作站建議，不是診斷。本文不保證專注、健康或工作成果，眼睛、頸肩、空調、電氣與窗戶作業問題仍依使用者狀況與專業意見處理。
+142,參考資料裁量,/zh/blog/dining-room-table-chair-clearance-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,衛生福利部：居家環境檢核表：燈光是否明亮、開關是否接近門口。它沒有談吊燈的尺寸。
+143,參考資料裁量,/zh/blog/kitchen-upper-cabinet-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,衛生福利部：正確選用油品，保障全家健康：用於油品用途、陰涼乾燥避光、遠離爐火與瓶蓋管理。
+144,參考資料裁量,/zh/blog/kitchen-upper-cabinet-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,雲林縣衛生局：認識食用油脂：用於油脂標示、保存、分裝容器與劣變訊號背景。
+145,參考資料裁量,/zh/blog/kitchen-upper-cabinet-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,衛生福利部食品藥物管理署食品用容器具資訊：用於食品容器材質與避熱、避光使用背景。
+146,參考資料裁量,/zh/blog/kitchen-upper-cabinet-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,本文是廚房收納與食品管理流程整理，不取代產品標示、食品衛生主管機關或專業判斷。
+147,參考資料裁量,/zh/blog/kitchen-upper-cabinet-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,臺北市政府衛生局（轉載於食藥署）：春節期間注意食品安全 預防食品中毒：生熟食器具（刀具、砧板）分開，用不同顏色區分。
+148,參考資料裁量,/zh/blog/kitchen-upper-cabinet-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,食藥署：食品餐飲業良好衛生規範教材 第五章：餐飲業刀具與砧板顏色分類示例，並說分類沒有固定標準。
+149,參考資料裁量,/zh/blog/kitchen-upper-cabinet-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 50 公分是用示意例的尺寸算出來的。
+150,參考資料裁量,/zh/blog/kitchen-upper-cabinet-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談家人關係、健康或財運，也不取代產品說明與食品衛生規範。
+151,參考資料裁量,/zh/blog/kitchen-upper-cabinet-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,衛生福利部：從廚房到浴室 守護兒童遠離燒燙傷危機：廚房與幼童活動空間區分、鍋具手柄朝內、杜絕燙傷與刀傷。這些資料談食品衛生與兒童安全，沒有規定刀具收納的方式，所以抽屜、刀架與磁吸條的做法是一般的整理建議。
+152,參考資料裁量,/zh/blog/bathroom-shower-doorway-clearance-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,衛生福利部：驚！1/6 的老人有跌倒經驗；防跌從日常生活做起（國民健康署）：浴室止滑墊要鋪滿、馬桶與浴缸旁加扶手、門檻前止滑腳踏墊吸水並降低落差、不積水的防滑椅、地面乾燥、清除動線障礙。
+153,參考資料裁量,/zh/blog/bathroom-shower-doorway-clearance-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,針對長者。
+154,參考資料裁量,/zh/blog/bathroom-shower-doorway-clearance-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,環境部：維護室內空氣品質篇－清除居家黴菌有撇步（新聞稿）：錢幣大小的黴斑應在 48 小時內清除並保持乾燥。
+155,參考資料裁量,/zh/blog/bathroom-shower-doorway-clearance-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,衛生福利部：跌不償失 老人居家防跌 5 要點（資料來源：國民健康署）：浴室放防滑墊、用品放合適高度、墊子去除皺褶並加防滑墊。
+156,參考資料裁量,/zh/blog/bathroom-shower-doorway-clearance-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 80 公分走道與 10 公分間隔是用示意例的尺寸算出來的，不是標準。
+157,參考資料裁量,/zh/blog/bathroom-shower-doorway-clearance-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談健康、運勢或防跌效果，也不取代醫療、施工與產品安全建議。
+158,參考資料裁量,/zh/blog/bathroom-shower-doorway-clearance-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,衛生福利部：居家環境檢核表：浴室防滑墊、扶手、穿防滑鞋底。
+159,參考資料裁量,/zh/blog/home-office-bedroom-layout/,略過候選條目,承接頁或已選條目已有相同資料,OSHA：Computer Workstations — Workstation Environment：把工作站調整到窗外亮光與螢幕成直角，減少眩光。
+160,參考資料裁量,/zh/blog/home-office-bedroom-layout/,刪除候選中的句子,數字沒有搬入新增段落,文中的 60 公分下床側與椅子後退區是經驗值與示意例的假設，不是標準。
+161,參考資料裁量,/zh/blog/home-office-bedroom-layout/,略過候選條目,與新增段落沒有足夠直接關聯,USFA：Home Fire Escape Plans：每個房間找兩條出路，門窗不被擋住。本文僅作空間安排與民俗參考，不保證睡眠、專注或運勢。
+162,參考資料裁量,/zh/blog/home-office-bedroom-layout/,略過候選條目,與新增段落沒有足夠直接關聯,U.S. Fire Administration：Home Fire Escape Plans：每個房間找出兩個出口，確保門窗沒被擋住。
+163,參考資料裁量,/zh/blog/living-room-tv-viewing-distance-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局：家用音響：標示與說明書、電源線破損不使用、保留通風空間、避免潮濕、故障送修。
+164,參考資料裁量,/zh/blog/living-room-tv-viewing-distance-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,經濟部標準檢驗局臺中分局：電器用電安全：不用多口插座或延長線同時使用多項高耗電電器。
+165,參考資料裁量,/zh/blog/living-room-tv-viewing-distance-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,環境部：其他噪音陳情管道：近鄰室內喧囂的處理機關與依據。它沒有規定音量。
+166,參考資料裁量,/zh/blog/under-bed-storage-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,US EPA：Care for Your Air：濕度 30% 到 50%、保持清潔乾燥、塵蟎常見於枕頭與被子。
+167,參考資料裁量,/zh/blog/under-bed-storage-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談收納容量的絕對保證，也不是家具承重、兒童安全或地板工程的認證。
+168,參考資料裁量,/zh/blog/under-bed-storage-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,NFPA：Plan Your Home Fire Escape：每個房間兩條出路、門窗不被擋住。文中的 40 公分站位、55 公分拉出距離與 6 公分餘量，是示意例的假設，不是標準。
+169,參考資料裁量,/zh/blog/bed-size-room-guide/,略過候選條目,與新增段落沒有足夠直接關聯,CPSC：Bunk Beds（企業指引）：定義、規定目的、護欄與開口的要求。美國聯邦規定。
+170,參考資料裁量,/zh/blog/bed-size-room-guide/,略過候選條目,與新增段落沒有足夠直接關聯,U.S. Fire Administration：Home Fire Escape Plans：每個房間兩個出口，門窗不被擋住。
+171,參考資料裁量,/zh/blog/bedroom-bed-left-wall-access-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,衛生福利部：跌不償失 老人居家防跌 5 要點（資料來源：國民健康署）：地板乾淨暢通、家具遠離走道、電線靠牆收好、床高適中、床邊放助行器的位置、從床上能開關燈。
+172,參考資料裁量,/zh/blog/bedroom-bed-left-wall-access-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 10 公分留縫、75 公分與 20 公分都是用示意例的尺寸算出來的，不是標準。
+173,參考資料裁量,/zh/blog/bedroom-bed-left-wall-access-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,本文不保證睡眠、財運、健康或牆面不潮濕；牆面滲水、床架結構、電線與個人行動需求，依現場與專業人員判斷。
+174,參考資料裁量,/zh/blog/humid-bedroom-layout/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局：使用除濕機的注意事項：衣物不可覆蓋出風口、避免無人在家或睡覺時使用、濾網定期清洗或更換。文中的 60 公分與 15 公分是用示意例的尺寸算出來的，不是標準。本文不保證睡眠、健康或運勢。
+175,參考資料裁量,/zh/blog/humid-bedroom-layout/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,US EPA：Care for Your Air: A Guide to Indoor Air Quality：濕度 30% 到 50%、用濕度計、濕度高增加黴菌機會。
+176,參考資料裁量,/zh/blog/humid-bedroom-layout/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談睡眠、健康或運勢的效果；設備清潔、斷電與使用時間，以產品說明為準。
+177,參考資料裁量,/zh/blog/humid-bedroom-layout/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,"US EPA：A Brief Guide to Mold, Moisture and Your Home：濕度低於 60%（理想 30% 到 50%）、窗戶凝結水要盡快處理。文中的 65 公分、25 公分與 15 公分是用示意例的尺寸算出來的，不是標準。"
+178,參考資料裁量,/zh/blog/living-room-air-conditioner-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,US EPA：Guide to Air Cleaners in the Home：CADR 要配合房間大小、包裝標示適用面積、避免刻意產生臭氧的機型、濾網定期更換。
+179,參考資料裁量,/zh/blog/living-room-air-conditioner-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 30 公分留空、35 公分機體與 12.8 平方公尺是示意例的假設或算式。
+180,參考資料裁量,/zh/blog/living-room-air-conditioner-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,"US EPA：Air Cleaners, HVAC Filters, and Coronavirus：放在多數人花最多時間的房間、不在有人的空間使用刻意產生臭氧的機器。本文不保證空氣品質、招財或健康結果；實際留空與濾網依產品手冊。"
+181,參考資料裁量,/zh/blog/living-room-air-conditioner-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 120 公分扇葉直徑、80 公分與 40 公分是示意例的假設或算式。
+182,參考資料裁量,/zh/blog/living-room-air-conditioner-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談財運、健康或家庭關係；吊扇的固定、配線、天花板承重與異常發熱，請停止使用並找合格專業人員。
+183,參考資料裁量,/zh/blog/living-room-air-conditioner-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,經濟部標準檢驗局基隆分局：炎炎夏日，享受電扇涼風時，更要小心意外發生哦！：不使用時拔掉插頭、避免幼童誤觸扇葉、吊扇與壁掛扇裝在高處、選購看商品檢驗標識。這份提醒談的是幼童與扇葉，沒有談吊扇的位置、風向或風水。
+184,參考資料裁量,/zh/blog/bathroom-toilet-ventilation-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,經濟部標準檢驗局：浴室用通風扇選購與使用指南：僅適用有通風口的浴室、天花板強度避免共鳴、配管往外下斜、外蓋高度不低於 2.3 公尺、避免噴到淋浴水、沐浴後運轉、定期清潔。
+185,參考資料裁量,/zh/blog/bathroom-toilet-ventilation-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談安靜或無異音的保證；電氣、高處作業與排風管，依產品說明與合格專業人員的判斷。
+186,參考資料裁量,/zh/blog/bathroom-toilet-ventilation-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,基隆市環境保護局：及時沖水、洗手！如廁好習慣養成重點這樣做：使用後習慣關閉馬桶蓋可有效阻止細菌與異味散播、及時沖水、如廁後洗手。針對公共廁所。
+187,參考資料裁量,/zh/blog/bedroom-wardrobe-door-opening-clearance-feng-shui/,略過候選條目,承接頁或已選條目已有相同資料,美國消費品安全委員會：Anchor It!：用於衣櫃、高櫃與收納家具固定的安全提醒。
+188,參考資料裁量,/zh/blog/bedroom-wardrobe-door-opening-clearance-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,美國環境保護署：Care for Your Air：用於衣櫃靠牆、通風、濕氣與清潔的延伸閱讀。
+189,參考資料裁量,/zh/blog/bedroom-wardrobe-door-opening-clearance-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,美國國家消防協會：居家逃生計畫：用於房門、窗戶和必要出口路線保持可用的檢查。
+190,參考資料裁量,/zh/blog/kitchen-sink-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,IKEA US：FNISS 垃圾桶：聚丙烯塑膠、軟布加溫和非研磨洗碗精擦拭、可用於潮濕處。是產品說明。
+191,參考資料裁量,/zh/blog/kitchen-sink-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,IKEA US：TRÖSKNING 分類桶：軟布加溫和洗碗精擦拭、設計用來分類乾垃圾、蓋子可拆。是產品說明。
+192,參考資料裁量,/zh/blog/bedroom-bed-head-wall-power-outlet-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,USFA：Home Fire Escape Plans：畫住家圖、每個房間找兩條出路、門窗不被擋住。
+193,參考資料裁量,/zh/blog/bedroom-bed-head-wall-power-outlet-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,USFA：Smoke Alarms：每間臥室與睡眠區外都要裝煙霧警報器、10 年更換。
+194,參考資料裁量,/zh/blog/bedroom-bed-head-wall-power-outlet-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 25 公分、10 公分、32 公分都是用示意例的尺寸算出來的，不是標準。
+195,參考資料裁量,/zh/blog/bedroom-bed-head-wall-power-outlet-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,本文不保證睡眠、財運或健康結果，也不取代合格電氣人員的判斷。
+196,參考資料裁量,/zh/blog/bedroom-foot-of-bed-feng-shui/,刪除候選中的句子,數字沒有搬入新增段落,文中的 10 公分與 20 公分是用示意例的尺寸算出來的，不是標準。
+197,參考資料裁量,/zh/blog/bedroom-foot-of-bed-feng-shui/,刪除候選中的句子,來源文章的範圍說明，不是引用條目,本文不談睡眠、感情或財運的效果；家具固定與消防逃生請依產品說明與專業人員。
+198,參考資料裁量,/zh/blog/bedroom-foot-of-bed-feng-shui/,略過候選條目,與新增段落沒有足夠直接關聯,NFPA：Plan Your Home Fire Escape（居家逃生計畫單張，PDF）：畫出包含所有門窗的住家地圖、每個房間找出兩個出口、確保門窗沒被擋住。
+199,參考資料裁量,/zh/blog/home-office-desk-printer-paper-clearance-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,OSHA：Computer Workstations — Purchasing Guide：桌面深度要讓螢幕離眼睛至少 20 英吋。它沒有談印表機。
+200,參考資料裁量,/zh/blog/home-office-desk-printer-paper-clearance-feng-shui/,採用候選條目,通過自定相關性初篩；條目未與承接頁重複,OSHA：Computer Workstations — Workstation Environment：電腦周邊設備（例如雷射印表機）可能釋放污染物，要放在通風良好處。文中印表機、鍵盤與矮櫃尺寸是示意例的假設，不是標準。本文僅作空間安排與民俗參考，不保證任何運勢，也不取代產品說明與專業意見。
+201,保守保留裸 slug,src/content/blog/bed-direction-feng-shui.md:20,保留 /zh/blog/bed-facing-door-feng-shui/ 的有效引用,工具 /zh/bed-facing-door-feng-shui/ 合併；同名 blog URL 的 action 是 keep，屬 slug-only 誤報,"…w-sill-clearance-feng-shui"", ""bed-facing-door-feng-shui""] howToName: ""床頭朝向與臥室配置檢查"" ho…  （合併頁的 slug）"
+202,保守保留裸 slug,src/content/blog/bedroom-foot-of-bed-feng-shui.md:19,保留 /zh/blog/bed-facing-door-feng-shui/ 的有效引用,工具 /zh/bed-facing-door-feng-shui/ 合併；同名 blog URL 的 action 是 keep，屬 slug-only 誤報,"…it-checker/""] relatedPosts: [""bed-facing-door-feng-shui"", ""wardrobe-facing-bed-feng-s…  （合併頁的 slug）"
+203,保守保留裸 slug,src/content/blog/clock-placement-feng-shui.md:22,保留 /zh/blog/bed-facing-door-feng-shui/ 的有效引用,工具 /zh/bed-facing-door-feng-shui/ 合併；同名 blog URL 的 action 是 keep，屬 slug-only 誤報,"…eep-quality-bedroom-layout"", ""bed-facing-door-feng-shui""] plans:   - id: clock-bedroo…  （合併頁的 slug）"
+204,保守保留裸 slug,src/content/blog/mirror-facing-bed-bedroom.md:20,保留 /zh/blog/bed-facing-door-feng-shui/ 的有效引用,工具 /zh/bed-facing-door-feng-shui/ 合併；同名 blog URL 的 action 是 keep，屬 slug-only 誤報,"…obe-layout/""] relatedPosts: [""bed-facing-door-feng-shui"", ""bed-head-against-wall"", ""r…  （合併頁的 slug）"
+205,保守保留裸 slug,src/content/blog/toilet-door-facing-bed.md:21,保留 /zh/blog/bed-facing-door-feng-shui/ 的有效引用,工具 /zh/bed-facing-door-feng-shui/ 合併；同名 blog URL 的 action 是 keep，屬 slug-only 誤報,"…om-checker/""] relatedPosts: [""bed-facing-door-feng-shui"", ""rental-room-feng-shui-fixe…  （合併頁的 slug）"
+206,保守保留裸 slug,src/content/blog/tv-facing-bed-feng-shui.md:20,保留 /zh/blog/bed-facing-door-feng-shui/ 的有效引用,工具 /zh/bed-facing-door-feng-shui/ 合併；同名 blog URL 的 action 是 keep，屬 slug-only 誤報,"…""mirror-facing-bed-bedroom"", ""bed-facing-door-feng-shui"", ""bedroom-ceiling-light-feng…  （合併頁的 slug）"
+207,保守保留裸 slug,src/data/contentQuality.mjs:15,保留 /zh/blog/bed-facing-door-feng-shui/ 的有效引用,工具 /zh/bed-facing-door-feng-shui/ 合併；同名 blog URL 的 action 是 keep，屬 slug-only 誤報,"…'bed-direction-feng-shui',   'bed-facing-door-feng-shui',   'bed-head-against-wall', …  （合併頁的 slug）"
+208,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:12,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,…ring; ids: string[] }> = {   '10x10-bedroom-layout': { title: '10×10 Bedroom Lay…  （合併頁的 slug）
+209,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:13,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…0FT', 'BR-SQ-003-10FT'] },   '10x12-bedroom-queen-desk': { title: '10×12 Bedroom Lay…  （合併頁的 slug）"
+210,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:16,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…R-MN-002', 'BR-MN-003'] },   'narrow-bedroom-layout': { title: 'Narrow Bedroom La…  （合併頁的 slug）"
+211,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:17,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…'BR-N-002', 'BR-N-003'] },   '300-sq-ft-studio-layout': { title: '300 Sq Ft Studio …  （合併頁的 slug）"
+212,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:19,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…n getStaticPaths() { return ['10x10-bedroom-layout', '10x12-bedroom-queen-desk',…  （合併頁的 slug）"
+213,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:19,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…urn ['10x10-bedroom-layout', '10x12-bedroom-queen-desk', '3x3m-bedroom-layout', '3x3…  （合併頁的 slug）"
+214,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:19,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…t', '3x3-6m-bedroom-layout', 'narrow-bedroom-layout', '300-sq-ft-studio-layout'].…  （合併頁的 slug）"
+215,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:19,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…t', 'narrow-bedroom-layout', '300-sq-ft-studio-layout'].map((slug) => ({ params: { …  （合併頁的 slug）"
+216,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:20,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,… guides[Astro.params.slug ?? '10x10-bedroom-layout']; const layouts = guide.ids.…  （合併頁的 slug）
+217,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:27,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…edroom layouts' },   { slug: 'narrow-bedroom-layout', title: 'Narrow bedroom layo…  （合併頁的 slug）"
+218,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:28,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"… (2.4 × 3.6 m)' },   { slug: '10x10-bedroom-layout', title: '10 × 10 ft bedroom …  （合併頁的 slug）"
+219,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:29,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…edroom layouts' },   { slug: '10x12-bedroom-queen-desk', title: '10 × 12 ft bedroom …  （合併頁的 slug）"
+220,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:30,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…edroom layouts' },   { slug: '300-sq-ft-studio-layout', title: '300 sq ft studio la…  （合併頁的 slug）"
+221,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:33,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,…ng; title: string }[]> = {   '10x10-bedroom-layout': [{ href: '/en/queen-bed-in-…  （合併頁的 slug）
+222,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:34,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"… to a 10 × 12 bedroom' }],   '10x12-bedroom-queen-desk': [{ href: '/en/king-bed-in-1…  （合併頁的 slug）"
+223,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:35,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…bed against your room' }],   '300-sq-ft-studio-layout': [{ href: '/en/how-big-is-30…  （合併頁的 slug）"
+224,保守保留裸 slug,src/pages/en/layout-guides/[slug].astro:43,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,…ngth} {Astro.params.slug === '10x10-bedroom-layout' ? 'geometry-checked adaptati…  （合併頁的 slug）
+225,保守保留裸 slug,src/us-seo/content.ts:129,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…nner' }],   },   {     slug: 'bed-facing-door-feng-shui', path: '/en/bed-facing-door-…  （合併頁的 slug）"
+226,保守保留裸 slug,src/us-seo/content.ts:132,保留有效英文路由識別碼,plan 合併的是中文頁，不是這個英文 URL,"…oute' }],   },   {     slug: 'mirror-facing-bed-feng-shui', path: '/en/mirror-facing-be…  （合併頁的 slug）"
