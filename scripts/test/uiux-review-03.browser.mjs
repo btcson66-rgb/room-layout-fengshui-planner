@@ -142,7 +142,7 @@ try {
   }
 
   const guide = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await open(guide, '/zh/layout-guides/10x10-bedroom-layout/');
+  await open(guide, '/zh/layout-guides/3x3m-bedroom-layout/');
   assert.equal(await guide.locator('h1').count(), 1);
   assert.equal(await guide.locator('.guide-measure-flow').count(), 1);
   await assertNoHorizontalOverflow(guide, 'guide-zh-1280');

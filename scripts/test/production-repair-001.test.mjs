@@ -30,13 +30,13 @@ test('English trust pages have reciprocal language links and unique self canonic
   assert.equal(new Set(urls).size, urls.length, 'duplicate sitemap URL');
 });
 
-test('10 ft guide and 3 m guide keep their distinct room envelopes', async () => {
+test('English 10 ft and both retained 3 m guides preserve distinct room envelopes', async () => {
+  const feet = await html('/en/layout-guides/10x10-bedroom-layout/');
+  assert.equal((feet.match(/3048 × 3048 mm<\/figcaption>/g) || []).length, 3);
+  assert.doesNotMatch(feet, /3000 × 3000 mm<\/figcaption>/);
   for (const locale of ['en', 'zh']) {
-    const feet = await html(`/${locale}/layout-guides/10x10-bedroom-layout/`);
     const metres = await html(`/${locale}/layout-guides/3x3m-bedroom-layout/`);
-    assert.equal((feet.match(/3048 × 3048 mm<\/figcaption>/g) || []).length, 3, locale);
     assert.equal((metres.match(/3000 × 3000 mm<\/figcaption>/g) || []).length, 3, locale);
-    assert.doesNotMatch(feet, /3000 × 3000 mm<\/figcaption>/, locale);
   }
 });
 

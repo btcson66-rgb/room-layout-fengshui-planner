@@ -16,14 +16,8 @@ keywords:
   - 鏡子風水
   - 臥室鏡子擺放
   - 租屋鏡子對床
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/rental-room-layout/
-  - /zh/bed-desk-wardrobe-layout/
-relatedPosts:
-  - bed-facing-door-feng-shui
-  - bed-head-against-wall
-  - room-circulation-width-guide
+relatedTools: ["/zh/room-layout-planner/", "/zh/rental-room-layout/", "/zh/bed-desk-wardrobe-layout/"]
+relatedPosts: ["bed-facing-door-feng-shui", "bed-head-against-wall", "room-circulation-width-guide"]
 howToName: "鏡子對床三站位測試"
 howToTotalTime: "PT10M"
 howToSteps:

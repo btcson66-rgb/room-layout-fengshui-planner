@@ -15,13 +15,8 @@ keywords:
   - 坪數 計算
   - 房間 幾坪
   - 坪數換算表
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - tiny-room-layout-under-5-ping
-  - bed-size-room-guide
-  - first-apartment-room-layout
+relatedTools: ["/zh/rental-room-layout/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["tiny-room-layout-under-5-ping", "bed-size-room-guide"]
 ---
 
 # 坪數換算表：1～20 坪的平方公尺與長寬公分速查

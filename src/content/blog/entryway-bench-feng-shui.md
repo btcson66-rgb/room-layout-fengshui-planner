@@ -15,14 +15,8 @@ keywords:
   - 玄關椅尺寸
   - 鞋櫃穿鞋椅配置
   - 玄關坐椅防跌
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - entryway-shoe-cabinet-feng-shui
-  - entryway-doormat-feng-shui
-  - entryway-wet-shoes-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["entryway-shoe-cabinet-feng-shui", "entryway-doormat-feng-shui", "entryway-umbrella-stand-feng-shui"]
 howToName: "玄關穿鞋椅與進門坐下動線檢查"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -50,7 +44,7 @@ howToSteps:
 
 椅面深度也會改變玄關路徑。深長凳能讓人放購物袋，但可能侵占開門後的轉身區；窄凳容易通過，卻可能坐不穩或讓袋子掉到地上。靠背、扶手和椅腳要和門片弧線分開，起身時不能把膝蓋伸進門的掃掠範圍。家人若常在入口同時脫鞋、放包包和收傘，椅子前方也要留出可站立、彎腰和轉身的空間。
 
-鞋拔、襪子、雨傘和鑰匙如果沒有指定位置，穿鞋椅很快變成雜物平台。可以在椅側設小托盤或掛鉤，但要確認掛物不會碰門、掉到腳邊，也不會讓人為了取物伸手跨過座面。若玄關濕鞋問題較突出，應先看 [玄關濕鞋與雨具乾燥](/zh/blog/entryway-wet-shoes-feng-shui/)，不要把穿鞋椅下面變成濕鞋堆。
+鞋拔、襪子、雨傘和鑰匙如果沒有指定位置，穿鞋椅很快變成雜物平台。可以在椅側設小托盤或掛鉤，但要確認掛物不會碰門、掉到腳邊，也不會讓人為了取物伸手跨過座面。若玄關濕鞋問題較突出，應先看 [玄關濕鞋與雨具乾燥](/zh/blog/entryway-umbrella-stand-feng-shui/#濕鞋先暫放乾了再收)，不要把穿鞋椅下面變成濕鞋堆。
 
 ## 椅背、靠牆與入口視線的取捨
 

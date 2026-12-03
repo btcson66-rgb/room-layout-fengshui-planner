@@ -3,7 +3,7 @@ noindex: false
 title: "橫樑壓床壓桌怎麼辦？先量樑的投影線再決定移動方向"
 description: "書桌在樑下但人不在樑下，通常不用搬；床頭在樑下，就把樑的兩條投影線畫進平面圖，算出要移幾公分。附 280 × 300 公分臥室平面圖與租屋替代做法。"
 date: "2026-06-28"
-updated: "2026-11-13"
+updated: "2026-12-03"
 category: "feng-shui"
 structure: "answer-first"
 tags:
@@ -16,16 +16,8 @@ keywords:
   - 樑壓床頭
   - 樑下床位淨高
   - 床壓樑化解
-relatedTools:
-  - /zh/beam-layout-fix-check/
-  - /zh/feng-shui-bedroom-checker/
-  - /zh/room-layout-planner/
-  - /zh/bed-desk-wardrobe-layout/
-relatedPosts:
-  - beam-over-desk-workspace-guide
-  - bed-head-against-wall
-  - room-circulation-width-guide
-  - dining-table-beam-feng-shui
+relatedTools: ["/zh/beam-layout-fix-check/", "/zh/feng-shui-bedroom-checker/", "/zh/room-layout-planner/", "/zh/bed-desk-wardrobe-layout/"]
+relatedPosts: ["bed-head-against-wall", "room-circulation-width-guide", "dining-table-beam-feng-shui"]
 howToName: "樑下床位淨高三動作測試"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -53,7 +45,7 @@ plans:
 
 書桌在樑下、但人不在樑下，通常不用搬：要看的是椅子與上半身有沒有落在樑的兩條投影線之間，只有桌面延伸到樑下並不算「壓」。床則看枕頭區：床頭往內約 60 公分是頭部最常待的位置，這一段不在兩條投影線之間，就算避開了；床尾或床中段留在樑下，風險小得多。為了形式上避樑而堵住門、窗或衣櫃，換來的問題比樑本身更多。
 
-民俗上「壓樑」被說成會帶來壓迫、頭痛或工作不順，這是常見的民俗說法，不保證睡眠、健康、感情或財運，詳見 [免責聲明](/disclaimer/)。能量的是淨高、投影位置與動線。直接算出往哪一側移、還差幾公分，用 [樑下配置化解檢查器](/zh/beam-layout-fix-check/)；書桌的完整處理見 [橫樑壓書桌完整指南](/zh/blog/beam-over-desk-workspace-guide/)。
+民俗上「壓樑」被說成會帶來壓迫、頭痛或工作不順，這是常見的民俗說法，不保證睡眠、健康、感情或財運，詳見 [免責聲明](/disclaimer/)。能量的是淨高、投影位置與動線。直接算出往哪一側移、還差幾公分，用 [樑下配置化解檢查器](/zh/beam-layout-fix-check/)；書桌的完整處理見 [橫樑壓書桌完整指南](/zh/blog/beam-over-desk-bed-layout/#樑下書桌椅子往後退和起身才是關鍵)。
 
 ## 先畫樑的兩條投影線
 
@@ -62,6 +54,18 @@ plans:
 ## 書桌在樑下但人不在樑下：看人坐在哪裡
 
 書桌的判斷看人，不看桌子。坐下時頭與肩膀要在兩條投影線之外，桌面往樑下延伸只是放了螢幕或文件，不影響頭部；起身時身體往上、往後的方向也要在線外。若椅子真的坐在樑下，把書桌沿牆移出樑下帶，多留 10 到 15 公分，或改變座向，讓上半身退到線外。書桌的螢幕反光與起身方向另有檢查，見上面的書桌指南。
+
+## 樑下書桌：椅子往後退和起身才是關鍵
+
+樑下書桌最容易誤判的地方，是桌面在樑外，椅子往後退時卻退進了樑下。所以要把椅子當成一個會移動的外框來看：
+
+1. 在地上標出樑的完整投影。
+2. 再標出椅子實際前後移動的範圍，包括坐下、起身、伸手拿東西和收工離開。
+3. 兩個範圍重疊的話，算出往旁邊移多少才能完全避開，再確認移動後不會碰到門片、床或主要走道。
+
+換低一點的椅子可以多一點頭頂空間，但桌面高度和坐姿也會跟著變。改用站立桌一樣要量樑下淨高。
+
+樑的陰影和反光會落在螢幕上，先調整燈和螢幕的位置。樑下放高櫃要量櫃門打開的範圍並固定好；樑上的燈具、配線或消防設備，交給合格人員處理。
 
 ## 280 × 300 公分臥室：床頭離開樑下帶要移多遠
 

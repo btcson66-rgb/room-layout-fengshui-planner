@@ -1,8 +1,8 @@
 ---
-title: "床尺寸怎麼選？先量走道再挑尺寸，附台灣床墊尺寸對照與外框加值表"
+title: "床尺寸怎麼選？單人 3 尺到雙人加大 6 尺對照，先量走道再買"
 description: "台灣單人 3 尺到雙人加大 6 尺該怎麼選？本文提供床墊尺寸對照、床架外框加值、走道下限與掀床開啟空間檢查，並用 270×350 公分房間示範買床前的地面模擬。"
 date: "2026-06-28"
-updated: "2026-09-02"
+updated: "2026-12-03"
 category: "bedroom"
 tags:
   - 床尺寸
@@ -15,17 +15,11 @@ keywords:
   - 雙人床尺寸
   - 床架尺寸
   - 台灣床墊尺寸
-relatedTools:
-  - /zh/furniture-fit-checker/
-  - /zh/small-bedroom-layout/
-  - /zh/storage-bed-selector/
-  - /zh/room-layout-planner/
-relatedPosts:
-  - small-bedroom-bed-placement
-  - furniture-measurement-checklist
-  - room-circulation-width-guide
-  - moving-furniture-checklist
+relatedTools: ["/zh/small-bedroom-layout/#床位的四種擺法", "/zh/furniture-fit-checker/", "/zh/small-bedroom-layout/", "/zh/storage-bed-selector/", "/zh/room-layout-planner/"]
+relatedPosts: ["furniture-measurement-checklist", "room-circulation-width-guide", "moving-furniture-checklist"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 床尺寸怎麼選？先量走道再挑尺寸，附台灣床墊尺寸對照與外框加值表
 
@@ -101,6 +95,36 @@ relatedPosts:
 
 有任何一項需要「側身擠過去」，就代表這個尺寸在這個房間會每天造成摩擦。要把整體配置一起試算，可用 [房間家具配置工具](/zh/room-layout-planner/) 或 [小房間配置指南](/zh/small-bedroom-layout/)。
 
+## 雙人床、上下舖與租屋買床
+
+### 小房間放雙人床
+
+雙人床多出來的寬度，會同時壓縮四樣東西：兩側下床的空間、衣櫃開門、房門轉身、打掃路線。
+
+兩個人用的時候，還會同時起床、同時拿衣服、半夜進出交會。把床架外框、衣櫃門和房門的弧線一起畫出來，貼在地上，兩個人實際走一次。
+
+只留一側走道也可以，但要確認：
+- 兩個人都能起床；
+- 能換床單、打掃；
+- 緊急時能離開房間。
+
+### 上下舖：還要量高度
+
+上下舖不只要量地面，量的順序是：
+
+1. 床架總長和寬，包括梯子突出的深度；
+2. 上下床時站的位置；
+3. 上層的人坐起來時，頭頂的空間，以及天花板上的燈、吊扇和樑；
+4. 房門的弧線和窗戶。
+
+示意例讓梯子朝向窗戶那一側，不切進房門的路線。護欄、梯子和適用年齡，請依製造商說明書和當地規定。
+
+### 租屋買床：搬得進、拆得出
+
+床在房間裡放得下，不代表搬得進來。先量整條搬運路線：大門、電梯、樓梯、走廊和房門的轉角。
+
+示意例 280 × 360 公分的房間，床架要拆開才搬得進去。選可以拆裝的床架，地板做好保護，退租時要能拆開搬走，不能在牆面、地板或門框留下損傷。
+
 ## 常見問題
 
 ### 床墊尺寸等於床架尺寸嗎？
@@ -118,6 +142,10 @@ relatedPosts:
 ### 床長度該選 188 還是 200 公分？
 
 以使用者身高加上約 15 公分作為起點，並考慮枕頭厚度與睡姿。長度加長會直接壓縮床尾走道，決定前請先確認床尾仍留得下通道。
+
+### 小房間可以放上下舖嗎？
+
+可以，先量床架和梯子在地上的範圍，再量上層的人坐起來時頭頂的空間（燈、吊扇、樑），最後確認梯子不切進房門的路線。
 
 ## 小結
 

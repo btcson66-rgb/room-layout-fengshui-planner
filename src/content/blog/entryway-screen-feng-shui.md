@@ -15,14 +15,8 @@ keywords:
   - 屏風化解穿堂煞
   - 玄關屏風尺寸
   - 玄關採光通風
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - entryway-shoe-cabinet-feng-shui
-  - entryway-mirror-feng-shui
-  - entryway-bench-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedPosts: ["entryway-shoe-cabinet-feng-shui", "entryway-mirror-feng-shui", "entryway-bench-feng-shui"]
 howToName: "玄關屏風與進門動線檢查"
 howToTotalTime: "PT45M"
 howToSteps:

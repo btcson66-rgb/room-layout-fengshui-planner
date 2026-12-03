@@ -16,14 +16,8 @@ keywords:
   - 陽台百葉遮蔽
   - 陽台格柵防風
   - 陽台遮蔽物擋逃生
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - balcony-feng-shui-layout
-  - balcony-drainage-feng-shui
-  - balcony-air-conditioner-outdoor-unit-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedPosts: ["balcony-layout-guide", "balcony-air-conditioner-outdoor-unit-feng-shui"]
 howToName: "陽台遮蔽物採光、通風與防墜退讓檢查"
 howToTotalTime: "PT40M"
 howToSteps:

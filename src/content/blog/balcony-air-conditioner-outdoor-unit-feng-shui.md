@@ -16,14 +16,8 @@ keywords:
   - 陽台冷氣散熱
   - 冷氣排水與噪音
   - 室外機維修空間
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - balcony-feng-shui-layout
-  - living-room-air-conditioner-feng-shui
-  - west-facing-room-heat
+relatedTools: ["/zh/category/room-planning/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["balcony-layout-guide", "living-room-air-conditioner-feng-shui"]
 howToName: "陽台冷氣室外機通風、排水與維修動線檢查"
 howToTotalTime: "PT45M"
 howToSteps:

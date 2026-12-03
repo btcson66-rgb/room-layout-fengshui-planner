@@ -23,5 +23,5 @@ test('built layout-guide breadcrumbs reference existing routes in both languages
       checked++;
     }
   }
-  assert.equal(checked,12,'Check all six existing guides in each language');
+  assert.equal(checked,8,'Six English guides and the two retained Chinese guides must have valid breadcrumbs');
 });

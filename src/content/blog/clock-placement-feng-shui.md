@@ -18,14 +18,8 @@ keywords:
   - 掛鐘 高度
   - 時鐘對床尾
   - 房間時鐘風水
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/feng-shui-bedroom-checker/
-relatedPosts:
-  - living-room-wall-clock-feng-shui
-  - bedroom-bedside-clock-feng-shui
-  - sleep-quality-bedroom-layout
-  - bed-facing-door-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/feng-shui-bedroom-checker/"]
+relatedPosts: ["living-room-wall-clock-feng-shui", "bedroom-bedside-clock-feng-shui", "sleep-quality-bedroom-layout", "bed-facing-door-feng-shui"]
 plans:
   - id: clock-bedroom-walls
     after: "300 × 360 公分臥室：三面牆的時鐘位置"
@@ -96,7 +90,7 @@ plans:
 
 ## 一個開放空間只留一個主要時間顯示
 
-客廳兼餐廳的開放空間常有客廳掛鐘、廚房電器上的數字鐘、微波爐上的另一個鐘。三個時間只要有一個沒對準就會造成持續的輕微困惑，即使全部對準，同一視野內多個時間顯示也會讓空間雜亂。保留一個主要的，其餘無法移除的（嵌在電器上）至少不要再新增掛鐘。整體視覺整理可參考 [極簡臥室配置](/zh/blog/minimalist-bedroom-layout/)。
+客廳兼餐廳的開放空間常有客廳掛鐘、廚房電器上的數字鐘、微波爐上的另一個鐘。三個時間只要有一個沒對準就會造成持續的輕微困惑，即使全部對準，同一視野內多個時間顯示也會讓空間雜亂。保留一個主要的，其餘無法移除的（嵌在電器上）至少不要再新增掛鐘。整體視覺整理可參考 [極簡臥室配置](/zh/category/bedroom/)。
 
 ## 常見問題
 

@@ -1,5 +1,5 @@
 ---
-title: "架高地板與榻榻米房間適合嗎？小房間收納、床位與租屋注意事項"
+title: "架高地板、榻榻米房間好嗎？樓高門檻、防霉與租屋復原"
 description: "架高地板換來的收納是有代價的：抬高 40 公分等於樓高少 40 公分、下方是密閉空間、而且租屋幾乎一定要復原。本文分開談架高地板與榻榻米兩件常被混為一談的事，給出樓高門檻、下方收納的三種形式比較、台灣濕度下的防霉做法，以及不施工的替代方案。"
 date: "2026-06-28"
 updated: "2026-09-03"
@@ -14,14 +14,11 @@ keywords:
   - 架高地板收納
   - 小房間架高
   - 臥室榻榻米
-relatedTools:
-  - /zh/small-bedroom-layout/
-  - /zh/room-layout-planner/
-relatedPosts:
-  - humid-bedroom-layout
-  - rental-room-layout-planning
-  - bed-size-room-guide
+relatedTools: ["/zh/rental-room-layout/#租屋改善先分三級", "/zh/small-bedroom-layout/", "/zh/room-layout-planner/"]
+relatedPosts: ["humid-bedroom-layout", "bed-size-room-guide"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 架高地板與榻榻米房間適合嗎？先把兩件事分開
 
@@ -38,7 +35,7 @@ relatedPosts:
 
 **代價二：下方是密閉空間。** 這是台灣氣候下最實際的問題。架高層下方不通風、看不到、也不容易清，濕氣與霉在裡面發展你不會知道，直到味道出來。防霉做法在下面單獨談。
 
-**代價三：不可逆。** 架高地板是固定式工程，租屋幾乎一定要在退租時拆除復原，成本與風險都高——這屬於[租屋分級](/zh/blog/rental-room-layout-planning/)裡的第三級，必須有房東書面同意。
+**代價三：不可逆。** 架高地板是固定式工程，租屋幾乎一定要在退租時拆除復原，成本與風險都高——這屬於[租屋分級](/zh/rental-room-layout/#租屋改善先分三級)裡的第三級，必須有房東書面同意。
 
 **代價四：使用彈性下降。** 架高之後那塊區域的用途就固定了。床不能移、家具不能重排、以後想改變配置就要拆。
 

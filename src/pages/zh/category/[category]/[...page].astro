@@ -7,6 +7,7 @@ import PlannerCta from '../../../../components/PlannerCta.astro';
 import RelatedLinks from '../../../../components/RelatedLinks.astro';
 import { isReviewReadyBlogSlug } from '../../../../data/contentQuality.mjs';
 import { hubContent } from '../../../../data/hubs';
+import { categoryIntros } from '../../../../data/categoryIntros';
 import { categoryMeta, categorySlugs, folkCustomCategorySlugs, formatDate, roomHubSlugs, siteUrl } from '../../../../data/site';
 import { CATEGORY_PAGE_SIZE } from '../../../../data/pagination';
 
@@ -85,7 +86,7 @@ if (isHubPage && hub.faq.length > 0) {
 }
 ---
 
-<Layout title={title} description={description} canonical={canonical} lang="zh" jsonLd={jsonLd} noindex={page.total === 0}>
+<Layout title={title} description={description} canonical={canonical} lang="zh" jsonLd={jsonLd} noindex={page.total === 0 || category === 'faq' || category === 'tutorial'}>
   <section class="section">
     <div class="container page-grid">
       <header class="card">
@@ -94,6 +95,7 @@ if (isHubPage && hub.faq.length > 0) {
         </nav>
         <h1>{meta.title}</h1>
         <p class="lead">{meta.intro}</p>
+        {page.currentPage === 1 && categoryIntros[category ?? ''] && <div class="category-intro" set:html={categoryIntros[category ?? '']} />}
         {isHubPage && hub.lead.map((paragraph) => <p>{paragraph}</p>)}
         {folkCustomCategorySlugs.has(category ?? '') && (
           <p class="disclaimer-note">

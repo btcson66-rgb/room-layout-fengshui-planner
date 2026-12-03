@@ -1,6 +1,6 @@
 ---
 noindex: false
-title: "租屋不能釘牆怎麼收納？免釘掛架、落地層架與床下收納指南"
+title: "租屋不能釘牆怎麼收納？免釘掛勾、張力桿與落地架能扛多重"
 description: "不能釘牆的收納不是把東西堆在地上，是換一種承重方式：靠地板站著、靠兩面牆撐著、靠門片掛著、或黏在牆上。本文把四種承重方式的適用重量與失敗模式講清楚，附張力桿與可移除掛勾的實際承重限制，以及不留痕跡的驗收做法。"
 date: "2026-06-28"
 updated: "2026-09-03"
@@ -13,14 +13,11 @@ keywords:
   - 租屋不能釘牆收納
   - 免釘收納
   - 租屋房間整理
-relatedTools:
-  - /zh/rental-room-layout/
-  - /zh/small-bedroom-layout/
-relatedPosts:
-  - rental-room-layout-planning
-  - under-bed-storage-feng-shui
-  - wardrobe-placement-bedroom
+relatedTools: ["/zh/rental-room-layout/#租屋改善先分三級", "/zh/rental-room-layout/", "/zh/small-bedroom-layout/"]
+relatedPosts: ["under-bed-storage-feng-shui", "wardrobe-placement-bedroom"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 租屋不能釘牆怎麼收納？先想清楚重量由誰承擔
 
@@ -103,7 +100,7 @@ relatedPosts:
 - **移走落地家具後檢查地板壓痕**——多數會在幾週內回彈，所以要早點搬。
 - **對照入住第一天拍的照片**逐項比對。沒有那些照片，什麼是原有損壞就變成各說各話。
 
-租屋改善的分級與其他不施工做法見[租屋房間配置怎麼規劃](/zh/blog/rental-room-layout-planning/)。
+租屋改善的分級與其他不施工做法見[租屋房間配置怎麼規劃](/zh/rental-room-layout/#租屋改善先分三級)。
 
 ## 常見問題
 

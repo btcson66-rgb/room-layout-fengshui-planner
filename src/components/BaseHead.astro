@@ -7,7 +7,7 @@ interface Props {
   ogImage?: string;
   ogType?: string;
   alternates?: {
-    zh: string;
+    zh?: string;
     en: string;
     xDefault?: string;
   };
@@ -154,8 +154,8 @@ const alternateLinks = alternates
   ? [
       { lang: 'zh', href: alternates.zh },
       { lang: 'en', href: alternates.en },
-      { lang: 'x-default', href: alternates.xDefault ?? alternates.zh },
-    ]
+      { lang: 'x-default', href: alternates.xDefault ?? alternates.zh ?? alternates.en },
+    ].filter((alt): alt is { lang: string; href: string } => Boolean(alt.href))
   : [];
 const organizationLogo = {
   '@type': 'ImageObject',

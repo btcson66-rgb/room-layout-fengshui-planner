@@ -2,7 +2,7 @@
 title: "床頭可以放時鐘嗎？臥室床邊鬧鐘與電子鐘擺放位置、亮度與距離尺規"
 description: "床頭可以放時鐘或鬧鐘嗎？避開鐘面正對枕頭與頭頂懸掛即可。整理床邊指針鐘、電子鐘與手機鬧鐘的擺放角度（斜轉 45 度）、離床距離（40–60cm 或下床按鈴位）與夜間低亮度設定。"
 date: "2026-08-30"
-updated: "2026-11-13"
+updated: "2026-12-03"
 category: "feng-shui"
 structure: "answer-first"
 tags:
@@ -17,14 +17,8 @@ keywords:
   - 鬧鐘放哪裡
   - 臥室時鐘亮度
   - 床邊電子鐘
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/bedroom-feng-shui-layout/
-relatedPosts:
-  - clock-placement-feng-shui
-  - bedroom-bedside-lamp-feng-shui
-  - bedroom-night-light-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/feng-shui-bedroom-checker/"]
+relatedPosts: ["clock-placement-feng-shui", "bedroom-ceiling-light-feng-shui", "bedroom-night-light-feng-shui"]
 howToName: "臥室床邊時鐘光線、聲音與動線檢查"
 howToTotalTime: "PT25M"
 howToSteps:
@@ -56,7 +50,7 @@ plans:
 
 床頭櫃上可以放時鐘：鐘面不要正對枕頭、不要懸在頭頂，並把鐘面朝床側斜轉 30～45 度，躺下睜眼不會直視數字。高度與床墊齊平或低 5 公分以內，伸手 40～60 公分按得到；容易賴床的人，把鬧鐘放到距離床邊 150 公分以上、要坐起來才按得到的書桌或斗櫃。時鐘一律選連續掃描式靜音機芯，電子鐘調到低亮度或開夜間熄屏。
 
-民俗忌諱的是「鐘（終）正對睡覺的人」和「鐘壓頭」，床頭櫃上的小鐘只要避開這兩種就不違反；這是常見說法參考，不代表時鐘能改善失眠或招財，詳見 [免責聲明](/disclaimer/)。牆上掛鐘對床、對床尾的位置另見 [房間時鐘風水](/zh/blog/clock-placement-feng-shui/)。要把床、床頭櫃、門與夜間通道標在同一張圖上，可用 [臥室配置工具](/zh/bedroom-feng-shui-layout/) 與 [家具尺寸檢查](/zh/furniture-fit-checker/)。
+民俗忌諱的是「鐘（終）正對睡覺的人」和「鐘壓頭」，床頭櫃上的小鐘只要避開這兩種就不違反；這是常見說法參考，不代表時鐘能改善失眠或招財，詳見 [免責聲明](/disclaimer/)。牆上掛鐘對床、對床尾的位置另見 [房間時鐘風水](/zh/blog/clock-placement-feng-shui/)。要把床、床頭櫃、門與夜間通道標在同一張圖上，可用 [臥室配置工具](/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題) 與 [家具尺寸檢查](/zh/furniture-fit-checker/)。
 
 ## 三種床邊時鐘的放法
 
@@ -90,6 +84,16 @@ plans:
 
 長期失眠、日間嗜睡、夜間頻繁醒來或鬧鈴叫不醒，應尋求醫療專業評估，不要只反覆移動時鐘。
 
+## 床頭牆上掛時鐘
+
+時鐘掛在床頭上方的牆面，要測三件事：
+
+1. **聲音**：機械鐘的滴答聲，躺下時聽不聽得到。
+2. **光線**：玻璃鐘面會不會反射燈光，電子鐘的顯示在黑暗中會不會太亮。
+3. **高度**：太低，坐起來或換床單時會撞到；太高，換電池時得站到床上。
+
+三件事都過不了，就改掛到側牆，或改用放在床邊桌上的時鐘。
+
 ## 電源線、電池與小電器
 
 USB 供電的床邊時鐘，電線不要橫跨起身路線、塞在床墊與牆之間，也不要與充電器、電熱毯或暖氣纏在一起。標準檢驗局提醒，選購小電器要認明商品檢驗標識、詳閱使用說明書、避免潮濕環境，並定期檢查電線、插頭與機體，有異常要立即停止使用，見 [家庭常見小電器選購及使用注意事項](https://www.bsmi.gov.tw/wSite/ct?ctNode=7945&mp=1&xItem=127376)。清潔前先拔插頭、電線或插頭損壞就不要繼續用，是一般的用電安全做法，不是該頁的條文。
@@ -98,7 +102,7 @@ USB 供電的床邊時鐘，電線不要橫跨起身路線、塞在床墊與牆�
 
 ## 夜燈、手機與兩個人的作息
 
-時鐘不要遮住床邊燈開關、住警器或插座。夜燈要讓人看見地面，不必直射眼睛，位置可參考 [臥室小夜燈風水](/zh/blog/bedroom-night-light-feng-shui/)；不要把大數字時鐘調亮來代替環境照明。雙人臥室常有兩種作息：一人需要大聲鬧鈴、另一人要低光安靜，可用獨立震動或耳戴式鬧鐘，並注意充電與備援。把手機、智慧音箱與投影設備集中在床邊，會增加睡前使用，線材與操作可參考 [臥室充電站風水](/zh/blog/bedroom-charging-station-feng-shui/)。
+時鐘不要遮住床邊燈開關、住警器或插座。夜燈要讓人看見地面，不必直射眼睛，位置可參考 [臥室小夜燈風水](/zh/blog/bedroom-night-light-feng-shui/)；不要把大數字時鐘調亮來代替環境照明。雙人臥室常有兩種作息：一人需要大聲鬧鈴、另一人要低光安靜，可用獨立震動或耳戴式鬧鐘，並注意充電與備援。把手機、智慧音箱與投影設備集中在床邊，會增加睡前使用，線材與操作可參考 [臥室充電站風水](/zh/blog/bedside-table-feng-shui/#充電區與線材)。
 
 ## 兩個人共用床頭：一個鐘還是各放一個
 

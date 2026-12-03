@@ -16,14 +16,8 @@ keywords:
   - 茶几擺放位置
   - 客廳動線設計
   - 小客廳茶几
-relatedTools:
-  - /zh/living-room-furniture-layout/
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - room-circulation-width-guide
-  - room-layout-mistakes
-  - sofa-back-door-window-feng-shui
+relatedTools: ["/zh/living-room-furniture-layout/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["room-circulation-width-guide", "room-layout-mistakes", "sofa-back-door-window-feng-shui"]
 howToName: "客廳茶几與沙發動線檢查"
 howToTotalTime: "PT30M"
 howToSteps:

@@ -2,7 +2,7 @@
 title: "玄關傘架怎麼放？門片迴轉範圍與排水的實際位置"
 description: "雨傘可以放哪裡：傘架放在大門迴轉範圍外、鉸鏈側牆邊，底部要有接水盤，濕傘與乾傘分開收。附 180 × 220 公分玄關平面圖，標出門扇與傘架的距離。"
 date: "2026-08-29"
-updated: "2026-11-13"
+updated: "2026-12-03"
 category: "entryway"
 structure: "answer-first"
 tags:
@@ -16,14 +16,8 @@ keywords:
   - 濕傘收納
   - 玄關防滑動線
   - 雨傘架擺放位置
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - entryway-wet-shoes-feng-shui
-  - entryway-doormat-feng-shui
-  - entryway-coat-rack-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["entryway-doormat-feng-shui", "entryway-coat-rack-feng-shui"]
 howToName: "玄關雨傘架濕氣與開門動線檢查"
 howToTotalTime: "PT25M"
 howToSteps:
@@ -72,6 +66,17 @@ plans:
 
 傘架要放進鉸鏈側，那一側的牆邊至少要有「傘架寬度再加 10 公分」的空地。上面的例子是 25 + 10 = 35 公分，而大門東側實際有 180 − 110 = 70 公分，放得下。玄關若只有 120 公分寬、門又開在正中央，門的兩側各剩不到 15 公分，就放不下了；這時改成把日用傘掛在鞋櫃側面的掛勾，其餘收進鞋櫃上層，不要硬擠一個傘架進門扇範圍裡。
 
+## 濕鞋先暫放，乾了再收
+
+下雨天的濕鞋和雨傘一樣，分成兩個階段處理：
+
+1. **暫放**：剛進門時，放在通風、有接水墊、不擋門也不擋路的位置。
+2. **收納**：等鞋子和地面都乾了，再收進鞋櫃。
+
+長時間潮濕的鞋直接塞進封閉的鞋櫃，鞋櫃會有霉味。
+
+地墊不是越大越好。小而固定、容易晾乾的地墊，常常比又大又一直濕著的地墊好用，也要確認門片能順利開過去。家裡沒有陽台的話，可以把雨具拿到通風的浴室晾，避開插座和主要走道，水也不要滴到木地板上。
+
 ## 常見問題
 
 ### 雨傘架一定要放在大門旁邊嗎？
@@ -89,6 +94,10 @@ plans:
 ### 玄關沒有窗，雨傘架怎麼保持乾燥？
 
 選可拆洗的接水盤、控制濕傘數量，回家後把傘打開，放在安全且不擋路的位置瀝乾；持續潮濕或發霉，就要改善通風與漏水，必要時請專業人員處理。
+
+### 濕鞋可以直接放進鞋櫃嗎？
+
+不建議。先在門口通風、有接水墊的位置晾乾，再收進鞋櫃。
 
 ## 參考資料與限制
 

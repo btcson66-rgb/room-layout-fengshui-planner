@@ -49,8 +49,8 @@ export const layoutVaultProduct = {
   schemaVersion: 1,
   price: { amount: 17.99, currency: 'USD' },
   entitlementProduct: PRODUCT_IDS.layoutVault,
-  salesPaths: { en: '/en/small-space-layout-vault/', zh: '/zh/small-space-layout-vault/' },
-  previewPaths: { en: '/en/room-layout-matcher/', zh: '/zh/room-layout-matcher/' },
+  salesPaths: { en: '/en/small-space-layout-vault/', zh: '/zh/room-size-layout-templates/' },
+  previewPaths: { en: '/en/room-layout-matcher/', zh: '/zh/room-size-layout-templates/' },
   packageDownload: '/downloads/RoomFeng-Small-Space-Layout-Sample-Pack-v1.0.zip',
   providers: {
     payhip: {

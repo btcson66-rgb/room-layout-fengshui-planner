@@ -11,7 +11,7 @@ import {
   redirectTargets,
   renderRedirectsFile,
 } from '../../src/data/redirects.mjs';
-import { reviewReadyBlogSlugs, reviewReadyCategorySlugs } from '../../src/data/contentQuality.mjs';
+import { reviewReadyBlogSlugs } from '../../src/data/contentQuality.mjs';
 import { demandConsolidation, demandConsolidatedBlogSlugs } from '../../src/data/demandConsolidation.mjs';
 import { demandHeldBlogSlugs } from '../../src/data/searchDemandPolicy.mjs';
 import { redirectLinksPlugin, resolveRedirectedHref, selfPathForFile } from '../../src/lib/remark-redirect-links.mjs';
@@ -107,18 +107,21 @@ test('轉址總數不超過 Cloudflare Pages 靜態規則上限', () => {
   assert.ok(redirects.length <= CLOUDFLARE_STATIC_REDIRECT_LIMIT, `${redirects.length} > ${CLOUDFLARE_STATIC_REDIRECT_LIMIT}`);
 });
 
-test('需求閘門合併：904 篇各有一個可 build 的目標，且暫停清單已清空', () => {
+test('historical demand sources resolve through the current cleanup map or remain removed', () => {
   assert.equal(demandConsolidation.length, 904);
   assert.equal(demandConsolidatedBlogSlugs.size, 904);
-  assert.equal(demandHeldBlogSlugs.size, 0, 'held list must be empty once the held articles are consolidated');
+  assert.equal(demandHeldBlogSlugs.size, 0);
+  const current = new Map(redirects.map((entry) => [entry.from, entry.to]));
+  let removed = 0;
   for (const entry of demandConsolidation) {
-    assert.ok(!reviewReadyBlogSlugs.has(entry.slug), `${entry.slug} is consolidated but still review-ready`);
-    const article = entry.to.match(/^\/zh\/blog\/([^/]+)\/$/)?.[1];
-    const hub = entry.to.match(/^\/zh\/category\/([^/]+)\/$/)?.[1];
-    assert.ok(article || hub, `${entry.slug} -> ${entry.to} must be an article or a category hub`);
-    if (article) assert.ok(reviewReadyBlogSlugs.has(article), `${entry.slug} -> ${entry.to} is not a kept article`);
-    if (hub) assert.ok(reviewReadyCategorySlugs.has(hub), `${entry.slug} -> ${entry.to} hub is not built`);
+    assert.ok(!reviewReadyBlogSlugs.has(entry.slug), `${entry.slug} must not reappear`);
+    const target = current.get(`/zh/blog/${entry.slug}/`);
+    if (!target) { removed += 1; continue; }
+    const article = target.match(/^\/zh\/blog\/([^/]+)\/$/)?.[1];
+    if (article) assert.ok(reviewReadyBlogSlugs.has(article), `${entry.slug} -> ${target} is not retained`);
+    assert.ok(!redirectSources.has(target), `${entry.slug} must not introduce a redirect chain`);
   }
+  assert.equal(removed, 244, '244 old rules pointing at removed pages must stay absent');
 });
 
 test('Markdown 連結改寫外掛只改寫轉址來源，連回自己時拆掉連結', () => {

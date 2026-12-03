@@ -2,7 +2,7 @@
 title: "玄關掃地機器人風水怎麼放？充電座、電線、門口與回充動線"
 description: "玄關掃地機器人充電座放哪裡：離開門扇回轉範圍、前方留空、插座與電線不跨通道、避開濕鞋區。附 200 × 260 公分玄關平面圖與檢查清單。"
 date: "2026-08-29"
-updated: "2026-11-13"
+updated: "2026-12-03"
 category: "entryway"
 structure: "answer-first"
 tags:
@@ -16,14 +16,8 @@ keywords:
   - 掃地機器人回充動線
   - 玄關電線收納
   - 掃地機器人清潔
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - entryway-package-drop-zone-feng-shui
-  - entryway-shoe-cabinet-feng-shui
-  - entryway-bicycle-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["entryway-shoe-cabinet-feng-shui"]
 howToName: "掃地機器人充電座與玄關回充動線檢查"
 howToTotalTime: "PT25M"
 howToSteps:
@@ -91,6 +85,20 @@ plans:
 ## 集塵盒、滾刷與玄關灰塵
 
 玄關的灰塵多半是砂粒、毛髮與紙屑，集塵盒比其他房間滿得快。留一塊能蹲下倒垃圾與擦感測器的位置，不要把充電座塞進沒辦法蹲下的縫隙；看到滾刷纏滿毛髮就清，清潔時依說明書關機、拔電，機體不能泡水，進出風口保持暢通。
+
+## 充電座放在客廳時
+
+充電座放在客廳，原則和玄關一樣：
+- 靠牆、靠近插座；
+- 前方和兩側依說明書留空，讓機器人認得到、回得去；
+- 電源線不要橫過走道，也不要被沙發腳、茶几或收納箱壓住。
+
+要留多大的空間，每台機型不同。示意例假設前方 100 公分、兩側各 50 公分，請以你的說明書為準。想塞進電視櫃底下，要先確認高度夠、集塵盒和水箱拿得出來。
+
+經濟部標準檢驗局的提醒：
+- 充電時插頭和插座要插緊，不能鬆動；
+- 只使用原廠附的充電座，不要拿來替其他設備充電；
+- 清潔前先拔插頭、關閉電源，機體不能泡水。
 
 ## 常見問題
 

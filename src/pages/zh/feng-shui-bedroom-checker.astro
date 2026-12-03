@@ -68,10 +68,10 @@ const questions = [
   },
 ];
 const relatedArticles: { href: string; title: string }[] = [
-  { href: '/zh/blog/bedroom-feng-shui-checklist/', title: '臥室風水檢查清單：逐區查看' },
+  { href: '/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題', title: '臥室風水檢查清單：逐區查看' },
   { href: '/zh/blog/bed-facing-door-feng-shui/', title: '床對門的現場判斷與調整' },
   { href: '/zh/blog/mirror-facing-bed-bedroom/', title: '鏡子對床與側邊反射怎麼分' },
-  { href: '/zh/blog/bed-under-window-solutions/', title: '床頭靠窗怎麼辦：7 晚檢查' },
+  { href: '/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/#床頭靠窗的處理順序', title: '床頭靠窗怎麼辦：7 晚檢查' },
 ];
 const faq = [
   { q: '臥室風水鑑定通常會看哪些項目？', a: '本站先看六個能在房間中直接確認的項目：床與房門的直線、躺下時的鏡面反射、床頭後方、床頭與窗的位置、書桌和門口的關係，以及入口與收納動線。結果同時說明民俗常見說法和實際空間原因。' },
@@ -160,8 +160,8 @@ const faq = [
               <p><strong>民俗常見說法：</strong>{rule.traditionalReason}</p>
               <p><strong>空間舒適度：</strong>{rule.practicalReason}</p>
               <p><strong>可考慮：</strong>{rule.recommendation}</p>
-              <a href={`/zh/blog/${rule.relatedArticleSlug}/`}>
-                {rule.relatedArticleSlug === 'bed-under-window-solutions' ? '床頭靠窗怎麼辦：完整判斷方法' : '閱讀延伸文章'}
+              <a href={rule.relatedArticleHref}>
+                {rule.id === 'bed-under-window' ? '床頭靠窗怎麼辦：完整判斷方法' : '閱讀延伸文章'}
               </a>
             </article>
           ))}
@@ -200,6 +200,20 @@ const faq = [
         </p>
         <p><a href="/disclaimer/">閱讀完整免責聲明</a></p>
       </section>
+<section class="card article-body">
+<h2 id="常見臥室風水說法對應到哪些可檢查的問題">常見臥室風水說法，對應到哪些可檢查的問題</h2>
+<p>網路上的臥室風水說法很多，也常互相矛盾。下面把最常見的說法分成五組，每組都對應到可以現場量、現場看的問題。值得花力氣處理的，是同時對應到隱私、溫差、碰撞或絆倒的那幾條，而不是因為民俗說法被證實。</p>
+<ol>
+<li><strong>床位</strong>：「床頭要有靠」對應的是床架和床頭板穩不穩、枕頭後方有沒有冷風；「床對門」對應的是門口視線和門扇會不會碰到床。</li>
+<li><strong>門與窗</strong>：開門會不會直接看到床、床頭靠窗時窗戶還能不能開、有沒有漏光和結露。</li>
+<li><strong>鏡子</strong>：晚上躺下或起身時，鏡面會不會反射燈光和人影。</li>
+<li><strong>樑柱與角</strong>：坐起時頭頂的淨高夠不夠，床邊、櫃角會不會撞到。</li>
+<li><strong>電器</strong>：床頭的電線會不會絆腳，插座有沒有被擋住，螢幕和指示燈會不會太亮。</li>
+</ol>
+<p>主要走道大約留 60 公分，實際寬度要看使用的人、家具開啟的方向和是否需要搬運大型物品。一條都做不到時，先從零成本的調整開始：轉床頭方向、移動鏡子、清空角落。</p>
+
+</section>
+
 
       <Faq lang="zh" items={faq} />
 
@@ -211,7 +225,7 @@ const faq = [
       </section>
 
       <AffiliateRecs productIds={['nordic-bedroom-rug', 'washable-cushion', 'hopma-monitor-riser']} />
-      <RelatedLinks lang="zh" links={[...toolLinks, { href: '/zh/blog/bedroom-feng-shui-checklist/', title: '臥室風水檢查清單文章' }]} />
+      <RelatedLinks lang="zh" links={[...toolLinks, { href: '/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題', title: '臥室風水檢查清單文章' }]} />
     </div>
   </section>
 
@@ -248,7 +262,7 @@ const faq = [
               <p><strong>民俗參考：</strong>${rule.traditionalReason}</p>
               <p><strong>實用原因：</strong>${rule.practicalReason}</p>
               <p><strong>可考慮調整：</strong>${rule.recommendation}</p>
-              <a ${'href'}="/zh/blog/${rule.relatedArticleSlug}/">${rule.relatedArticleSlug === 'bed-under-window-solutions' ? '床頭靠窗怎麼辦：查看完整判斷方法' : '查看延伸說明'}</a>
+              <a ${'href'}="${rule.relatedArticleHref}">${rule.id === 'bed-under-window' ? '床頭靠窗怎麼辦：查看完整判斷方法' : '查看延伸說明'}</a>
             </article>
           `,
         )

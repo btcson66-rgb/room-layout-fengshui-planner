@@ -2,7 +2,7 @@
 title: "瓦斯爐對門、水槽對門差在哪？140公分距離與低成本化解"
 description: "瓦斯爐對門要先算門片掃過80–90公分加爐前站位60公分；水槽對門、冰箱對門風險各不同。一張表比較距離、原因與租屋可做的低成本調整。"
 date: "2026-08-29"
-updated: "2026-11-20"
+updated: "2026-12-03"
 category: "kitchen"
 structure: "answer-first"
 tags:
@@ -16,15 +16,8 @@ keywords:
   - 廚房風水配置
   - 瓦斯爐位置
   - 廚房爐灶化解
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - kitchen-door-feng-shui
-  - kitchen-gas-stove-ventilation-feng-shui
-  - kitchen-fridge-feng-shui
-  - kitchen-counter-doorway-clearance-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedPosts: ["kitchen-door-feng-shui", "kitchen-fridge-feng-shui", "kitchen-countertop-zoning-feng-shui"]
 howToName: "廚房爐灶、門與水槽配置檢查"
 howToTotalTime: "PT45M"
 howToSteps:
@@ -134,6 +127,10 @@ plans:
 ### 小廚房完全不能改位置怎麼辦？
 
 先動可移動的東西：每日食材、刀具、調味料、垃圾桶與抹布。再檢查門擋、照明、排煙與可燃物。涉及瓦斯、電力與排煙的改動，請合格人員處理。
+
+### 瓦斯爐靠窗比較好嗎？
+
+窗戶有助於通風，但窗簾和可燃物要遠離爐火，風也可能吹動火焰。瓦斯爐的安裝與檢修，一律交給合格的瓦斯器具技術人員。
 
 ## 參考資料與限制
 

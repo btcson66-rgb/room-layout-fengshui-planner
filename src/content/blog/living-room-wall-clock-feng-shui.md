@@ -16,14 +16,8 @@ keywords:
   - 客廳掛鐘牆面固定
   - 掛鐘滴答聲
   - 客廳時鐘觀看角度
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - living-room-family-calendar-feng-shui
-  - living-room-wall-art-feng-shui
-  - living-room-window-feng-shui
+relatedTools: ["/zh/living-room-furniture-layout/#植物與窗邊", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedPosts: ["living-room-family-calendar-feng-shui"]
 howToName: "客廳掛鐘位置、固定與觀看舒適度檢查"
 howToTotalTime: "PT25M"
 howToSteps:

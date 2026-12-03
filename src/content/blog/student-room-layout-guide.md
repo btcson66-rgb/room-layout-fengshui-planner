@@ -1,5 +1,5 @@
 ---
-title: "學生房間怎麼規劃？睡眠、讀書、收納與活動四區實測"
+title: "學生房間怎麼佈置？床、書桌、收納的小房間配置與七天實測"
 description: "學生房不只放床和書桌。本文用一個小房間案例，帶你測採光、椅子動線、講義收納、充電安全與七天使用紀錄。"
 date: "2026-06-28"
 updated: "2026-07-15"
@@ -14,15 +14,11 @@ keywords:
   - 學生讀書空間
   - 書桌採光
   - 學生房間收納
-relatedTools:
-  - /zh/bed-desk-wardrobe-layout/
-  - /zh/room-layout-planner/
-  - /zh/small-bedroom-layout/
-relatedPosts:
-  - room-circulation-width-guide
-  - furniture-measurement-checklist
-  - bed-head-against-wall
+relatedTools: ["/zh/bed-desk-wardrobe-layout/", "/zh/room-layout-planner/", "/zh/small-bedroom-layout/"]
+relatedPosts: ["room-circulation-width-guide", "furniture-measurement-checklist", "bed-head-against-wall"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 學生房間怎麼規劃？睡眠、讀書、收納與活動四區實測
 

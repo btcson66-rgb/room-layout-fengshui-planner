@@ -1,5 +1,5 @@
 ---
-title: "租屋風水怎麼改：不動格局、不鑽孔、退租能復原的 12 種做法"
+title: "租屋房間怎麼改風水？不鑽孔、退租能復原的 12 種做法"
 description: "租屋不能改門窗、不能動隔間，多數風水建議都用不上。本文整理只靠家具位置、可移動物件與布織品就能做到的 12 種改法，全部可逆、退租可復原，並標示各自的成本與實際效果。"
 date: "2026-06-28"
 updated: "2026-09-02"
@@ -14,16 +14,11 @@ keywords:
   - 租屋房間風水
   - 租屋床位
   - 租屋改善
-relatedTools:
-  - /zh/rental-room-layout/
-  - /zh/feng-shui-bedroom-checker/
-  - /zh/room-layout-planner/
-relatedPosts:
-  - bedroom-feng-shui-checklist
-  - renter-no-drill-storage
-  - toilet-door-facing-bed
-  - room-layout-for-couples-renting
+relatedTools: ["/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題", "/zh/rental-room-layout/", "/zh/feng-shui-bedroom-checker/", "/zh/room-layout-planner/"]
+relatedPosts: ["renter-no-drill-storage", "toilet-door-facing-bed", "room-circulation-width-guide"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 租屋風水怎麼改：不動格局、不鑽孔、退租能復原的 12 種做法
 
@@ -42,7 +37,7 @@ relatedPosts:
 鏡子多半是可移動的。夜間半醒時看到自己的影像會受驚，這是實際的生理反應，不需要民俗解釋就值得處理。若是固定式衣櫃鏡門，見下方第 7 項。
 
 **3. 清空房間最安定的角落**
-房門斜對角通常是離動線最遠的角落，民俗稱明財位。租屋常把它拿來堆行李箱與紙箱。清空它、擺一盞燈，是零成本且立即有感的改變。判斷方式見 [臥室財位在哪裡](/zh/blog/bedroom-wealth-corner/)。
+房門斜對角通常是離動線最遠的角落，民俗稱明財位。租屋常把它拿來堆行李箱與紙箱。清空它、擺一盞燈，是零成本且立即有感的改變。判斷方式見 [臥室財位在哪裡](/zh/feng-shui-bedroom-checker/)。
 
 **4. 讓進門第一眼不是床或垃圾桶**
 不必買屏風。把一個既有的矮櫃或書架轉個方向當隔屏，或單純把垃圾桶、髒衣籃移出視線，效果就出來了。
@@ -70,7 +65,7 @@ relatedPosts:
 床頭靠窗或懸空時，一片獨立式床頭板能建立「有靠」的感受與實際的溫度緩衝。不需固定於牆。
 
 **11. 立燈補亮角落**
-昏暗的角落在民俗上「不聚氣」，在生活上就是堆雜物的死角。一盞立燈的改善幅度通常比任何化解物明顯。照明分層作法見 [臥室照明三層規劃](/zh/blog/bedroom-lighting-guide/)。
+昏暗的角落在民俗上「不聚氣」，在生活上就是堆雜物的死角。一盞立燈的改善幅度通常比任何化解物明顯。照明分層作法見 [臥室照明三層規劃](/zh/blog/bedroom-ceiling-light-feng-shui/#臥室照明分三層)。
 
 **12. 免釘收納釋放地面**
 地面淨空本身就是最有效的「改運」——通道順、不絆倒、視覺不亂。免鑽孔的做法見 [租屋免釘收納](/zh/blog/renter-no-drill-storage/)。
@@ -88,7 +83,7 @@ relatedPosts:
 
 ## 兩人合租時額外要處理的
 
-兩人共用一間租屋，除了上面的做法，還要先切清楚收納配額與地面淨空標準——這兩項是最常引發摩擦的地方，而且跟風水無關。分配方式見 [兩人租屋的房間配置](/zh/blog/room-layout-for-couples-renting/)。
+兩人共用一間租屋，除了上面的做法，還要先切清楚收納配額與地面淨空標準——這兩項是最常引發摩擦的地方，而且跟風水無關。分配方式見 [兩人租屋的房間配置](/zh/blog/room-circulation-width-guide/)。
 
 作息不同時，各自可獨立開關的床頭燈比任何化解物都有效，因為它處理的是每天真正會發生的干擾。
 

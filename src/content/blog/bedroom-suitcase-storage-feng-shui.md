@@ -16,14 +16,8 @@ keywords:
   - 行李箱回家怎麼整理
   - 行李箱防潮通風
   - 旅行行李臭蟲檢查
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/room-circulation-width-guide/
-relatedPosts:
-  - entryway-luggage-storage-feng-shui
-  - bedroom-pillow-storage-feng-shui
-  - bedroom-window-condensation-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedPosts: ["entryway-shoe-cabinet-feng-shui", "small-room-storage-zones", "bedroom-window-condensation-feng-shui"]
 howToName: "行李箱返家檢查、防潮與臥室收納動線檢查"
 howToTotalTime: "PT30M"
 howToSteps:

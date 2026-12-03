@@ -16,13 +16,8 @@ keywords:
   - 客廳沙發擺放
   - 沙發靠牆
   - 客廳風水化解
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/living-room-furniture-layout/
-relatedPosts:
-  - door-facing-window-room-layout
-  - room-circulation-width-guide
-  - room-layout-mistakes
+relatedTools: ["/zh/room-layout-planner/", "/zh/living-room-furniture-layout/"]
+relatedPosts: ["door-window-room-layout", "room-circulation-width-guide", "room-layout-mistakes"]
 howToName: "客廳沙發背門與背窗配置檢查"
 howToTotalTime: "PT45M"
 howToSteps:

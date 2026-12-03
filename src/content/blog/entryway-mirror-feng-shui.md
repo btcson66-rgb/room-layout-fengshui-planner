@@ -16,11 +16,8 @@ keywords:
   - 鏡子 對門 化解
   - 玄關 全身鏡
   - 穿衣鏡 位置
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - mirror-facing-bed-bedroom
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["mirror-facing-bed-bedroom"]
 howToName: "玄關全身鏡位置、長度與開門空間檢查"
 howToTotalTime: "PT20M"
 howToSteps:
@@ -92,7 +89,7 @@ plans:
 
 鏡子是玄關家具裡少數壞了會受傷的品項。靠牆的全身鏡有傾倒風險，家中有幼童或寵物時，依產品說明使用防傾倒固定件；牆掛式要確認固定件符合牆體與鏡重，黏貼式不適合大面鏡，不確定牆體時請合格人員處理。不要裝在門片開啟會碰到的範圍，也不要放在進出動線正中央。標示有防爆膜或強化處理的鏡子，破裂時碎片較不易飛散。
 
-鏡子照向明亮、整潔的方向（客廳或採光窗），小玄關會顯得深一些；照向鞋堆或大門就不會。想要鏡子，也想要鞋櫃，空間不夠時選鞋櫃，鏡子裝在櫃門內側。整體玄關動線可參考 [房間入口與門口配置](/zh/blog/feng-shui-entry-bedroom-doorway/)。
+鏡子照向明亮、整潔的方向（客廳或採光窗），小玄關會顯得深一些；照向鞋堆或大門就不會。想要鏡子，也想要鞋櫃，空間不夠時選鞋櫃，鏡子裝在櫃門內側。整體玄關動線可參考 [房間入口與門口配置](/zh/category/feng-shui/)。
 
 ## 常見問題
 

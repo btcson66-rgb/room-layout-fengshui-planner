@@ -8,7 +8,7 @@ import AffiliateRecs from '../../../components/AffiliateRecs.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import PlannerCta from '../../../components/PlannerCta.astro';
 import { hubContent } from '../../../data/hubs';
-import { isReviewReadyBlogSlug, reviewReadyCategorySlugs } from '../../../data/contentQuality.mjs';
+import { isReviewReadyBlogSlug } from '../../../data/contentQuality.mjs';
 import { categoryMeta, formatDate, siteUrl } from '../../../data/site';
 
 export async function getStaticPaths() {
@@ -44,7 +44,7 @@ const TOOL_TITLES: Record<string, string> = {
   '/zh/moving-furniture-size-check/': '搬家家具尺寸檢查',
   '/zh/feng-shui-bedroom-checker/': '臥室風水格局檢查',
   '/zh/beam-layout-fix-check/': '樑下配置化解檢查器',
-  '/zh/bedroom-feng-shui-layout/': '臥室風水配置',
+  '/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題': '臥室風水配置',
   '/zh/living-room-furniture-layout/': '客廳家具配置',
   '/zh/small-room-storage-planner/': '小房間收納規劃',
   '/zh/room-furniture-size-advisor/': '房間家具尺寸建議',
@@ -53,16 +53,17 @@ const TOOL_TITLES: Record<string, string> = {
   '/zh/desk-placement-feng-shui/': '書桌位置風水',
   '/zh/bed-door-fix-selector/': '床對門化解選擇器',
   '/zh/desk-door-fix-check/': '書桌對門化解檢查',
-  '/zh/mirror-facing-bed-feng-shui/': '鏡子對床風水',
+  '/zh/blog/mirror-facing-bed-bedroom/#三個站位測試鏡子到底照到哪裡': '鏡子對床風水',
   '/zh/blog/': '房間規劃文章',
 };
 
 // 只輸出能解析出真實標題的連結：未知路徑一律丟棄，
 // 避免把原始網址當成錨文字（曾造成 /zh/room-circulation-check/ 之類的 404 連結）。
 const resolveRelatedTool = (href: string) => {
-  const mapped = TOOL_TITLES[href];
+  const baseHref = href.split(/[?#]/)[0];
+  const mapped = TOOL_TITLES[baseHref];
   if (mapped) return { href, title: mapped };
-  const blogMatch = href.match(/^\/zh\/blog\/([^/]+)\/$/);
+  const blogMatch = baseHref.match(/^\/zh\/blog\/([^/]+)\/$/);
   if (blogMatch) {
     const title = blogTitleBySlug.get(blogMatch[1]);
     if (title) return { href, title };
@@ -111,7 +112,7 @@ const relatedLinks = [
     .map((href: string) => resolveRelatedTool(href))
     .filter((link): link is { href: string; title: string } => link !== null),
   ...relatedPostLinks,
-  ...(reviewReadyCategorySlugs.has(post.data.category)
+  ...(categoryMeta[post.data.category]
     ? [{ href: `/zh/category/${post.data.category}/`, title: category?.title ?? post.data.category }]
     : []),
 ];
@@ -129,12 +130,9 @@ const faqSectionBody = faqHeading
   ? body.slice((faqHeading.index ?? 0) + faqHeading[0].length).split(/\n##\s+/)[0]
   : '';
 const faqHeadingMatches = [...faqSectionBody.matchAll(/###\s+(.+?)\n\n([\s\S]*?)(?=\n###|$)/g)];
-const faqBoldMatches = faqHeadingMatches.length
-  ? []
-  : [...faqSectionBody.matchAll(/^\*\*Q[：:]\s*(.+?)\*\*\s*\n([\s\S]*?)(?=\n\*\*Q[：:]|$)/gm)];
+const faqBoldMatches = [...faqSectionBody.matchAll(/^\*\*Q[：:]\s*(.+?)\*\*\s*\n([\s\S]*?)(?=\n\*\*Q[：:]|\n### |$)/gm)];
 const faqMatches = [...faqHeadingMatches, ...faqBoldMatches]
   .filter((match) => match[1] && match[2])
-  .slice(0, 6)
   .map((match) => ({
     q: match[1].trim(),
     a: match[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[#*_`>-]/g, '').trim(),

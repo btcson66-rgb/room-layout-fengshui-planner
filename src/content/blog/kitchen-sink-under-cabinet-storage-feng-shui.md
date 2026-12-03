@@ -15,14 +15,8 @@ keywords:
   - 清潔劑放水槽下安全嗎
   - 水槽下方潮濕漏水檢查
   - 廚房清潔用品分區
-relatedTools:
-  - /zh/room-layout-planner/
-  - /zh/furniture-fit-checker/
-  - /zh/blog/kitchen-sink-cleaning-feng-shui/
-relatedPosts:
-  - kitchen-sink-cleaning-feng-shui
-  - kitchen-sink-strainer-cleaning-feng-shui
-  - kitchen-sink-faucet-leak-feng-shui
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/kitchen-sink-feng-shui/"]
+relatedPosts: ["kitchen-sink-feng-shui"]
 howToName: "水槽下櫃清潔用品、管線、濕氣與漏水檢查"
 howToTotalTime: "PT30M"
 howToSteps:
@@ -36,7 +30,7 @@ howToSteps:
 
 廚房水槽下方收納風水常被問成「水槽下放東西會不會漏財」，但櫃內真正需要處理的是清潔劑、抹布、垃圾袋、管線、潮氣、異味、漏水和門片開啟。風水中的「藏」可以轉成分類、遮蔽與不妨礙工作；只要涉及食品、化學品、潮濕或漏水，就應以衛生和安全規則優先。
 
-先量水槽下櫃的寬、深、高，標出排水管、給水管、濾水器、垃圾桶、櫃門開啟弧線和備餐通道。可以用 [RoomFeng 房間配置工具](/zh/room-layout-planner/)畫出拿取清潔用品與丟垃圾的路線，再用 [家具尺寸檢查](/zh/furniture-fit-checker/)確認抽屜籃、收納盒不會壓管或卡住門片；若要先整理水槽工作區，可閱讀 [廚房水槽清潔風水](/zh/blog/kitchen-sink-cleaning-feng-shui/)。工具只協助配置，不是化學品或漏水安全檢查。
+先量水槽下櫃的寬、深、高，標出排水管、給水管、濾水器、垃圾桶、櫃門開啟弧線和備餐通道。可以用 [RoomFeng 房間配置工具](/zh/room-layout-planner/)畫出拿取清潔用品與丟垃圾的路線，再用 [家具尺寸檢查](/zh/furniture-fit-checker/)確認抽屜籃、收納盒不會壓管或卡住門片；若要先整理水槽工作區，可閱讀 [廚房水槽清潔風水](/zh/blog/kitchen-sink-feng-shui/)。工具只協助配置，不是化學品或漏水安全檢查。
 
 ## 水槽下櫃的好風水是分區可見，而不是塞得越滿越聚財
 

@@ -2,13 +2,13 @@
 title: 書桌印表機放哪裡不擋動線？從紙張操作、線材與辦公風水判斷
 description: 書桌印表機放桌旁貼牆的窄層架最省事：出紙托盤要算進外框，取紙站位留 60 公分深、離房門掃過範圍外。附 240 × 300 公分工作區平面圖。
 date: 2026-09-01
-updated: 2026-11-11
+updated: "2026-12-03"
 category: room-planning
 structure: answer-first
 tags: [居家辦公風水, 印表機位置, 書桌動線, 紙張收納]
 keywords: [印表機放書桌哪裡, 印表機靠門風水, 印表機紙張動線, 書桌印表機空間]
-relatedTools: [/zh/room-layout-planner/, /zh/furniture-fit-checker/]
-relatedPosts: [home-office-desk-document-holder-viewing-distance-feng-shui, home-office-desk-monitor-wall-distance-feng-shui, home-office-desk-doorway-sound-privacy-feng-shui, home-office-desk-chair-back-wall-clearance-feng-shui]
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["home-office-monitor-feng-shui", "home-office-desk-doorway-clearance-feng-shui", "desk-placement-wall-support-feng-shui"]
 howToName: 檢查書桌印表機的紙張操作與門口動線
 howToTotalTime: PT30M
 howToSteps:
@@ -56,6 +56,16 @@ plans:
 | 桌旁窄層架（圖中位置） | 桌面不被佔用，取紙站位在桌角外，要確認椅子不被擋 |
 | 房門旁的專用層架 | 補紙最快，但取紙的人容易站進門扇範圍，也會和出入的人交叉 |
 
+## 桌面放得下嗎：先算桌深
+
+印表機要不要放在書桌上，先算兩個數字：桌子夠不夠深，以及放上去之後桌面還剩多寬。
+
+美國職業安全衛生署（OSHA）的電腦工作站檢查表說，桌子要深到讓螢幕離眼睛至少約 51 公分（20 英吋）。桌深只有 60 公分時，螢幕、鍵盤和手腕已經用掉大半，印表機通常只能放在桌子側邊，或旁邊的矮櫃、層架上。
+
+**通風**：依說明書留通風空間，雷射印表機特別要留意。不要為了好看塞進密閉的櫃子，除非製造商說可以。
+
+**耗材**：紙張、碳粉或墨水、待處理的文件、印好的文件，各有一個固定的位置。
+
 ## 卡紙與補紙：要打開的是哪裡
 
 補紙時紙盒要拉出，拉出的深度會佔掉站位與腳邊空間；放備用紙的箱子不要放在房門口。卡紙時依製造商說明打開可以安全開啟的蓋板，確認手臂、視線和照明足夠，不要拉扯不確定的部件；要拆機、處理碳粉或遇到電氣故障時，依產品手冊找維修。設備後方若貼牆，維修時可能得把整張桌子拉出來，貼牆前先想過這件事。
@@ -82,10 +92,15 @@ OSHA 的工作站資料提醒常用物品要放在容易拿到的地方、桌下
 
 ## 相關工具與參考資料
 
-文章中提到的設備尺寸只是測試數字，不是品牌規格。若桌面文件也造成視線問題，可參考 [書桌文件架視距](/zh/blog/home-office-desk-document-holder-viewing-distance-feng-shui/)；若桌後線材受壓，參考 [螢幕離牆與線材空間](/zh/blog/home-office-desk-monitor-wall-distance-feng-shui/)。
+文章中提到的設備尺寸只是測試數字，不是品牌規格。若桌面文件也造成視線問題，可參考 [書桌文件架視距](/zh/blog/home-office-monitor-feng-shui/)；若桌後線材受壓，參考 [螢幕離牆與線材空間](/zh/blog/home-office-monitor-feng-shui/#書桌太淺螢幕貼牆)。
 
 - [OSHA：Computer Workstations](https://www.osha.gov/etools/computer-workstations/)
 - [OSHA：Computer Workstations—Desks](https://www.osha.gov/etools/computer-workstations/components/desks)
 - [CPSC：Anchor It! 家具與電視防傾倒](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/AnchorItgov)
 - [NFPA：Plan Your Home Fire Escape](https://content.nfpa.org/-/media/project/storefront/catalog/files/safety-tip-sheets/easy-to-read/etrescapeplanenglish.pdf)
 - [US EPA：Care for Your Air](https://www.epa.gov/indoor-air-quality-iaq/care-your-air-guide-indoor-air-quality)
+
+## 參考資料
+
+- OSHA：Computer Workstations — Purchasing Guide：桌面深度要讓螢幕離眼睛至少 20 英吋。它沒有談印表機。
+- OSHA：Computer Workstations — Workstation Environment：電腦周邊設備（例如雷射印表機）可能釋放污染物，要放在通風良好處。文中印表機、鍵盤與矮櫃尺寸是示意例的假設，不是標準。本文僅作空間安排與民俗參考，不保證任何運勢，也不取代產品說明與專業意見。

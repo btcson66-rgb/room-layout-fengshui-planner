@@ -7,8 +7,8 @@ category: bedroom
 structure: "answer-first"
 tags: [床尺寸, 床架, 床墊, 房間風水]
 keywords: [床架比床墊大怎麼辦, 床墊比床架大, 床架比床墊大多少, 床墊尺寸台規歐規, 床架外框尺寸, 床墊床架差距]
-relatedTools: [/zh/furniture-fit-checker/, /zh/room-layout-planner/, /zh/storage-bed-selector/]
-relatedPosts: [bed-size-room-guide, bed-size-room-single-bed-footprint-feng-shui, bed-size-room-double-bed-walkway-feng-shui, square-bedroom-layout-bed-foot-clearance-feng-shui]
+relatedTools: ["/zh/furniture-fit-checker/", "/zh/room-layout-planner/", "/zh/storage-bed-selector/"]
+relatedPosts: ["bed-size-room-guide", "square-bedroom-layout"]
 howToName: 量測床墊與床架外框的尺寸差距
 howToTotalTime: PT30M
 howToSteps:
@@ -112,7 +112,7 @@ plans:
 
 ## 相關工具與延伸閱讀
 
-用 [家具尺寸適配檢查](/zh/furniture-fit-checker/)輸入床架而非床墊尺寸，再讀 [小房間單人床外框](/zh/blog/bed-size-room-single-bed-footprint-feng-shui/)和 [小房間雙人床走道](/zh/blog/bed-size-room-double-bed-walkway-feng-shui/)。床尾有抽屜時也可參考 [床對門床尾抽屜](/zh/blog/bed-facing-door-bed-foot-drawer-feng-shui/)。風水內容屬民俗與空間安排參考，請閱讀 [使用說明與免責聲明](/disclaimer/)。
+用 [家具尺寸適配檢查](/zh/furniture-fit-checker/)輸入床架而非床墊尺寸，再讀 [小房間單人床外框](/zh/blog/bed-size-room-guide/)和 [小房間雙人床走道](/zh/blog/bed-size-room-guide/#小房間放雙人床)。床尾有抽屜時也可參考 [床對門床尾抽屜](/zh/blog/bed-facing-door-feng-shui/)。風水內容屬民俗與空間安排參考，請閱讀 [使用說明與免責聲明](/disclaimer/)。
 
 ### 參考資料
 

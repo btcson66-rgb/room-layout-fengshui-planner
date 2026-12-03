@@ -2,13 +2,13 @@
 title: 床靠窗台要留多少空間？從開窗、清潔與臥室風水判斷
 description: 床靠窗台可以，但床頭離窗台至少留 10 公分、窗把手要在床外伸手可及的位置。附 300 × 360 公分臥室平面圖，以及窗台床的民俗說法與可做的調整。
 date: 2026-09-01
-updated: "2026-11-12"
+updated: "2026-12-03"
 category: room-planning
 structure: "answer-first"
 tags: [臥室風水, 床靠窗台, 開窗動線, 窗邊清潔]
 keywords: [床靠窗台風水, 窗台床化解, 床側邊靠窗風水, 床與窗台距離, 臥室窗台配置]
-relatedTools: [/zh/room-layout-planner/, /zh/furniture-fit-checker/]
-relatedPosts: [bedroom-bed-window-curtain-clearance-feng-shui, bed-under-window-solutions, bedroom-window-sill-cleaning-feng-shui, bedroom-window-condensation-feng-shui]
+relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["bedroom-window-condensation-feng-shui"]
 howToName: 檢查床靠窗台的開窗與清潔動線
 howToTotalTime: PT35M
 howToSteps:
@@ -77,6 +77,38 @@ plans:
 
 所以床頭板、收納箱和厚窗簾不要把窗戶封死：這扇窗若是房內唯一的第二出口，要保持能開、能到。床靠窗台時，從床邊站位到窗把手之間不應有衣物堆或收納箱。
 
+## 窗簾、開窗區與床頭靠窗的處理順序
+
+### 床和窗簾之間要留多少
+
+床頭、床頭板和床邊桌離窗牆至少要留多少，可以這樣算：
+
+> 至少要留的距離 = 窗簾的實際厚度 + 一個手掌寬（約 10 公分，經驗值）
+
+窗簾的實際厚度要用尺量，包含窗簾桿凸出的部分和收起來的布堆。示意例算出來床頭離窗牆 25 公分。距離不夠，窗簾布會被枕頭和床頭板推著走，容易積灰、受潮，還會卡住窗把手。窗簾全開、半拉、全拉三種狀態都要試一次。
+
+有幼兒的家庭，要特別注意窗簾繩、拉環和珠鏈。美國消費品安全委員會（CPSC）提醒，兒童可能被窗簾繩纏住窒息，幾秒內就會發生，大人在旁邊也可能來不及。
+
+- 最安全的做法是換成無繩窗簾。
+- 不能換的話，把床、嬰兒床和可攀爬的家具移離窗簾繩，最好移到另一面牆。示意例把床頭改靠西牆，離窗簾繩 90 公分。
+
+### 開窗區與床架尺寸
+
+窗前要留一個人站著開窗、擦窗的位置，示意例留 60 公分，不必踩上床就能操作。
+
+量的時候要用床架的外框，不是床墊的寬度：床頭板、床邊桌和床架邊緣都會吃掉窗側的空間，換成加大床時尤其明顯。窗下的牆面要看得到有沒有結露，床單、棉被不要貼著潮濕的牆。
+
+### 床頭靠窗的處理順序
+
+床頭靠窗不一定要移床。先記錄 7 個晚上，看實際的問題是漏光、聲音、風，還是潮濕，再依下面的順序由簡到繁處理：
+
+1. 換遮光、隔音的窗簾，床頭離窗 5 到 10 公分。
+2. 加一片比窗台低、固定好的床頭板。
+3. 窗台夠深的話，當成床頭置物台使用。
+4. 以上都不行，再移床，讓床頭靠實牆。
+
+一次只改一項，才知道是哪一個調整有效；租屋時也比較容易恢復原狀。有霉味的話，先找出水從哪裡來，不要用床頭板把問題遮起來。
+
 ## 常見問題
 
 ### 床可以直接貼著窗台嗎？
@@ -85,14 +117,25 @@ plans:
 
 ### 窗台床風水怎麼化解？
 
-民俗說法沒有統一標準，本站不提供保證有效的化解法。能做的是實際調整：更換遮光窗簾、讓床頭離玻璃留縫、確保窗戶能開、必要時把床移到窗戶側邊。想了解其他方向，可看 [床下方有窗的處理](/zh/blog/bed-under-window-solutions/)。
+民俗說法沒有統一標準，本站不提供保證有效的化解法。能做的是實際調整：更換遮光窗簾、讓床頭離玻璃留縫、確保窗戶能開、必要時把床移到窗戶側邊。想了解其他方向，可看 [床下方有窗的處理](/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/#床頭靠窗的處理順序)。
 
 ### 床側邊靠窗可以嗎？
 
 可以放，但上床和擦窗在同一側，走道寬度要夠。示意例中床側靠窗時，床尾到東牆只剩 100 公分，放衣櫃或開門前要重新算過。
+
+### 床頭要離窗簾多遠？
+
+至少是窗簾收起或拉上時的實際厚度，再加一個手掌寬（約 10 公分）。窗簾的厚度用尺量自己家的，沒有通用的數字。
+
+### 床頭靠窗怎麼處理？
+
+先記錄 7 晚找出實際問題，再由簡到繁處理：遮光隔音窗簾、比窗台低的固定床頭板、把窗台當置物台，最後才移床。
 
 ## 參考資料與安全界線
 
 - [美國消費品安全委員會：Preventing Window Falls](https://www.cpsc.gov/s3fs-public/windows.pdf)：窗邊家具與兒童攀爬風險。
 - [美國環境保護署：Care for Your Air](https://www.epa.gov/indoor-air-quality-iaq/care-your-air-guide-indoor-air-quality)：窗邊濕氣、通風與室內環境管理。
 - [美國國家消防協會：居家逃生計畫](https://content.nfpa.org/-/media/project/storefront/catalog/files/safety-tip-sheets/easy-to-read/etrescapeplanenglish.pdf)：房門、窗戶與可用路線不可阻擋。
+
+- CPSC：Window Covering Cords：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。
+

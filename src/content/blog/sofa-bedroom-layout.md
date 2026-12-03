@@ -1,8 +1,8 @@
 ---
-title: "房間可以放沙發嗎？臥室、小套房與客廳沙發配置檢查"
+title: "房間可以放沙發嗎？小房間選單椅、小沙發或沙發床的五個檢查"
 description: "房間放沙發最常見的結局是它變成堆衣服的地方。本文給出五個購前檢查點——走道還剩多少、它面對什麼、坐在上面看得到床嗎、你多久會真的坐、以及搬得進來嗎——並比較單椅、雙人小沙發、沙發床三種選擇在不同房型的適用性。"
 date: "2026-06-28"
-updated: "2026-09-03"
+updated: "2026-12-03"
 category: "living-room"
 tags:
   - 沙發配置
@@ -14,14 +14,11 @@ keywords:
   - 小套房沙發
   - 沙發配置
   - 臥室沙發
-relatedTools:
-  - /zh/studio-apartment-layout/
-  - /zh/furniture-fit-checker/
-relatedPosts:
-  - studio-zoning-layout
-  - room-circulation-width-guide
-  - room-layout-mistakes
+relatedTools: ["/zh/studio-apartment-layout/#不用施工的五種分區方法", "/zh/studio-apartment-layout/", "/zh/furniture-fit-checker/"]
+relatedPosts: ["room-circulation-width-guide", "room-layout-mistakes"]
 ---
+
+<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 房間可以放沙發嗎？先誠實回答「你多久會真的坐上去」
 
@@ -43,7 +40,7 @@ relatedPosts:
 
 **三、坐在上面看得到床嗎？**
 
-若看得到床（尤其是沒整理的床），這個位置很難放鬆。反過來，如果沙發背對床，它就自成一塊獨立的區域。分區的手法見[小套房怎麼分區](/zh/blog/studio-zoning-layout/)。
+若看得到床（尤其是沒整理的床），這個位置很難放鬆。反過來，如果沙發背對床，它就自成一塊獨立的區域。分區的手法見[小套房怎麼分區](/zh/studio-apartment-layout/#不用施工的五種分區方法)。
 
 **四、你多久會真的坐？**
 
@@ -85,6 +82,18 @@ relatedPosts:
 
 **塞在角落（最差）**
 角落通常最暗、面對的是兩面牆，坐起來壓迫。這是「因為那裡有空位」而放的位置，也是沙發最容易變成置物架的擺法。
+
+## 沙發床：收起和展開是兩件家具
+
+沙發床白天是沙發，晚上是床，房間要容納兩種家具外框。要量的有四種狀態：
+1. 收起；
+2. 靠背放倒；
+3. 床板拉出；
+4. 完全展開、鋪好床。
+
+示意例 280 × 360 公分的房間，沙發收起時沒問題，展開後卻擋住了衣櫃。
+
+靠牆不等於可以緊貼牆：靠背放倒和展開都需要空間，貼死了也不好打掃。如果每天展開、收起太麻煩，最後通常會一直維持半開。偶爾給客人睡，和每天都要睡，是兩種不同的需求。
 
 ## 尺寸與清潔：兩個買前少人提的細節
 

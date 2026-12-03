@@ -7,8 +7,8 @@ category: bedroom
 structure: "answer-first"
 tags: [5坪房間, 床邊插座, 床邊桌, 房間風水]
 keywords: [5坪房間床邊插座, 床架擋插座, 床邊充電, 床邊插座風水, 床頭插座被擋]
-relatedTools: [/zh/furniture-fit-checker/, /zh/room-layout-planner/, /zh/small-room-storage-planner/]
-relatedPosts: [bedroom-bed-head-wall-power-outlet-feng-shui, bedside-table-feng-shui, small-room-storage-bedside-charging-cable-feng-shui]
+relatedTools: ["/zh/furniture-fit-checker/", "/zh/room-layout-planner/", "/zh/small-room-storage-planner/"]
+relatedPosts: ["bedroom-bed-head-wall-power-outlet-feng-shui", "bedside-table-feng-shui"]
 howToName: 檢查5坪房間床邊插座與家具外框
 howToTotalTime: PT25M
 howToSteps:
