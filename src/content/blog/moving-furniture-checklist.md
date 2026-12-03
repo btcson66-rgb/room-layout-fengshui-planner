@@ -15,7 +15,7 @@ keywords:
   - 家具搬得進去
   - 新家家具配置
 relatedTools: ["/zh/rental-room-layout/#租屋改善先分三級", "/zh/moving-furniture-size-check/", "/zh/room-layout-planner/"]
-relatedPosts: ["room-circulation-width-guide"]
+relatedPosts: ["room-circulation-width-guide", "furniture-measurement-checklist"]
 ---
 
 <!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->

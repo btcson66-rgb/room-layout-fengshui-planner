@@ -5,8 +5,8 @@ import { ROOMFENG_RELEASE_AUTHORITY } from '../release-authority.mjs';
 
 test('current release authority records the demand consolidation and preserves prior transitions', () => {
   assert.deepEqual(ROOMFENG_RELEASE_AUTHORITY, {
-    buildPages: 528,
-    sitemapUrls: 518,
+    buildPages: 189,
+    sitemapUrls: 178,
     usAnswerPages002: {
       previousBuildPages: 525,
       previousSitemapUrls: 515,

@@ -17,7 +17,7 @@ keywords:
   - 吊扇噪音睡眠
   - 臥室風向配置
 relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/small-bedroom-layout/"]
-relatedPosts: ["bedroom-ceiling-light-feng-shui", "bedroom-window-condensation-feng-shui"]
+relatedPosts: ["bedroom-ceiling-light-feng-shui"]
 howToName: "臥室吊扇風向、清潔與睡眠動線檢查"
 howToTotalTime: "PT35M"
 howToSteps:
@@ -79,7 +79,7 @@ plans:
 
 ## 吊扇、燈具、冷氣：三個東西分開看
 
-附燈的吊扇常被一起看成「頭頂配置」，但燈具的眩光、色溫與陰影，和扇葉的風感、噪音、保養週期是兩回事；燈光觀察可看 [臥室吸頂燈風水](/zh/blog/bedroom-ceiling-light-feng-shui/)，兩種設備的安全條件不要混為一談。房間還有冷氣時，記錄冷氣出風、吊扇循環與床上風感的疊加，而不是只看哪一台朝床。睡覺需要風，從低速、間接送風、不直吹臉開始；台大醫院睡眠資料提到臥室宜昏暗、安靜、溫度依個人調整，沒有一個固定風速或溫度能保證睡得更好。關窗後的濕氣與結露也會同時改變，可一起看 [臥室窗戶與結露](/zh/blog/bedroom-window-condensation-feng-shui/)。
+附燈的吊扇常被一起看成「頭頂配置」，但燈具的眩光、色溫與陰影，和扇葉的風感、噪音、保養週期是兩回事；燈光觀察可看 [臥室吸頂燈風水](/zh/blog/bedroom-ceiling-light-feng-shui/)，兩種設備的安全條件不要混為一談。房間還有冷氣時，記錄冷氣出風、吊扇循環與床上風感的疊加，而不是只看哪一台朝床。睡覺需要風，從低速、間接送風、不直吹臉開始；台大醫院睡眠資料提到臥室宜昏暗、安靜、溫度依個人調整，沒有一個固定風速或溫度能保證睡得更好。關窗後的濕氣與結露也會同時改變，可一起看 臥室窗戶與結露。
 
 ## 不確定時：連續三晚只改一項
 

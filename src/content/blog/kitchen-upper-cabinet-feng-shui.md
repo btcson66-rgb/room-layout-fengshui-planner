@@ -16,7 +16,7 @@ keywords:
   - 廚房吊櫃收納重量
   - 廚房櫃門動線
 relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/moving-furniture-size-check/"]
-relatedPosts: ["kitchen-island-feng-shui", "kitchen-range-hood-feng-shui", "kitchen-sink-feng-shui"]
+relatedPosts: ["kitchen-island-feng-shui", "kitchen-sink-feng-shui"]
 howToName: "廚房吊櫃高度與開門取物檢查"
 howToTotalTime: "PT45M"
 howToSteps:
@@ -52,7 +52,7 @@ howToSteps:
 
 台灣住宅牆體、磁磚、輕隔間和櫃體系統不同，不能把國外固定器材的示意直接當施工方法。若發現櫃門下垂、背板與牆面有縫、螺絲鬆動、層板彎曲或震後位移，先停止在櫃內增加重量，請櫥櫃或結構專業人員確認。安全固定不是把櫃子「壓住氣」，而是讓它在日常取物和可能的震動中維持可預期狀態。
 
-油煙會附著在吊櫃底部、門縫、把手和抽油煙機周邊。櫃體太靠近爐具或排煙罩，清潔頻率會增加；若上櫃擋住濾網抽換或排煙管維修，家人可能延後保養。可搭配 [廚房抽油煙機風水與濾網清潔](/zh/blog/kitchen-range-hood-feng-shui/)檢查，但不要用吊櫃門、玻璃或裝飾簾代替排煙和耐熱設計。
+油煙會附著在吊櫃底部、門縫、把手和抽油煙機周邊。櫃體太靠近爐具或排煙罩，清潔頻率會增加；若上櫃擋住濾網抽換或排煙管維修，家人可能延後保養。可搭配 廚房抽油煙機風水與濾網清潔檢查，但不要用吊櫃門、玻璃或裝飾簾代替排煙和耐熱設計。
 
 ## 工作燈、插座和兩人使用的視線
 

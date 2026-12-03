@@ -252,12 +252,12 @@ relatedPosts: ["small-room-storage-zones", "laundry-room-feng-shui", "renter-no-
 
 <!-- 參考資料：以下是 8 篇來源文章原本引用的單位。請從來源檔複製各條目的完整標題與連結；沒有連結的不要自己找。 -->
 
-- 經濟部標準檢驗局：瓦斯爐及燃氣熱水器使用提醒（陽台熱水器避免晾掛大量衣物阻礙通風；室內或加窗陽台改用強制排氣式）
-- 臺南市政府消防局：防火宣導須知（二方向逃生、陽台不宜裝鐵窗與過量堆積雜物）
-- 內政部消防署：桶裝瓦斯安全使用與瓦斯外洩處置
-- 新北市政府綠美化環境景觀處：《屋頂陽台種植小指引》（適用於屋頂平台與屋頂陽台，非一般公寓陽台承重標準）
-- 衛生福利部疾病管制署：防蚊與清除積水
-- 宜蘭縣員山鄉公所：防颱注意事項
-- 國家災害防救科技中心、內政部建築研究所：家具固定與防颱整理
+- [經濟部標準檢驗局：標準局提醒民眾正確使用瓦斯爐及燃氣熱水器過好年](https://tainan.bsmi.gov.tw/wSite/fp?ctNode=8508&mp=1&xItem=125939)（陽台熱水器避免晾掛大量衣物阻礙通風；室內或加窗陽台改用強制排氣式）
+- [臺南市政府消防局：防火宣導須知](https://119.tainan.gov.tw/News_Content.aspx?n=25521&s=7694550)（二方向逃生、陽台不宜裝鐵窗與過量堆積雜物）
+- [內政部消防署瓦斯使用安全有撇步](https://www.nfa.gov.tw/cht/index.php?article_id=830&code=list&flag=detail&ids=21)
+- [新北市政府綠美化環境景觀處：屋頂陽台種植小指引](https://www.landscaping.ntpc.gov.tw/cht/index.php?article_id=583&code=list&flag=detail&ids=126)（適用於屋頂平台與屋頂陽台，非一般公寓陽台承重標準）
+- [衛生福利部疾病管制署：登革熱 Q&A 防蚊篇](https://www.cdc.gov.tw/Category/QAPage/7EK9XTR8z3bCHl-ovNluEw)
+- [宜蘭縣員山鄉公所：公寓大廈防颱整備與安全注意事項](https://www.yuanshan.gov.tw/News_Content.aspx?n=5320&s=181706)
+- [國家災害防救科技中心：家庭地震應變計畫指引（PDF）](https://www.ncdr.nat.gov.tw/UploadFile/PageItem/240391377a704669bd5d39be3b49bdc9.pdf)；[內政部：地震頻傳，居家應注意家具防震安全！（建築研究所）](https://www.moi.gov.tw/News_Content.aspx?Create=1&n=2&s=328537)
 
 本文的尺寸、重量都是示意例的假設，不是實測，也不替任何陽台判定承重、防墜或逃生是否合格。陽台的防水、排水管、欄杆、瓦斯管線與熱水器安裝，請依建築規定、管理規約與合格專業人員。

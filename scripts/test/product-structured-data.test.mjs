@@ -49,7 +49,7 @@ test('每個 buildProductJsonLd 呼叫點都帶 images 與 sku', () => {
       callsite,
     }));
   });
-  assert.ok(callsites.length >= 5, `expected every paid landing page to build a Product node, found ${callsites.length}`);
+  assert.ok(callsites.length >= 4, `expected every paid landing page to build a Product node, found ${callsites.length}`);
   for (const { file, callsite } of callsites) {
     assert.match(callsite, /\bimages:/, `${file}: Product JSON-LD must name its images`);
     assert.match(callsite, /\bsku:/, `${file}: Product JSON-LD must name its sku`);

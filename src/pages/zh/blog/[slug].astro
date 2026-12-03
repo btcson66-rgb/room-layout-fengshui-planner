@@ -8,7 +8,7 @@ import AffiliateRecs from '../../../components/AffiliateRecs.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import PlannerCta from '../../../components/PlannerCta.astro';
 import { hubContent } from '../../../data/hubs';
-import { isReviewReadyBlogSlug, reviewReadyCategorySlugs } from '../../../data/contentQuality.mjs';
+import { isReviewReadyBlogSlug } from '../../../data/contentQuality.mjs';
 import { categoryMeta, formatDate, siteUrl } from '../../../data/site';
 
 export async function getStaticPaths() {
@@ -60,9 +60,10 @@ const TOOL_TITLES: Record<string, string> = {
 // 只輸出能解析出真實標題的連結：未知路徑一律丟棄，
 // 避免把原始網址當成錨文字（曾造成 /zh/room-circulation-check/ 之類的 404 連結）。
 const resolveRelatedTool = (href: string) => {
-  const mapped = TOOL_TITLES[href];
+  const baseHref = href.split(/[?#]/)[0];
+  const mapped = TOOL_TITLES[baseHref];
   if (mapped) return { href, title: mapped };
-  const blogMatch = href.match(/^\/zh\/blog\/([^/]+)\/$/);
+  const blogMatch = baseHref.match(/^\/zh\/blog\/([^/]+)\/$/);
   if (blogMatch) {
     const title = blogTitleBySlug.get(blogMatch[1]);
     if (title) return { href, title };
@@ -111,7 +112,7 @@ const relatedLinks = [
     .map((href: string) => resolveRelatedTool(href))
     .filter((link): link is { href: string; title: string } => link !== null),
   ...relatedPostLinks,
-  ...(reviewReadyCategorySlugs.has(post.data.category)
+  ...(categoryMeta[post.data.category]
     ? [{ href: `/zh/category/${post.data.category}/`, title: category?.title ?? post.data.category }]
     : []),
 ];
@@ -129,9 +130,7 @@ const faqSectionBody = faqHeading
   ? body.slice((faqHeading.index ?? 0) + faqHeading[0].length).split(/\n##\s+/)[0]
   : '';
 const faqHeadingMatches = [...faqSectionBody.matchAll(/###\s+(.+?)\n\n([\s\S]*?)(?=\n###|$)/g)];
-const faqBoldMatches = faqHeadingMatches.length
-  ? []
-  : [...faqSectionBody.matchAll(/^\*\*Q[：:]\s*(.+?)\*\*\s*\n([\s\S]*?)(?=\n\*\*Q[：:]|$)/gm)];
+const faqBoldMatches = [...faqSectionBody.matchAll(/^\*\*Q[：:]\s*(.+?)\*\*\s*\n([\s\S]*?)(?=\n\*\*Q[：:]|\n### |$)/gm)];
 const faqMatches = [...faqHeadingMatches, ...faqBoldMatches]
   .filter((match) => match[1] && match[2])
   .map((match) => ({
