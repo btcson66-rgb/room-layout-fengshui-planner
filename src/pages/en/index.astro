@@ -3,6 +3,7 @@ import Layout from '../../components/Layout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Faq from '../../components/Faq.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
+import { areaPages, bedroomAnswerPages } from '../../us-seo/answer-pages';
 
 const title = 'RoomFeng | Free Room Furniture Layout Tool';
 const description = 'Plan room furniture layouts online before buying, moving, or rearranging. Use a free browser-based planner with local drafts, clear sizing checks, and PNG or PDF export.';
@@ -140,6 +141,28 @@ const relatedLinks = [
             </article>
           ))}
         </div>
+      </section>
+
+      <section class="card" aria-labelledby="room-size-answers-heading">
+        <h2 id="room-size-answers-heading">Room size answers with to-scale layouts</h2>
+        <p>Each page answers one size question with computed dimensions, a fit table and two to-scale floor plans.</p>
+        <h3>How big is a room or studio of this size?</h3>
+        <ul>
+          {areaPages.map((page) => <li><a href={page.path}>{page.h1}</a></li>)}
+        </ul>
+        <h3>Which bed and furniture fit this bedroom?</h3>
+        <ul>
+          {bedroomAnswerPages.map((page) => <li><a href={page.path}>{page.h1}</a></li>)}
+        </ul>
+        <h3>Compare three measured layouts</h3>
+        <ul>
+          <li><a href="/en/layout-guides/10x10-bedroom-layout/">10 × 10 ft bedroom layouts</a></li>
+          <li><a href="/en/layout-guides/10x12-bedroom-queen-desk/">10 × 12 ft bedroom layouts with a Queen bed and desk</a></li>
+          <li><a href="/en/layout-guides/3x3m-bedroom-layout/">3 × 3 metre bedroom layouts</a></li>
+          <li><a href="/en/layout-guides/3x3-6m-bedroom-layout/">3 × 3.6 metre bedroom layouts</a></li>
+          <li><a href="/en/layout-guides/narrow-bedroom-layout/">Narrow bedroom layouts (2.4 × 3.6 m)</a></li>
+          <li><a href="/en/layout-guides/300-sq-ft-studio-layout/">300 sq ft studio layouts</a></li>
+        </ul>
       </section>
 
       <section class="card" aria-labelledby="why-heading">
