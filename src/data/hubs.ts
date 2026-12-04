@@ -99,8 +99,6 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/desk-facing-door-layout/', title: '書桌對門不一定要移' },
       { href: '/zh/layout-guides/3x3m-bedroom-layout/', title: '3 × 3 公尺臥室格局比較', note: '三種已檢查尺寸的配置：置中雙人床、工作優先、中央留白' },
       { href: '/zh/layout-guides/3x3-6m-bedroom-layout/', title: '3 × 3.6 公尺臥室格局比較', note: '雙人床、書桌與衣櫃在 2700 × 3600 mm 的三種取捨' },
-      { href: '/zh/layout-guides/3x3m-bedroom-layout/', title: '10 × 10 英尺臥室格局比較', note: '3048 × 3048 mm 的床位、工作區與動線' },
-      { href: '/zh/layout-guides/3x3-6m-bedroom-layout/', title: '10 × 12 英尺臥室格局比較', note: '雙人床加書桌的三個範本，附尺寸與通道' },
     ],
     tools: [
       { href: '/zh/bed-desk-wardrobe-layout/', title: '床桌衣櫃配置工具' },

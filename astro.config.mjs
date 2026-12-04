@@ -5,6 +5,7 @@ import { reviewReadyBlogSlugs, reviewReadyCategorySlugs } from './src/data/conte
 import { createSitemapLastmodLookup } from './scripts/sitemap-lastmod.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { redirectLinksPlugin } from './src/lib/remark-redirect-links.mjs';
+import { stripEditorCommentsPlugin } from './src/lib/remark-strip-editor-comments.mjs';
 
 const normalizePath = (pathname) => (pathname.endsWith('/') ? pathname : `${pathname}/`);
 const lastmodForUrl = createSitemapLastmodLookup(fileURLToPath(new URL('.', import.meta.url)));
@@ -23,7 +24,7 @@ export default defineConfig({
   markdown: {
     // 內文連到已 301 的舊文章時，build 時直接改連最終頁面（見 src/lib/remark-redirect-links.mjs）。
     // Astro 7 預設處理器是 Sätteri，remarkPlugins 已不適用，外掛改掛在 mdastPlugins。
-    processor: satteri({ mdastPlugins: [redirectLinksPlugin()] }),
+    processor: satteri({ mdastPlugins: [redirectLinksPlugin(), stripEditorCommentsPlugin()] }),
   },
   integrations: [
     sitemap({
