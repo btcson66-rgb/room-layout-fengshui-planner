@@ -431,12 +431,12 @@ const area400 = areaPage(A400, {
 
 const area450 = areaPage(A450, {
   subject: 'A 450 sq ft room',
-  title: '450 Sq Ft Room Size and Studio Apartment Layout',
+  title: '450 Sq Ft Room Size: How Big Is 450 Square Feet?',
   description: 'A 450 sq ft room is 41.8 m²: 15 × 30 ft, 18 × 25 ft or about 21.21 × 21.21 ft. See its length and width and two to-scale studio layouts.',
   h1: 'How big is a 450 sq ft room? Size and studio layout',
   summaries: [summaryFor(15, 30), summaryFor(18, 25)],
   faq: [
-    { question: 'What size is a 450 sq ft room?', answer: `A 450 sq ft room is ${sqftM2(450)} m², for example ${sides(15, 30)} or ${sides(18, 25)}. As a square it is about ${dims(21.21, 21.21)} ft (${dimsM(21.21, 21.21)} m).` },
+    { question: 'How big is 450 square feet?', answer: `A 450 sq ft room is ${sqftM2(450)} m², for example ${sides(15, 30)} or ${sides(18, 25)}. As a square it is about ${dims(21.21, 21.21)} ft (${dimsM(21.21, 21.21)} m).` },
     { question: 'What are the length and width of a 450 sq ft room?', answer: `Any pair that multiplies to 450: 10 × 45 ft, 15 × 30 ft, 18 × 25 ft, or about ${dims(21.21, 21.21)} ft square. A 15 × 30 ft room has a perimeter of ${2 * (15 + 30)} ft (${fixed(2 * (15 + 30) * FT_TO_M, 2)} m).` },
     { question: 'What does a 450 sq ft studio apartment layout look like?', answer: `In the drawings, a ${dims(15, 30)} ft room keeps ${gapOf(15, 30)} in between the table and the bed, and an ${dims(18, 25)} ft room keeps ${gapOf(18, 25)} in. Both reserve about ${CORE_SQFT} sq ft for a kitchen and bath.` },
     { question: 'How many square meters is 450 sq ft?', answer: `450 sq ft is ${sqftM2(450)} m² (450 × 0.092903).` },
