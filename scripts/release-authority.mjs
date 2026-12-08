@@ -5,11 +5,18 @@
  * provenance. Historical baselines remain in their original evidence files.
  */
 import { CONTENT_CLEANUP_TRANSITION } from './content-cleanup-transition.mjs';
+import { adsenseReviewNoindexPaths } from '../src/config/adsense-review.mjs';
 
 export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
   contentCleanup001: CONTENT_CLEANUP_TRANSITION,
   buildPages: 189,
-  sitemapUrls: 178,
+  sitemapUrls: 159,
+  // Week 1 keeps the 19 documents live and removes only their sitemap entries.
+  adsenseReviewWeek1: Object.freeze({
+    previousSitemapUrls: 178,
+    addedRoutes: Object.freeze([]),
+    removedRoutes: adsenseReviewNoindexPaths,
+  }),
   // 2026-12-03 內容精簡：217 合併、112 移除、1 新文章、2 分類 noindex。
   // 詳細覆核見 docs/seo-cleanup-review-20261203.md；已核准發布；部署狀態由線上 readback 驗證。
   // 2026-11-20 美國尺寸答案頁：新增 3 個英文答案頁（10x10 放得下 queen 嗎、10x12 放得下 king 嗎、
@@ -70,6 +77,7 @@ export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
       '/en/changelog/',
     ]),
   }),
+  // Historical PRODUCT-006 launch baseline; the route is now published with noindex.
   transition: Object.freeze({
     previousBuildPages: 1457,
     previousSitemapUrls: 1447,

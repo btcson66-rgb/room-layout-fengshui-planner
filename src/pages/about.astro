@@ -32,23 +32,16 @@ const jsonLd = {
     <div class="container page-grid">
       <article class="card">
         <h1>關於 RoomFeng</h1>
-        <p class="lead">這是一個為一般人設計的靜態房間家具格局規劃網站，目標是讓租屋、搬家、改造小房間、購買床架或書桌前的尺寸確認，都能先在瀏覽器中完成基本推演。</p>
-        <p>很多人需要的不是複雜的工程繪圖軟體，而是一個可以快速輸入房間長寬、放上床、桌子、衣櫃、沙發、門窗與鏡子，然後看出「放不放得下」、「門會不會被擋住」、「走道是否太窄」的工具。本網站的產品方向就是把這些日常決策做得清楚、低門檻，而且能靜態部署，不依賴資料庫、後端伺服器或付費 API。</p>
-        <p>中文內容會加入風水格局參考，原因是許多華語使用者在安排床、鏡子、書桌與門的位置時，會同時在意民俗上的常見說法與實際居住感受。這些內容一律以「參考」「常見說法」「可考慮」「民俗上」等語氣撰寫，只作文化脈絡與空間舒適度提醒。網站不提供算命、占卜或任何結果保證，也不宣稱能帶來財富、健康、感情、人際或運氣上的改變。完整限制請閱讀 <a href="/disclaimer/">免責聲明</a>。</p>
-        <p>技術上，本網站採用 Astro 靜態輸出。房間規劃工具在瀏覽器端完成計算、繪圖、匯出與草稿儲存，讓部署可以放在 Cloudflare Pages、Vercel 或 GitHub Pages。這種架構的好處是簡單、透明、維護成本低，也避免把一般使用者的房間資料送到伺服器處理。</p>
-        <p>目前網站已包含中文與英文入口、房間規劃工具、家具尺寸檢查情境、中文部落格文章、分類頁、隱私權政策、使用條款、聯絡頁與免責聲明。所有家具與介面圖示都使用自製 SVG 或基本圖形，不使用來源不明的圖示、字型或素材。</p>
+        <p class="lead">RoomFeng 幫你在租屋、搬家或下單買家具前，先用自己的尺寸排一次房間。</p>
+        <p>在 <a href="/zh/room-layout-planner/">房間格局規劃工具</a> 輸入室內淨長與淨寬，再放進床、書桌、衣櫃和門窗。工具會按比例畫出配置，讓你先查看家具是否超出邊界、門片打開會不會碰到家具，以及主要走道剩多少空間。草稿存在你自己的瀏覽器。</p>
         <h2 id="btcson-project-team">關於作者與團隊</h2>
-        <p>Btcson Project 編輯團隊是維護 RoomFeng 的獨立網站團隊。團隊整理的主題聚焦在一般居住者會遇到的實際問題：房間長寬怎麼量、家具外徑怎麼比對、門窗與走道會不會互相卡住，以及租屋或搬家前有哪些尺寸細節需要先確認。</p>
-        <p>中文內容也會整理民俗風水相關的常見說法，例如床與門、鏡子與床、書桌背後支撐感、床頭靠牆與出入口動線。這些內容只作民俗文化與空間舒適度參考，會盡量使用「參考」「常見說法」「可考慮」「民俗上」等語氣，不作算命、占卜或個人吉凶判斷，也不保證財富、健康、感情、人際、運氣或任何結果。完整限制請閱讀 <a href="/disclaimer/">免責聲明</a>。</p>
-        <p>RoomFeng 不以虛構職稱、學歷或專業證照包裝內容。每篇文章會盡量把建議落回可檢查的居住條件，例如尺寸、動線、採光、通風、收納、安全與使用習慣。若你發現內容過度肯定、缺少免責連結、連結失效或資料需要更正，可以透過 <a href="mailto:btcson224@gmail.com">btcson224@gmail.com</a> 聯絡。</p>
+        <p>RoomFeng 由獨立網站團隊 Btcson Project 維護。我們整理日常會遇到的格局問題，例如書桌和床怎麼共用一面牆、衣櫃門需要多少空間，以及搬家前要先丈量哪一段路線。中文指南也把床、鏡子與門的常見風水說法列為民俗與居住舒適度參考，詳見 <a href="/disclaimer/">免責聲明</a>。</p>
         <h2 id="editorial-process">編輯與內容審查流程</h2>
-        <p>RoomFeng 的公開指南必須回答一個明確的居住任務，而不是只改標題去覆蓋相似關鍵字。編輯時會先確認房間與家具需要量哪些尺寸，再用規劃工具建立至少一個配置案例，逐項檢查門片、抽屜、椅子、走道、窗戶與插座是否真的能使用。</p>
-        <p>文章中的距離或尺寸只作初步規劃與現場測試起點，不當成各地通用法規。涉及建築、消防、無障礙、兒童、長輩或固定工程時，讀者應依所在地規範並諮詢合格專業人員。民俗風水說法會和可觀察的光線、噪音、動線、濕氣與使用習慣分開說明。</p>
-        <p>舊文章如果缺少案例、操作方法、限制或人工審查，會先退出 sitemap、站內文章清單與搜尋索引；頁面也不載入 Google 廣告或聯盟推薦。完成實質重寫、連結與行動版檢查後，才會重新列為公開核心內容。更新日期代表完成本流程的日期，不因小幅改字而刷新。</p>
-        <p><strong>合併優先於新增。</strong>同一個問題的不同情境（例如同一種格局在租屋、小房間、兒童房的變化）不另外開新頁，一律併進同一篇完整指南的不同段落。已經拆開的舊網址在合併後以 301 轉到語意最相關的指南，不會留下 404，也不會全部丟回首頁。</p>
+        <p>寫指南時，我們先列出要量的地方，再用一組假設尺寸排出範例，逐項看門片、抽屜、椅子和走道還有多少使用空間。圖上的距離是試排的起點。套用到自己的家時，請把家具換成包含外框與把手的外徑，把牆面凸出物也量進去，並在現場試開門、拉椅子。施工與安全距離以當地規範及現場專業判斷為準。</p>
+        <p>如果你發現尺寸、圖例或計算有疑問，歡迎把文章連結與可重現的尺寸寄到 <a href="mailto:contact@roomfeng.win">contact@roomfeng.win</a>。我們會依照你提供的數字重看配置與說明。</p>
         <p>{AFFILIATE_POLICY_LINE}</p>
         <h2>English summary</h2>
-        <p>RoomFeng is a static website for everyday room planning. It is built for renters, movers, and furniture buyers who need a practical browser-based way to check room dimensions and furniture placement. Feng shui notes are cultural and spatial-comfort references only, never promises or fortune-telling.</p>
+        <p>The independent Btcson Project team builds RoomFeng for renters, movers, and furniture buyers. Try the <a href="/en/room-layout-planner/">room planner</a> with your own measurements or read <a href="/en/about/">about our team in English</a>.</p>
       </article>
       <div class="cta-band">
         <p>可直接使用房間格局規劃工具，或查看網站政策與民俗文化參考限制。</p>

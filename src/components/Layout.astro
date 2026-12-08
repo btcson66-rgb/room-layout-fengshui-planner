@@ -3,6 +3,7 @@ import BaseHead from './BaseHead.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import AffiliateRecs from './AffiliateRecs.astro';
+import { adsenseReviewNoindexPaths } from '../config/adsense-review.mjs';
 import '../styles/global.css';
 
 interface Props {
@@ -24,7 +25,8 @@ interface Props {
   adsenseDeferred?: boolean;
 }
 
-const { title, description, canonical, lang = 'zh', ogImage, ogType, alternates, jsonLd, noindex = false, pageType, showAffiliateRecs = true, adsenseDeferred = false } = Astro.props;
+const { title, description, canonical, lang = 'zh', ogImage, ogType, alternates, jsonLd, pageType, showAffiliateRecs = true, adsenseDeferred = false } = Astro.props;
+const noindex = Astro.props.noindex || adsenseReviewNoindexPaths.includes(canonical);
 const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 const jsonLdTypes = jsonLdItems.map((item) => String(item['@type'] ?? ''));
 const titleLower = title.toLowerCase();

@@ -9,7 +9,6 @@ import '../../styles/product-sales.css';
 const title = 'Moving & New Home OS | Furniture Fit, Boxes & Budget | RoomFeng';
 const description = 'Plan a real move with furniture entry and room-fit checks, measurements, timeline, boxes, budget, shopping comparisons, XLSX, printable sheets, and local backups.';
 const canonical = '/en/moving-new-home-os/';
-const alternates = { en: canonical, zh: '/zh/moving-new-home-os/' };
 const jsonLd = [
   buildProductJsonLd({
     name: movingOsProduct.name,
@@ -37,7 +36,7 @@ const faqItems = [
 ];
 const relatedLinks = [{href:'/en/moving-furniture-size-check/',title:'Moving furniture size check'}, {href:'/en/room-layout-planner/',title:'Free room layout planner'}, {href:'/en/privacy/',title:'RoomFeng privacy policy'}];
 ---
-<Layout title={title} description={description} canonical={canonical} lang="en" ogImage={movingOsProduct.coverImages[0]} alternates={alternates} jsonLd={jsonLd} pageType="tool" showAffiliateRecs={false}>
+<Layout title={title} description={description} canonical={canonical} lang="en" ogImage={movingOsProduct.coverImages[0]} jsonLd={jsonLd} pageType="tool" showAffiliateRecs={false}>
   <MovingOsSales locale="en" activationHref="/en/moving-new-home-os/activate/" previewHref={movingOsProduct.previewPackUrl} providers={movingOsProduct.providers} priceLabel={`${movingOsProduct.displayPrice.currency} ${movingOsProduct.displayPrice.amount.toFixed(2)}`} supportEmail={movingOsProduct.supportEmail} refundPolicyUrl={movingOsProduct.refundPolicyUrl} />
   <section class="section"><div class="container"><Faq lang="en" items={faqItems} /><RelatedLinks lang="en" links={relatedLinks} /></div></section>
 </Layout>

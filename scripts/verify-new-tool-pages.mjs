@@ -3,8 +3,17 @@ import { createServer } from 'node:http';
 import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import assert from 'node:assert/strict';
+import { ROOMFENG_RELEASE_AUTHORITY } from './release-authority.mjs';
 
 const distRoot = path.resolve(process.cwd(), 'dist');
+// Week 1 keeps the two tools covered here indexable and reduces only sitemap membership.
+const sitemap = await readFile(path.join(distRoot, 'sitemap-0.xml'), 'utf8');
+const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
+assert.equal(sitemapUrls.size, ROOMFENG_RELEASE_AUTHORITY.sitemapUrls, 'unexpected sitemap URL count');
+for (const route of ['/zh/storage-bed-selector/', '/en/room-size-layout-templates/']) {
+  assert.ok(sitemapUrls.has(`https://roomfeng.win${route}`), `missing tool from sitemap: ${route}`);
+}
 const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const contentTypes = new Map([
   ['.html', 'text/html; charset=utf-8'],

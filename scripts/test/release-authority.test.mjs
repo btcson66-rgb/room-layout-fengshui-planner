@@ -3,12 +3,18 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ROOMFENG_RELEASE_AUTHORITY } from '../release-authority.mjs';
 import { CONTENT_CLEANUP_TRANSITION } from '../content-cleanup-transition.mjs';
+import { adsenseReviewNoindexPaths } from '../../src/config/adsense-review.mjs';
 
 test('current release authority records the demand consolidation and preserves prior transitions', () => {
   assert.deepEqual(ROOMFENG_RELEASE_AUTHORITY, {
     contentCleanup001: CONTENT_CLEANUP_TRANSITION,
     buildPages: 189,
-    sitemapUrls: 178,
+    sitemapUrls: 159,
+    adsenseReviewWeek1: {
+      previousSitemapUrls: 178,
+      addedRoutes: [],
+      removedRoutes: adsenseReviewNoindexPaths,
+    },
     usAnswerPages002: {
       previousBuildPages: 525,
       previousSitemapUrls: 515,
@@ -61,6 +67,50 @@ test('content cleanup registers an exact Chinese-only sitemap transition', () =>
   assert.ok(removedRoutes.includes('/zh/category/faq/'));
   assert.ok(removedRoutes.includes('/zh/category/tutorial/'));
   assert.ok(removedRoutes.includes('/zh/small-space-layout-vault/'));
-  assert.equal(previousSitemapUrls - removedRoutes.length + addedRoutes.length, ROOMFENG_RELEASE_AUTHORITY.sitemapUrls);
+  assert.equal(previousSitemapUrls - removedRoutes.length + addedRoutes.length, ROOMFENG_RELEASE_AUTHORITY.adsenseReviewWeek1.previousSitemapUrls);
   assert.ok(addedRoutes.every((route) => !removedRoutes.includes(route)));
+});
+
+test('AdSense Week 1 keeps held documents and preserves the remaining search surface', () => {
+  const { adsenseReviewWeek1, sitemapUrls } = ROOMFENG_RELEASE_AUTHORITY;
+  assert.equal(adsenseReviewWeek1.removedRoutes.length, 19);
+  assert.equal(new Set(adsenseReviewWeek1.removedRoutes).size, 19);
+  assert.equal(adsenseReviewWeek1.previousSitemapUrls - adsenseReviewWeek1.removedRoutes.length, sitemapUrls);
+
+  const site = 'https://roomfeng.win';
+  const dist = new URL('../../dist/', import.meta.url);
+  const markup = (route) => readFileSync(new URL(`.${route}index.html`, dist), 'utf8');
+  const sitemap = readFileSync(new URL('sitemap-0.xml', dist), 'utf8');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+  assert.equal(urls.length, sitemapUrls);
+  const robotsNoindex = /<meta\b[^>]*name="robots"[^>]*content="[^"]*\bnoindex\b/i;
+
+  for (const route of adsenseReviewWeek1.removedRoutes) {
+    const html = markup(route);
+    assert.match(html, robotsNoindex, route);
+    assert.ok(html.includes(`rel="canonical" href="${site}${route}"`), route);
+    assert.doesNotMatch(html, /hreflang=|google-adsense-account|pagead\/js\/adsbygoogle\.js/, route);
+    assert.ok(!urls.includes(site + route), route);
+  }
+  for (const route of [
+    '/en/', '/en/room-layout-planner/', '/en/furniture-fit-checker/', '/en/furniture-fit-calculator/',
+    '/en/bed-room-fit-calculator/', '/en/couch-fit-through-door-calculator/', '/en/room-size-layout-templates/',
+    '/en/moving-furniture-size-check/', '/en/about/', '/en/contact/', '/en/privacy/', '/en/terms/',
+    '/en/disclaimer/', '/en/changelog/', '/en/layout-guides/10x12-bedroom-queen-desk/',
+  ]) {
+    assert.ok(urls.includes(site + route), route);
+    assert.doesNotMatch(markup(route), robotsNoindex, route);
+  }
+  for (const url of urls) {
+    const route = new URL(url).pathname;
+    const head = markup(route).match(/<head\b[^>]*>[\s\S]*?<\/head>/i)?.[0] ?? '';
+    for (const [, href] of head.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g)) {
+      const target = new URL(href);
+      assert.equal(target.origin, site, `${route} → ${href}`);
+      assert.doesNotMatch(markup(target.pathname), robotsNoindex, `${route} → ${href}`);
+    }
+  }
+  for (const route of ['/en/beam-layout-fix-check/', '/en/room-size-layout-templates/']) {
+    assert.doesNotMatch(markup(route), /href="\/en\/contractor-margin-guard\//, route);
+  }
 });

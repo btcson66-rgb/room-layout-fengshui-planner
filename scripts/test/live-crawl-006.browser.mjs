@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { classifyConsoleMessage, classifyPageError, classifyUrl, DEFAULT_PRODUCTION_ORIGIN } from '../production-signal-classifier.mjs';
+import { adsenseReviewNoindexPaths } from '../../src/config/adsense-review.mjs';
 
 const origin = process.env.ROOMFENG_LIVE_CRAWL_ORIGIN ?? process.env.ROOMFENG_PRODUCTION_ORIGIN ?? process.env.ROOMFENG_UIUX_ORIGIN ?? DEFAULT_PRODUCTION_ORIGIN;
 const evidenceDir = path.resolve(process.env.ROOMFENG_LIVE_CRAWL_EVIDENCE_DIR ?? 'docs/uiux/evidence/live-crawl-006');
@@ -88,6 +89,8 @@ async function inspectPage(page, name, route, width, screenshotName) {
   const unhandledRejections = [];
   const failedRequests = [];
   const badResponses = [];
+  const adsenseRequests = [];
+  page.on('request', (request) => { if (isAdsenseUrl(request.url())) adsenseRequests.push(request.url()); });
   page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(classifyConsoleMessage(message, origin)); });
   page.on('pageerror', (error) => pageErrors.push({ message: error.message, stack: error.stack ?? '', sourceUrl: '' }));
   page.on('requestfailed', (request) => failedRequests.push({ url: request.url(), failure: request.failure()?.errorText ?? 'unknown', ...classifyUrl(request.url(), origin) }));
@@ -114,6 +117,8 @@ async function inspectPage(page, name, route, width, screenshotName) {
         overflow,
         canonical,
         hreflang,
+        noindex: /\bnoindex\b/i.test(document.querySelector('meta[name="robots"]')?.content ?? ''),
+        adsenseMeta: Boolean(document.querySelector('meta[name="google-adsense-account"]')),
         h1Count: document.querySelectorAll('h1').length,
         manualSlotsRendered: manual.length,
         numericManualSlotsRendered: slotValues.filter((value) => /^\d+$/.test(value)).length,
@@ -123,10 +128,11 @@ async function inspectPage(page, name, route, width, screenshotName) {
     });
     if (status !== 200) issues.push(`HTTP ${status}`);
     if (!dom.canonical) issues.push('missing canonical');
-    // PRODUCT-006 is intentionally English-only and has no paired Chinese
-    // route; preserve that approved SEO architecture while requiring the
-    // existing hreflang pair everywhere else in this crawl.
-    if (!route.includes('/en/contractor-margin-guard/') && dom.hreflang.length < 2) issues.push('missing hreflang pair');
+    const noindexExpected = adsenseReviewNoindexPaths.includes(route);
+    if (dom.noindex !== noindexExpected) issues.push(`expected noindex=${noindexExpected}`);
+    if (noindexExpected && dom.hreflang.length !== 0) issues.push('noindex route declares hreflang');
+    if (noindexExpected && (dom.adsenseMeta || dom.manualSlotsRendered)) issues.push('AdSense markup on noindex route');
+    if (!noindexExpected && dom.hreflang.length < 2) issues.push('missing hreflang pair');
     if (dom.h1Count !== 1) issues.push(`H1 count ${dom.h1Count}`);
     if (dom.overflow.document > 1 || dom.overflow.body > 1) issues.push(`horizontal overflow ${JSON.stringify(dom.overflow)}`);
     if (dom.invalidManualSlots !== 0) issues.push(`invalid manual slots ${dom.invalidManualSlots}`);
@@ -151,6 +157,7 @@ async function inspectPage(page, name, route, width, screenshotName) {
     }
     if (screenshotName) await page.screenshot({ path: path.join(evidenceDir, screenshotName), fullPage: true });
     const signals = await pageSignals(page, consoleErrors, pageErrors, unhandledRejections, failedRequests, badResponses);
+    if (noindexExpected && adsenseRequests.length) issues.push('AdSense request on noindex route');
     issues.push(...signals.firstPartyConsoleErrors.map((item) => `console ${item.message}`));
     issues.push(...signals.firstPartyPageErrors.map((item) => `pageerror ${item.message}`));
     issues.push(...signals.firstPartyUnhandledRejections.map((item) => `unhandled ${item.message}`));

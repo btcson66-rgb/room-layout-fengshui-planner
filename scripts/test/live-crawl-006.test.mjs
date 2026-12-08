@@ -78,4 +78,8 @@ test('Live crawl gate covers production routes and emits required evidence', () 
     assert.match(source, new RegExp(route.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
   for (const artifact of ['adsense-network-summary.json', 'localization-summary.json', 'responsive-header-summary.json']) assert.match(source, new RegExp(artifact));
+  assert.match(source, /const noindexExpected = adsenseReviewNoindexPaths\.includes\(route\)/);
+  assert.match(source, /dom\.noindex !== noindexExpected/);
+  assert.match(source, /noindexExpected && adsenseRequests\.length/);
+  assert.match(source, /!noindexExpected && dom\.hreflang\.length < 2/);
 });

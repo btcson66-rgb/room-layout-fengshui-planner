@@ -48,6 +48,14 @@ test('home count and visitor-facing contact and privacy copy match the current s
   assert.doesNotMatch(privacy, /後續工具會提供清空設計功能/);
 });
 
+test('The public contact address is consistent across the five trust pages', async () => {
+  for (const route of ['/about/', '/contact/', '/en/about/', '/en/contact/', '/en/privacy/']) {
+    const markup = await html(route);
+    assert.match(markup, /href="mailto:contact@roomfeng\.win">contact@roomfeng\.win<\//, route);
+    assert.doesNotMatch(markup, /btcson224@gmail\.com/, route);
+  }
+});
+
 test('English footer and trust links do not open Chinese trust routes', async () => {
   const pages = ['/en/', '/en/room-layout-planner/', '/en/furniture-fit-checker/', '/en/room-size-layout-templates/', '/en/layout-guides/10x10-bedroom-layout/', '/en/small-space-layout-vault/', ...trustPages.map((page) => `/en/${page}/`)];
   for (const path of pages) {

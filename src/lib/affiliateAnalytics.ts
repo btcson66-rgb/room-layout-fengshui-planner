@@ -26,6 +26,7 @@ export type AffiliateEventParams = {
 
 declare global {
   interface Window {
+    __roomfengAnalyticsEnabled?: boolean;
     __btcsonAffiliateTrack?: (eventName: AffiliateEventName, params: AffiliateEventParams) => void;
     gtag?: (...args: unknown[]) => void;
   }
@@ -65,7 +66,7 @@ function shouldDedupe(eventName: AffiliateEventName, params: AffiliateEventParam
 }
 
 export function trackAffiliateEvent(eventName: AffiliateEventName, params: AffiliateEventParams): void {
-  if (typeof window === 'undefined' || shouldDedupe(eventName, params)) return;
+  if (typeof window === 'undefined' || window.__roomfengAnalyticsEnabled === false || shouldDedupe(eventName, params)) return;
   const payload: Record<string, string | number | boolean> = {
     site_name: getAffiliateSiteName(),
     placement: params.placement,

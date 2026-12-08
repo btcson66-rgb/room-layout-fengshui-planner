@@ -6,6 +6,7 @@ import { createSitemapLastmodLookup } from './scripts/sitemap-lastmod.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { redirectLinksPlugin } from './src/lib/remark-redirect-links.mjs';
 import { stripEditorCommentsPlugin } from './src/lib/remark-strip-editor-comments.mjs';
+import { adsenseReviewNoindexPaths } from './src/config/adsense-review.mjs';
 
 const normalizePath = (pathname) => (pathname.endsWith('/') ? pathname : `${pathname}/`);
 const lastmodForUrl = createSitemapLastmodLookup(fileURLToPath(new URL('.', import.meta.url)));
@@ -31,6 +32,7 @@ export default defineConfig({
       filter(page) {
         const path = new URL(page).pathname;
         const normalizedPath = normalizePath(path);
+        if (adsenseReviewNoindexPaths.includes(normalizedPath)) return false;
         if (normalizedPath === '/zh/bed-facing-door-feng-shui/') return false;
         if (/^\/(?:en|zh)\/moving-new-home-os\/(?:app|activate)\/$/.test(normalizedPath)) return false;
         // PRODUCT-002 Phase 2 is a private/noindex UX surface; keep it out of
