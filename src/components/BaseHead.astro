@@ -56,11 +56,6 @@ const analyticsScript = [
   gtag('set', 'allow_ad_personalization_signals', false);
   `,
   `window.__roomfengLoadGoogleTag = window.__roomfengLoadGoogleTag || function () {
-    if (!window.__roomfengGoogleTagConfigured) {
-      window.__roomfengGoogleTagConfigured = true;
-      gtag('js', new Date());
-      ${googleTagConfigs}
-    }
     if (window.__roomfengGoogleTagPromise) return window.__roomfengGoogleTagPromise;
     var existing = document.querySelector('script[data-roomfeng-google-tag]');
     window.__roomfengGoogleTagPromise = new Promise(function (resolve, reject) {
@@ -83,12 +78,38 @@ const analyticsScript = [
       window.__roomfengAnalyticsEnabled = allowed;
       window.__RF_PRODUCT_002_ANALYTICS_ENABLED__ = allowed && choice === 'accepted';
       for (const id of measurementIds) window['ga-disable-' + id] = !allowed;
-      if (allowed) window.__roomfengLoadGoogleTag().catch(() => {});
+      if (allowed && !window.__roomfengGoogleTagConfigured) {
+        window.__roomfengGoogleTagConfigured = true;
+        gtag('js', new Date());
+        ${googleTagConfigs}
+      }
+      if (!allowed && !window.__roomfengGoogleTagPromise) {
+        window.dataLayer = window.dataLayer.filter((command) => command?.[0] !== 'event');
+      }
+    };
+    const earlyStart = new AbortController();
+    const startGoogleTag = () => {
+      if (!window.__roomfengAnalyticsEnabled || window.__roomfengGoogleTagPromise) return;
+      earlyStart.abort();
+      window.__roomfengLoadGoogleTag().catch(() => {});
     };
     if (choice === 'accepted' || choice === 'rejected') {
       gtag('consent', 'update', { analytics_storage: choice === 'accepted' ? 'granted' : 'denied' });
     }
     setAnalytics(choice === 'accepted' || (choice !== 'rejected' && !needsChoice));
+    if (window.__roomfengAnalyticsEnabled) {
+      // Give the page time to render before running the third-party analytics script.
+      const startAfterLoad = () => window.setTimeout(startGoogleTag, 5000);
+      if (document.readyState === 'complete') startAfterLoad();
+      else window.addEventListener('load', startAfterLoad, { once: true, signal: earlyStart.signal });
+      const startFromInteraction = (event) => {
+        if (event.target instanceof Element && event.target.closest('[data-analytics-preferences], [data-consent-widget]')) return;
+        window.setTimeout(startGoogleTag, 0);
+      };
+      for (const event of ['pointerdown', 'keydown']) {
+        window.addEventListener(event, startFromInteraction, { passive: true, signal: earlyStart.signal });
+      }
+    }
 
     const initConsentUi = () => {
       const preferences = document.querySelector('[data-analytics-preferences]');
@@ -111,6 +132,7 @@ const analyticsScript = [
         try { window.localStorage.setItem(consentKey, choice); } catch {}
         gtag('consent', 'update', { analytics_storage: allowed ? 'granted' : 'denied' });
         setAnalytics(allowed);
+        if (allowed) startGoogleTag();
         widget.hidden = true;
         optOut.hidden = !allowed;
         settings.focus({ preventScroll: true });
