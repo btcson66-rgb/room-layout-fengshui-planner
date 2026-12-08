@@ -1,4 +1,6 @@
 ---
+import { AFFILIATE_GA_ID } from '../lib/affiliateAnalytics';
+
 interface Props {
   title: string;
   description: string;
@@ -35,9 +37,24 @@ const googleTagConfigs = [
 ].filter(Boolean).join('\n');
 const analyticsScript = [
   'window.dataLayer = window.dataLayer || [];',
-  'window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };',
-  'window.__RF_PRODUCT_002_ANALYTICS_ENABLED__ = window.__RF_PRODUCT_002_ANALYTICS_ENABLED__ === true;',
-  "gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500 });",
+  "window.gtag = window.gtag || function(){ if (arguments[0] === 'event' && window.__roomfengAnalyticsEnabled !== true) return; window.dataLayer.push(arguments); };",
+  `(() => {
+  const consentKey = 'btcson_consent_v1';
+  const measurementIds = ${JSON.stringify([gaId, AFFILIATE_GA_ID].filter(Boolean))};
+  const restrictedRegions = ['AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GF', 'GP', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MF', 'MQ', 'MT', 'NL', 'NO', 'PL', 'PT', 'RE', 'RO', 'SE', 'SI', 'SK', 'YT'];
+  let zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+  // A static page uses browser time zone to decide whether to display the prompt.
+  // Google's region default independently denies analytics storage in restricted regions.
+  const needsChoice = /^(Europe[/]|Atlantic[/](Azores|Canary|Madeira|Reykjavik|Jan_Mayen)$|Africa[/]Ceuta$|Asia[/](Nicosia|Famagusta)$|America[/](Cayenne|Guadeloupe|Marigot|Martinique)$|Indian[/](Mayotte|Reunion)$)/.test(zone);
+  let choice = null;
+  try { choice = window.localStorage.getItem(consentKey); } catch {}
+  const adDefaults = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
+  gtag('consent', 'default', { ...adDefaults, analytics_storage: needsChoice ? 'denied' : 'granted' });
+  gtag('consent', 'default', { ...adDefaults, analytics_storage: 'denied', region: restrictedRegions });
+  gtag('set', 'allow_google_signals', false);
+  gtag('set', 'allow_ad_personalization_signals', false);
+  `,
   `window.__roomfengLoadGoogleTag = window.__roomfengLoadGoogleTag || function () {
     if (!window.__roomfengGoogleTagConfigured) {
       window.__roomfengGoogleTagConfigured = true;
@@ -62,46 +79,59 @@ const analyticsScript = [
     });
     return window.__roomfengGoogleTagPromise;
   };`,
-  "var savedConsent = null; try { savedConsent = window.localStorage.getItem('btcson_consent_v1'); } catch (error) {}",
-  "if (savedConsent === 'accepted') { window.__RF_PRODUCT_002_ANALYTICS_ENABLED__ = true; gtag('consent', 'update', { analytics_storage: 'granted' }); window.__roomfengLoadGoogleTag(); }",
-  `(() => {
+  `const setAnalytics = (allowed) => {
+      window.__roomfengAnalyticsEnabled = allowed;
+      window.__RF_PRODUCT_002_ANALYTICS_ENABLED__ = allowed && choice === 'accepted';
+      for (const id of measurementIds) window['ga-disable-' + id] = !allowed;
+      if (allowed) window.__roomfengLoadGoogleTag().catch(() => {});
+    };
+    if (choice === 'accepted' || choice === 'rejected') {
+      gtag('consent', 'update', { analytics_storage: choice === 'accepted' ? 'granted' : 'denied' });
+    }
+    setAnalytics(choice === 'accepted' || (choice !== 'rejected' && !needsChoice));
+
     const initConsentUi = () => {
-      if (document.querySelector('[data-consent-widget]')) return;
-      const isZh = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
-      const widget = document.createElement('div');
+      const preferences = document.querySelector('[data-analytics-preferences]');
+      if (!preferences || document.querySelector('[data-consent-widget]')) return;
+      const settings = preferences.querySelector('[data-consent-action="settings"]');
+      const optOut = preferences.querySelector('[data-consent-action="opt-out"]');
+      const isZh = document.documentElement.lang.toLowerCase().startsWith('zh');
+      const widget = document.createElement('section');
       widget.setAttribute('data-consent-widget', '');
-      widget.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;max-width:min(440px,calc(100vw - 32px));color:#172033;font-family:inherit';
+      widget.setAttribute('role', 'dialog');
+      widget.setAttribute('aria-labelledby', 'consent-title');
+      widget.setAttribute('aria-describedby', 'consent-description');
+      widget.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:1000;max-width:min(380px,calc(100vw - 32px));padding:16px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#172033;box-shadow:0 8px 28px rgb(15 23 42 / 18%)';
       widget.innerHTML = isZh
-        ? '<section role="dialog" aria-labelledby="consent-title" aria-describedby="consent-description" style="display:grid;gap:12px;padding:16px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;box-shadow:0 8px 28px rgb(15 23 42 / 18%)"><div><h2 id="consent-title" style="margin:0 0 6px;font-size:1rem">分析與 Cookie 選擇</h2><p id="consent-description" style="margin:0;font-size:.875rem;line-height:1.5">我們使用必要技術維持網站運作；只有在你選擇接受後，才啟用分析儲存。你可以隨時重新修改選擇。</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button type="button" data-consent-action="reject">拒絕分析</button><button type="button" data-consent-action="accept" style="border-color:#0f766e;background:#0f766e;color:#fff">接受分析</button></div></section><button type="button" data-consent-action="settings" hidden style="display:block;margin-left:auto;min-height:36px;padding:8px 12px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:inherit;cursor:pointer;font:inherit;font-weight:700">Cookie 設定</button>'
-        : '<section role="dialog" aria-labelledby="consent-title" aria-describedby="consent-description" style="display:grid;gap:12px;padding:16px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;box-shadow:0 8px 28px rgb(15 23 42 / 18%)"><div><h2 id="consent-title" style="margin:0 0 6px;font-size:1rem">Analytics and cookie choices</h2><p id="consent-description" style="margin:0;font-size:.875rem;line-height:1.5">We use essential technology to keep this site working. Analytics storage is enabled only after you choose to accept it. You can change your choice at any time.</p></div><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button type="button" data-consent-action="reject">Reject analytics</button><button type="button" data-consent-action="accept" style="border-color:#0f766e;background:#0f766e;color:#fff">Accept analytics</button></div></section><button type="button" data-consent-action="settings" hidden style="display:block;margin-left:auto;min-height:36px;padding:8px 12px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:inherit;cursor:pointer;font:inherit;font-weight:700">Cookie settings</button>';
-      const banner = widget.firstElementChild;
-      const settings = widget.lastElementChild;
-      const readChoice = () => {
-        try {
-          const choice = window.localStorage.getItem('btcson_consent_v1');
-          return choice === 'accepted' || choice === 'rejected' ? choice : null;
-        } catch { return null; }
+        ? '<h2 id="consent-title" style="margin:0 0 6px;font-size:1rem">分析與 Cookie 選擇</h2><p id="consent-description" style="margin:0 0 12px;font-size:.875rem">我們用 Google Analytics 了解網站使用情形。你可在頁尾隨時修改選擇。</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button type="button" data-consent-action="reject">停用分析</button><button type="button" data-consent-action="accept">允許分析</button></div>'
+        : '<h2 id="consent-title" style="margin:0 0 6px;font-size:1rem">Analytics and cookie choices</h2><p id="consent-description" style="margin:0 0 12px;font-size:.875rem">We use Google Analytics to understand how the site is used. You can change your choice in the footer.</p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><button type="button" data-consent-action="reject">Turn off analytics</button><button type="button" data-consent-action="accept">Allow analytics</button></div>';
+
+      const saveChoice = (allowed) => {
+        choice = allowed ? 'accepted' : 'rejected';
+        try { window.localStorage.setItem(consentKey, choice); } catch {}
+        gtag('consent', 'update', { analytics_storage: allowed ? 'granted' : 'denied' });
+        setAnalytics(allowed);
+        widget.hidden = true;
+        optOut.hidden = !allowed;
+        settings.focus({ preventScroll: true });
       };
-      const render = () => {
-        const choice = readChoice();
-        banner.hidden = Boolean(choice);
-        banner.style.display = choice ? 'none' : 'grid';
-        settings.hidden = !choice;
-        settings.style.display = choice ? 'block' : 'none';
-      };
-      widget.addEventListener('click', (event) => {
-        const action = event.target.closest('[data-consent-action]')?.getAttribute('data-consent-action');
-        if (action === 'settings') { banner.hidden = false; banner.style.display = 'grid'; settings.hidden = true; settings.style.display = 'none'; return; }
-        if (action !== 'accept' && action !== 'reject') return;
-        const choice = action === 'accept' ? 'accepted' : 'rejected';
-        try { window.localStorage.setItem('btcson_consent_v1', choice); } catch {}
-        window.__RF_PRODUCT_002_ANALYTICS_ENABLED__ = choice === 'accepted';
-        window.gtag('consent', 'update', { analytics_storage: choice === 'accepted' ? 'granted' : 'denied' });
-        if (choice === 'accepted') window.__roomfengLoadGoogleTag?.();
-        render();
+      settings.addEventListener('click', () => {
+        widget.hidden = false;
+        widget.querySelector('[data-consent-action="reject"]').focus({ preventScroll: true });
       });
+      optOut.addEventListener('click', () => saveChoice(false));
+      widget.addEventListener('click', (event) => {
+        const action = event.target.closest('[data-consent-action]')?.dataset.consentAction;
+        if (action === 'accept' || action === 'reject') saveChoice(action === 'accept');
+      });
+      widget.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        widget.hidden = true;
+        settings.focus({ preventScroll: true });
+      });
+      widget.hidden = !needsChoice || choice === 'accepted' || choice === 'rejected';
+      optOut.hidden = !window.__roomfengAnalyticsEnabled;
       document.body.appendChild(widget);
-      render();
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initConsentUi, { once: true });
     else initConsentUi();
@@ -150,7 +180,7 @@ const adsenseBootstrapScript = adsenseClient ? `
 })();
 ` : '';
 const locale = lang === 'zh' ? 'zh_TW' : 'en_US';
-const alternateLinks = alternates
+const alternateLinks = !noindex && alternates
   ? [
       { lang: 'zh', href: alternates.zh },
       { lang: 'en', href: alternates.en },

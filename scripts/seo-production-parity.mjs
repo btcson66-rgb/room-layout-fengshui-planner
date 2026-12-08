@@ -8,7 +8,8 @@ const evidenceDir = path.resolve(process.env.ROOMFENG_SEO_EVIDENCE_DIR ?? 'docs/
 const expectedSitemapUrlCount = ROOMFENG_RELEASE_AUTHORITY.sitemapUrls;
 const pendingRepair = ROOMFENG_RELEASE_AUTHORITY.productionRepair001;
 // The transition currently in flight: production still serves the previous release until this one deploys.
-const pendingTransition = ROOMFENG_RELEASE_AUTHORITY.contentCleanup001;
+const pendingTransition = ROOMFENG_RELEASE_AUTHORITY.adsenseReviewWeek1;
+const contentCleanup = ROOMFENG_RELEASE_AUTHORITY.contentCleanup001;
 // Earlier transitions that are already deployed; their routes must stay in the sitemap.
 const deployedTransition = ROOMFENG_RELEASE_AUTHORITY.categoryHubs001;
 const requireDeployed = process.env.ROOMFENG_SEO_REQUIRE_DEPLOYED === '1';
@@ -25,9 +26,9 @@ const representatives = [
   { path: '/zh/studio-apartment-layout/', canonical: '/zh/studio-apartment-layout/', sitemap: true },
   { path: '/en/studio-apartment-layout/', canonical: '/en/studio-apartment-layout/', sitemap: true },
   { path: '/zh/layout-guides/3x3m-bedroom-layout/', canonical: '/zh/layout-guides/3x3m-bedroom-layout/', sitemap: true },
-  { path: '/en/layout-guides/10x10-bedroom-layout/', canonical: '/en/layout-guides/10x10-bedroom-layout/', sitemap: true, deployedHreflang: ['en', 'x-default'] },
-  { path: '/zh/moving-new-home-os/', canonical: '/zh/moving-new-home-os/', sitemap: true },
-  { path: '/en/moving-new-home-os/', canonical: '/en/moving-new-home-os/', sitemap: true },
+  { path: '/en/layout-guides/10x10-bedroom-layout/', canonical: '/en/layout-guides/10x10-bedroom-layout/', sitemap: true, hreflang: ['en', 'x-default'] },
+  { path: '/zh/moving-new-home-os/', canonical: '/zh/moving-new-home-os/', sitemap: true, deployedHreflang: [] },
+  { path: '/en/moving-new-home-os/', canonical: '/en/moving-new-home-os/', sitemap: true, deployedHreflang: [], deployedNoindex: true },
 ];
 
 const failures = [];
@@ -67,8 +68,8 @@ const uniqueSitemapUrls = [...new Set(sitemapUrls)];
 check('sitemap has no duplicate URLs', sitemapUrls.length === uniqueSitemapUrls.length, `${sitemapUrls.length} total`);
 const sitemapSet = new Set(uniqueSitemapUrls);
 const toUrl = (route) => `https://roomfeng.win${route}`;
-const removedInCleanup = new Set(pendingTransition.removedRoutes);
-const pendingUrls = [...pendingRepair.addedRoutes, ...deployedTransition.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002.addedRoutes, ...pendingTransition.addedRoutes]
+const removedInCleanup = new Set([...contentCleanup.removedRoutes, ...pendingTransition.removedRoutes]);
+const pendingUrls = [...pendingRepair.addedRoutes, ...deployedTransition.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002.addedRoutes, ...contentCleanup.addedRoutes]
   .filter((route) => !removedInCleanup.has(route)).map(toUrl);
 const isDeployed = uniqueSitemapUrls.length === expectedSitemapUrlCount;
 const isPreDeploy = uniqueSitemapUrls.length === pendingTransition.previousSitemapUrls;
@@ -76,6 +77,10 @@ check('sitemap count matches deployed or exact pre-deploy authority', isDeployed
 check('post-deploy gate requires deployed sitemap', !requireDeployed || isDeployed, `${uniqueSitemapUrls.length} vs ${expectedSitemapUrlCount}`);
 if (isDeployed) {
   for (const url of pendingUrls) check(`deployed sitemap includes ${url}`, sitemapSet.has(url), url);
+  for (const route of pendingTransition.removedRoutes) {
+    const url = toUrl(route);
+    check(`deployed sitemap excludes ${url}`, !sitemapSet.has(url), url);
+  }
 } else if (isPreDeploy) {
   const candidateXml = await fs.readFile(path.resolve('dist/sitemap-0.xml'), 'utf8');
   const candidateUrls = [...candidateXml.matchAll(/<loc>(https:\/\/roomfeng\.win[^<]*)<\/loc>/gi)].map((match) => match[1]);
@@ -95,10 +100,8 @@ for (const entry of representatives) {
   const canonicalExpected = absolute(entry.canonical);
   const canonical = canonicalFrom(result.text);
   const hreflang = hreflangFrom(result.text);
-  // A merged Chinese guide is no longer the translation of the retained
-  // English guide. Before deployment production still has its old alternate.
-  const hreflangExpected = isDeployed && entry.deployedHreflang
-    ? entry.deployedHreflang : ['en', 'x-default', 'zh'];
+  const hreflangExpected = (isDeployed ? entry.deployedHreflang : undefined) ?? entry.hreflang ?? ['en', 'x-default', 'zh'];
+  const noindexExpected = isDeployed && entry.deployedNoindex === true;
   const isRedirectAlias = entry.redirect === true;
   const record = {
     path: entry.path,
@@ -118,7 +121,7 @@ for (const entry of representatives) {
     h1Count: h1Count(result.text),
     internalAnchorCount: internalAnchorCount(result.text),
     inSitemap: sitemapSet.has(absolute(entry.path)),
-    sitemapExpected: entry.sitemap,
+    sitemapExpected: entry.sitemap && !noindexExpected,
     durationMs: result.durationMs,
   };
   record.pass = isRedirectAlias
@@ -127,12 +130,12 @@ for (const entry of representatives) {
       && record.titlePresent
       && record.descriptionPresent
       && record.canonicalPass
-      && record.indexable
+      && record.indexable === !noindexExpected
       && record.hreflangPass
       && record.jsonLdCount > 0
       && record.h1Count === 1
       && record.internalAnchorCount > 0
-      && record.inSitemap === entry.sitemap;
+      && record.inSitemap === record.sitemapExpected;
   if (!record.pass) check(`representative ${entry.path}`, false, record);
   representative.push(record);
 }

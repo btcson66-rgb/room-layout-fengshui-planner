@@ -17,6 +17,7 @@ test('AdSlot waits for measurable viewport proximity and initializes exactly onc
   assert.match(adSlot, /window\.adsbygoogle = window\.adsbygoogle \|\| \[\]\)\.push\(\{\}\)/);
   assert.match(adSlot, /duplicateInitializations/);
   assert.match(adSlot, /resolveAdSenseSlot/);
+  assert.ok(adSlot.includes('if (!/^[0-9]+$/.test(slotId)) return;'), 'numeric validation must survive template literal rendering');
   assert.match(adSlot, /data-ad-placement=\{placement\}/);
   assert.doesNotMatch(adSlot, /adSlot\?: string/);
 });
@@ -35,6 +36,15 @@ test('Planner pages defer the AdSense loader while preserving ownership meta', (
   assert.match(baseHead, /google-adsense-account/);
   assert.match(baseHead, /window\.__roomfengLoadAdSense/);
   assert.match(baseHead, /adsenseDeferred \? '' : 'window\.__roomfengLoadAdSense\(\);'/);
+});
+
+test('Article pages never emit empty AdSense containers', async () => {
+  const article = await fs.readFile(new URL('../../dist/zh/blog/bed-facing-door-feng-shui/index.html', import.meta.url), 'utf8');
+  assert.match(adSlot, /\{adUnitSlot && adsenseClient && \(\s*<aside class="ad-slot"/);
+  assert.doesNotMatch(article, /data-ad-configured="false"/);
+  if (process.env.PUBLIC_ADSENSE_CLIENT || process.env.PUBLIC_ADSENSE_ID) {
+    assert.match(article, /<meta name="google-adsense-account" content="ca-pub-9117672212804270">/);
+  }
 });
 
 test('Lighthouse applies LCP and TBT thresholds to Planner entries', () => {

@@ -16,7 +16,7 @@ const adSlotScript = `
   const ad = root?.querySelector('.adsbygoogle');
   if (!(root instanceof HTMLElement) || !(ad instanceof HTMLElement)) return;
   const slotId = ad.dataset.adSlot || '';
-  if (!/^\d+$/.test(slotId)) return;
+  if (!/^[0-9]+$/.test(slotId)) return;
 
   const stats = window.__roomfengAdSenseStats = window.__roomfengAdSenseStats || {
     initAttempts: 0,
@@ -121,8 +121,8 @@ const adSlotScript = `
 `;
 ---
 
-<aside class="ad-slot" id={id} data-ad-placement={placement} data-ad-configured={adUnitSlot && adsenseClient ? 'true' : 'false'} aria-label="Advertisement">
-  {adUnitSlot && adsenseClient && (
+{adUnitSlot && adsenseClient && (
+  <aside class="ad-slot" id={id} data-ad-placement={placement} data-ad-configured="true" aria-label="Advertisement">
     <ins
       class="adsbygoogle"
       style="display:block;width:100%;min-width:1px"
@@ -132,5 +132,5 @@ const adSlotScript = `
       data-full-width-responsive="true"
     ></ins>
     <script is:inline set:html={adSlotScript} />
-  )}
-</aside>
+  </aside>
+)}

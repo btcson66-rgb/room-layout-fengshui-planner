@@ -33,10 +33,10 @@ const childSitemap = () => {
   return sitemapFiles.map((name) => readFileSync(join(dist, name), 'utf8')).join('\n');
 };
 
-test('US SEO Growth 002 keeps its English routes during the Chinese content cleanup', async () => {
+test('US SEO Growth 002 retains its core routes during AdSense review', async () => {
   assert.ok(existsSync(dist), 'dist does not exist; run npm.cmd run build first');
   assert.equal(ROOMFENG_RELEASE_AUTHORITY.buildPages, 189, 'build authority changed unexpectedly');
-  assert.equal(ROOMFENG_RELEASE_AUTHORITY.sitemapUrls, 178, 'sitemap authority changed unexpectedly');
+  assert.equal(ROOMFENG_RELEASE_AUTHORITY.sitemapUrls, 159, 'Week 1 removes 19 sitemap entries while keeping their HTML');
 
   const sitemap = childSitemap();
   const candidateUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -44,8 +44,7 @@ test('US SEO Growth 002 keeps its English routes during the Chinese content clea
   assert.equal(uniqueCandidateUrls.length, ROOMFENG_RELEASE_AUTHORITY.sitemapUrls, 'candidate sitemap URL count must match release authority');
   assert.equal(candidateUrls.length, uniqueCandidateUrls.length, 'candidate sitemap must not contain duplicates');
 
-  // A local cleanup intentionally removes Chinese routes. Public production is not
-  // this candidate; validate retained English URLs against the local sitemap.
+  // The Week 1 noindex list leaves these tools and entry pages indexable.
   for (const path of targetPaths) {
     assert.ok(sitemap.includes(`${siteUrl}${path}`), `${path}: missing from candidate sitemap`);
   }

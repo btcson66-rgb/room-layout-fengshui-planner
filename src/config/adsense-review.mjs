@@ -1,0 +1,22 @@
+// Keep these URLs available for existing links while excluding them from search and ads.
+export const adsenseReviewNoindexPaths = Object.freeze([
+  '/support/',
+  '/en/contractor-margin-guard/',
+  '/en/small-space-layout-vault/',
+  '/en/moving-new-home-os/',
+  '/en/room-layout-matcher/',
+  '/en/8x10-bedroom-layout/',
+  '/en/9x10-bedroom-layout/',
+  '/en/11x12-bedroom-layout/',
+  '/en/12x12-bedroom-layout/',
+  '/en/350-sq-ft-studio-apartment-layout/',
+  '/en/400-sq-ft-studio-apartment-layout/',
+  '/en/450-sq-ft-studio-apartment-layout/',
+  '/en/500-sq-ft-studio-apartment-layout/',
+  '/en/queen-bed-in-10x10-room/',
+  '/en/king-bed-in-10x12-room/',
+  '/en/how-big-is-300-square-feet/',
+  '/en/awkward-living-room-layout/',
+  '/en/long-narrow-living-room-layout/',
+  '/en/living-room-layout-with-fireplace-and-tv/',
+]);

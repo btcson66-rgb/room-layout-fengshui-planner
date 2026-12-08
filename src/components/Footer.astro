@@ -1,6 +1,7 @@
 ---
 import { en } from '../i18n/en';
 import { zh } from '../i18n/zh';
+import { AFFILIATE_ENABLED } from '../config/affiliate';
 
 interface Props {
   lang?: 'zh' | 'en';
@@ -10,7 +11,8 @@ const { lang = 'zh' } = Astro.props;
 const t = lang === 'en' ? en : zh;
 const plannerHref = lang === 'en' ? '/en/room-layout-planner/' : '/zh/room-layout-planner/';
 const fitCheckerHref = lang === 'en' ? '/en/furniture-fit-checker/' : '/zh/furniture-fit-checker/';
-const supportHref = '/support/';
+const showSupportLink = AFFILIATE_ENABLED && import.meta.env.PUBLIC_AFFILIATE_SUPPORT_LINK_ENABLED === 'true';
+const showAnalyticsSettings = Boolean(import.meta.env.PUBLIC_GA_ID?.trim());
 const trustHref = (page: string) => lang === 'en' ? `/en/${page}/` : `/${page}/`;
 ---
 
@@ -27,7 +29,7 @@ const trustHref = (page: string) => lang === 'en' ? `/en/${page}/` : `/${page}/`
         <li><a href={plannerHref}>{t.nav.planner}</a></li>
         <li><a href={fitCheckerHref}>{t.nav.fitChecker}</a></li>
         {lang === 'zh' && <li><a href="/zh/blog/">部落格</a></li>}
-        {lang === 'zh' && <li><a href={supportHref}>支持我們</a></li>}
+        {lang === 'zh' && showSupportLink && <li><a href="/support/">支持我們</a></li>}
       </ul>
     </div>
     <div class="footer-column">
@@ -39,11 +41,31 @@ const trustHref = (page: string) => lang === 'en' ? `/en/${page}/` : `/${page}/`
         <li><a href={trustHref('contact')}>{t.footer.contact}</a></li>
         <li><a href={trustHref('changelog')}>{t.footer.changelog}</a></li>
       </ul>
+      {showAnalyticsSettings && (
+        <div class="footer-analytics" data-analytics-preferences>
+          <button type="button" data-consent-action="settings">{lang === 'en' ? 'Cookie settings' : 'Cookie 設定'}</button>
+          <button type="button" data-consent-action="opt-out" hidden>{lang === 'en' ? 'Turn off analytics' : '停用分析'}</button>
+        </div>
+      )}
     </div>
     <p class="footer-site-stats" data-site-stats="roomfeng.win" data-lang={lang} hidden data-nosnippet></p>
     <div class="footer-bottom"><p>&copy; 2026 RoomFeng. A Btcson Project.</p><p>{lang === 'en' ? 'Real dimensions before you buy or move.' : '先確認尺寸，再買、再搬。'}</p></div>
   </div>
 </footer>
+
+<style>
+  .footer-analytics { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.75rem; }
+  .footer-analytics button {
+    border: 0;
+    padding: 0;
+    min-height: 32px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
 
 <script is:inline>
 // 累積數據為 GA4 真實快照（funnytools release 時刷新並發佈）；

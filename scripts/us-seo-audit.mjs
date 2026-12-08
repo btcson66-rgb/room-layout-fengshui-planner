@@ -13,6 +13,7 @@ const expectedCommercialRoutes = 1;
 const expectedAnswerPages002 = ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002.addedRoutes.length;
 const expectedTrustRoutes = ROOMFENG_RELEASE_AUTHORITY.productionRepair001.addedRoutes.length;
 const expectedSitemapUrls = ROOMFENG_RELEASE_AUTHORITY.sitemapUrls;
+const noindexPaths = new Set(ROOMFENG_RELEASE_AUTHORITY.adsenseReviewWeek1.removedRoutes);
 const records = [
   ['8x10 bedroom layout', '/en/8x10-bedroom-layout/', 'new'],
   ['9x10 bedroom layout', '/en/9x10-bedroom-layout/', 'new'],
@@ -88,7 +89,7 @@ for (const [intent, path, mode] of records) {
   h1s.add(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
   assert.equal(count(head, /<meta[^>]+name="description"/gi), 1, `${intent}: meta description count`);
   assert.equal(count(head, /<meta[^>]+property="og:title"/gi), 1, `${intent}: OG title missing`);
-  assert.equal(count(head, /noindex/gi), 0, `${intent}: noindex found`);
+  assert.equal(count(head, /<meta[^>]+name="robots"[^>]+content="[^"]*\bnoindex\b/gi), Number(noindexPaths.has(path)), `${intent}: unexpected robots directive`);
   assert.equal(canonicalFrom(head), `${siteUrl}${path}`, `${intent}: canonical is not self-canonical`);
   assert.ok(!/lorem ipsum|coming soon|TODO|undefined/i.test(html), `${intent}: placeholder text found`);
   assert.ok(/room-layout-planner|roomfeng-planner|Room Planner/i.test(html), `${intent}: no planner CTA/contextual link`);
@@ -117,8 +118,10 @@ for (const target of preExistingEnglishInboundTargets) {
 const sitemapFiles = readdirSync(dist).filter((name) => /^sitemap-\d+\.xml$/.test(name));
 assert.ok(sitemapFiles.length > 0, 'sitemap child file missing');
 const sitemap = sitemapFiles.map((name) => readFileSync(join(dist, name), 'utf8')).join('\n');
-for (const path of targetPaths) assert.ok(sitemap.includes(`${siteUrl}${path}`), `${path}: missing from sitemap`);
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+for (const path of targetPaths) {
+  assert.equal(sitemapUrls.includes(`${siteUrl}${path}`), !noindexPaths.has(path), `${path}: unexpected sitemap membership`);
+}
 assert.equal(
   baselineSitemapUrls + expectedNewUrls + expectedCommercialRoutes + expectedTrustRoutes,
   ROOMFENG_RELEASE_AUTHORITY.searchDemandPrune001.previousSitemapUrls,

@@ -41,6 +41,8 @@ try {
         stats: window.__roomfengAdSenseStats ?? null,
       };
     }, adId);
+    assert.equal(evidence.placement, null, `${route} must not render a slot container without a configured unit`);
+    assert.equal(evidence.configured, null, `${route} must omit its empty slot state`);
     assert.equal(evidence.manualInsCount, 0, `${route} must not render a manual slot without a configured unit`);
     assert.deepEqual(evidence.slotAttributes, [], `${route} must not emit an invalid data-ad-slot`);
     assert.equal(evidence.loaderCount, 0, `${route} must not load the manual AdSense runtime without an ins`);
