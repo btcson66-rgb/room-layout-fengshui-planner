@@ -11,17 +11,38 @@ const outputPath = path.resolve(process.env.ROOMFENG_COMMIT_READBACK_PATH ?? 're
 
 if (!expectedSha || !runId || !token) throw new Error('GITHUB_SHA, GITHUB_RUN_ID, and GH_TOKEN are required for commit readback');
 
+// 2026-12-10 run 48664909447 failed here on a one-off GitHub API 503 ("No server is
+// currently available") after the site had already deployed. Retry transient
+// server-side statuses and network errors; any other status still fails at once.
+const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
+const MAX_ATTEMPTS = 5;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function githubJson(endpoint, accept = 'application/vnd.github+json') {
-  const response = await fetch(`${apiBase}${endpoint}`, {
-    headers: {
-      accept,
-      authorization: `Bearer ${token}`,
-      'x-github-api-version': '2022-11-28',
-    },
-  });
-  const body = await response.text();
-  if (!response.ok) throw new Error(`GitHub API ${endpoint} returned ${response.status}: ${body.slice(0, 240)}`);
-  return JSON.parse(body);
+  for (let attempt = 1; ; attempt += 1) {
+    let response;
+    try {
+      response = await fetch(`${apiBase}${endpoint}`, {
+        headers: {
+          accept,
+          authorization: `Bearer ${token}`,
+          'x-github-api-version': '2022-11-28',
+        },
+      });
+    } catch (error) {
+      if (attempt >= MAX_ATTEMPTS) throw error;
+      console.warn(`GitHub API ${endpoint} network error (${error.message}); retry ${attempt}/${MAX_ATTEMPTS - 1}`);
+      await sleep(attempt * 5_000);
+      continue;
+    }
+    const body = await response.text();
+    if (response.ok) return JSON.parse(body);
+    if (!RETRYABLE_STATUSES.has(response.status) || attempt >= MAX_ATTEMPTS) {
+      throw new Error(`GitHub API ${endpoint} returned ${response.status}: ${body.slice(0, 240)}`);
+    }
+    console.warn(`GitHub API ${endpoint} returned ${response.status}; retry ${attempt}/${MAX_ATTEMPTS - 1}`);
+    await sleep(attempt * 5_000);
+  }
 }
 
 const [mainCommit, workflowRun, relatedPulls] = await Promise.all([

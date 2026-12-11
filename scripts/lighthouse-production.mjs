@@ -81,34 +81,75 @@ await fs.mkdir(evidenceDir, { recursive: true });
 const lighthouseCli = path.resolve('node_modules/lighthouse/cli/index.js');
 const results = [];
 
+async function runOnce(pathname, mode, reportPath) {
+  const url = `${origin}${pathname}`;
+  const modeArgs = mode === 'mobile'
+    ? ['--form-factor=mobile', '--screenEmulation.mobile', '--screenEmulation.width=390', '--screenEmulation.height=844', '--screenEmulation.deviceScaleFactor=1']
+    : ['--preset=desktop'];
+  try {
+    await execFileAsync(process.execPath, [lighthouseCli,
+      url,
+      '--output=json',
+      `--output-path=${reportPath}`,
+      ...modeArgs,
+      '--only-categories=performance,accessibility,best-practices,seo',
+      '--skip-audits=third-party-cookies,errors-in-console,inspector-issues',
+      '--chrome-flags=--headless=new --no-sandbox --disable-dev-shm-usage',
+      '--quiet',
+    ], { windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
+    const report = JSON.parse(await fs.readFile(reportPath, 'utf8'));
+    return buildEntry(report, pathname, url, mode);
+  } catch (error) {
+    try {
+      const report = JSON.parse(await fs.readFile(reportPath, 'utf8'));
+      return buildEntry(report, pathname, url, mode, `Lighthouse process cleanup warning: ${error.message.split('\n')[0]}`);
+    } catch {
+      return { origin, mode, url, path: pathname, planner: plannerPaths.has(pathname), pass: false, failures: [`Lighthouse execution failed: ${error.message}`] };
+    }
+  }
+}
+
+// 2026-12-11：lab 的 TBT／LCP 在 runner 上會隨機擺動（12-06 首頁手機 TBT 208ms、12-08
+// 三頁 TBT 216～275ms 與一頁 LCP 2751ms，同一個 commit 其他次都過），一次量測就判紅，
+// 部署平均幾天就紅一次。Lighthouse 官方建議以多次量測的中位數判讀，所以：
+// 只有效能指標（LCP／CLS／TBT）沒過時，同一頁再量兩次，用三次的中位數判門檻。
+// 無障礙／最佳做法／SEO 分數是決定性的，不重量；中位數仍超標就照樣讓 job 變紅。
+const PERF_METRICS = ['lcp', 'cls', 'tbt'];
+const EXTRA_RUNS_ON_PERF_FAILURE = 2;
+
+function onlyPerfFailures(entry) {
+  return Boolean(entry.metrics)
+    && entry.failures.length > 0
+    && entry.failures.every((failure) => /^(LCP|CLS|TBT) /.test(failure));
+}
+
+function median(values) {
+  const sorted = values.filter((value) => typeof value === 'number').sort((a, b) => a - b);
+  if (!sorted.length) return null;
+  return sorted[Math.floor(sorted.length / 2)];
+}
+
 for (const mode of modes) {
   for (const pathname of urls) {
     const reportPath = path.join(evidenceDir, `${slug(pathname)}-${mode}.json`);
-    const url = `${origin}${pathname}`;
-    const modeArgs = mode === 'mobile'
-      ? ['--form-factor=mobile', '--screenEmulation.mobile', '--screenEmulation.width=390', '--screenEmulation.height=844', '--screenEmulation.deviceScaleFactor=1']
-      : ['--preset=desktop'];
-    try {
-      await execFileAsync(process.execPath, [lighthouseCli,
-        url,
-        '--output=json',
-        `--output-path=${reportPath}`,
-        ...modeArgs,
-        '--only-categories=performance,accessibility,best-practices,seo',
-        '--skip-audits=third-party-cookies,errors-in-console,inspector-issues',
-        '--chrome-flags=--headless=new --no-sandbox --disable-dev-shm-usage',
-        '--quiet',
-      ], { windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
-      const report = JSON.parse(await fs.readFile(reportPath, 'utf8'));
-      results.push(buildEntry(report, pathname, url, mode));
-    } catch (error) {
-      try {
-        const report = JSON.parse(await fs.readFile(reportPath, 'utf8'));
-        results.push(buildEntry(report, pathname, url, mode, `Lighthouse process cleanup warning: ${error.message.split('\n')[0]}`));
-      } catch {
-        results.push({ origin, mode, url, path: pathname, planner: plannerPaths.has(pathname), pass: false, failures: [`Lighthouse execution failed: ${error.message}`] });
-      }
+    const first = await runOnce(pathname, mode, reportPath);
+    if (first.pass || !onlyPerfFailures(first)) {
+      results.push(first);
+      continue;
     }
+    const attempts = [first];
+    for (let extra = 1; extra <= EXTRA_RUNS_ON_PERF_FAILURE; extra += 1) {
+      const retryPath = path.join(evidenceDir, `${slug(pathname)}-${mode}-retry${extra}.json`);
+      const retry = await runOnce(pathname, mode, retryPath);
+      if (retry.metrics) attempts.push(retry);
+    }
+    const entry = { ...first, metrics: { ...first.metrics } };
+    for (const key of PERF_METRICS) entry.metrics[key] = median(attempts.map((attempt) => attempt.metrics[key]));
+    entry.attempts = attempts.map((attempt) => ({ metrics: attempt.metrics, failures: attempt.failures }));
+    entry.failures = thresholdFailures(entry);
+    entry.pass = entry.failures.length === 0;
+    entry.judgedOn = `median of ${attempts.length} runs`;
+    results.push(entry);
   }
 }
 
@@ -122,6 +163,7 @@ const summary = {
     lcpMs: 2500,
     cls: 0.1,
     tbtMs: 200,
+    perfMetricsJudgedOn: 'one run; median of 3 runs when LCP, CLS or TBT misses',
     skippedExternalAudits: ['third-party-cookies', 'errors-in-console', 'inspector-issues'],
   },
   results,
