@@ -1,4 +1,5 @@
 ---
+import RoomExamples from '../../components/RoomExamples.astro';
 import Layout from '../../components/Layout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import AffiliateRecs from '../../components/AffiliateRecs.astro';
@@ -9,13 +10,13 @@ import ArticleByline from '../../components/ArticleByline.astro';
 import { techArticleSchema } from '../../lib/articleSchema';
 import '../../styles/planner.css';
 
-const title = '房間家具配置工具｜房間平面圖與風水格局參考';
-const description = '免費線上房間家具配置工具，可拖曳床、書桌、衣櫃、沙發、門窗與鏡子，檢查尺寸、動線、門口遮擋，並提供民俗風水格局參考。';
+const title = '線上畫房間平面圖｜免費房間擺設模擬與格局規劃工具';
+const description = '免費免登入，選擇套房、主臥或客餐廳範本，輸入公分尺寸、拖曳家具，查看坪數、家具間距、門口遮擋與風水提醒，匯出 PNG 或 PDF 平面圖。';
 const canonical = '/zh/room-layout-planner/';
 const alternates = { zh: '/zh/room-layout-planner/', en: '/en/room-layout-planner/' };
 const siteUrl = 'https://roomfeng.win';
 const datePublished = '2026-08-25';
-const dateModified = '2026-11-08';
+const dateModified = '2026-12-13';
 const jsonLd = [
   techArticleSchema({ path: canonical, headline: title, description, datePublished, dateModified, lang: 'zh' }),
   {
@@ -69,29 +70,16 @@ const relatedArticles = [
     <div class="container page-grid">
       <header class="tool-page-intro">
         <p class="eyebrow">ROOM PLANNER · FREE TOOL</p>
-        <h1>房間家具配置工具</h1>
+        <h1>線上畫房間平面圖與擺設模擬</h1>
         <p class="lead">
-          輸入房間長寬，拖曳家具放入平面圖，確認動線與門口，再匯出 PNG / PDF 或取得規劃建議。
+          選房型開始試擺，或直接修改下方平面圖。尺寸可調整，免登入。
         </p>
-        <ArticleByline lang="zh" datePublished={datePublished} dateModified={dateModified} />
-        <ol class="step-flow" aria-label="使用步驟">
-          <li class="step-flow-item" aria-current="step">
-            <span class="step-num">1</span>
-            <span class="step-label">輸入房間尺寸</span>
-          </li>
-          <li class="step-flow-item">
-            <span class="step-num">2</span>
-            <span class="step-label">拖曳放置家具</span>
-          </li>
-          <li class="step-flow-item">
-            <span class="step-num">3</span>
-            <span class="step-label">匯出 / 取得建議</span>
-          </li>
-        </ol>
+        <RoomExamples compact />
       </header>
 
       <div id="room-planner" data-planner></div>
 
+      <ArticleByline lang="zh" datePublished={datePublished} dateModified={dateModified} />
       <div class="planner-ad-slot"><AdSlot id="planner-mid-zh" placement="room-layout-planner-zh-mid" /></div>
 
       <section class="next-steps-panel" aria-labelledby="next-heading">
@@ -159,48 +147,10 @@ const relatedArticles = [
 </Layout>
 
 <style>
-  /* ── Step flow indicator ── */
-  .step-flow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    list-style: none;
-    padding: 0;
-    margin: var(--space-3) 0 0;
-  }
-
-    .step-flow-item {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      padding: var(--space-2) var(--space-3) var(--space-2) 0;
-      background: var(--color-surface-muted, #f7f6f3);
-      border-radius: 0;
-      border-bottom: 2px solid var(--color-border);
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-    }
-
-    .step-flow-item[aria-current="step"] {
-    border-bottom-color: var(--color-primary);
-    color: var(--color-primary-strong);
-    font-weight: 800;
-  }
-
-  .step-num {
-    display: grid;
-    place-items: center;
-    width: 1.6em;
-    height: 1.6em;
-    border-radius: 50%;
-    font-weight: 800;
-    font-size: 0.85em;
-    background: var(--color-surface-muted);
-    flex-shrink: 0;
-  }
-
-  .step-flow-item[aria-current="step"] .step-num {
-    background: var(--color-primary-soft);
+  #room-planner {scroll-margin-top: 84px}
+  @media(max-width:640px) {
+    .tool-page-intro h1 {font-size:clamp(1.45rem,6vw,1.85rem);text-wrap:balance}
+    .tool-page-intro .eyebrow {display:none}
   }
 
   /* ── Next steps panel ── */

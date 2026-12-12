@@ -70,6 +70,13 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
     </fieldset>
     <button class="button" type="submit">{copy.calculate}</button>
   </form>
+  {!en && <fieldset>
+    <legend>搬運路線初篩（公分，選填）</legend>
+    <div class="fit-form-grid">
+      {['門框淨寬','電梯開口','樓梯最窄處'].map(name => <label>{name}<input type="number" min="1" step="any" data-route-width /></label>)}
+    </div>
+    <p>以家具平放時的短邊對照直線淨寬。另量包裝、門高、轎廂深度與樓梯平台，寬度足夠仍可能無法轉彎。</p>
+  </fieldset>}
   <div class="furniture-fit-result" data-fit-result aria-live="polite"></div>
   <div class="furniture-fit-diagram" data-fit-diagram aria-label={copy.diagramLabel}></div>
   <div class="furniture-fit-presets" aria-labelledby="fit-presets-heading">
@@ -145,6 +152,27 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
       const orientations = fit.orientations.map((orientation) => `<li>${orientation.rotation}°: ${copy.physical} ${status(orientation.physicalFit)} · ${copy.clearance} ${status(orientation.requestedClearanceFit)}</li>`).join('');
       if (result) result.innerHTML = `<div class="fit-result-summary"><div><span>${copy.physical}</span>${status(fit.physicalFit)}</div><div><span>${copy.requested}</span>${status(fit.requestedClearanceFit)}</div><div><span>${copy.available}</span><strong>${fit.recommendedRotation === null ? copy.none : `${fit.recommendedRotation}°`}</strong></div></div><ul class="fit-orientation-list">${orientations}</ul><p class="planner-muted">${copy.note}</p>`;
       renderDiagram(input, fit.recommendedRotation);
+      if (result && !isEnglish) {
+        const short = Math.min(input.furnitureWidthCm, input.furnitureDepthCm);
+        const placed = getFurnitureFitPlacement(input, fit.recommendedRotation);
+        function gauge(label: string, used: number, available: number) {
+          const row = document.createElement('div');
+          const delta = Math.round((available-used)*100)/100;
+          row.textContent = label + (delta < 0 ? ' 差 ' : ' 餘 ') + Math.abs(delta) + ' cm';
+          const meter = document.createElement('meter');
+          meter.setAttribute('aria-label', label + ' 占用比例');
+          meter.max = available;
+          meter.value = used;
+          meter.style.cssText = 'display:block;width:100%;height:22px';
+          row.append(meter);
+          result?.append(row);
+        }
+        gauge('房間左右合計', placed.widthCm, input.roomWidthCm);
+        gauge('房間前後合計', placed.depthCm, input.roomLengthCm);
+        root.querySelectorAll<HTMLInputElement>('[data-route-width]').forEach(field => {
+          if (field.valueAsNumber > 0) gauge(field.parentElement?.textContent ?? '', short, field.valueAsNumber);
+        });
+      }
       const itemType = (type?.value ?? 'custom') as 'bed' | 'sofa' | 'desk' | 'wardrobe' | 'custom';
       const payload = createQuickHandoff({ source: 'furniture-fit-checker', roomWidthCm: input.roomWidthCm, roomLengthCm: input.roomLengthCm, items: [{ id: 'fit-item', type: itemType, label: labels[itemType], widthCm: input.furnitureWidthCm, depthCm: input.furnitureDepthCm, rotationDeg: fit.recommendedRotation ?? 0 }] });
       const link = document.createElement('a'); link.className = 'button'; link.href = isEnglish ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/room-layout-planner/?rf_quick_handoff=1'; link.textContent = copy.exact; link.dataset.fitHandoff = 'true'; link.dataset.plannerHandoff = JSON.stringify(payload); link.addEventListener('click', () => writeQuickHandoff(payload)); result?.append(link);
@@ -154,6 +182,7 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
     type?.addEventListener('change', calculate);
     form?.addEventListener('submit', (event) => { event.preventDefault(); calculate(); });
     inputs.forEach((input) => input.addEventListener('change', calculate));
+    root.querySelectorAll('[data-route-width]').forEach(field => field.addEventListener('input', calculate));
     root.querySelectorAll<HTMLButtonElement>('[data-fit-preset]').forEach((button) => button.addEventListener('click', () => { const selectedUnit = (unit?.value ?? 'cm') as FurnitureFitUnit; ['roomWidth', 'roomLength', 'furnitureWidth', 'furnitureDepth'].forEach((name) => { const source = name === 'roomWidth' ? button.dataset.roomWidth : name === 'roomLength' ? button.dataset.roomLength : name === 'furnitureWidth' ? button.dataset.furnitureWidth : button.dataset.furnitureDepth; const input = getInput(name); if (input && source) input.value = displayValue(fromFurnitureFitCm(Number(source), selectedUnit)); }); if (type && button.dataset.furnitureType) type.value = button.dataset.furnitureType; calculate(); result?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }));
     calculate();
   }

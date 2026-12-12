@@ -6,8 +6,8 @@ import RelatedLinks from '../../components/RelatedLinks.astro';
 import { fengShuiRules } from '../../data/fengShuiRules';
 import { siteUrl, toolLinks } from '../../data/site';
 
-const title = "臥室風水檢查表：輸入房間尺寸，逐項核對 12 個常見問題";
-const description = "免費線上臥室檢查工具。輸入房間長寬與門窗位置，逐項核對床位、鏡子、樑下與走道寬度，結果可匯出 PNG 或 PDF。";
+const title = "臥室風水線上檢測｜6 項房間格局自檢與調整建議";
+const description = "免費核對床與門、鏡面反射、床頭支撐、窗戶、書桌和入口動線。逐題選擇現場情況，立即查看待量測項目和調整順序。";
 const canonical = '/zh/feng-shui-bedroom-checker/';
 const jsonLd = [
   {
@@ -88,7 +88,7 @@ const faq = [
   <section class="section">
     <div class="container page-grid">
       <header class="card">
-        <h1>臥室風水鑑定：6 項格局自我檢查</h1>
+        <h1>臥室風水線上檢測，6 項房間格局自檢</h1>
         <p class="lead">
           想做臥室風水鑑定，不必先從吉凶分數開始。這個免費工具把常見說法拆成六個能在現場觀察的條件：床與門的直線、鏡面反射、床頭支撐、床頭靠窗、書桌位置，以及入口與收納動線。逐題選「有此狀況」、「沒有」或「不確定」，就能得到下一步檢查方法。
         </p>
@@ -284,7 +284,11 @@ const faq = [
         ? `<p><strong>尚有 ${assessmentQuestions.length - answeredCount} 題未作答：</strong>先完成其餘項目，再決定調整順序。</p>`
         : `<p><strong>已確認為「沒有」：${clearCount} 項。</strong>若房間或家具之後更動，建議重新檢查。</p>`;
 
-      result.innerHTML = `<p>以下結果只作民俗文化與空間舒適度參考，不是命理、醫療或安全鑑定，沒有任何結果保證。詳見 <a href="/disclaimer/">免責聲明</a>。</p>${unfinishedSummary}${issueSummary}${unknownSummary}`;
+      result.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;font-weight:700">
+        <span style="padding:10px;background:#fce8de;color:#82321b">需調整 ${issueIds.length}</span>
+        <span style="padding:10px;background:#fff3c9;color:#674908">待量測 ${unknownIds.length}</span>
+        <span style="padding:10px;background:#e0f4e8;color:#10533c">已排除 ${clearCount}</span>
+      </div><p>以下結果只作民俗文化與空間舒適度參考，不是命理、醫療或安全鑑定，沒有任何結果保證。詳見 <a href="/disclaimer/">免責聲明</a>。</p>${unfinishedSummary}${issueSummary}${unknownSummary}`;
     }
 
     form.addEventListener('change', renderResult);

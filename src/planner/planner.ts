@@ -1,3 +1,5 @@
+import { roomExample } from './roomExamples';
+import { quickTools } from './quickTools';
 import { runFengShuiChecks, runStructuralChecks } from './checks';
 import { buildPdfBlob, exportPdf, exportPng, svgToPngBlob } from './export';
 import { defaultDesign, makeItem, templateDesigns } from './templates';
@@ -55,6 +57,8 @@ function presetFromLocation(strings: PlannerStrings): Design | null {
   if (typeof window === 'undefined') return null;
   const requested = new URLSearchParams(window.location.search).get('preset');
   if (!requested) return null;
+  const example = roomExample(requested);
+  if (example) return example;
   const presets = templateDesigns(strings.furniture);
   const match = Object.prototype.hasOwnProperty.call(presets, requested) ? presets[requested] : null;
   return match ? cloneDesign(match) : null;
@@ -348,7 +352,10 @@ function createNumberInput(value: number, step: number): HTMLInputElement {
 
 export function initPlanner(container: HTMLElement, options: PlannerOptions): void {
   const strings = options.strings;
-  const storageKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
+  const baseKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
+  const key = new URLSearchParams(location.search).get('preset');
+  const exampleMode = key && !location.search.includes("handoff") && location.pathname.startsWith('/zh/room-layout-planner/') && presetFromLocation(strings);
+  const storageKey = exampleMode ? baseKey + ':example:' + key : baseKey;
   const state: PlannerState = {
     design: loadDesign(storageKey, strings),
     selectedId: null,
@@ -467,15 +474,42 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     state.saveTimer = window.setTimeout(saveNow, 250);
   };
 
+  if (exampleMode) {
+    const resume = document.createElement('button');
+    resume.className = 'button secondary';
+    resume.type = 'button';
+    resume.textContent = '存為我的草稿';
+    resume.addEventListener('click', () => {
+      if (localStorage.getItem(baseKey) && !confirm('要以目前配置取代原本的房間草稿嗎？')) return;
+      localStorage.setItem(baseKey, JSON.stringify(state.design));
+      resume.textContent = '已存為我的草稿';
+    });
+    const back = document.createElement('a');
+    back.href = '/zh/room-layout-planner/#room-planner';
+    back.textContent = '回到我的房間';
+    const draftActions = document.createElement('div');
+    draftActions.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0';
+    draftActions.append(resume, back);
+    container.prepend(draftActions);
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-room-key]').forEach(link => {
+    if (link.dataset.roomKey === key) link.setAttribute('aria-current', 'true');
+    link.addEventListener('click', () => saveNow());
+  });
+  const updateTools = options.fengShui && location.pathname.startsWith('/zh/room-layout-planner/')
+    ? quickTools(svg, strings, state, () => rerender(), anchor => void exportPng(svg, anchor, state.design, strings))
+    : undefined;
   const rerender = (): void => {
     renderSvg(svg, state, strings);
     if (state.design.items.length === 0) {
       renderEmptyHint(svg, state.design.room, strings.emptyHint ?? strings.navigation.furniture);
     }
     areaLine.textContent = `${strings.area}: ${formatArea(state.design.room.w, state.design.room.h, state.design.room.unit)}`;
+    if (updateTools) areaLine.textContent += ' · 約 ' + (state.design.room.w * state.design.room.h * 0.00003025).toFixed(2) + ' 坪';
     renderReportPreview(reportPreview, state, strings);
     renderReportPreview(drawerReport, state, strings);
     renderSelection();
+    updateTools?.();
     const structuralWarnings = runStructuralChecks(state.design, strings);
     renderWarnings(structural, strings.checksTitle, structuralWarnings, strings.noWarnings);
     renderWarnings(drawerChecks, strings.checksTitle, structuralWarnings, strings.noWarnings);

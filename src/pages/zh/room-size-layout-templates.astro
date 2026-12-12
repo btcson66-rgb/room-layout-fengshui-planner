@@ -1,4 +1,5 @@
 ---
+import RoomExamples from '../../components/RoomExamples.astro';
 import Layout from '../../components/Layout.astro';
 import Faq from '../../components/Faq.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -56,7 +57,8 @@ const relatedLinks = [
   <section class="section">
     <div class="container page-grid">
       <header class="card">
-        <h1>坪數房間配置範本庫</h1>
+        <h1>3～8 坪房間配置範本，選平面圖直接試擺</h1>
+        <RoomExamples />
         <ArticleByline lang="zh" datePublished={datePublished} dateModified={dateModified} />
         <p class="lead">選擇房間坪數與主要需求組合，立即取得 2 種配置範本：走道最小寬度、家具尺寸上限與常見錯誤都會依你的坪數算出來，不是同一套文字套用到所有大小。</p>
         <p><strong>速答：</strong>1 坪約等於 3.3058 平方公尺，所以 5坪房間約為 16.5 平方公尺；先保留約 60 公分主要走道，再決定床、書桌與衣櫃深度。坪數只能估面積，正式配置仍要量室內淨長寬，因為同樣 5 坪的方正房與狹長房會有不同擺法。</p>
