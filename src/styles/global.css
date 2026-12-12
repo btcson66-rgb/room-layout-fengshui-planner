@@ -196,6 +196,10 @@ p { margin: 0 0 var(--space-4); }
 .ad-slot { display: grid; place-items: center; }
 .ad-slot:has(> [data-ad-status='unfilled']) { display: none !important; }
 
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .site-nav-desktop .nav-list a { padding-inline: 0.5rem; min-width: 44px; }
+}
+
 @media (min-width: 1200px) {
   .site-nav-toggle { display: none; }
   .site-nav-desktop { display: flex; align-items: center; gap: 0.5rem; }
