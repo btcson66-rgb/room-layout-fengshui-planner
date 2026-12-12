@@ -17,11 +17,11 @@ const size = { living: '客餐廳 520 × 380', studio: '套房 420 × 320', doub
     </fieldset>
   )}
   <figure>
-    <img src={image} alt={guide.heading + ' 左圖：' + guide.left + '。右圖：' + guide.right} width="1200" height="675" loading="eager" />
-    <figcaption>{guide.left} ／ {guide.right}</figcaption>
+    <a href={image} aria-label={"放大圖解：" + guide.heading}><img src={image} alt={guide.heading + ' 左圖：' + guide.left + '。右圖：' + guide.right} width="1200" height="675" loading="eager" /></a>
+    <figcaption>{guide.left} ／ {guide.right} · 點圖放大</figcaption>
   </figure>
   <div class="try">
-    <span>另開示例 · {size[guide.preset as keyof typeof size]} cm</span>
+    <span>試擺範例 · {size[guide.preset as keyof typeof size]} cm</span>
     <a class="button" href={'/zh/room-layout-planner/?preset=' + guide.preset}>{guide.action} →</a>
   </div>
 </section>
@@ -46,6 +46,7 @@ const size = { living: '客餐廳 520 × 380', studio: '套房 420 × 320', doub
 <style>
   .guide {max-width: 760px; margin: 1rem auto 2rem; text-align:left}
   figure {margin:0}
+  figure a {display:block;cursor:zoom-in}
   img {width:100%;height:auto;display:block;border-radius:16px}
   figcaption {font-size:.95rem;padding:.6rem 0;color:#334c48}
   .try,fieldset {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;justify-content:space-between;background:#ebf4ef;border:1px solid #bed6cb;border-radius:14px;padding:1rem;color:#16483f;margin:0 0 1rem;min-width:0}
