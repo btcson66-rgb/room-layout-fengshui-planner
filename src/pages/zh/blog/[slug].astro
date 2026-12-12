@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import guides from '../../../data/roomGuides.json';
+import RoomGuide from '../../../components/RoomGuide.astro';
 import Layout from '../../../components/Layout.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import NewsletterSignup from '../../../components/NewsletterSignup.astro';
@@ -22,6 +24,8 @@ const { Content } = await render(post);
 const articlePlans = post.data.plans ?? [];
 const canonical = `/zh/blog/${post.id}/`;
 const category = categoryMeta[post.data.category];
+const guide = Object.hasOwn(guides, post.id) ? guides[post.id as keyof typeof guides] : undefined;
+const image = guide ? '/room-guides/' + post.id + '.webp' : undefined;
 const reviewReady = !post.data.noindex && isReviewReadyBlogSlug(post.id);
 const authorName = 'Btcson Project 編輯團隊';
 const authorPath = '/about/#btcson-project-team';
@@ -142,6 +146,7 @@ const jsonLd: Record<string, unknown>[] = [
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.data.title,
+    ...(image && { image: new URL(image, siteUrl).href }),
     description: post.data.description,
     datePublished: post.data.date.toISOString(),
     dateModified: post.data.updated.toISOString(),
@@ -187,12 +192,13 @@ if (post.data.howToSteps.length > 0) {
 }
 ---
 
-<Layout title={`${post.data.title}｜RoomFeng`} description={post.data.description} canonical={canonical} lang="zh" ogType="article" jsonLd={jsonLd} noindex={!reviewReady}>
+<Layout title={`${post.data.title}｜RoomFeng`} description={post.data.description} canonical={canonical} lang="zh" ogImage={image} ogType="article" jsonLd={jsonLd} noindex={!reviewReady}>
   <article class="section">
     <div class="container page-grid">
       <header class="card article-meta">
         <p><a href="/zh/blog/">文章</a> / <a href={`/zh/category/${post.data.category}/`}>{category?.title ?? post.data.category}</a></p>
         <p class="lead">{post.data.description}</p>
+        {guide && image && <RoomGuide guide={guide} image={image} />}
         <p class="byline">
           作者：<a href={authorPath}>{authorName}</a> ·
           發布時間：<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> ·
