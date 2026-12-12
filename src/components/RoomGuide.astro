@@ -16,8 +16,8 @@ const size = { ping5: "套房 330 × 500", square5: "方形房 405 × 405", livi
       <output aria-live="polite">改坪數保留寬度，改任一邊長則重算坪數。</output>
     </fieldset>
   )}
-  <figure data-compare>
-    <div class="compare-controls" hidden>
+  <figure data-compare data-side="left">
+    <div class="compare-controls">
       <button type="button" aria-pressed="true">A　{guide.left}</button>
       <button type="button" aria-pressed="false">B　{guide.right}</button>
     </div>
@@ -33,7 +33,7 @@ const size = { ping5: "套房 330 × 500", square5: "方形房 405 × 405", livi
   document.querySelectorAll<HTMLElement>('[data-compare]').forEach(figure => {
     const controls=figure.querySelector<HTMLElement>('.compare-controls')!;
     const buttons=controls.querySelectorAll('button');
-    controls.hidden=false;
+
     figure.dataset.side='left';
     buttons.forEach((button,i)=>button.addEventListener('click',()=>{
       figure.dataset.side=i===1?'right':'left';
@@ -74,7 +74,7 @@ const size = { ping5: "套房 330 × 500", square5: "方形房 405 × 405", livi
   output {width:100%}
   .try a {min-height:44px;background:#15584e;color:white}
   .compare-controls {display:none}
-  @media(max-width:600px){
+  @media(max-width:600px) and (scripting:enabled){
     .compare-controls:not([hidden]){display:grid;gap:4px;margin-bottom:6px}
     .compare-controls button{font:inherit;font-size:1rem;font-weight:600;border:1px solid #d5d0c3;text-align:left;min-height:44px;background:#f7f4eb;color:#24463b;padding:6px 12px}
     .compare-controls button[aria-pressed=true]{color:white;background:#204e42}
