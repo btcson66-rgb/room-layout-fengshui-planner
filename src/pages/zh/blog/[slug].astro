@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 // 帶有平面示意圖的文章：由 ArticleBody 在錨點 H2 之後渲染（見該元件說明）。
 const articlePlans = post.data.plans ?? [];
 const canonical = `/zh/blog/${post.id}/`;
@@ -197,6 +197,7 @@ if (post.data.howToSteps.length > 0) {
     <div class="container page-grid">
       <header class="card article-meta">
         <p><a href="/zh/blog/">文章</a> / <a href={`/zh/category/${post.data.category}/`}>{category?.title ?? post.data.category}</a></p>
+        {guide && <h1 class="guide-title" id={headings.find((h: { depth: number }) => h.depth === 1)?.slug}>{post.data.title}</h1>}
         <p class="lead">{post.data.description}</p>
         {guide && image && <RoomGuide guide={guide} image={image} />}
         <p class="byline">
@@ -215,7 +216,7 @@ if (post.data.howToSteps.length > 0) {
       {reviewReady && <AdSlot id="zh-blog-top" placement="zh-blog-top" />}
 
       <div class="card article-body">
-        <ArticleBody plans={articlePlans} slug={post.id}><Content /></ArticleBody>
+        <ArticleBody titleInHeader={Boolean(guide)} plans={articlePlans} slug={post.id}><Content /></ArticleBody>
       </div>
 
       <PlannerCta preset={plannerPreset} text={plannerCtaText} />
@@ -230,6 +231,9 @@ if (post.data.howToSteps.length > 0) {
     </div>
   </article>
 </Layout>
+<style>
+  .guide-title {font-size:clamp(1.5rem,4vw,2.5rem);line-height:1.35;text-wrap:balance;margin:.65rem 0}
+</style>
 
 <style>
   .page-grid {

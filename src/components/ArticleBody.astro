@@ -8,10 +8,18 @@ import ArticlePlan from './ArticlePlan.astro';
 interface Props {
   plans?: any[];
   slug: string;
+  titleInHeader?: boolean;
 }
 
 const { plans = [], slug } = Astro.props;
 let html: string = await Astro.slots.render('default');
+
+// Illustrated guides display the same H1 and anchor before the summary.
+if (Astro.props.titleInHeader) {
+  const title = /^\s*<h1\b[^>]*>[\s\S]*?<\/h1>/;
+  if (!title.test(html)) throw new Error('Expected one leading title in ' + slug);
+  html = html.replace(title, '');
+}
 
 const decode = (value: string) =>
   value
