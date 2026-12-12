@@ -1,5 +1,7 @@
 import type { Design, FurnitureItem, PlannerStrings, PlannerWarning } from './types';
 
+import { footprint } from './footprint.ts';
+
 const WALKWAY_THRESHOLD_CM = 60;
 const WALL_TOLERANCE_CM = 18;
 
@@ -10,7 +12,8 @@ interface Box {
   bottom: number;
 }
 
-function boxFor(item: FurnitureItem): Box {
+function boxFor(source: FurnitureItem): Box {
+  const item=footprint(source);
   return {
     left: item.x,
     right: item.x + item.w,
@@ -44,6 +47,7 @@ function doorClearance(door: FurnitureItem): Box {
 function sortedGaps(items: FurnitureItem[], roomSize: number, axis: 'x' | 'y'): number[] {
   const segments = items
     .filter((item) => item.type !== 'door' && item.type !== 'window' && item.type !== 'mirror')
+    .map(footprint)
     .map((item) => (axis === 'x' ? [item.x, item.x + item.w] : [item.y, item.y + item.h]))
     .sort((a, b) => a[0] - b[0]);
   const gaps: number[] = [];

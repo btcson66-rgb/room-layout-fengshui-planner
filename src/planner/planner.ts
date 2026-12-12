@@ -1,3 +1,5 @@
+import { modelView } from './modelView';
+import '../styles/studio.css';
 import { roomExample } from './roomExamples';
 import { quickTools } from './quickTools';
 import { runFengShuiChecks, runStructuralChecks } from './checks';
@@ -354,7 +356,7 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
   const strings = options.strings;
   const baseKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
   const key = new URLSearchParams(location.search).get('preset');
-  const exampleMode = key && !location.search.includes("handoff") && location.pathname.startsWith('/zh/room-layout-planner/') && presetFromLocation(strings);
+  const exampleMode = key && !location.search.includes("handoff") && /\/(zh|en)\/room-layout-planner\//.test(location.pathname) && presetFromLocation(strings);
   const storageKey = exampleMode ? baseKey + ':example:' + key : baseKey;
   const state: PlannerState = {
     design: loadDesign(storageKey, strings),
@@ -474,19 +476,20 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     state.saveTimer = window.setTimeout(saveNow, 250);
   };
 
+  const english=location.pathname.startsWith('/en/');
   if (exampleMode) {
     const resume = document.createElement('button');
     resume.className = 'button secondary';
     resume.type = 'button';
-    resume.textContent = '存為我的草稿';
+    resume.textContent = english ? 'Save as my draft' : '存為我的草稿';
     resume.addEventListener('click', () => {
-      if (localStorage.getItem(baseKey) && !confirm('要以目前配置取代原本的房間草稿嗎？')) return;
+      if (localStorage.getItem(baseKey) && !confirm(english ? 'Replace your saved draft with this layout?' : '要以目前配置取代原本的房間草稿嗎？')) return;
       localStorage.setItem(baseKey, JSON.stringify(state.design));
-      resume.textContent = '已存為我的草稿';
+      resume.textContent = english ? 'Draft saved' : '已存為我的草稿';
     });
     const back = document.createElement('a');
-    back.href = '/zh/room-layout-planner/#room-planner';
-    back.textContent = '回到我的房間';
+    back.href = english ? '/en/room-layout-planner/#room-planner' : '/zh/room-layout-planner/#room-planner';
+    back.textContent = english ? 'Back to my room' : '回到我的房間';
     const draftActions = document.createElement('div');
     draftActions.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0';
     draftActions.append(resume, back);
@@ -499,6 +502,8 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
   const updateTools = options.fengShui && location.pathname.startsWith('/zh/room-layout-planner/')
     ? quickTools(svg, strings, state, () => rerender(), anchor => void exportPng(svg, anchor, state.design, strings))
     : undefined;
+  const updateModel = /\/(zh|en)\/room-layout-planner\//.test(location.pathname)
+    ? modelView(svg,state,()=>rerender(),english) : undefined;
   const rerender = (): void => {
     renderSvg(svg, state, strings);
     if (state.design.items.length === 0) {
@@ -510,6 +515,7 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     renderReportPreview(drawerReport, state, strings);
     renderSelection();
     updateTools?.();
+    updateModel?.();
     const structuralWarnings = runStructuralChecks(state.design, strings);
     renderWarnings(structural, strings.checksTitle, structuralWarnings, strings.noWarnings);
     renderWarnings(drawerChecks, strings.checksTitle, structuralWarnings, strings.noWarnings);

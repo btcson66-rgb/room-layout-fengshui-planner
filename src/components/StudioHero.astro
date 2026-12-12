@@ -1,0 +1,75 @@
+---
+const { en=false } = Astro.props;
+const base = en ? '/en/room-layout-planner/' : '/zh/room-layout-planner/';
+const model = base+'?preset='+(en?'queen10':'ping5')+'&view=3d#room-planner';
+const links = en ? [
+  ['Try a queen bed','10 × 10 ft bedroom','queen10'],
+  ['Plan a narrow studio','350 sq ft · 14 × 25 ft','studio350'],
+  ['Add a dining area','450 sq ft · 15 × 30 ft','studio450']
+] : [
+  ['一個人住','3.5 坪・單人房','single'],
+  ['床邊留條路','5 坪・雙人套房','ping5'],
+  ['餐桌怎麼放','客餐廳・沙發與餐桌','living']
+];
+---
+<header class="atelier">
+  <div class="copy">
+    <h1>{en ? 'Will it fit?' : '雙人床和衣櫃，'}<br/>{en ? 'Try it in 3D.' : '放不放得下？'}</h1>
+    <p>{en ? 'Move a queen bed, swing the view around and check how many inches you have left. Start with a furnished room or draw your own.' : '把雙人床往窗邊移一點，衣櫃還打得開嗎？用自己的尺寸畫平面圖，轉個角度看 3D，再決定家具擺哪裡。'}</p>
+    <div class="launch">
+      <a class="button" href={model}>{en?'Try a 3D bedroom':'試擺 5 坪房間'} <span aria-hidden="true">↗</span></a>
+      <a href={base}>{en?'Draw a floor plan':'畫我的平面圖'}</a>
+    </div>
+    <small>{en?'Free · No sign-up · Saved on this device':'免費使用，免註冊。草稿留在這台裝置。'}</small>
+  </div>
+  <figure>
+    <a href={model} aria-label={en?'Open a furnished 3D example':'開啟可編輯的 3D 範例'}>
+      <img src="/studio-1440.webp" srcset="/studio-768.webp 768w, /studio-1440.webp 1440w" sizes="(max-width:760px) 100vw, (max-width:1200px) 55vw, 710px" width="1440" height="960" fetchpriority="high" alt={en?'Cutaway model with a desk by the window and a wardrobe opposite the bed':'木質臥室模型，窗邊設書桌，雙人床與衣櫃之間保留走道'} />
+    </a>
+    <figcaption class="plan-measurement">{en?'Concept model · Try a 60 × 80 in queen in the planner':'臥室示意圖　／　試擺房內含 120 × 60 cm 書桌'}</figcaption>
+  </figure>
+</header>
+<nav class="studies" aria-label={en?'Furnished room layouts':'選擇可試擺的房型'}>
+  {links.map(([name,detail,key])=><a href={base+'?preset='+key+'&view=3d#room-planner'}>
+    <img src={'/room-previews/'+key+'.webp'} alt="" width="640" height="520" loading="lazy"/>
+    <span><strong>{name}</strong><small>{detail}</small></span><span aria-hidden="true">↗</span>
+  </a>)}
+</nav>
+<style>
+  .atelier{display:grid;grid-template-columns: .83fr 1.35fr;align-items:center;gap:4%;padding-block:1.2rem 0}
+  .atelier h1{font:600 clamp(2.5rem,4.6vw,4.35rem)/1.22 var(--serif);letter-spacing:-.045em;color:#203c34;margin:0 0 1.5rem}
+  .atelier p{font-size:clamp(1rem,1.33vw,1.16rem);line-height:1.9;max-width:23em;color:#46534e}
+  .launch{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin:1.6rem 0 1rem}
+  .launch a{display:inline-flex;align-items:center;min-height:48px;font-weight:650}
+  .launch span{margin-left:10px}
+  .atelier figure{margin:0}
+  figure a{display:block;overflow:hidden}
+  .atelier img{display:block;width:100%;height:auto}
+  .atelier figcaption,small{display:block;font-size:.85rem;color:#565c54}
+  .atelier figcaption{text-align:right;margin-top:8px}
+  .studies{display:grid;grid-template-columns:repeat(3,1fr);background:#eeeae0;margin:0 0 2rem}
+  .studies img{width:clamp(72px,8vw,120px);height:auto;mix-blend-mode:multiply}
+  .studies a{display:flex;align-items:center;gap:1rem;padding:1rem 4%;text-decoration:none}
+
+  .studies a:hover{background:#f1ede5}
+  .studies strong{display:block;font-size:1.08rem}
+  .studies a>span:last-child{margin-left:auto;font-size:1.4rem}
+  @keyframes unfold{from{transform:translateY(12px)}to{transform:translateY(0)}}
+  @media(prefers-reduced-motion:no-preference){.studies a,.atelier .copy,.atelier figure{animation:unfold .5s ease-out both}.studies a:nth-child(2){animation-delay:.09s}.studies a:last-child{animation-delay:.18s}.atelier img{transition:transform .6s ease}figure a:hover img{transform:scale(1.035)}}
+  @media(min-width:761px) and (max-width:1000px){
+    .studies a{flex-direction:column;justify-content:flex-start;text-align:center;gap:5px}
+    .studies a>span:last-child{display:none}
+    .studies img{width:105px}
+    .atelier h1{font-size:4.55vw}
+    .launch{gap:6px 16px}
+  }
+  @media(max-width:760px){
+    .atelier{grid-template-columns:1fr;gap:1.25rem;padding:0}
+    .atelier h1{font-size:clamp(2.35rem,10vw,3.25rem);margin-bottom:.75rem}
+    .atelier p{line-height:1.75;max-width:none}
+    .launch{margin:.9rem 0 .6rem;gap:1rem}
+    .studies{grid-template-columns:1fr}
+    .studies a{padding:.85rem 1rem}
+    .studies img{width:87px;height:auto}
+  }
+</style>

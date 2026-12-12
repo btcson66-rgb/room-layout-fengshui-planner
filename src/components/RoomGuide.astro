@@ -4,28 +4,47 @@ interface Props {
   image: string;
 }
 const { guide, image } = Astro.props;
-const size = { living: '客餐廳 520 × 380', studio: '套房 420 × 320', double: '雙人房 420 × 360', student: '單人房 330 × 280' };
+const size = { ping5: "套房 330 × 500", square5: "方形房 405 × 405", living: '客餐廳 520 × 380', studio: '套房 420 × 320', double: '雙人房 420 × 360', student: '單人房 330 × 280' };
 ---
 <section class="guide" aria-label={guide.heading}>
   {image.includes('ping-size-conversion') && (
     <fieldset data-converter>
       <legend>坪數換算器</legend>
-      <label>室內坪數<input type="number" min="0.01" step="any" value="5" inputmode="decimal" /></label>
-      <label>寬 cm<input type="number" min="1" step="any" value="330" inputmode="decimal" /></label>
-      <label>長 cm<input type="number" min="1" step="any" value="500.88" inputmode="decimal" /></label>
+      <label>室內坪數<input name="ping" type="number" min="0.01" step="any" value="5" inputmode="decimal" /></label>
+      <label>寬 cm<input name="width" type="number" min="1" step="any" value="330" inputmode="decimal" /></label>
+      <label>長 cm<input name="length" type="number" min="1" step="any" value="500.88" inputmode="decimal" /></label>
       <output aria-live="polite">改坪數保留寬度，改任一邊長則重算坪數。</output>
     </fieldset>
   )}
-  <figure>
+  <figure data-compare>
+    <div class="compare-controls" hidden>
+      <button type="button" aria-pressed="true">A　{guide.left}</button>
+      <button type="button" aria-pressed="false">B　{guide.right}</button>
+    </div>
     <a href={image} aria-label={"放大圖解：" + guide.heading}><img src={image} alt={guide.heading + ' 左圖：' + guide.left + '。右圖：' + guide.right} width="1200" height="675" loading="eager" /></a>
-    <figcaption>{guide.left} ／ {guide.right} · 點圖放大</figcaption>
+    <figcaption><span>{guide.left} ／ {guide.right} · </span>點圖放大，查看完整對照</figcaption>
   </figure>
   <div class="try">
     <span>試擺範例 · {size[guide.preset as keyof typeof size]} cm</span>
-    <a class="button" href={'/zh/room-layout-planner/?preset=' + guide.preset}>{guide.action} →</a>
+    <a class="button" href={'/zh/room-layout-planner/?preset=' + guide.preset + '&view=3d#room-planner'}>3D {guide.action} →</a>
   </div>
 </section>
 <script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach(figure => {
+    const controls=figure.querySelector<HTMLElement>('.compare-controls')!;
+    const buttons=controls.querySelectorAll('button');
+    controls.hidden=false;
+    figure.dataset.side='left';
+    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+      figure.dataset.side=i===1?'right':'left';
+      buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+      const section=figure.closest('.guide')!;
+      if (section.querySelector('img')?.src.includes('tiny-room-layout')) {
+        section.querySelector<HTMLAnchorElement>('.try a')!.href='/zh/room-layout-planner/?preset='+(i?'square5':'ping5')+'&view=3d#room-planner';
+        section.querySelector('.try span')!.textContent=i?'試擺範例 · 方形房 405 × 405 cm':'試擺範例 · 套房 330 × 500 cm';
+      }
+    }));
+  });
   document.querySelectorAll('[data-converter]').forEach((root) => {
     const [ping, width, length] = root.querySelectorAll('input');
     const output = root.querySelector('output')!;
@@ -47,11 +66,23 @@ const size = { living: '客餐廳 520 × 380', studio: '套房 420 × 320', doub
   .guide {max-width: 760px; margin: 1rem auto 2rem; text-align:left}
   figure {margin:0}
   figure a {display:block;cursor:zoom-in}
-  img {width:100%;height:auto;display:block;border-radius:16px}
+  img {width:100%;height:auto;display:block;border-radius:3px}
   figcaption {font-size:.95rem;padding:.6rem 0;color:#334c48}
   .try,fieldset {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;justify-content:space-between;background:#ebf4ef;border:1px solid #bed6cb;border-radius:14px;padding:1rem;color:#16483f;margin:0 0 1rem;min-width:0}
   label {flex:1;min-width:70px;font-size:.9rem}
   input {display:block;width:100%;min-height:44px;font-size:1rem}
   output {width:100%}
   .try a {min-height:44px;background:#15584e;color:white}
+  .compare-controls {display:none}
+  @media(max-width:600px){
+    .compare-controls:not([hidden]){display:grid;gap:4px;margin-bottom:6px}
+    .compare-controls button{font:inherit;font-size:1rem;font-weight:600;border:1px solid #d5d0c3;text-align:left;min-height:44px;background:#f7f4eb;color:#24463b;padding:6px 12px}
+    .compare-controls button[aria-pressed=true]{color:white;background:#204e42}
+    figure[data-side] a{overflow:hidden;aspect-ratio:1.06}
+    figure[data-side] img{max-width:none;width:200%;transform:translateY(-15%)}
+    figure[data-side=right] img{transform:translate(-50%,-15%)}
+    figure[data-side] figcaption span{display:none}
+    .try a{width:100%;justify-content:center}
+  }
+  @media(max-width:600px) and (prefers-reduced-motion:no-preference){figure[data-side] img{transition:transform .36s ease}}
 </style>
