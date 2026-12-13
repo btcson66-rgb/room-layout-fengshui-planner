@@ -1,3 +1,4 @@
+import { verifyStudioImage } from './verify-studio-image.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
@@ -64,7 +65,9 @@ async function pageSignals(page, consoleErrors, pageErrors, unhandledRejections,
   const firstPartyConsoleErrors = consoleErrors.filter((item) => !item.external);
   const firstPartyPageErrors = allPageErrors.filter((item) => !item.external);
   const firstPartyUnhandled = classifiedUnhandled.filter((item) => !item.external);
-  const firstPartyNetwork = [...failedRequests, ...badResponses].filter((item) => !item.external && new URL(item.url).hostname === new URL(origin).hostname);
+  const verifiedAlternates = await verifyStudioImage(page, failedRequests);
+  const firstPartyNetwork = [...failedRequests, ...badResponses]
+    .filter(item => !verifiedAlternates.some(entry => entry.aborted === item)).filter((item) => !item.external && new URL(item.url).hostname === new URL(origin).hostname);
   const adsense400Responses = badResponses.filter((item) => item.status >= 400 && isAdsenseUrl(item.url));
   const diagnostics = [...consoleErrors, ...allPageErrors, ...classifiedUnhandled];
   return {
@@ -72,6 +75,7 @@ async function pageSignals(page, consoleErrors, pageErrors, unhandledRejections,
     pageErrors: allPageErrors,
     unhandledRejections: classifiedUnhandled,
     failedRequests,
+    verifiedAlternates,
     badResponses,
     firstPartyConsoleErrors,
     firstPartyPageErrors,
@@ -93,7 +97,7 @@ async function inspectPage(page, name, route, width, screenshotName) {
   page.on('request', (request) => { if (isAdsenseUrl(request.url())) adsenseRequests.push(request.url()); });
   page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(classifyConsoleMessage(message, origin)); });
   page.on('pageerror', (error) => pageErrors.push({ message: error.message, stack: error.stack ?? '', sourceUrl: '' }));
-  page.on('requestfailed', (request) => failedRequests.push({ url: request.url(), failure: request.failure()?.errorText ?? 'unknown', ...classifyUrl(request.url(), origin) }));
+  page.on('requestfailed', (request) => failedRequests.push({ url: request.url(), resourceType: request.resourceType(), failure: request.failure()?.errorText ?? 'unknown', ...classifyUrl(request.url(), origin) }));
   page.on('response', (response) => { if (response.status() >= 400) badResponses.push({ url: response.url(), status: response.status(), ...classifyUrl(response.url(), origin) }); });
   await page.addInitScript(() => {
     const state = /** @type {any} */ (window);
