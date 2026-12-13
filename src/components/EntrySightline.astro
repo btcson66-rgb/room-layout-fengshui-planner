@@ -1,0 +1,91 @@
+---
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+---
+<section class="entry-plan" data-entry-plan={lang} aria-labelledby="entry-heading">
+  <svg viewBox="-5 -5 130 154" role="img" aria-label={en ? 'Bedroom with the door at top left, a desk at top right and the bed along the bottom wall' : '臥室俯視圖，左上為門，右上為桌，床靠下方牆面'}>
+    <defs>
+      <pattern id="entry-oak" width="10" height="60" patternUnits="userSpaceOnUse">
+        <rect width="10" height="60" fill="#eddfc8"/>
+        <path d="M0 0V60 M5 0V60 M0 15H5 M5 44H10" stroke="#d8c7ac" stroke-width=".3"/>
+      </pattern>
+    </defs>
+    <path d="M8 0H0V144H120V0H40" fill="url(#entry-oak)" stroke="#344a43" stroke-width="3"/>
+    <rect x="72" width="47" y="2" height="22" rx="1" fill="#b78556"/>
+    <path d="M82 24v-9h20v9" fill="#805f46"/>
+    <path d="M81 23h22v5q-10 4-22 0Z" fill="#52675b"/>
+    <rect x="85" y="4" width="14" height="10" fill="#dce1da"/>
+    <path d="M85 5h14" stroke="#45514a" stroke-width="2"/>
+    <circle cx="111" cy="9" r="5" fill="#647d61"/>
+    <circle cx="109" cy="7" r="3" fill="#819474"/>
+    <rect x="8" y="0" width="32" height="64" fill="#b35426" opacity=".17"/>
+    <path d="M8 0V64 M40 0V64" stroke="#954725" stroke-dasharray="2 2" stroke-width=".8"/>
+    <path d="M40 0A32 32 0 0 1 8 32" fill="none" stroke="#865335" stroke-width=".6"/>
+    <path d="M8 0V32" stroke="#68402e" stroke-width="2"/>
+    <text x="24" y="46" font-size="5" text-anchor="middle" fill="#6c341d">{en ? '32 in' : '81 cm'}</text>
+    <g data-bed transform="translate(8 64)">
+      <rect x="0" y="0" width="60" height="80" rx="2" fill="#805532"/>
+      <rect x="1" y="1" width="58" height="75" rx="2" fill="#fcf6e7"/>
+      <rect x="1" y="1" width="58" height="54" rx="2" fill="#9eaf99"/>
+      <path d="M1 48H59V55H1Z" fill="#718c77"/>
+      <path d="M1 10H59M1 12H59" stroke="#f6f1de" stroke-width=".8"/>
+      <rect x="4" y="58" width="24" height="14" rx="3" fill="#e3d5bd"/>
+      <rect x="32" y="58" width="24" height="14" rx="3" fill="#e3d5bd"/>
+      <text x="30" y="33" font-size="5" fill="#18372e" text-anchor="middle">{en ? '60 × 80 in' : '152 × 203 cm'}</text>
+    </g>
+    <rect data-band x="8" width="32" height="3" y="64" fill="#b35426"/>
+  </svg>
+  <div>
+    <h2 id="entry-heading">{en ? 'How far sideways would you move the bed?' : '床要平移多少，才能錯開房門？'}</h2>
+    <p>{en ? 'In this 10 × 12 ft bedroom, move the bed to see which part of the foot faces the doorway. The shaded strip extends straight from the door.' : '這間臥室約 305 × 366 公分。色帶沿著門框直線延伸到床尾，試著把床往右移，看看還有多少床尾正對門。'}</p>
+    <label>{en ? 'Bed distance from left wall' : '床到左牆距離'}
+      <input type="range" min="0" max="60" value="8" step="1" />
+    </label>
+    <output aria-live="polite">{en ? 'Left 8 in · Right 52 in · 32 in aligned' : '左 20 公分 · 右 132 公分 · 正對 81 公分'}</output>
+    <button class="align" type="button">{en ? 'Try the first clear position' : '移到剛好錯開的位置'}</button>
+    <a class="button" href={`/${lang}/room-layout-planner/?preset=entry-${lang}-8&view=3d#room-planner`}>{en ? 'Open this position in 3D' : '用這個床位開啟 3D 試排'}</a>
+    <p class="note">{en ? 'Move the bed 32 inches right from the starting position and only 20 inches remain on its right. Check that gap, the door swing and diagonal views in person.' : '從原位右移約 81 公分就能錯開，右側只剩約 51 公分。請實測床邊通道、斜向視線和開門範圍。'}</p>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-entry-plan]').forEach(root => {
+    const en = root.dataset.entryPlan === 'en';
+    const slider = root.querySelector('input')!;
+    const paint = () => {
+      const x = slider.valueAsNumber;
+      const left = Math.max(8, x);
+      const width = Math.max(0, 40 - left);
+      root.querySelector('[data-bed]')!.setAttribute('transform', 'translate(' + x + ' 64)');
+      const band = root.querySelector('[data-band]')!;
+      band.setAttribute('x', String(left));
+      band.setAttribute('width', String(width));
+      const result = en
+        ? 'Left ' + x + ' in · Right ' + (60 - x) + ' in · ' + (width ? width + ' in aligned' : 'Clear of the door line')
+        : '左 ' + Math.round(x * 2.54) + ' 公分 · 右 ' + Math.round((60-x) * 2.54) + ' 公分 · ' + (width ? '正對 ' + Math.round(width * 2.54) + ' 公分' : '已錯開門框');
+      slider.setAttribute('aria-valuetext', result);
+      root.querySelector('output')!.value = result;
+      const lang = en ? 'en' : 'zh';
+      root.querySelector('a')!.href = '/' + lang + '/room-layout-planner/?preset=entry-' + lang + '-' + x + '&view=3d#room-planner';
+    };
+    root.querySelector('button')!.addEventListener('click', () => {
+      slider.value = '40';
+      paint();
+    });
+    slider.addEventListener('input', paint);
+    paint();
+  });
+</script>
+<style>
+  .entry-plan {display:grid;grid-template-columns:minmax(180px, 34%) 1fr;align-items:center;gap:clamp(1rem,4vw,3rem);padding:clamp(1rem,3vw,2rem);background:#f7f4ec;border-block:1px solid #d7d3c5;margin:1.2rem auto;color:#213e36;max-width:920px;text-align:left}
+  .entry-plan svg {width:100%;max-height:340px}
+  .entry-plan h2 {margin:0 0 .6rem;font-size:clamp(1.25rem,2vw,1.65rem);line-height:1.3}
+  .entry-plan p {margin:0 0 .8rem;line-height:1.65}
+  .entry-plan label,.entry-plan output {font-weight:650;display:block}
+  .entry-plan input {display:block;accent-color:#195545;min-height:44px;margin:0;width:100%;cursor:ew-resize}
+  .entry-plan output {min-height:3.4em;line-height:1.6}
+  .align {display:block;font:inherit;color:#195545;text-decoration:underline;text-underline-offset:4px;background:transparent;cursor:pointer;border:0;padding:0;min-height:44px;margin-bottom:.4rem}
+  .entry-plan .note {font-size:.88rem;color:#495d54;margin:.7rem 0 0}
+  @media(max-width:640px){.entry-plan{grid-template-columns:1fr}.entry-plan svg{max-height:245px}}
+  @media(scripting:none){.entry-plan label,.align{display:none}}
+</style>

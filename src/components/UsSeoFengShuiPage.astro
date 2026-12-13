@@ -1,4 +1,5 @@
 ---
+import EntrySightline from './EntrySightline.astro';
 import Layout from './Layout.astro';
 import type { FengShuiPageData } from '../us-seo/content';
 import '../styles/us-seo.css';
@@ -39,6 +40,8 @@ const jsonLd = [
         <h2 id="quick-answer-heading">Quick answer</h2>
         <p class="us-seo-answer">{data.quickAnswer}</p>
       </section>
+
+      {data.slug === 'bed-facing-door-feng-shui' && <EntrySightline lang="en" />}
 
       <section class="us-seo-section" aria-labelledby="measurable-heading">
         <h2 id="measurable-heading">Measurable room constraints</h2>

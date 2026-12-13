@@ -10,8 +10,26 @@ export const rooms = [
 ] as const;
 
 export function roomExample(key: string): Design | undefined {
-  if (key === 'studio350' || key === 'studio450' || key === 'queen10') {
-    const [width, length] = key === 'queen10' ? [10, 10] : key === 'studio350' ? [14, 25] : [15, 30];
+  const entry = /^entry-(zh|en)-(0|[1-9]|[1-5][0-9]|60)$/.exec(key);
+  if (entry) {
+    // Shared 10 × 12 ft diagram, drawn in inches with the entry on the top wall.
+    const item = (type: FurnitureType, x: number, y: number, w: number, h: number, rotation = 0) =>
+      ({ id: key + '-' + type, type, x: x * 2.54, y: y * 2.54, w: w * 2.54, h: h * 2.54, rotation });
+    return {
+      room: { w: 120 * 2.54, h: 144 * 2.54, unit: entry[1] === 'en' ? 'ft' : 'cm' },
+      items: [
+        item('door', 8, 0, 32, 4),
+        item('desk', 72, 0, 48, 24),
+        item('bed', Number(entry[2]), 64, 60, 80, 180),
+      ],
+    };
+  }
+  const studios: Record<string, [number, number]> = {
+    queen10: [10, 10], studio300long: [12, 25], studio300wide: [15, 20],
+    studio350: [14, 25], studio450: [15, 30],
+  };
+  if (Object.hasOwn(studios, key)) {
+    const [width, length] = studios[key];
     const w = width * 30.48,
       h = length * 30.48;
     const fixture = (type: FurnitureType, x: number, y: number, a: number, b: number) => ({
@@ -34,7 +52,7 @@ export function roomExample(key: string): Design | undefined {
         ...(width > 10
           ? [
               fixture('sofa', 10, h - 118, 193.04, 91.44),
-              fixture('diningTable', w - 140, h - 302, 121.92, 76.2),
+              fixture('diningTable', w - 140, Math.max(340, h - 302), 121.92, 76.2),
             ]
           : []),
       ],
