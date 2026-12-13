@@ -1,0 +1,69 @@
+.rf-quick {
+  background: #f5f7ef;
+  color: #1a413b;
+  padding: 10px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+.rf-summary {
+  border-inline-start: 6px solid #147456;
+  padding: 6px 10px;
+  font-weight: 700;
+  background: white;
+}
+.rf-summary[data-status='需調整'] {
+  border-color: #b84524;
+  color: #873315;
+}
+.rf-summary[data-status='待確認'] {
+  border-color: #c58112;
+  color: #764b08;
+}
+.rf-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 8px 0;
+}
+.rf-buttons button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: #15584e;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.rf-buttons button[hidden] {
+  display: none;
+}
+.rf-buttons button[data-move='delete'] {
+  color: #853219;
+  background: #ffe6df;
+}
+.rf-quick summary {
+  cursor: pointer;
+  line-height: 44px;
+}
+.rf-measure {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+}
+.rf-measure label {
+  min-width: 0;
+}
+.rf-measure input,
+.rf-measure select {
+  min-height: 44px;
+  width: 100%;
+  font-size: 1rem;
+}
+.rf-measure label:last-child {
+  grid-column: 1/-1;
+}

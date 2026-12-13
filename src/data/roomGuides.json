@@ -1,0 +1,79 @@
+{
+  "living-room-wall-clock-feng-shui": {
+    "heading": "客廳掛鐘先看哪面牆？",
+    "left": "沙發上方，坐下看不到",
+    "right": "側牆，坐著也能看時間",
+    "preset": "living",
+    "action": "沿沙發視線找空牆"
+  },
+  "tiny-room-layout-under-5-ping": {
+    "heading": "同樣約 5 坪，走道差多少？",
+    "left": "長方形 330 × 500 cm",
+    "right": "近正方形 405 × 405 cm",
+    "preset": "ping5",
+    "action": "試排床、衣櫃與書桌"
+  },
+  "ping-size-conversion-guide": {
+    "heading": "坪數加倍，邊長也加倍嗎？",
+    "left": "面積比例｜1、3、5 坪",
+    "right": "面積比例｜10、20 坪",
+    "preset": "studio",
+    "action": "看套房家具占地"
+  },
+  "clock-placement-feng-shui": {
+    "heading": "臥室時鐘，躺下看得到嗎？",
+    "left": "床尾牆，正對枕頭",
+    "right": "床側牆，起身再看",
+    "preset": "double",
+    "action": "比較床頭與側牆"
+  },
+  "wardrobe-facing-bed-feng-shui": {
+    "heading": "衣櫃轉角，先量最窄處",
+    "left": "床側只剩 45 cm",
+    "right": "床移 15 cm，留 60 cm",
+    "preset": "double",
+    "action": "調整床與衣櫃間距"
+  },
+  "bedroom-mattress-height-feng-shui": {
+    "heading": "床架一樣高，坐下差幾公分？",
+    "left": "架 25 ＋ 墊 15 ＝ 40 cm",
+    "right": "架 25 ＋ 墊 30 ＝ 55 cm",
+    "preset": "double",
+    "action": "檢查床邊起身空間"
+  },
+  "entryway-doormat-feng-shui": {
+    "heading": "門底只有 1 cm，墊子怎麼挑？",
+    "left": "厚 1.2 cm，門片會刮到",
+    "right": "厚 0.7 cm，餘 0.3 cm",
+    "preset": "living",
+    "action": "找出開門迴轉範圍"
+  },
+  "dining-table-facing-door-feng-shui": {
+    "heading": "開門見餐桌，拉椅後還能走嗎？",
+    "left": "長邊迎門，椅子擋路",
+    "right": "轉向 90°，留出入口",
+    "preset": "living",
+    "action": "旋轉餐桌看入口"
+  },
+  "floor-mattress-feng-shui": {
+    "heading": "直接睡地上，水氣從哪裡散？",
+    "left": "床墊貼地，翻起來檢查",
+    "right": "示例架高 8 cm，留通風口",
+    "preset": "student",
+    "action": "預留翻床與清潔空間"
+  },
+  "beam-over-desk-bed-layout": {
+    "heading": "樑下書桌，坐下才知道要不要移",
+    "left": "頭部落在樑下",
+    "right": "座位與桌子右移 30 cm",
+    "preset": "student",
+    "action": "試移書桌與座位"
+  },
+  "toilet-door-facing-bed": {
+    "heading": "浴室開門，第一眼看到枕頭嗎？",
+    "left": "枕頭在門寬範圍內",
+    "right": "床側移，轉彎再上床",
+    "preset": "studio",
+    "action": "試移床位避開門口"
+  }
+}

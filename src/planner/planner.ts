@@ -1,8 +1,12 @@
+import { modelView } from './modelView';
+import '../styles/studio.css';
+import { roomExample } from './roomExamples';
+import { quickTools } from './quickTools';
 import { runFengShuiChecks, runStructuralChecks } from './checks';
 import { buildPdfBlob, exportPdf, exportPng, svgToPngBlob } from './export';
 import { defaultDesign, makeItem, templateDesigns } from './templates';
 import type { Design, FurnitureItem, FurnitureType, PlannerOptions, PlannerStrings, Unit } from './types';
-import { formatArea, fromCm, toCm } from './units';
+import { formatArea, formatLength, fromCm, toCm } from './units';
 import { readPlannerHandoff } from '../small-space/handoff';
 import { readQuickPlannerHandoff } from './quick-handoff';
 
@@ -55,6 +59,17 @@ function presetFromLocation(strings: PlannerStrings): Design | null {
   if (typeof window === 'undefined') return null;
   const requested = new URLSearchParams(window.location.search).get('preset');
   if (!requested) return null;
+  if (requested === 'measured' && location.pathname === '/zh/room-layout-planner/') {
+    try {
+      const { w, h } = JSON.parse(sessionStorage.getItem('rf:measured') ?? '{}');
+      if ([w,h].every(v => Number.isFinite(v) && v >= 100 && v <= 2000)) {
+        return { room: { w, h, unit: 'cm' }, items: [] };
+      }
+    } catch { /* An unavailable tab or invalid measurement leaves the draft intact. */ }
+    return null;
+  }
+  const example = roomExample(requested);
+  if (example) return example;
   const presets = templateDesigns(strings.furniture);
   const match = Object.prototype.hasOwnProperty.call(presets, requested) ? presets[requested] : null;
   return match ? cloneDesign(match) : null;
@@ -318,12 +333,12 @@ function renderReportPreview(container: HTMLElement, state: PlannerState, string
   heading.innerHTML = `<div><p class="eyebrow">${strings.report.eyebrow}</p><h3>${strings.report.title}</h3></div><span class="planner-report-status">${strings.report.status}</span>`;
   const summary = document.createElement('div');
   summary.className = 'planner-report-summary';
-  summary.innerHTML = `<div><span>${strings.report.room}</span><strong>${Math.round(room.w)} × ${Math.round(room.h)} ${room.unit}</strong></div><div><span>${strings.report.area}</span><strong>${formatArea(room.w, room.h, room.unit)}</strong></div><div><span>${strings.report.furniture}</span><strong>${items.length}</strong></div><div><span>${strings.report.checks}</span><strong>${checks.length === 0 ? strings.report.checksPass : strings.report.checksNeedsReview(checks.length)}</strong></div>`;
+  summary.innerHTML = `<div><span>${strings.report.room}</span><strong>${formatLength(room.w, room.unit)} × ${formatLength(room.h, room.unit)}</strong></div><div><span>${strings.report.area}</span><strong>${formatArea(room.w, room.h, room.unit)}</strong></div><div><span>${strings.report.furniture}</span><strong>${items.length}</strong></div><div><span>${strings.report.checks}</span><strong>${checks.length === 0 ? strings.report.checksPass : strings.report.checksNeedsReview(checks.length)}</strong></div>`;
   const list = document.createElement('ul');
   list.className = 'planner-report-items';
   items.slice(0, 5).forEach((item) => {
     const row = document.createElement('li');
-    row.textContent = `${item.label ?? strings.furniture[item.type]} · ${Math.round(item.w)} × ${Math.round(item.h)} ${room.unit}`;
+    row.textContent = `${item.label ?? strings.furniture[item.type]} · ${formatLength(item.w, room.unit)} × ${formatLength(item.h, room.unit)}`;
     list.append(row);
   });
   if (items.length > 5) {
@@ -348,7 +363,11 @@ function createNumberInput(value: number, step: number): HTMLInputElement {
 
 export function initPlanner(container: HTMLElement, options: PlannerOptions): void {
   const strings = options.strings;
-  const storageKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
+  const baseKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
+  const params = new URLSearchParams(location.search);
+  const key = params.get('preset');
+  const exampleMode = key && /\/(zh|en)\/room-layout-planner\//.test(location.pathname) && presetFromLocation(strings);
+  const storageKey = exampleMode ? baseKey + ':example:' + key : baseKey;
   const state: PlannerState = {
     design: loadDesign(storageKey, strings),
     selectedId: null,
@@ -467,15 +486,51 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     state.saveTimer = window.setTimeout(saveNow, 250);
   };
 
+  const english=location.pathname.startsWith('/en/');
+  if (exampleMode) {
+    const resume = document.createElement('button');
+    resume.className = 'button secondary';
+    resume.type = 'button';
+    resume.textContent = english ? 'Save as my draft' : '存為我的草稿';
+    resume.addEventListener('click', () => {
+      if (localStorage.getItem(baseKey) && !confirm(english ? 'Replace your saved draft with this layout?' : '要以目前配置取代原本的房間草稿嗎？')) return;
+      localStorage.setItem(baseKey, JSON.stringify(state.design));
+      resume.textContent = english ? 'Draft saved' : '已存為我的草稿';
+    });
+    const back = document.createElement('a');
+    back.href = english ? '/en/room-layout-planner/#room-planner' : '/zh/room-layout-planner/#room-planner';
+    back.textContent = english ? 'Back to my room' : '回到我的房間';
+    const draftActions = document.createElement('div');
+    draftActions.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0';
+    draftActions.append(resume, back);
+    container.prepend(draftActions);
+  }
+  document.querySelectorAll<HTMLAnchorElement>('[data-room-key]').forEach(link => {
+    if (link.dataset.roomKey === key) link.setAttribute('aria-current', 'true');
+    link.addEventListener('click', () => saveNow());
+  });
+  const updateTools = options.fengShui && location.pathname.startsWith('/zh/room-layout-planner/')
+    ? quickTools(svg, strings, state, () => rerender(), anchor => void exportPng(svg, anchor, state.design, strings))
+    : undefined;
+  const updateModel = /\/(zh|en)\/room-layout-planner\//.test(location.pathname)
+    ? modelView(svg, state, () => rerender(), english, strings.furniture, design => {
+        state.design = design;
+        state.selectedId = null;
+        renderControls();
+        rerender();
+      }) : undefined;
   const rerender = (): void => {
     renderSvg(svg, state, strings);
     if (state.design.items.length === 0) {
       renderEmptyHint(svg, state.design.room, strings.emptyHint ?? strings.navigation.furniture);
     }
     areaLine.textContent = `${strings.area}: ${formatArea(state.design.room.w, state.design.room.h, state.design.room.unit)}`;
+    if (updateTools) areaLine.textContent += ' · 約 ' + (state.design.room.w * state.design.room.h * 0.00003025).toFixed(2) + ' 坪';
     renderReportPreview(reportPreview, state, strings);
     renderReportPreview(drawerReport, state, strings);
     renderSelection();
+    updateTools?.();
+    updateModel?.();
     const structuralWarnings = runStructuralChecks(state.design, strings);
     renderWarnings(structural, strings.checksTitle, structuralWarnings, strings.noWarnings);
     renderWarnings(drawerChecks, strings.checksTitle, structuralWarnings, strings.noWarnings);

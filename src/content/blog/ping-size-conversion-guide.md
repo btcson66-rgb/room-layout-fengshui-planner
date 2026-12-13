@@ -1,8 +1,8 @@
 ---
-title: "坪數換算表：1～20坪幾平方公尺、長寬幾公分？速查"
-description: "1坪＝3.3058平方公尺。1～20坪對應的平方公尺、等面積正方形邊長、常見3:4長寬公分一次查；要看5坪怎麼擺家具請看5坪配置文章。"
+title: "坪數換算器與1～20坪對照表：10坪、20坪多大？"
+description: "10 坪約 33.06 平方公尺，20 坪約 66.12 平方公尺。正方形邊長約從 575 增至 813 cm。輸入室內長寬反查坪數，或指定坪數和一邊，算出另一邊。"
 date: "2026-07-28"
-updated: "2026-12-04"
+updated: "2026-12-13"
 category: "room-planning"
 tags:
   - 坪數換算
@@ -19,7 +19,7 @@ relatedTools: ["/zh/rental-room-layout/", "/zh/room-layout-planner/", "/zh/furni
 relatedPosts: ["tiny-room-layout-under-5-ping", "bed-size-room-guide"]
 ---
 
-# 坪數換算表：1～20 坪的平方公尺與長寬公分速查
+# 坪數換算器與1～20坪對照表：10坪、20坪多大？
 
 > **要查 5 坪房間怎麼擺床、桌、衣櫃？** 這頁只負責「坪數 ↔ 平方公尺 ↔ 長寬公分」的換算；5 坪的家具配置、平面圖與面積預算試算，請直接看 [5 坪多大？16.5 平方公尺能放什麼與配置方法](/zh/blog/tiny-room-layout-under-5-ping/)。
 

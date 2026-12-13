@@ -1,0 +1,29 @@
+---
+import { rooms, roomExample } from '../planner/roomExamples';
+import { templateDesigns } from '../planner/templates';
+const { compact = false } = Astro.props;
+const examples = rooms.filter(([key]) => compact ? key !== 'ping3' : key !== 'single')
+  .map(([key, name]) => ({ key: String(key), name: String(name), design: roomExample(key)! }));
+if (compact) examples.push({key:'living', name:'小客餐廳', design:templateDesigns({bed:'床',door:'門',window:'窗',sofa:'沙發',desk:'桌',wardrobe:'櫃',diningTable:'餐桌',mirror:'鏡',custom:'家具'}).living});
+---
+<nav class:list={['examples', {compact}]} aria-label="選房型開始試擺">
+  {examples.map(({key,name,design:{room}}) => (
+    <a data-room-key={key} href={'/zh/room-layout-planner/?preset=' + key + (compact ? '&view=3d' : '') + '#room-planner'}>
+      <img src={'/room-previews/'+key+'.webp'} alt="" width="640" height="520" loading="lazy"/>
+      <span><strong>{name}</strong><small>{room.w} × {room.h} cm</small></span>
+    </a>
+  ))}
+</nav>
+<style>
+  .examples {display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:1rem 0}
+  .examples a {display:flex;align-items:center;flex-direction:column;text-align:center;gap:6px;text-decoration:none;color:#183f39;background:#f8f7ef;border:1px solid #cedbd1;border-radius:12px;padding:10px 4px}
+  .examples a:is(:hover,:focus-visible,[aria-current]) {background:#e0f1e8;outline:2px solid #116859}
+  img {width:100%;height:auto;mix-blend-mode:multiply}
+  .compact strong {font-size:.9rem}
+  small {display:block;font-size:.84rem}
+  .compact img {width:96px;height:auto}
+  @media(max-width:720px){
+    .compact {display:flex;overflow:auto;padding:4px;scroll-snap-type:x proximity}
+    .compact a {flex:0 0 calc((100% - 16px)/3);scroll-snap-align:center}
+  }
+</style>

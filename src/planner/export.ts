@@ -30,6 +30,7 @@ function triggerDownload(blob: Blob, filename: string): void {
 
 async function svgToImage(svg: SVGSVGElement): Promise<{ image: HTMLImageElement; width: number; height: number }> {
   const clone = svg.cloneNode(true) as SVGSVGElement;
+  clone.style.removeProperty('display');
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
   const serialized = new XMLSerializer().serializeToString(clone);
   const svgBlob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' });

@@ -27,3 +27,6 @@ The product direction may be informed by `fedepaj/arcada-planner`, which is MIT 
 ## Advertising Placeholders
 
 `AdSlot.astro` renders clearly marked placeholder boxes when no AdSense client is configured. When `PUBLIC_ADSENSE_CLIENT` is set, `BaseHead.astro` loads the Google AdSense script and `AdSlot.astro` renders live ad units using each page's configured slot. The `ads.txt` record in `public/ads.txt` is a publisher verification file, not a code dependency.
+
+## Interactive room model
+Three.js (three, MIT) including RoundedBoxGeometry, loaded on request. Furniture is built from original procedural geometry. Type declarations @types/three (MIT) use @types/stats.js, @types/webxr, @tweenjs/tween.js, meshoptimizer (MIT) and @dimforge/rapier3d-compat (Apache-2.0) as development dependencies. Studio editorial model image generated for RoomFeng, no external stock assets.
