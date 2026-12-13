@@ -82,13 +82,13 @@ function loadDesign(storageKey: string, strings: PlannerStrings): Design {
   if (quickHandoff) return cloneDesign(quickHandoff);
   const preset = presetFromLocation(strings);
   if (preset) return preset;
-  const stored = localStorage.getItem(storageKey);
-  if (!stored) return defaultDesign(strings.furniture);
   try {
+    const stored = localStorage.getItem(storageKey);
+    if (!stored) return defaultDesign(strings.furniture);
     const parsed: unknown = JSON.parse(stored);
     if (isDesign(parsed)) return parsed;
   } catch {
-    localStorage.removeItem(storageKey);
+    // Storage may be unavailable in a restricted browser.
   }
   return defaultDesign(strings.furniture);
 }
@@ -476,9 +476,13 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
   });
 
   const saveNow = (): void => {
-    localStorage.setItem(storageKey, JSON.stringify(state.design));
     const status = controls.querySelector<HTMLElement>('.planner-save-status');
-    if (status) status.textContent = strings.saveStatus;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state.design));
+      if (status) status.textContent = strings.saveStatus;
+    } catch {
+      if (status) status.textContent = english ? 'Draft not saved. Export your plan.' : '草稿未儲存，請匯出平面圖。';
+    }
   };
 
   const scheduleSave = (): void => {
@@ -493,9 +497,13 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     resume.type = 'button';
     resume.textContent = english ? 'Save as my draft' : '存為我的草稿';
     resume.addEventListener('click', () => {
-      if (localStorage.getItem(baseKey) && !confirm(english ? 'Replace your saved draft with this layout?' : '要以目前配置取代原本的房間草稿嗎？')) return;
-      localStorage.setItem(baseKey, JSON.stringify(state.design));
-      resume.textContent = english ? 'Draft saved' : '已存為我的草稿';
+      try {
+        if (localStorage.getItem(baseKey) && !confirm(english ? 'Replace your saved draft with this layout?' : '要以目前配置取代原本的房間草稿嗎？')) return;
+        localStorage.setItem(baseKey, JSON.stringify(state.design));
+        resume.textContent = english ? 'Draft saved' : '已存為我的草稿';
+      } catch {
+        resume.textContent = english ? 'Could not save draft' : '無法儲存草稿';
+      }
     });
     const back = document.createElement('a');
     back.href = english ? '/en/room-layout-planner/#room-planner' : '/zh/room-layout-planner/#room-planner';
@@ -684,7 +692,7 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     clearButton.textContent = strings.actions.clear;
     clearButton.addEventListener('click', () => {
       if (window.confirm(strings.confirmClear)) {
-        localStorage.removeItem(storageKey);
+        try { localStorage.removeItem(storageKey); } catch { /* Keep editing in memory. */ }
         state.design = defaultDesign(strings.furniture);
         state.selectedId = null;
         renderControls();

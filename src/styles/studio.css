@@ -143,3 +143,21 @@
   border-color:#254639;
   background:#ecf2ec;
 }
+
+.room-library {margin:0 0 10px; color:#294b40; border-block:1px solid #d5dcd4; font-size:.92rem;}
+.room-library summary {cursor:pointer; min-height:44px; line-height:1.5; padding:11px 4px; font-weight:650;}
+.room-library p {margin:0 0 10px; line-height:1.6; overflow-wrap:anywhere;}
+.room-library input,.room-library button {min-width:0; min-height:44px; color:inherit; font:inherit; background:white; border:1px solid #b8c9bf; border-radius:8px; padding:6px 10px;}
+.room-library input {flex:1; font-size:16px; width:100%;}
+.room-library button {cursor:pointer;}
+.room-library button:hover {border-color:#295745; background:#edf4ed;}
+.room-library .room-name button {background:#254639; color:white;}
+.room-name,.room-library li,.room-library li button:first-child {display:flex; gap:8px; align-items:center;}
+.room-library ul {padding:0; margin:10px 0; max-height:48vh; overflow:auto;}
+.room-library li+li {margin-top:8px;}
+.room-library li button:first-child {flex:1; text-align:left; font-size:.82rem; line-height:1.5;}
+.room-library li button:last-child {color:#893f32;}
+.room-library strong {display:block; font-size:.96rem;}
+.room-library li span {min-width:0; overflow-wrap:anywhere;}
+.room-library canvas {width:clamp(52px,16vw,88px); height:auto; flex:none;}
+.room-library :focus-visible {outline:2px solid #996431; outline-offset:-3px;}

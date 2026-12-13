@@ -1,3 +1,4 @@
+import { savedRooms } from './savedRooms';
 import type { Design, PlannerStrings } from './types';
 import { closestGap } from './quickTools';
 
@@ -34,12 +35,13 @@ export function modelView(
   const note = views.querySelector('span')!;
   let model: Model | undefined;
   const finishes = views.querySelectorAll<HTMLButtonElement>('.studio-finish button');
-  finishes.forEach((button, index) => {
-    button.onclick = () => {
-      model?.setFinish(index);
-      finishes.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-    };
-  });
+  let finish = 0, otherFinish = 0;
+  function applyFinish(index: number) {
+    finish = index;
+    model?.setFinish(index);
+    finishes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
+  finishes.forEach((button, index) => { button.onclick = () => applyFinish(index); });
   const compare = document.createElement('div');
   compare.className = 'studio-compare';
   compare.innerHTML = `<button type="button">${text('複製配置，試排 B','Copy layout to try B')}</button>
@@ -47,13 +49,32 @@ export function modelView(
     <small role="status">${text('在本頁切換兩種擺法。離開前請存下想保留的配置。','Compare two layouts on this page. Save your favorite before leaving.')}</small>`;
   views.querySelector('.studio-switch')!.after(compare);
   const [copy, a, b] = compare.querySelectorAll('button');
-  let other: Design;
+  let other: Design | undefined;
+  const hint = compare.querySelector('small')!.textContent;
+  savedRooms(views, en, () => ({
+    design: state.design, other, finish, otherFinish,
+    slot: other && b.getAttribute('aria-pressed') === 'true' ? 'B' : 'A',
+  }), pair => {
+    other = pair.other;
+    otherFinish = pair.otherFinish;
+    applyFinish(pair.finish);
+    copy.hidden = !!other;
+    if (other) activate(pair.slot === 'A' ? a : b);
+    else {
+      a.hidden = b.hidden = true;
+      a.removeAttribute('aria-pressed');
+      b.removeAttribute('aria-pressed');
+      compare.querySelector('small')!.textContent = hint;
+    }
+    restore(pair.design);
+  });
   const gapLabel = (design: Design, gap = closestGap(design)) => {
     if (!gap) return text('無相對邊', 'No facing pair');
     const distance = en ? Math.floor(gap.distance / 2.54 + 1e-8) + '″' : Math.floor(gap.distance) + ' cm';
     return names[gap.a.type] + ' ↔ ' + names[gap.b.type] + ' ' + distance;
   };
   function activate(active: HTMLButtonElement) {
+    if (!other) return;
     for (const btn of [a,b]) {
       btn.hidden = false;
       btn.setAttribute('aria-pressed', String(btn === active));
@@ -61,15 +82,19 @@ export function modelView(
     compare.querySelector('small')!.textContent = (active === a ? 'B · ' : 'A · ') + gapLabel(other) + text('（未選取）', ' (inactive)');
   }
   copy.onclick = () => {
+    otherFinish = finish;
     other = structuredClone(state.design);
     copy.hidden = true;
     activate(b);
   };
   for (const button of [a,b]) {
     button.onclick = () => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
+      if (!other || button.getAttribute('aria-pressed') === 'true') return;
       const next = other;
       other = state.design;
+      const nextFinish = otherFinish;
+      otherFinish = finish;
+      applyFinish(nextFinish);
       activate(button);
       restore(next);
     };
@@ -160,6 +185,7 @@ export function modelView(
       const { createModel } = await import('./roomModel');
       if (!wantsModel) return;
       model = createModel(canvas, state, refresh);
+      model.setFinish(finish);
       switchTo(true);
     } catch {
       switchTo(false);
