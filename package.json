@@ -42,7 +42,7 @@
     "amazon:refresh": "node scripts/amazon-content-lifecycle.mjs --refresh",
     "amazon:preflight": "node scripts/amazon-content-lifecycle.mjs --check",
     "deploy:www-redirect": "wrangler deploy --config infra/www-redirect-worker/wrangler.jsonc",
-    "preflight": "npm run amazon:preflight && npm run check && npm run build && npm run audit:content && npm run audit:headings && npm run test:scripts && npm run test:www-redirect && npm run test:moving-os"
+    "preflight": "node --test scripts/test/gsc-sitemap-outcome.test.mjs && npm run amazon:preflight && npm run check && npm run build && npm run audit:content && npm run audit:headings && npm run test:scripts && npm run test:www-redirect && npm run test:moving-os"
   },
   "keywords": [],
   "author": "",

@@ -1,3 +1,4 @@
+import { makeTextSitemap } from './text-sitemap.mjs';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,6 +62,7 @@ if (childUrls.length === 0) {
   throw new Error('[postbuild-sitemaps] No child sitemap entries were found in dist/sitemap-index.xml.');
 }
 
+const children = [];
 const lastmodByChild = new Map();
 for (const childUrl of childUrls) {
   const parsed = new URL(childUrl);
@@ -69,6 +71,7 @@ for (const childUrl of childUrls) {
   }
   const childPath = join(distDirectory, basename(parsed.pathname));
   const childXml = await readFile(childPath, 'utf8');
+  children.push(childXml);
   const lastmods = lastmodsFromUrlset(childXml, childUrl);
   lastmodByChild.set(childUrl, newestLastmod(lastmods));
 }
@@ -84,6 +87,7 @@ for (const childUrl of childUrls) {
   rewrittenIndex = rewrittenIndex.replace(entryPattern, `$1<lastmod>${lastmodByChild.get(childUrl)}</lastmod>$2`);
 }
 
+await writeFile(join(distDirectory, 'sitemap.txt'), makeTextSitemap(children), 'utf8');
 const indexChanged = await writeIfChanged(indexPath, rewrittenIndex);
 
 const robotsSource = await readFile(robotsPath, 'utf8');
