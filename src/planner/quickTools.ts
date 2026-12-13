@@ -13,7 +13,7 @@ export function closestGap(design: Design) {
       const dx = Math.max(a.x - b.x - b.w, b.x - a.x - a.w);
       const dy = Math.max(a.y - b.y - b.h, b.y - a.y - a.h);
       if (dx >= 0 && dy >= 0) continue;
-      const distance = Math.floor(Math.max(0, dx, dy));
+      const distance = Math.max(0, dx, dy);
       if (!nearest || distance < nearest.distance) nearest = { distance, a, b };
     }
   });
@@ -138,7 +138,7 @@ export function quickTools(
           ? '待確認'
           : '間距達 60 cm';
     const gapText = gap
-      ? strings.furniture[gap.a.type] + ' ↔ ' + strings.furniture[gap.b.type] + ' ' + gap.distance + ' cm'
+      ? strings.furniture[gap.a.type] + ' ↔ ' + strings.furniture[gap.b.type] + ' ' + Math.floor(gap.distance) + ' cm'
       : '尚無相對家具';
     const parts = [status, gapText, door ? (blocked ? '移開門口家具' : '門口未見遮擋') : '未放門'];
     if (outside) parts.push('家具超出邊界');

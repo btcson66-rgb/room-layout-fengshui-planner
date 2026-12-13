@@ -1,4 +1,4 @@
-import type { Design } from './types';
+import type { Design, PlannerStrings } from './types';
 import { closestGap } from './quickTools';
 
 type Model = ReturnType<typeof import('./roomModel').createModel>;
@@ -7,6 +7,8 @@ export function modelView(
   state: { design: Design; selectedId: string | null },
   refresh: () => void,
   en: boolean,
+  names: PlannerStrings['furniture'],
+  restore: (design: Design) => void,
 ) {
   const text = (zh: string, us: string) => (en ? us : zh);
   const views = document.createElement('div');
@@ -18,6 +20,11 @@ export function modelView(
     <div class="studio-stage" hidden>
       <canvas aria-label="${text('立體房間，切回平面圖可使用鍵盤選取家具', '3D room. Use the floor plan for keyboard furniture selection.')}"></canvas>
       <div class="studio-camera"></div>
+      <div class="studio-finish" role="group" aria-label="${text('配色','Finishes')}">
+        <button type="button" aria-pressed="true">${text('橡木綠','Oak & sage')}</button>
+        <button type="button" aria-pressed="false">${text('白樺藍','Birch & blue')}</button>
+        <button type="button" aria-pressed="false">${text('胡桃陶紅','Walnut & clay')}</button>
+      </div>
       <p>${text('拖家具移位，滑動空白處轉視角。高度為示意，匯出以平面圖為準。', 'Drag an item to move it. Drag the floor to orbit. Heights are illustrative. Exports show the floor plan.')}</p>
     </div>`;
   svg.before(views);
@@ -26,6 +33,47 @@ export function modelView(
   const [flat, solid] = views.querySelectorAll('button');
   const note = views.querySelector('span')!;
   let model: Model | undefined;
+  const finishes = views.querySelectorAll<HTMLButtonElement>('.studio-finish button');
+  finishes.forEach((button, index) => {
+    button.onclick = () => {
+      model?.setFinish(index);
+      finishes.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    };
+  });
+  const compare = document.createElement('div');
+  compare.className = 'studio-compare';
+  compare.innerHTML = `<button type="button">${text('複製配置，試排 B','Copy layout to try B')}</button>
+    <button type="button" hidden>A</button><button type="button" hidden>B</button>
+    <small role="status">${text('在本頁切換兩種擺法。離開前請存下想保留的配置。','Compare two layouts on this page. Save your favorite before leaving.')}</small>`;
+  views.querySelector('.studio-switch')!.after(compare);
+  const [copy, a, b] = compare.querySelectorAll('button');
+  let other: Design;
+  const gapLabel = (design: Design, gap = closestGap(design)) => {
+    if (!gap) return text('無相對邊', 'No facing pair');
+    const distance = en ? Math.floor(gap.distance / 2.54 + 1e-8) + '″' : Math.floor(gap.distance) + ' cm';
+    return names[gap.a.type] + ' ↔ ' + names[gap.b.type] + ' ' + distance;
+  };
+  function activate(active: HTMLButtonElement) {
+    for (const btn of [a,b]) {
+      btn.hidden = false;
+      btn.setAttribute('aria-pressed', String(btn === active));
+    }
+    compare.querySelector('small')!.textContent = (active === a ? 'B · ' : 'A · ') + gapLabel(other) + text('（未選取）', ' (inactive)');
+  }
+  copy.onclick = () => {
+    other = structuredClone(state.design);
+    copy.hidden = true;
+    activate(b);
+  };
+  for (const button of [a,b]) {
+    button.onclick = () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const next = other;
+      other = state.design;
+      activate(button);
+      restore(next);
+    };
+  }
   for (const [key, symbol, label] of [
     ['left', '↶', text('向左轉', 'Orbit left')],
     ['right', '↷', text('向右轉', 'Orbit right')],
@@ -85,9 +133,9 @@ export function modelView(
     const imperial = (cm: number) => Math.round(cm / 2.54) + '″';
     note.textContent = en
       ? (sel ? imperial(sel.w) + ' × ' + imperial(sel.h) + ' · ' : '') +
-        (gap ? 'Closest gap ' + imperial(gap.distance) : '')
+        (gap ? 'Closest gap · ' + gapLabel(state.design, gap) : '')
       : gap
-        ? '最窄間距 ' + gap.distance + ' cm'
+        ? '最窄間距 · ' + gapLabel(state.design, gap)
         : '';
   }
   function switchTo(on: boolean) {

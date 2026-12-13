@@ -14,6 +14,7 @@ const size = { ping5: "套房 330 × 500", square5: "方形房 405 × 405", livi
       <label>寬 cm<input name="width" type="number" min="1" step="any" value="330" inputmode="decimal" /></label>
       <label>長 cm<input name="length" type="number" min="1" step="any" value="500.88" inputmode="decimal" /></label>
       <output aria-live="polite">改坪數保留寬度，改任一邊長則重算坪數。</output>
+      <button type="button" class="button" data-open-measured hidden>用這組長寬開啟空白平面圖 →</button>
     </fieldset>
   )}
   <figure data-compare data-side="left">
@@ -48,21 +49,37 @@ const size = { ping5: "套房 330 × 500", square5: "方形房 405 × 405", livi
   document.querySelectorAll('[data-converter]').forEach((root) => {
     const [ping, width, length] = root.querySelectorAll('input');
     const output = root.querySelector('output')!;
+    const open = root.querySelector<HTMLButtonElement>('[data-open-measured]')!;
+    open.hidden = false;
+    open.onclick = () => {
+      const w = width.valueAsNumber, h = length.valueAsNumber;
+      if (![w,h].every(v => v >= 100 && v <= 2000) || !ping.value || !ping.validity.valid || open.dataset.invalid) {
+        output.value = '請先完成換算。試排支援每邊 100 至 2,000 cm。';
+        return;
+      }
+      try {
+        sessionStorage.setItem('rf:measured', JSON.stringify({w,h}));
+        location.assign('/zh/room-layout-planner/?preset=measured#room-planner');
+      } catch { output.value = '無法暫存尺寸，請在規劃器手動輸入長寬。'; }
+    };
     const factor = 3025 / 100000000;
     root.addEventListener('input', (event) => {
       const byArea = event.target === ping;
       const input = byArea ? ping : length;
       const result = byArea ? ping.valueAsNumber / factor / width.valueAsNumber : width.valueAsNumber * length.valueAsNumber * factor;
       if (![input, width].every(el => el.validity.valid && el.valueAsNumber > 0) || !Number.isFinite(result) || result < (byArea ? 1 : .01)) {
+        open.dataset.invalid = 'true';
         output.value = '請輸入有效尺寸（至少 1 cm、0.01 坪）';
         return;
       }
+      delete open.dataset.invalid;
       (byArea ? length : ping).value = result.toFixed(2);
       output.value = '約 ' + (width.valueAsNumber * length.valueAsNumber / 10000).toFixed(2) + ' 平方公尺 · 改坪數保留寬度，改長寬重算坪數';
     });
   });
 </script>
 <style>
+  @media (scripting: enabled) { [data-open-measured][hidden] {display:inline-flex;visibility:hidden} }
   .guide {max-width: 760px; margin: 1rem auto 2rem; text-align:left}
   figure {margin:0}
   figure a {display:block;cursor:zoom-in}

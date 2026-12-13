@@ -9,7 +9,7 @@ import MeasuredPlan from '../../components/MeasuredPlan.astro';
 import PlannerHandoffLink from '../../components/PlannerHandoffLink.astro';
 import '../../styles/uiux-prototypes.css';
 
-const title = 'Small Bedroom Layout Planner | Bed Desk Wardrobe Ideas for Tight Rooms';
+const title = 'Small Bedroom Layout Planner | Try a Bed and Desk in 3D';
 const description = 'Plan a small bedroom layout with practical bed, desk, wardrobe, storage, and walkway tips for renters, students, and compact apartments.';
 const canonical = '/en/small-bedroom-layout-planner/';
 const alternates = { zh: '/zh/small-bedroom-layout/', en: '/en/small-bedroom-layout-planner/' };
@@ -36,7 +36,7 @@ const jsonLd = [
 const faq = [
   { q: 'What should I place first in a small bedroom?', a: 'Place the bed first because it is usually the largest item and determines the remaining walkway, desk, and storage options.' },
   { q: 'Can a desk fit in a small bedroom?', a: 'Often yes, but include chair pull-back space. A narrow desk, wall-facing desk, or window-side desk can work better than a deep desk in a tight room.' },
-  { q: 'How much space should I leave beside a bed?', a: 'Aim for a usable route on at least one side. Around 60 cm is a helpful target, but smaller rooms may require a tighter compromise.' },
+  { q: 'How much space should I leave beside a bed?', a: 'Aim for a usable route on at least one side. Around 24 inches (60 cm) is a helpful target, but smaller rooms may require a tighter compromise.' },
   { q: 'Is it better to use a smaller bed?', a: 'If the larger bed blocks wardrobe access or leaves no walkway, a smaller bed can make the whole room easier to live in.' },
 ];
 const relatedLinks = [
@@ -61,12 +61,16 @@ const bedroomBedToDeskGapCm = bedroomDesk.yCm - (bedroomBed.yCm + bedroomBed.dep
   <section class="section">
     <div class="container page-grid">
       <header class="landing-intro card">
-        <p class="eyebrow">BEDROOM SIZE · MEASURED START</p>
+        <p class="eyebrow">SMALL BEDROOMS</p>
         <h1>Small bedroom layout planner</h1>
-        <p class="lead">Start with a 248 × 400 cm room, a single-bed footprint, and a narrow desk; then replace the prototype with your measured outside dimensions in Planner.</p>
+        <p class="lead">In a narrow 8′ 2″ × 13′ 1″ bedroom, a single bed and desk can share one long wall. For a square room, try moving a queen bed to one side to make space for a desk.</p>
+        <nav class="us-examples" aria-label="Bedroom layouts">
+          <a href="/en/room-layout-planner/?preset=queen10&view=3d#room-planner">Try a 10 × 10 ft bedroom in 3D</a>
+          <a href="/en/layout-guides/10x10-bedroom-layout/">Compare three queen bed layouts</a>
+        </nav>
       </header>
       <section class="measured-landing" aria-labelledby="bedroom-prototype-heading">
-        <header class="measured-landing-header"><div><h2 id="bedroom-prototype-heading">A small bedroom: protect the route you use every day</h2></div><p>This is a measured starting point, not a universal promise. The SVG uses one centimetre coordinate system for the room and furniture; re-measure the clear room, bed frame, and door swing before you move anything.</p></header>
+        <header class="measured-landing-header"><div><h2 id="bedroom-prototype-heading">A small bedroom: protect the route you use every day</h2></div><p>This plan puts a 41 × 74 in bed and a 39 × 18 in desk along the left wall. The gap between them is about 18.5 in. Pull out the chair and check that you can still reach the door. Diagram dimensions are in centimeters.</p></header>
         <div class="measured-layout-grid">
           <div class="measured-plan" aria-label="248 by 400 centimetre small bedroom measured diagram">
             <MeasuredPlan roomWidthCm={bedroomRoomWidthCm} roomLengthCm={bedroomRoomLengthCm} ariaLabel="248 by 400 centimetre small bedroom with 105 by 188 single bed, 100 by 45 narrow desk, and route" furniture={[{ x: 16, y: 45, width: 105, depth: 188, label: 'BED', className: 'bed' }, { x: 16, y: 280, width: 100, depth: 45, label: 'DESK', className: 'desk' }]} route="M 220 370 L 220 20" />
@@ -105,7 +109,7 @@ const bedroomBedToDeskGapCm = bedroomDesk.yCm - (bedroomBed.yCm + bedroomBed.dep
 
         <h2>Practical sizing and clearance tips</h2>
         <p>
-          Keep a main route from the door to the bed or desk as clear as possible. Around 60 cm is a useful walkway target, though many small bedrooms require compromises. Avoid placing the bed so close to the wardrobe that drawers cannot open. If the desk chair backs into the bed, check whether you can still sit down comfortably. A desk that looks small on a product page can need significant working depth once the chair, knees, and power cable are included.
+          Keep a main route from the door to the bed or desk as clear as possible. Around 24 inches (60 cm) is a useful walkway target, though many small bedrooms require compromises. Avoid placing the bed so close to the wardrobe that drawers cannot open. If the desk chair backs into the bed, check whether you can still sit down comfortably. A desk that looks small on a product page can need significant working depth once the chair, knees, and power cable are included.
         </p>
         <p>
           Use vertical storage to reduce floor crowding. A taller wardrobe, under-bed storage, wall shelves, or a bedside shelf can replace extra cabinets. If the room is rented, prioritize changes that do not require drilling: freestanding shelves, slim rolling carts, clamp lamps, or furniture that can move with you.

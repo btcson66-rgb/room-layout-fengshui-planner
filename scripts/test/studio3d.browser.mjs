@@ -25,6 +25,16 @@ try {
       await page.locator('.compare-controls button').last().click();
       assert((await page.locator('.try a').getAttribute('href')).includes('square5'));
     }
+    await visit('/zh/blog/ping-size-conversion-guide/');
+    await page.locator('[data-converter] input[name=width]').fill('80');
+    await page.locator('[data-open-measured]').click();
+    assert((await page.locator('[data-converter] output').innerText()).includes('100'));
+    await page.locator('[data-converter] input[name=width]').fill('385');
+    await page.locator('[data-converter] input[name=length]').fill('450');
+    await page.locator('[data-open-measured]').click();
+    await page.waitForURL('**/?preset=measured#room-planner');
+    await page.locator('.studio-switch').waitFor();
+    assert((await page.locator('.planner-report-summary').first().textContent()).includes('385 cm × 450 cm'));
     for (const [key, route] of [
       ['ping5', 'zh'],
       ['studio350', 'en'],
@@ -43,6 +53,16 @@ try {
       await page.waitForTimeout(400);
       const pos = () => page.locator('[data-id=' + key + '-bed]').getAttribute('transform');
       const old = await pos();
+      const compare = page.locator('.studio-compare button');
+      await compare.first().click();
+      const finishes = page.locator('.studio-finish button');
+      await finishes.last().click();
+      assert.equal(await finishes.last().getAttribute('aria-pressed'), 'true');
+      assert.equal(await pos(), old);
+      if (route === 'en') {
+        assert((await page.locator('.planner-report-summary').first().textContent()).includes('14.00 ft × 25.00 ft'));
+      }
+      await canvas.evaluate((el) => el.scrollIntoView({ block: 'center' }));
       const bounds = await canvas.boundingBox();
       const { x, y, width: w, height: h } = bounds;
       let selected = false;
@@ -65,6 +85,14 @@ try {
         await page.locator('.studio-us-size button').first().click();
         assert((await page.locator('.studio-switch span').innerText()).includes('54″'));
       }
+      const edited = await pos();
+      await compare.nth(1).click();
+      assert.equal(await pos(), old);
+      await compare.nth(2).click();
+      assert.equal(await pos(), edited);
+      await canvas.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await page.waitForTimeout(450);
+      if (process.env.RF_SCREENSHOTS) await page.screenshot({path: process.env.RF_SCREENSHOTS + '/' + key + '-' + width + '.png'});
       const pixels = await page.evaluate(async () => {
         const img = await createImageBitmap(await window.__roomfengExportTest.png());
         const c = document.createElement('canvas');

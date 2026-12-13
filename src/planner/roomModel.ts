@@ -28,6 +28,40 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
   sun.shadow.bias = -0.00015;
   const objects = new Map<string, { root: T.Group; key: string }>();
   const materials = new Map<string, T.MeshStandardMaterial>();
+  // Map existing shared materials in place so changing finishes never rebuilds geometry.
+  const finishes: Record<string, [string, string]> = {
+    '#b78251': ['#c8ab86','#775342'], '#805532': ['#947e65','#462d23'],
+    '#ba895c': ['#cbb396','#845e49'], '#c29162': ['#dfc8ab','#926953'],
+    '#a67852': ['#aa9278','#65432e'], '#ce9f70': ['#d6c6ac','#956b51'],
+    '#71816c': ['#748c99','#ad5d40'], '#899681': ['#98b1bc','#c77551'],
+    '#84917b': ['#89a1af','#b96646'], '#89927c': ['#718fa2','#ae6043'],
+    '#dbc7a9': ['#e4e4dc','#c4ad90'], '#957451': ['#688090','#784132'],
+    '#d9b589': ['#dbcbb6','#a07e61'], '#dfbe96': ['#e5d6c1','#ad8a70'],
+    '#e4c39b': ['#ede0ce','#b38e72'], '#dbb88e': ['#dfd2be','#a98669'],
+    '#faf1df': ['#f1f5f5','#ede2cf'], '#aa5c39': ['#436b7b','#934735'],
+  };
+  let finish = 0;
+  const surface = (tone: string) => finishes[tone]?.[finish - 1] ?? tone;
+  // A single small, repeatable grain texture for the floorboards and cabinet faces.
+  const grain = document.createElement('canvas');
+  grain.width = 128;
+  grain.height = 256;
+  const pen = grain.getContext('2d')!;
+  pen.fillStyle = '#fff';
+  pen.fillRect(0,0,128,256);
+  for (let line = -3; line < 132; line++) {
+    pen.strokeStyle = 'rgba(100,65,42,' + (0.05 + 0.04 * Math.sin(line * 12.7)) + ')';
+    pen.beginPath();
+    for (let y = 0; y <= 256; y += 4) {
+      const wave = Math.sin(y * Math.PI / 128 + line * 0.13);
+      pen.lineTo(line + 1.8 * wave + Math.cos(line * 5), y);
+    }
+    pen.stroke();
+  }
+  const wood = new T.CanvasTexture(grain);
+  wood.colorSpace = T.SRGBColorSpace;
+  wood.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  const woodTones = new Set(['#b78251','#805532','#ba895c','#c29162','#d9b589','#dfbe96','#e4c39b','#dbb88e','#ce9f70']);
   const cube = new T.BoxGeometry(1, 1, 1),
     sphere = new T.SphereGeometry(0.5, 16, 12);
   const cylinder = new T.CylinderGeometry(0.5, 0.5, 1, 20);
@@ -50,7 +84,7 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
     shape: 'box' | 'round' | 'cyl' | 'soft' = 'box',
   ) {
     if (!materials.has(tone))
-      materials.set(tone, new T.MeshStandardMaterial({ color: tone, roughness: 0.88 }));
+      materials.set(tone, new T.MeshStandardMaterial({ color: surface(tone), map: woodTones.has(tone) ? wood : null, roughness: 0.88 }));
     const geometry =
       shape === 'soft'
         ? new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * 0.32)
@@ -402,6 +436,11 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
   return {
     resize,
     update,
+    setFinish(index: number) {
+      finish = index;
+      materials.forEach((material, tone) => material.color.set(surface(tone)));
+      paint();
+    },
     command(action: string) {
       if (action === 'left') azimuth -= Math.PI / 6;
       if (action === 'right') azimuth += Math.PI / 6;
