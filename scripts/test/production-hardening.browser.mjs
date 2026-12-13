@@ -1,3 +1,4 @@
+import { verifyStudioImage } from './verify-studio-image.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -83,7 +84,7 @@ try {
       page.on('pageerror', (error) => rawPageErrors.push({ message: error.message, stack: error.stack ?? '' }));
       page.on('requestfailed', (request) => failedRequests.push({
         url: request.url(),
-        failure: request.failure()?.errorText ?? 'unknown',
+        resourceType: request.resourceType(), failure: request.failure()?.errorText ?? 'unknown',
         ...classifyUrl(request.url(), origin),
       }));
       page.on('response', (response) => {
@@ -151,7 +152,9 @@ try {
         const firstPartyConsoleErrors = consoleErrors.filter((item) => !item.external);
         const firstPartyPageErrors = pageErrors.filter((item) => !item.external);
         const firstPartyUnhandledRejections = classifiedUnhandledRejections.filter((item) => !item.external);
+        const verifiedAlternates = await verifyStudioImage(page, failedRequests);
         const firstPartyNetwork = [...failedRequests, ...badResponses]
+          .filter(item => !verifiedAlternates.some(entry => entry.aborted === item))
           .filter((item) => !item.external && new URL(item.url).hostname === new URL(origin).hostname);
         runs.push({
           name, route, iteration, width,
@@ -159,6 +162,7 @@ try {
           pageErrors,
           unhandledRejections: classifiedUnhandledRejections,
           failedRequests,
+          verifiedAlternates,
           badResponses,
           firstPartyConsoleErrors,
           firstPartyPageErrors,
