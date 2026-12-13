@@ -1,4 +1,5 @@
 ---
+import { studioImage } from '../data/studioImage';
 import BaseHead from './BaseHead.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
@@ -44,6 +45,9 @@ const inferredPageType = pageType
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {(canonical === '/' || canonical === '/en/') && (
+      <link rel="preload" as="image" type="image/webp" imagesrcset={studioImage.srcset} imagesizes={studioImage.sizes} fetchpriority="high" />
+    )}
     <BaseHead title={title} description={description} canonical={canonical} lang={lang} ogImage={ogImage} ogType={ogType} alternates={alternates} jsonLd={jsonLd} noindex={noindex} adsenseDeferred={adsenseDeferred} />
   </head>
   <body>

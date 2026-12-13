@@ -1,4 +1,5 @@
 ---
+import { studioImage } from '../data/studioImage';
 const { en=false } = Astro.props;
 const base = en ? '/en/room-layout-planner/' : '/zh/room-layout-planner/';
 const model = base+'?preset='+(en?'queen10':'ping5')+'&view=3d#room-planner';
@@ -24,7 +25,7 @@ const links = en ? [
   </div>
   <figure>
     <a href={model} aria-label={en?'Open a furnished 3D example':'開啟可編輯的 3D 範例'}>
-      <img src="/studio-1440.webp" srcset="/studio-768.webp 768w, /studio-1440.webp 1440w" sizes="(max-width:760px) 100vw, (max-width:1200px) 55vw, 710px" width="1440" height="960" fetchpriority="high" alt={en?'Cutaway model with a desk by the window and a wardrobe opposite the bed':'木質臥室模型，窗邊設書桌，雙人床與衣櫃之間保留走道'} />
+      <img {...studioImage} width="1440" height="960" fetchpriority="high" alt={en?'Cutaway model with a desk by the window and a wardrobe opposite the bed':'木質臥室模型，窗邊設書桌，雙人床與衣櫃之間保留走道'} />
     </a>
     <figcaption class="plan-measurement">{en?'Concept model · Try a 60 × 80 in queen in the planner':'臥室示意圖　／　試擺房內含 120 × 60 cm 書桌'}</figcaption>
   </figure>
@@ -55,7 +56,7 @@ const links = en ? [
   .studies strong{display:block;font-size:1.08rem}
   .studies a>span:last-child{margin-left:auto;font-size:1.4rem}
   @keyframes unfold{from{transform:translateY(12px)}to{transform:translateY(0)}}
-  @media(prefers-reduced-motion:no-preference){.studies a,.atelier .copy,.atelier figure{animation:unfold .5s ease-out both}.studies a:nth-child(2){animation-delay:.09s}.studies a:last-child{animation-delay:.18s}.atelier img{transition:transform .6s ease}figure a:hover img{transform:scale(1.035)}}
+  @media(prefers-reduced-motion:no-preference){.studies a{animation:unfold .5s ease-out both}.studies a:nth-child(2){animation-delay:.09s}.studies a:last-child{animation-delay:.18s}.atelier img{transition:transform .6s ease}figure a:hover img{transform:scale(1.035)}}
   @media(min-width:761px) and (max-width:1000px){
     .studies a{flex-direction:column;justify-content:flex-start;text-align:center;gap:5px}
     .studies a>span:last-child{display:none}
