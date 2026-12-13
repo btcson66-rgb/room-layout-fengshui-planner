@@ -3,6 +3,8 @@
 // sitemap state with PUT or DELETE.
 import {
   GSC_DOMAIN_PROPERTY,
+  NEVER_FETCHED_AFTER_DAYS,
+  processingState,
   apiFailure,
   fetchJson,
   findStuckSitemaps,
@@ -19,13 +21,14 @@ try {
   if (!response.ok) throw new Error(apiFailure('Google Search Console sitemaps.list', response, json));
 
   const entries = (json?.sitemap ?? []).map((entry) => sitemapStatus(entry));
-  console.table(entries);
+  console.table(entries.map(entry => ({ ...entry, processing: processingState(entry) })));
+  if (entries.some(entry => processingState(entry) === 'errors')) process.exitCode = 1;
 
   const stuckEntries = findStuckSitemaps(entries);
   if (stuckEntries.length > 0) {
     for (const entry of stuckEntries) {
       console.error(
-        `STUCK: ${entry.path} is pending with no lastDownloaded and was last submitted more than 14 days ago (${entry.lastSubmitted}).`,
+        `STUCK: ${entry.path} is pending with no lastDownloaded and was last submitted more than ${NEVER_FETCHED_AFTER_DAYS} days ago (${entry.lastSubmitted}).`,
       );
     }
     process.exitCode = 1;
