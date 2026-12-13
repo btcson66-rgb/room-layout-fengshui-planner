@@ -1,9 +1,10 @@
+import { makeTextSitemap, verifyTextSitemap } from '../text-sitemap.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 
 import { isSuccessfulSitemapSubmissionStatus, resolveSitemapOutcome } from '../gsc-sitemap-outcome.mjs';
-import { findStuckSitemaps, needsResubmission } from '../gsc-client.mjs';
+import { findStuckSitemaps, submissionAction, processingState } from '../gsc-client.mjs';
 
 const root = new URL('../../', import.meta.url);
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -18,7 +19,7 @@ const daysAgo = (n) => new Date(now.getTime() - n * DAY_MS).toISOString();
 //   sitemap 卡住（Google 遲遲不下載）→ 真問題，但不是這次部署的問題，
 //   也不是任何一次 push 能修好的 → 不擋部署，改由 fable-company 每日健檢
 //   （scripts/lib/gsc-sitemap-discovery.mjs）每天報一次。詳見
-//   gsc-sitemap-outcome.mjs 檔頭 2026-09-06 的那一節。
+//   提交紀錄及 GSC 的獨立處理狀態。
 //
 // 兩者不可互換：把上面那條放寬是紅線；把下面那條改回擋部署會讓部署永久紅，
 // 反而讓真正的部署失敗看不出來。
@@ -99,29 +100,15 @@ test('findStuckSitemaps：已註冊、從未被下載、且送出超過兩天才
   assert.deepEqual(stuck, ['a', 'c']);
 });
 
-// 這一組守的是 2026-09-21 修掉的凍結狀態：只要 GSC 回報「已註冊」就永遠不再 PUT，
-// roomfeng 自 09-06、funnytools 自 09-03 起就再也沒有送出過任何一次提交。
-test('needsResubmission：從未被下載且超過七天才重送', () => {
-  assert.equal(needsResubmission({ lastDownloaded: null, lastSubmitted: daysAgo(8) }, now), true);
-  assert.equal(needsResubmission({ lastDownloaded: null, lastSubmitted: daysAgo(6) }, now), false);
-});
-
-test('needsResubmission：Google 已經下載過的項目永遠不重送', () => {
-  assert.equal(
-    needsResubmission({ lastDownloaded: daysAgo(20), lastSubmitted: daysAgo(30) }, now),
-    false,
-  );
-});
-
-test('needsResubmission：沒有可解析的送出時間就不重送，避免無限 PUT', () => {
-  assert.equal(needsResubmission({ lastDownloaded: null, lastSubmitted: null }, now), false);
-});
-
-test('提交腳本真的會在從未擷取時改走 PUT，而不是直接 continue', async () => {
-  const script = await readFile(new URL('scripts/gsc-submit-sitemap.mjs', root), 'utf8');
-  assert.match(script, /needsResubmission/);
-  assert.match(script, /!forceSubmit && !resubmitting/);
-  assert.match(script, /resubmitted_never_fetched/);
+test('registered pending entries are preserved, 404 registers, errors fail closed', () => {
+  assert.equal(submissionAction(200), 'keep');
+  assert.equal(submissionAction(200, true), 'resubmit');
+  assert.equal(submissionAction(404), 'register');
+  for (const code of [401, 403, 429, 500]) assert.equal(submissionAction(code, true), 'fail');
+  assert.equal(processingState({ isPending: true, errors: '0' }), 'pending');
+  assert.equal(processingState({ isPending: false, errors: '1' }), 'errors');
+  assert.equal(processingState({ isPending: false, errors: '0' }), 'unconfirmed');
+  assert.equal(processingState({ isPending: false, errors: '0', lastDownloaded: daysAgo(1) }), 'processed');
 });
 
 test('提交腳本確實使用這個純函式，而不是自己再寫一組分支', async () => {
@@ -134,4 +121,28 @@ test('提交腳本確實使用這個純函式，而不是自己再寫一組分�
   // STUCK 不擋部署，但一定要印出來——否則就真的變成紅線 6 的靜默跳過。
   assert.match(script, /for \(const alert of report\.alerts\) console\.error\(alert\);/);
   assert.match(script, /outcome\.stuck/);
+});
+
+test('text sitemap uses canonical loc only and rejects missing, duplicate or foreign URLs', () => {
+  const row = (path) => '<url><loc>' + path + '</loc><image:loc>ignore</image:loc></url>';
+  const home = 'https://roomfeng.win/';
+  const en = home + 'en/';
+  assert.equal(makeTextSitemap([row(en), row(home)], 2), home + '\n' + en + '\n');
+  for (const invalid of [row(home), row(home) + row(home), row(home) + row('https://example.com/'),
+    row(home) + '<url></url>', row(home) + row(home + 'a/?b=/')]) {
+    assert.throws(() => makeTextSitemap([invalid], 2));
+  }
+});
+
+test('public text sitemap must be direct, plain text and byte-for-byte equivalent', async () => {
+  const expected = 'https://roomfeng.win/\n';
+  const request = (status, body, type = 'text/plain; charset=UTF-8') => async (url, options) => {
+    assert.equal(url, 'https://roomfeng.win/sitemap.txt');
+    assert.equal(options.redirect, 'manual');
+    return new Response(body, { status, headers: { 'content-type': type } });
+  };
+  await verifyTextSitemap(expected, request(200, expected));
+  for (const bad of [request(302, expected), request(404, expected), request(200, expected, 'text/html'), request(200,'stale')]) {
+    await assert.rejects(verifyTextSitemap(expected, bad));
+  }
 });

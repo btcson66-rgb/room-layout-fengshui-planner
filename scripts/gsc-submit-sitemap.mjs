@@ -1,5 +1,7 @@
 // Submit the built sitemap index and every child sitemap, then read each entry
 // back from Google Search Console so the workflow records the state it created.
+import { readFile } from 'node:fs/promises';
+import { textSitemap, verifyTextSitemap } from './text-sitemap.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -9,7 +11,8 @@ import {
   fetchJson,
   findStuckSitemaps,
   googleAccessToken,
-  needsResubmission,
+  submissionAction,
+  processingState,
   resolveGscSiteUrl,
   sitemapEndpoint,
   sitemapStatus,
@@ -68,6 +71,8 @@ async function inspectSitemapKnowledge(token, siteUrl) {
 
 try {
   const sitemapUrls = await discoverSitemapUrls(indexPath);
+  await verifyTextSitemap(await readFile(join(projectRoot, 'dist', 'sitemap.txt'), 'utf8'));
+  sitemapUrls.push(textSitemap);
   const token = await googleAccessToken();
   const gscSiteUrl = await resolveGscSiteUrl(token);
   report.gscSiteUrl = gscSiteUrl;
@@ -81,13 +86,9 @@ try {
       headers: { Authorization: `Bearer ${token}` },
     });
 
-    // A registered entry Google has already downloaded needs nothing further.
-    // One Search Console has never fetched does: leaving it alone is how both
-    // roomfeng and funnytools sat at "無法擷取" for weeks without the pipeline
-    // ever asking Google to try again. See RESUBMIT_AFTER_DAYS in gsc-client.mjs.
-    const beforeStatus = before.response.ok ? sitemapStatus(before.json, sitemapUrl) : null;
-    const resubmitting = Boolean(beforeStatus && needsResubmission(beforeStatus));
-    if (before.response.ok && !forceSubmit && !resubmitting) {
+    const action = submissionAction(before.response.status, forceSubmit);
+    if (action === 'keep') {
+      const beforeStatus = sitemapStatus(before.json, sitemapUrl);
       registeredCount += 1;
       report.entries.push({
         ...beforeStatus,
@@ -96,7 +97,7 @@ try {
       });
       continue;
     }
-    if (!before.response.ok && before.response.status !== 404) {
+    if (action === 'fail') {
       failureCount += 1;
       report.alerts.push(apiFailure(`GET ${sitemapUrl}`, before.response, before.json));
       continue;
@@ -120,12 +121,10 @@ try {
     const status = sitemapStatus(get.json, sitemapUrl);
     report.entries.push({
       ...status,
-      action: forceSubmit
-        ? 'force_submitted'
-        : resubmitting ? 'resubmitted_never_fetched' : 'submitted_unregistered',
+      action: action === 'resubmit' ? 'force_submitted' : 'submitted_unregistered',
       putStatus: put.response.status,
       getStatus: get.response.status,
-      ...(resubmitting ? { previousSubmission: beforeStatus.lastSubmitted } : {}),
+      previousSubmission: before.json?.lastSubmitted ?? null,
     });
 
     if (!get.response.ok) {
@@ -136,18 +135,20 @@ try {
     }
   }
 
-  // Sitemaps 報表說「無法擷取」不等於 Google 沒讀過 sitemap（見 gsc-sitemap-outcome.mjs 檔頭的
-  // Cloudflare 反證）。URL Inspection 的 indexStatusResult.sitemap 是 Google 自己對
-  // 「這個網址列在哪些 sitemap」的回答：只要出現我們的 sitemap，就代表 Google 讀過它。
-  // 純觀測，失敗只記錄、不影響退出碼（提交成敗的邊界不變）。
+  // URL Inspection history complements, but cannot replace, sitemap processing status.
   report.inspection = await inspectSitemapKnowledge(token, gscSiteUrl);
 
   const stuckEntries = findStuckSitemaps(report.entries);
-  for (const entry of stuckEntries) {
-    report.alerts.push(
-      `NEVER FETCHED: Search Console has never reported a download for ${entry.path} (submitted ${entry.lastSubmitted}). Its web UI shows this entry as 無法擷取 / Couldn't fetch. That is Google's fetcher failing or not having run, not a defect in the file itself — the post-deploy readback gate fetches the same URL over the public internet on every deploy.`,
-    );
+  for (const entry of report.entries) {
+    entry.processing = processingState(entry);
+    if (entry.processing !== 'processed') {
+      report.alerts.push('GSC ' + entry.processing + ': ' + entry.path + ' lastSubmitted=' + entry.lastSubmitted
+        + ' lastDownloaded=' + entry.lastDownloaded + ' errors=' + entry.errors);
+    }
+    if (entry.processing === 'errors') failureCount++;
   }
+  report.processingConfirmed = failureCount === 0 && report.entries.length === sitemapUrls.length
+    && report.entries.every(entry => entry.processing === 'processed');
 
   const outcome = resolveSitemapOutcome({
     failureCount,
@@ -158,6 +159,7 @@ try {
   });
   report.status = outcome.status;
   report.message = outcome.message;
+  if (!report.processingConfirmed) report.message += ' Processing not confirmed for all sitemaps.';
   // STUCK 不再讓這一步變紅（理由見 gsc-sitemap-outcome.mjs 的檔頭），但也不能就這樣
   // 消失在一大片 JSON 裡。印到 stderr，GitHub Actions 會把它獨立標出來，
   // 而真正的告警由 fable-company 每日健檢負責。

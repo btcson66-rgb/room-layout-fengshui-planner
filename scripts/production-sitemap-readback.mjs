@@ -1,3 +1,4 @@
+import { makeTextSitemap, verifyTextSitemap } from './text-sitemap.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ROOMFENG_RELEASE_AUTHORITY } from './release-authority.mjs';
@@ -16,6 +17,7 @@ const index = await fetchText('/sitemap-index.xml');
 const child = await fetchText('/sitemap-0.xml');
 const legacy = await fetchText('/sitemap.xml');
 const urls = [...child.text.matchAll(/<loc>(https:\/\/roomfeng\.win[^<]*)<\/loc>/gi)].map((match) => match[1]);
+await verifyTextSitemap(makeTextSitemap([child.text]));
 const uniqueUrls = [...new Set(urls)];
 const report = {
   origin,
@@ -25,6 +27,7 @@ const report = {
   robotsStatus: robots.status,
   indexStatus: index.status,
   childStatus: child.status,
+  textSitemapMatchesXml: true,
   legacyStatus: legacy.status,
   pass: robots.status === 200
     && index.status === 200
