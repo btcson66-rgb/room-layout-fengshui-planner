@@ -8,7 +8,9 @@ const evidenceDir = path.resolve(process.env.ROOMFENG_SEO_EVIDENCE_DIR ?? 'docs/
 const expectedSitemapUrlCount = ROOMFENG_RELEASE_AUTHORITY.sitemapUrls;
 const pendingRepair = ROOMFENG_RELEASE_AUTHORITY.productionRepair001;
 // The transition currently in flight: production still serves the previous release until this one deploys.
-const pendingTransition = ROOMFENG_RELEASE_AUTHORITY.adsenseReviewWeek1;
+const pendingTransition = ROOMFENG_RELEASE_AUTHORITY.adsenseLowValue002;
+// AdSense Week 1 is already live: its noindexed routes stay out of the sitemap in both states.
+const adsenseWeek1 = ROOMFENG_RELEASE_AUTHORITY.adsenseReviewWeek1;
 const contentCleanup = ROOMFENG_RELEASE_AUTHORITY.contentCleanup001;
 // Earlier transitions that are already deployed; their routes must stay in the sitemap.
 const deployedTransition = ROOMFENG_RELEASE_AUTHORITY.categoryHubs001;
@@ -68,7 +70,7 @@ const uniqueSitemapUrls = [...new Set(sitemapUrls)];
 check('sitemap has no duplicate URLs', sitemapUrls.length === uniqueSitemapUrls.length, `${sitemapUrls.length} total`);
 const sitemapSet = new Set(uniqueSitemapUrls);
 const toUrl = (route) => `https://roomfeng.win${route}`;
-const removedInCleanup = new Set([...contentCleanup.removedRoutes, ...pendingTransition.removedRoutes]);
+const removedInCleanup = new Set([...contentCleanup.removedRoutes, ...adsenseWeek1.removedRoutes, ...pendingTransition.removedRoutes]);
 const pendingUrls = [...pendingRepair.addedRoutes, ...deployedTransition.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002.addedRoutes, ...contentCleanup.addedRoutes]
   .filter((route) => !removedInCleanup.has(route)).map(toUrl);
 const isDeployed = uniqueSitemapUrls.length === expectedSitemapUrlCount;
@@ -77,7 +79,7 @@ check('sitemap count matches deployed or exact pre-deploy authority', isDeployed
 check('post-deploy gate requires deployed sitemap', !requireDeployed || isDeployed, `${uniqueSitemapUrls.length} vs ${expectedSitemapUrlCount}`);
 if (isDeployed) {
   for (const url of pendingUrls) check(`deployed sitemap includes ${url}`, sitemapSet.has(url), url);
-  for (const route of pendingTransition.removedRoutes) {
+  for (const route of [...adsenseWeek1.removedRoutes, ...pendingTransition.removedRoutes]) {
     const url = toUrl(route);
     check(`deployed sitemap excludes ${url}`, !sitemapSet.has(url), url);
   }
@@ -94,14 +96,16 @@ if (isDeployed) {
   check('pre-deploy candidate removes exactly the registered routes', JSON.stringify(removed) === JSON.stringify(expectedRemoved), removed.slice(0, 10));
 }
 
+// Week 1 hreflang/noindex expectations hold whether or not the pending transition has deployed.
+const week1Deployed = isDeployed || isPreDeploy;
 const representative = [];
 for (const entry of representatives) {
   const result = await fetchText(entry.path);
   const canonicalExpected = absolute(entry.canonical);
   const canonical = canonicalFrom(result.text);
   const hreflang = hreflangFrom(result.text);
-  const hreflangExpected = (isDeployed ? entry.deployedHreflang : undefined) ?? entry.hreflang ?? ['en', 'x-default', 'zh'];
-  const noindexExpected = isDeployed && entry.deployedNoindex === true;
+  const hreflangExpected = (week1Deployed ? entry.deployedHreflang : undefined) ?? entry.hreflang ?? ['en', 'x-default', 'zh'];
+  const noindexExpected = week1Deployed && entry.deployedNoindex === true;
   const isRedirectAlias = entry.redirect === true;
   const record = {
     path: entry.path,
@@ -143,7 +147,7 @@ for (const entry of representatives) {
 const sitemapXmlAlias = await fetchText('/sitemap.xml');
 check('legacy sitemap alias remains absent', sitemapXmlAlias.status === 404, sitemapXmlAlias.status);
 
-if (isDeployed) {
+if (week1Deployed) {
   for (const route of pendingRepair.addedRoutes) {
     const result = await fetchText(route);
     check(`deployed trust route ${route}`, result.status === 200 && canonicalFrom(result.text) === absolute(route)

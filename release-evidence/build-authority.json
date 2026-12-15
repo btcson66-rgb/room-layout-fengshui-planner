@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-15T04:16:32.391Z",
+  "distDir": "/home/claude/room-layout-fengshui-planner/dist",
+  "htmlFiles": 186,
+  "sitemapUrls": 156,
+  "expectedBuildPages": 186,
+  "expectedSitemapUrls": 156,
+  "authorityTransition": {
+    "previousBuildPages": 189,
+    "previousSitemapUrls": 159,
+    "addedRoutes": [],
+    "removedRoutes": [
+      "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
+      "/zh/blog/bedroom-hair-straightener-cleaning-feng-shui/",
+      "/zh/blog/living-room-projector-lens-cleaning-feng-shui/"
+    ]
+  },
+  "pass": true
+}
