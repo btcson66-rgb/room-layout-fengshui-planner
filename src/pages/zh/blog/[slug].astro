@@ -11,6 +11,7 @@ import AffiliateRecs from '../../../components/AffiliateRecs.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import PlannerCta from '../../../components/PlannerCta.astro';
 import { hubContent } from '../../../data/hubs';
+import WardrobeClearance from '../../../components/WardrobeClearance.astro';
 import { isReviewReadyBlogSlug } from '../../../data/contentQuality.mjs';
 import { categoryMeta, formatDate, siteUrl } from '../../../data/site';
 
@@ -225,6 +226,7 @@ if (post.data.howToSteps.length > 0) {
         </details>
       )}
       <div class="card article-body">
+        {post.id === 'tiny-room-layout-under-5-ping' && <WardrobeClearance />}
         <ArticleBody titleInHeader={Boolean(guide || doorGuide)} plans={articlePlans} slug={post.id}><Content /></ArticleBody>
       </div>
 

@@ -1,0 +1,51 @@
+<details class="card clearance">
+  <summary>試算開櫃門後，床邊還剩幾公分</summary>
+  <p>床和衣櫃分靠兩側牆時，沿同一直線量最窄處。床框和櫃體都要算進離牆的縫隙。滑門填 0，有抽屜就填拉出後超出櫃面的距離。</p>
+  <p>例如房寬 330 公分，扣掉床框 152、衣櫃 60 和門片 50，開門後剩 68 公分。</p>
+  <fieldset hidden>
+    <legend>尺寸（公分）</legend>
+    <div>
+      <label>房間內寬<input type="number" min="0.1" step="0.1" required value="330" /></label>
+      <label>床框外寬<input type="number" min="0.1" step="0.1" required value="152" /></label>
+      <label>衣櫃含門深度<input type="number" min="0.1" step="0.1" required value="60" /></label>
+      <label>門片或抽屜伸出量<input type="number" min="0" step="0.1" required value="50" /></label>
+    </div>
+    <output aria-live="polite"></output>
+  </fieldset>
+  <p>留出的距離還要容納人。用膠帶標出門片掃過的範圍，試著蹲下取物，再確認身後能否通行。</p>
+</details>
+
+<script>
+  for (const group of document.querySelectorAll<HTMLFieldSetElement>('.clearance fieldset')) {
+    const inputs = Array.from(group.querySelectorAll('input'));
+    const result = group.querySelector('output')!;
+    function calculate() {
+      if (inputs.some(input => !input.validity.valid)) {
+        result.value = '請填入正數，最多一位小數。伸出量可填 0。';
+        return;
+      }
+      // Work in millimetres so exact fits do not show a rounding gap.
+      const [room, bed, cabinet, extension] = inputs.map(input => Math.round(input.valueAsNumber * 10));
+      const gap = room - bed - cabinet;
+      const remaining = gap - extension;
+      if (gap <= 0) {
+        result.value = gap < 0 ? '床和衣櫃相對擺放還差 ' + (-gap / 10) + ' 公分。' : '床框緊貼櫃面，沒有站立空間。';
+      } else if (remaining < 0) {
+        result.value = '關門時相距 ' + gap / 10 + ' 公分，完全打開還差 ' + (-remaining / 10) + ' 公分。';
+      } else {
+        result.value = '關門時相距 ' + gap / 10 + ' 公分，打開後剩 ' + remaining / 10 + ' 公分。';
+      }
+    }
+    group.addEventListener('input', calculate);
+    calculate();
+    group.hidden = false;
+  }
+</script>
+
+<style>
+  summary { cursor: pointer; font-weight: 700; }
+  fieldset { min-width: 0; padding: 0; border: 0; margin: 1rem 0; }
+  div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem; }
+  input { display: block; width: 100%; box-sizing: border-box; padding: .65rem; font-size: 1rem; }
+  output { display: block; margin-top: 1rem; font-weight: 700; }
+</style>
