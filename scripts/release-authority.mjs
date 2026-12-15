@@ -9,8 +9,20 @@ import { adsenseReviewNoindexPaths } from '../src/config/adsense-review.mjs';
 
 export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
   contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-  buildPages: 189,
-  sitemapUrls: 159,
+  buildPages: 186,
+  sitemapUrls: 156,
+  // 2026-12-15 AdSense「缺乏價值的內容」整理：3 篇與房間配置主題無關的清潔文刪檔，
+  // 301 到相近主題（src/data/redirects.mjs）。HTML 與 sitemap 各少 3 頁。
+  adsenseLowValue002: Object.freeze({
+    previousBuildPages: 189,
+    previousSitemapUrls: 159,
+    addedRoutes: Object.freeze([]),
+    removedRoutes: Object.freeze([
+      '/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/',
+      '/zh/blog/bedroom-hair-straightener-cleaning-feng-shui/',
+      '/zh/blog/living-room-projector-lens-cleaning-feng-shui/',
+    ]),
+  }),
   // Week 1 keeps the 19 documents live and removes only their sitemap entries.
   adsenseReviewWeek1: Object.freeze({
     previousSitemapUrls: 178,
