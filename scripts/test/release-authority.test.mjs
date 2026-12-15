@@ -8,8 +8,14 @@ import { adsenseReviewNoindexPaths } from '../../src/config/adsense-review.mjs';
 test('current release authority records the demand consolidation and preserves prior transitions', () => {
   assert.deepEqual(ROOMFENG_RELEASE_AUTHORITY, {
     contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-    buildPages: 189,
-    sitemapUrls: 159,
+    buildPages: 186,
+    sitemapUrls: 156,
+    adsenseLowValue002: {
+      previousBuildPages: 189,
+      previousSitemapUrls: 159,
+      addedRoutes: [],
+      removedRoutes: ['/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/', '/zh/blog/bedroom-hair-straightener-cleaning-feng-shui/', '/zh/blog/living-room-projector-lens-cleaning-feng-shui/'],
+    },
     adsenseReviewWeek1: {
       previousSitemapUrls: 178,
       addedRoutes: [],
@@ -72,10 +78,11 @@ test('content cleanup registers an exact Chinese-only sitemap transition', () =>
 });
 
 test('AdSense Week 1 keeps held documents and preserves the remaining search surface', () => {
-  const { adsenseReviewWeek1, sitemapUrls } = ROOMFENG_RELEASE_AUTHORITY;
+  const { adsenseReviewWeek1, adsenseLowValue002, sitemapUrls } = ROOMFENG_RELEASE_AUTHORITY;
   assert.equal(adsenseReviewWeek1.removedRoutes.length, 19);
   assert.equal(new Set(adsenseReviewWeek1.removedRoutes).size, 19);
-  assert.equal(adsenseReviewWeek1.previousSitemapUrls - adsenseReviewWeek1.removedRoutes.length, sitemapUrls);
+  assert.equal(adsenseReviewWeek1.previousSitemapUrls - adsenseReviewWeek1.removedRoutes.length, adsenseLowValue002.previousSitemapUrls);
+  assert.equal(adsenseLowValue002.previousSitemapUrls - adsenseLowValue002.removedRoutes.length + adsenseLowValue002.addedRoutes.length, sitemapUrls);
 
   const site = 'https://roomfeng.win';
   const dist = new URL('../../dist/', import.meta.url);

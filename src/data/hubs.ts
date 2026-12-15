@@ -331,13 +331,13 @@ export const hubContent: Record<string, HubContent> = {
     coreQuestions: [
       { q: '沒有窗的浴室要怎麼通風？', a: '先分辨是「沒有窗」還是「沒有出口」；水氣與異味是兩件事，各自要有排出的路徑。', href: '/zh/blog/bathroom-toilet-ventilation-feng-shui/', linkText: '浴室廁所通風風水怎麼做' },
       { q: '浴簾怎麼掛才好用？', a: '先分遮水、進出與晾乾三個任務，再看長度、下緣與排水。', href: '/zh/blog/bathroom-shower-doorway-clearance-feng-shui/#浴簾', linkText: '浴室浴簾風水怎麼掛' },
-      { q: '毛巾架放哪裡？', a: '乾毛巾與濕毛巾不要混成同一個位置，並考慮洗澡後取用與排風。', href: '/zh/blog/bathroom-towel-rack-feng-shui/', linkText: '浴室毛巾架風水放哪裡' },
+      { q: '毛巾架放哪裡？', a: '乾毛巾與濕毛巾不要混成同一個位置，並考慮洗澡後取用與排風。', href: '/zh/blog/bathroom-towel-rack-feng-shui/', linkText: '浴室毛巾架放哪裡' },
       { q: '套房的床對著廁所門怎麼辦？', a: '這是民俗說法；實務上先處理異味、濕氣與夜間視線，可以用不拆牆的門簾、屏風或調整床位。', href: '/zh/blog/toilet-door-facing-bed/', linkText: '套房床對廁所門的不拆牆化解' },
     ],
     featured: [
       { href: '/zh/blog/bathroom-toilet-ventilation-feng-shui/', title: '浴室廁所通風風水怎麼做', note: '排氣、異味、濕氣與門片動線' },
       { href: '/zh/blog/bathroom-shower-doorway-clearance-feng-shui/#浴簾', title: '浴室浴簾風水怎麼掛', note: '乾濕分區、防滑、通風與進出動線' },
-      { href: '/zh/blog/bathroom-towel-rack-feng-shui/', title: '浴室毛巾架風水放哪裡', note: '乾濕分流、通風、固定與洗澡後動線' },
+      { href: '/zh/blog/bathroom-towel-rack-feng-shui/', title: '浴室毛巾架放哪裡', note: '乾濕分流、通風、固定與洗澡後動線' },
       { href: '/zh/blog/bathroom-shower-doorway-clearance-feng-shui/#防滑墊', title: '浴室防滑墊風水怎麼放', note: '乾濕分區、門檻與清潔檢查' },
       { href: '/zh/blog/bathroom-toilet-ventilation-feng-shui/#排風扇有異音', title: '浴室通風扇異音風水怎麼看', note: '從灰塵、共鳴到排風管檢查' },
       { href: '/zh/blog/bathroom-toilet-ventilation-feng-shui/#馬桶蓋要不要蓋', title: '浴室馬桶蓋風水要不要蓋', note: '沖水飛濺、清潔與通風動線' },

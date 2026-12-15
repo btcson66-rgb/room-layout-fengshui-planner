@@ -380,17 +380,17 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/bathroom-vanity-cabinet-shelf-cleaning-feng-shui/",
-    "to": "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
+    "to": "/zh/blog/bathroom-toilet-ventilation-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
     "from": "/zh/blog/bathroom-washbasin-drain-odor-cleaning-feng-shui/",
-    "to": "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
+    "to": "/zh/blog/bathroom-toilet-ventilation-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
     "from": "/zh/blog/bathroom-washbasin-pop-up-stopper-cleaning-feng-shui/",
-    "to": "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
+    "to": "/zh/blog/bathroom-toilet-ventilation-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -2330,7 +2330,7 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/kitchen-sink-basin-cleaning-feng-shui/",
-    "to": "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
+    "to": "/zh/blog/kitchen-sink-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -2340,7 +2340,7 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/kitchen-sink-drain-basket-cleaning-feng-shui/",
-    "to": "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
+    "to": "/zh/blog/kitchen-sink-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -2720,7 +2720,7 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/living-room-rug-dust-cleaning-feng-shui/",
-    "to": "/zh/blog/living-room-projector-lens-cleaning-feng-shui/",
+    "to": "/zh/blog/living-room-coffee-table-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -2730,7 +2730,7 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/living-room-side-table-bottom-cleaning-feng-shui/",
-    "to": "/zh/blog/living-room-projector-lens-cleaning-feng-shui/",
+    "to": "/zh/blog/living-room-coffee-table-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -2745,7 +2745,7 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/living-room-speaker-grille-cleaning-feng-shui/",
-    "to": "/zh/blog/living-room-projector-lens-cleaning-feng-shui/",
+    "to": "/zh/blog/living-room-tv-viewing-distance-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -2765,7 +2765,7 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/living-room-uv-disinfection-lamp-cleaning-feng-shui/",
-    "to": "/zh/blog/living-room-projector-lens-cleaning-feng-shui/",
+    "to": "/zh/blog/living-room-tv-viewing-distance-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -4245,7 +4245,7 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/kitchen-sink-overflow-hole-cleaning-feng-shui/",
-    "to": "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
+    "to": "/zh/blog/bathroom-toilet-ventilation-feng-shui/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -4537,6 +4537,21 @@ export const redirects = [
     "from": "/zh/small-space-layout-vault/",
     "to": "/zh/room-size-layout-templates/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
+  },
+  {
+    "from": "/zh/blog/bedroom-hair-straightener-cleaning-feng-shui/",
+    "to": "/zh/blog/bathroom-hair-dryer-feng-shui/",
+    "note": "2026-12-15 AdSense 低價值內容整理：與房間配置主題無關的清潔文合併到相近主題"
+  },
+  {
+    "from": "/zh/blog/living-room-projector-lens-cleaning-feng-shui/",
+    "to": "/zh/blog/living-room-tv-viewing-distance-feng-shui/",
+    "note": "2026-12-15 AdSense 低價值內容整理：與房間配置主題無關的清潔文合併到相近主題"
+  },
+  {
+    "from": "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
+    "to": "/zh/blog/bathroom-toilet-ventilation-feng-shui/",
+    "note": "2026-12-15 AdSense 低價值內容整理：與房間配置主題無關的清潔文合併到相近主題"
   }
 ];
 export const redirectSources = new Set(redirects.map((entry) => entry.from));
