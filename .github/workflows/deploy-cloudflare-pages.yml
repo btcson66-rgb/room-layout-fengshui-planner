@@ -230,6 +230,8 @@ jobs:
         run: npm run test:lighthouse:production
         env:
           ROOMFENG_LIGHTHOUSE_DIR: release-evidence/production-lighthouse
+          # 2026-12-18：排程重跑同一個 commit 時，lab 效能指標只打 warning，不讓 job 變紅。
+          ROOMFENG_LIGHTHOUSE_PERF_ADVISORY: ${{ github.event_name == 'schedule' && '1' || '0' }}
 
       - name: Write final release verdict
         run: node scripts/final-release-verdict.mjs

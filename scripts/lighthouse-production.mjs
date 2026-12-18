@@ -129,12 +129,25 @@ function median(values) {
   return sorted[Math.floor(sorted.length / 2)];
 }
 
+// 2026-12-18：排程（每 6 小時）重跑的是同一個 commit，12-14～12-18 的紅燈全是手機 lab LCP
+// 2500～2740ms 這種貼著門檻的擺動，同一個 commit 其他次都過，取三次中位數仍會偶發超標。
+// ROOMFENG_LIGHTHOUSE_PERF_ADVISORY=1 時（只在 schedule 觸發時設定），LCP／CLS／TBT 的超標
+// 改記成 perfWarnings 並在 job 上打 warning，不讓 job 變紅；無障礙／最佳做法／SEO 分數照樣擋。
+// push 到 main 的部署不設這個變數，效能門檻維持原樣。
+const perfAdvisory = process.env.ROOMFENG_LIGHTHOUSE_PERF_ADVISORY === '1';
+
+function applyPerfAdvisory(entry) {
+  if (!perfAdvisory || entry.pass || !onlyPerfFailures(entry)) return entry;
+  console.log(`::warning title=Lighthouse lab metric (advisory)::${entry.mode} ${entry.path} ${entry.failures.join('; ')}`);
+  return { ...entry, perfWarnings: entry.failures, failures: [], pass: true };
+}
+
 for (const mode of modes) {
   for (const pathname of urls) {
     const reportPath = path.join(evidenceDir, `${slug(pathname)}-${mode}.json`);
     const first = await runOnce(pathname, mode, reportPath);
     if (first.pass || !onlyPerfFailures(first)) {
-      results.push(first);
+      results.push(applyPerfAdvisory(first));
       continue;
     }
     const attempts = [first];
@@ -149,7 +162,7 @@ for (const mode of modes) {
     entry.failures = thresholdFailures(entry);
     entry.pass = entry.failures.length === 0;
     entry.judgedOn = `median of ${attempts.length} runs`;
-    results.push(entry);
+    results.push(applyPerfAdvisory(entry));
   }
 }
 
@@ -165,8 +178,10 @@ const summary = {
     tbtMs: 200,
     perfMetricsJudgedOn: 'one run; median of 3 runs when LCP, CLS or TBT misses',
     skippedExternalAudits: ['third-party-cookies', 'errors-in-console', 'inspector-issues'],
+    perfMetricsAdvisory: perfAdvisory,
   },
   results,
+  perfWarnings: results.filter((result) => result.perfWarnings).map((result) => ({ mode: result.mode, path: result.path, warnings: result.perfWarnings })),
   pass: results.length === urls.length * modes.length && results.every((result) => result.pass),
 };
 await fs.writeFile(path.join(evidenceDir, 'lighthouse-summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
