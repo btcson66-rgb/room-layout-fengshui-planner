@@ -4552,6 +4552,81 @@ export const redirects = [
     "from": "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
     "to": "/zh/blog/bathroom-toilet-ventilation-feng-shui/",
     "note": "2026-12-15 AdSense 低價值內容整理：與房間配置主題無關的清潔文合併到相近主題"
+  },
+  {
+    "from": "/zh/blog/kitchen-refrigerator-defrost-drain-cleaning-feng-shui/",
+    "to": "/zh/blog/kitchen-fridge-feng-shui/",
+    "note": "冰箱除霜排水孔怎麼清潔？"
+  },
+  {
+    "from": "/zh/blog/bathroom-toilet-tank-fill-valve-cleaning-feng-shui/",
+    "to": "/zh/blog/bathroom-toilet-ventilation-feng-shui/",
+    "note": "馬桶水箱進水閥怎麼清潔？"
+  },
+  {
+    "from": "/zh/blog/bedroom-cat-litter-feng-shui/",
+    "to": "/zh/blog/humid-bedroom-layout/",
+    "note": "臥室貓砂盆放哪裡方便清理？"
+  },
+  {
+    "from": "/zh/blog/living-room-air-purifier-outlet-cleaning-feng-shui/",
+    "to": "/zh/blog/living-room-air-conditioner-feng-shui/",
+    "note": "空氣清淨機出風口怎麼清潔？"
+  },
+  {
+    "from": "/zh/blog/kitchen-faucet-aerator-cleaning-feng-shui/",
+    "to": "/zh/blog/kitchen-sink-feng-shui/",
+    "note": "廚房水龍頭起泡器怎麼清潔？"
+  },
+  {
+    "from": "/zh/blog/living-room-folding-clothes-rack-feng-shui/",
+    "to": "/zh/blog/entryway-coat-rack-feng-shui/",
+    "note": "客廳折疊衣帽架怎麼放？"
+  },
+  {
+    "from": "/zh/blog/bedroom-bedside-cabinet-cleaning-feng-shui/",
+    "to": "/zh/blog/bedside-table-feng-shui/",
+    "note": "床頭櫃怎麼清潔整理？"
+  },
+  {
+    "from": "/zh/blog/kitchen-rice-cooker-steam-vent-cleaning-feng-shui/",
+    "to": "/zh/blog/kitchen-countertop-zoning-feng-shui/",
+    "note": "電子鍋蒸氣孔怎麼清潔？"
+  },
+  {
+    "from": "/zh/blog/dining-room-tablecloth-cleaning-feng-shui/",
+    "to": "/zh/blog/dining-room-table-chair-clearance-feng-shui/",
+    "note": "餐桌桌巾沾到油漬怎麼清潔？"
+  },
+  {
+    "from": "/zh/blog/kitchen-rice-cooker-inner-lid-cleaning-feng-shui/",
+    "to": "/zh/blog/kitchen-countertop-zoning-feng-shui/",
+    "note": "電子鍋內蓋和膠圈怎麼洗？"
+  },
+  {
+    "from": "/zh/blog/balcony-flower-pot-tray-cleaning-feng-shui/",
+    "to": "/zh/blog/balcony-layout-guide/",
+    "note": "陽台花盆托盤怎麼清潔才不堵排水？"
+  },
+  {
+    "from": "/zh/blog/living-room-game-controller-cleaning-feng-shui/",
+    "to": "/zh/blog/living-room-tv-viewing-distance-feng-shui/",
+    "note": "遊戲手把怎麼清潔與收納？"
+  },
+  {
+    "from": "/zh/blog/bedroom-cat-tree-feng-shui/",
+    "to": "/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/",
+    "note": "臥室貓跳台靠窗怎麼放？"
+  },
+  {
+    "from": "/zh/blog/bedroom-window-sill-cleaning-feng-shui/",
+    "to": "/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/",
+    "note": "臥室窗台怎麼清潔與處理結露？"
+  },
+  {
+    "from": "/zh/blog/balcony-dehumidifier-drain-cleaning-feng-shui/",
+    "to": "/zh/blog/balcony-layout-guide/",
+    "note": "陽台除濕機排水管怎麼整理？"
   }
 ];
 export const redirectSources = new Set(redirects.map((entry) => entry.from));
