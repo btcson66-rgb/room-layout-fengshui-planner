@@ -1,3 +1,4 @@
+import { legacyCoverageRedirects } from '../../src/data/legacyCoverageRedirects.mjs';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -78,7 +79,8 @@ test('內容目錄裡不再有任何連到被合併文章的連結', async () =>
     .map((entry) => entry.from)
     .filter((from) => /^\/zh\/blog\/[^/]+\/$/.test(from))
     .filter((from) => !demandConsolidatedBlogSlugs.has(from.slice('/zh/blog/'.length, -1)));
-  const mergedSlugs = mergedUrls.map((from) => from.slice('/zh/blog/'.length, -1));
+  // 分頁數字不是 relatedPosts 的文章 slug，完整 URL 仍逐一檢查。
+  const mergedSlugs = mergedUrls.filter((url) => !/\/\d+\/$/.test(url)).map((from) => from.slice('/zh/blog/'.length, -1));
   const offenders = [];
   for (const name of names) {
     const source = await readFile(join(blogRoot, name), 'utf8');
@@ -107,21 +109,23 @@ test('轉址總數不超過 Cloudflare Pages 靜態規則上限', () => {
   assert.ok(redirects.length <= CLOUDFLARE_STATIC_REDIRECT_LIMIT, `${redirects.length} > ${CLOUDFLARE_STATIC_REDIRECT_LIMIT}`);
 });
 
-test('historical demand sources resolve through the current cleanup map or remain removed', () => {
+test('historical demand sources resolve through the current cleanup map without any retired targets', () => {
   assert.equal(demandConsolidation.length, 904);
   assert.equal(demandConsolidatedBlogSlugs.size, 904);
   assert.equal(demandHeldBlogSlugs.size, 0);
   const current = new Map(redirects.map((entry) => [entry.from, entry.to]));
-  let removed = 0;
+  const recovered = new Set(legacyCoverageRedirects.map(({ from }) => from));
+  let restored = 0;
   for (const entry of demandConsolidation) {
     assert.ok(!reviewReadyBlogSlugs.has(entry.slug), `${entry.slug} must not reappear`);
     const target = current.get(`/zh/blog/${entry.slug}/`);
-    if (!target) { removed += 1; continue; }
+    assert.ok(target, entry.slug);
+    if (recovered.has(`/zh/blog/${entry.slug}/`)) restored += 1;
     const article = target.match(/^\/zh\/blog\/([^/]+)\/$/)?.[1];
     if (article) assert.ok(reviewReadyBlogSlugs.has(article), `${entry.slug} -> ${target} is not retained`);
     assert.ok(!redirectSources.has(target), `${entry.slug} must not introduce a redirect chain`);
   }
-  assert.equal(removed, 244, '244 old rules pointing at removed pages must stay absent');
+  assert.equal(restored, 244, 'all 244 retired rules must resolve directly to active content');
 });
 
 test('Markdown 連結改寫外掛只改寫轉址來源，連回自己時拆掉連結', () => {
@@ -156,4 +160,24 @@ test('Markdown 連結改寫外掛只改寫轉址來源，連回自己時拆掉�
   assert.match(html, /<a href="\/zh\/blog\/kept\/">D<\/a>/);
   assert.doesNotMatch(html, /old-a|old-b/);
   assert.equal(selfPathForFile(fileURL), '/zh/blog/self/');
+});
+test('retired article routes have a matching section on a retained guide', async () => {
+  const articles = legacyCoverageRedirects.filter(({ from }) =>
+    /^[/]zh[/]blog[/][a-z0-9-]+[/]$/.test(from) && !/[/][0-9]+[/]$/.test(from)
+    && ![
+      '/zh/blog/room-layout-seo-faq-cluster/',
+      '/zh/blog/living-room-clock-feng-shui/',
+      '/zh/blog/balgaard-air-conditioner-outdoor-unit-feng-shui/',
+    ].includes(from));
+  assert.equal(articles.length, 341);
+  const headings = new Map();
+  for (const { to, note } of articles) {
+    const slug = to.split('/')[3];
+    assert.ok(reviewReadyBlogSlugs.has(slug), to);
+    if (!headings.has(slug)) {
+      const md = await readFile(join(blogRoot, slug + '.md'), 'utf8');
+      headings.set(slug, new Set(md.split(/\r?\n/)));
+    }
+    assert.ok(headings.get(slug).has('## ' + note), to + ' ' + note);
+  }
 });
