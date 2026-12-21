@@ -1,3 +1,5 @@
+import { legacyCoverageRedirects } from './legacyCoverageRedirects.mjs';
+
 /**
  * 站內 301 的單一來源；2026-12-03 內容精簡。
  * 既有 933 條規則經 apply_redirects.py 重整為 906 條：
@@ -4627,7 +4629,8 @@ export const redirects = [
     "from": "/zh/blog/balcony-dehumidifier-drain-cleaning-feng-shui/",
     "to": "/zh/blog/balcony-layout-guide/",
     "note": "陽台除濕機排水管怎麼整理？"
-  }
+  },
+  ...legacyCoverageRedirects,
 ];
 export const redirectSources = new Set(redirects.map((entry) => entry.from));
 export const redirectTargets = new Set(redirects.map((entry) => entry.to));
