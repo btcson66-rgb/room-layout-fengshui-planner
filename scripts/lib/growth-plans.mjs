@@ -7,6 +7,23 @@ export const PLAN_ROOT = 'growth-plans';
 /** 單次最多新增 3 頁（公司紅線）。 */
 export const MAX_NEW_PAGES = 3;
 const DATE_TOKEN = '{{DATE}}';
+/** 2026-12-22 建立方案機制時的文章數，與 src/data/pagination.ts 的每頁篇數。 */
+export const BASELINE_ARTICLES = 90;
+export const ARTICLES_PER_PAGE = 50;
+
+/** 文章網址；/zh/blog/3/ 這種分頁不算文章。 */
+export const isArticleRoute = (route) => /^\/zh\/blog\/(?!\d+\/$)[^/]+\/$/.test(route);
+export const countArticles = (releases) => BASELINE_ARTICLES
+  + releases.flatMap((release) => release.addedRoutes).filter(isArticleRoute).length
+  - releases.flatMap((release) => release.removedRoutes).filter(isArticleRoute).length;
+
+/** 文章數跨過每頁上限時，索引會自己多出分頁，也要算進頁數與 sitemap。 */
+export function paginationRoutes(before, added) {
+  const pages = (count) => Math.max(1, Math.ceil(count / ARTICLES_PER_PAGE));
+  const routes = [];
+  for (let page = pages(before) + 1; page <= pages(before + added); page += 1) routes.push(`/zh/blog/${page}/`);
+  return routes;
+}
 
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const toLf = (text) => text.replace(/\r\n/g, '\n');
@@ -58,9 +75,18 @@ export function computePlan(id, { root = process.cwd(), date }) {
     writes.set(file, toLf(fs.readFileSync(path.join(source, file), 'utf8')).replaceAll(DATE_TOKEN, date));
   }
 
-  for (const { file, find, replace } of plan.replacements ?? []) {
+  for (const { file, find, linePrefix, replace } of plan.replacements ?? []) {
     const text = load(file);
     if (text === undefined) continue;
+    // linePrefix：換掉整行。標題可能先被別的方案改過，不能要求原文一字不差。
+    if (linePrefix) {
+      const lines = text.split('\n');
+      const hits = lines.flatMap((line, index) => (line.startsWith(linePrefix) ? [index] : []));
+      if (hits.length !== 1) { problems.push(`${file} 有 ${hits.length} 行以「${linePrefix}」開頭，必須剛好 1 行`); continue; }
+      lines[hits[0]] = replace.replaceAll(DATE_TOKEN, date);
+      writes.set(file, lines.join('\n'));
+      continue;
+    }
     const count = text.split(find).length - 1;
     if (count !== 1) { problems.push(`${file} 找到 ${count} 處「${find.slice(0, 40)}」，必須剛好 1 處`); continue; }
     writes.set(file, text.replace(find, () => replace.replaceAll(DATE_TOKEN, date)));

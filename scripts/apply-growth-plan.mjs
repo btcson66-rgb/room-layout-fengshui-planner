@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { computePlan, planBlockers, PLAN_ROOT, readCatalogue, readReleases } from './lib/growth-plans.mjs';
+import { computePlan, countArticles, isArticleRoute, paginationRoutes, planBlockers, PLAN_ROOT, readCatalogue, readReleases } from './lib/growth-plans.mjs';
 import { ROOMFENG_RELEASE_AUTHORITY } from './release-authority.mjs';
 
 const args = process.argv.slice(2);
@@ -40,6 +40,7 @@ if (!args.includes('--offline')) {
 if (problems.length) stop(problems);
 
 const files = [...result.writes.keys()];
+const addedRoutes = [...result.addedRoutes, ...paginationRoutes(countArticles(releases), result.addedRoutes.filter(isArticleRoute).length)];
 if (checkOnly) {
   console.log(`方案 ${entry.letter}（${entry.id}）可以套用：${files.length} 個檔案，新增 ${result.addedRoutes.length} 頁`);
 } else {
@@ -47,7 +48,7 @@ if (checkOnly) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, text);
   }
-  releases.push({ id: entry.id, appliedOn: date, previousBuildPages: buildPages, previousSitemapUrls: sitemapUrls, addedRoutes: result.addedRoutes, removedRoutes: [] });
+  releases.push({ id: entry.id, appliedOn: date, previousBuildPages: buildPages, previousSitemapUrls: sitemapUrls, addedRoutes, removedRoutes: [] });
   fs.writeFileSync(path.join(PLAN_ROOT, 'releases.json'), `${JSON.stringify(releases, null, 2)}\n`);
-  console.log(`已套用方案 ${entry.letter}（${entry.id}）：\n- ${files.join('\n- ')}\n新增 ${result.addedRoutes.length} 頁；頁數 ${buildPages} → ${buildPages + result.addedRoutes.length}，sitemap ${sitemapUrls} → ${sitemapUrls + result.addedRoutes.length}`);
+  console.log(`已套用方案 ${entry.letter}（${entry.id}）：\n- ${files.join('\n- ')}\n新增 ${result.addedRoutes.length} 頁；頁數 ${buildPages} → ${buildPages + addedRoutes.length}，sitemap ${sitemapUrls} → ${sitemapUrls + addedRoutes.length}`);
 }

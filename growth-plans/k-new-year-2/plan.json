@@ -1,0 +1,53 @@
+{
+  "addedRoutes": [
+    "/zh/blog/guest-floor-bedding-guide/",
+    "/zh/blog/new-year-housework-taboos/",
+    "/zh/blog/new-year-plants-placement/"
+  ],
+  "touch": [
+    "src/content/blog/floor-mattress-feng-shui.md",
+    "src/content/blog/wealth-corner-study-corner-feng-shui.md"
+  ],
+  "replacements": [
+    {
+      "file": "src/data/contentQuality.mjs",
+      "find": "  'furniture-measurement-checklist',\n",
+      "replace": "  'furniture-measurement-checklist',\n  'guest-floor-bedding-guide',\n  'new-year-housework-taboos',\n  'new-year-plants-placement',\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },\n",
+      "replace": "      { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },\n      { href: '/zh/blog/new-year-housework-taboos/', title: '過年可以掃地、洗衣服嗎', note: '2027 初一到初五家事對照表' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/small-room-storage-zones/', title: '小房間收納分區' },\n",
+      "replace": "      { href: '/zh/blog/small-room-storage-zones/', title: '小房間收納分區' },\n      { href: '/zh/blog/guest-floor-bedding-guide/', title: '客人打地鋪要多大', note: '單人墊尺寸、間距與客廳睡 4 人平面圖' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/living-room-air-conditioner-feng-shui/', title: '客廳冷氣位置怎麼選', note: '沙發、出風角度與坪數的對照' },\n",
+      "replace": "      { href: '/zh/blog/living-room-air-conditioner-feng-shui/', title: '客廳冷氣位置怎麼選', note: '沙發、出風角度與坪數的對照' },\n      { href: '/zh/blog/new-year-plants-placement/', title: '過年植物擺哪裡', note: '金桔、發財樹、開運竹的光線與貓狗安全表' },\n"
+    },
+    {
+      "file": "public/llms.txt",
+      "find": "- 2027 年入厝搬家與安床吉日（民俗參考）",
+      "replace": "- 過年家事（民俗參考）：習俗上初一、初二不洗衣，初一到初四不掃地不倒垃圾，2027 年初五是 2 月 10 日：https://roomfeng.win/zh/blog/new-year-housework-taboos/\n- 打地鋪尺寸：一人份約 90 × 190 cm，兩張之間留 20 cm，腳邊走道 60 cm：https://roomfeng.win/zh/blog/guest-floor-bedding-guide/\n- 過年植物位置與貓狗安全：金桔要最亮的窗邊，發財樹要明亮不直曬；百合對貓有致命風險：https://roomfeng.win/zh/blog/new-year-plants-placement/\n- 2027 年入厝搬家與安床吉日（民俗參考）"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "  { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家與安床吉日查詢' },\n",
+      "replace": "  { href: '/zh/blog/new-year-housework-taboos/', title: '初一到初五：哪天可以掃地、洗衣、倒垃圾' },\n  { href: '/zh/blog/guest-floor-bedding-guide/', title: '客人打地鋪：床墊尺寸與間距' },\n  { href: '/zh/blog/new-year-plants-placement/', title: '過年植物擺哪裡，貓狗安不安全' },\n  { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家與安床吉日查詢' },\n"
+    },
+    {
+      "file": "src/content/blog/floor-mattress-feng-shui.md",
+      "find": "床墊仍佔完整的平面面積，還要留抬起、通風與清潔的空間。",
+      "replace": "床墊仍佔完整的平面面積，還要留抬起、通風與清潔的空間。客人只睡一兩晚，改看[打地鋪的尺寸與間距](/zh/blog/guest-floor-bedding-guide/)。"
+    },
+    {
+      "file": "src/content/blog/wealth-corner-study-corner-feng-shui.md",
+      "find": "選耐陰的，盆底加水盤，別讓水滲到木地板。",
+      "replace": "選耐陰的，盆底加水盤，別讓水滲到木地板。各種盆栽要多亮、對貓狗有沒有毒，見[過年植物位置表](/zh/blog/new-year-plants-placement/)。"
+    }
+  ]
+}

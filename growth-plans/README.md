@@ -1,0 +1,26 @@
+# 備用上線方案
+
+這裡放已經寫好、測過、還沒上線的改動。排程只看數據、說出該用哪一個方案；套用要由人下指令。
+
+## 套用一個方案
+
+1. 從最新的 `main` 開新分支，確認上一次部署已完成。
+2. `node scripts/apply-growth-plan.mjs <字母> --check`：只檢查，不寫檔。
+3. `node scripts/apply-growth-plan.mjs <字母>`：整批寫入，並記到 `releases.json`。任何一項不符就完全不動檔案。
+4. `npm run build`，接著跑 `npm run check`、`npm run test:scripts`、`npm run audit:content`、`npm run audit:headings`、`npm run audit:us-seo`、`node scripts/release-build-authority.mjs`、`node scripts/seo-production-parity.mjs`。
+5. 看一次手機與桌面畫面，開 PR，綠燈才合併，部署後確認網址 200 與 sitemap 數量。
+
+`build` 和 `check` 不要同時跑，兩者會搶同一個快取資料夾。
+
+## 檔案
+
+- `plans.json`：方案清單。`notBefore`／`notAfter` 是可以套用的日期，`requires` 是前置方案，`runbook` 代表只有操作手冊。
+- `<id>/plan.json`：`replacements`（原文必須剛好出現一次，或用 `linePrefix` 換整行）、`touch`（更新文章日期）、`addedRoutes`。
+- `<id>/files/`：新檔案，路徑和 repo 相同。`{{DATE}}` 會換成套用日期。
+- `releases.json`：已套用的紀錄。頁數與 sitemap 的預期值由它算出，不要手改。
+
+## 規則
+
+- 一次最多 3 個新頁面。
+- 改到方案引用的段落時，`growth-plans.test.mjs` 會失敗；同一個 PR 內把方案一起改好。
+- 方案不得改動廣告碼、`ads.txt`、`robots.txt`、canonical、hreflang 與 noindex。

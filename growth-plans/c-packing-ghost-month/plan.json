@@ -1,0 +1,36 @@
+{
+  "addedRoutes": [
+    "/zh/blog/moving-packing-order/",
+    "/zh/blog/ghost-month-moving-rental/"
+  ],
+  "touch": [
+    "src/content/blog/moving-furniture-checklist.md"
+  ],
+  "replacements": [
+    {
+      "file": "src/data/contentQuality.mjs",
+      "find": "  'furniture-measurement-checklist',\n",
+      "replace": "  'furniture-measurement-checklist',\n  'moving-packing-order',\n  'ghost-month-moving-rental',\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n",
+      "replace": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n      { href: '/zh/blog/moving-packing-order/', title: '搬家打包順序', note: '30 天時間表、箱數估算與每箱重量' },\n      { href: '/zh/blog/ghost-month-moving-rental/', title: '農曆七月可以搬家嗎', note: '2027 日期與租約到期的 4 種做法' },\n"
+    },
+    {
+      "file": "public/llms.txt",
+      "find": "- 2027 年入厝搬家與安床吉日（民俗參考）",
+      "replace": "- 搬家打包順序：從最少用的開始，廚房和浴室留到最後兩天：https://roomfeng.win/zh/blog/moving-packing-order/\n- 農曆七月搬家（民俗參考）：2027 年是 8 月 2 日到 31 日，租約到期可提前搬一件、白天搬、分兩段或談延後：https://roomfeng.win/zh/blog/ghost-month-moving-rental/\n- 2027 年入厝搬家與安床吉日（民俗參考）"
+    },
+    {
+      "file": "src/pages/zh/lunar-moving-date-picker.astro",
+      "find": "<li><strong>最後看農曆七月：</strong>2027 年是 8 月 2 日到 31 日。</li>",
+      "replace": "<li><strong>最後看農曆七月：</strong>2027 年是 8 月 2 日到 31 日。租約剛好卡在這個月，見<a href=\"/zh/blog/ghost-month-moving-rental/\">四種做法</a>。</li>"
+    },
+    {
+      "file": "src/content/blog/moving-furniture-checklist.md",
+      "find": "4. 搬家當天把平面圖印一張貼在新家門口。",
+      "replace": "4. 搬家當天把平面圖印一張貼在新家門口。哪些東西先打包，見[搬家打包順序](/zh/blog/moving-packing-order/)。"
+    }
+  ]
+}

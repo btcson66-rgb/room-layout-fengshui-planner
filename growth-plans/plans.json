@@ -1,5 +1,14 @@
 {
   "plans": [
-    { "id": "j-new-year-1", "letter": "J", "title": "過年第一批：春聯怎麼貼、清神桌日期、圓桌尺寸", "say": "執行 roomfeng 方案 J", "notAfter": "2027-01-25" }
+    {"id": "j-new-year-1", "letter": "J", "title": "過年第一批：春聯怎麼貼、清神桌日期、圓桌尺寸", "say": "執行 roomfeng 方案 J", "notAfter": "2027-01-25"},
+    {"id": "k-new-year-2", "letter": "K", "title": "過年第二批：初一到初五家事、客人打地鋪、過年植物", "say": "執行 roomfeng 方案 K", "notAfter": "2027-01-25", "requires": ["j-new-year-1"]},
+    {"id": "a-moving-in", "letter": "A", "title": "搬家入住：入厝儀式、換床墊看日子", "say": "執行 roomfeng 方案 A"},
+    {"id": "b-size-viewing", "letter": "B", "title": "尺寸與看房：家具尺寸表、看房檢查表", "say": "執行 roomfeng 方案 B"},
+    {"id": "c-packing-ghost-month", "letter": "C", "title": "搬家旺季：打包順序、農曆七月搬家", "say": "執行 roomfeng 方案 C", "notBefore": "2027-05-01", "notAfter": "2027-08-20"},
+    {"id": "d-links-lunar", "letter": "D", "title": "幫兩個農曆頁加站內連結（不加新頁）", "say": "執行 roomfeng 方案 D", "notAfter": "2027-01-31"},
+    {"id": "e-titles-lunar", "letter": "E", "title": "換兩個農曆頁的搜尋標題（不加新頁）", "say": "執行 roomfeng 方案 E", "notAfter": "2027-02-10"},
+    {"id": "f-titles-size", "letter": "F", "title": "換 5坪、坪數、水槽對門、玄關鏡的搜尋標題（不加新頁）", "say": "執行 roomfeng 方案 F"},
+    {"id": "g-after-new-year", "letter": "G", "title": "過完年切換：過年日期頁改成 2028 年", "say": "執行 roomfeng 方案 G", "notBefore": "2027-02-21", "notAfter": "2027-10-01"},
+    {"id": "h-year-2028", "letter": "H", "title": "2028 年度更新：農曆資料、九宮方位、過年排程", "say": "執行 roomfeng 方案 H", "notBefore": "2027-10-01", "runbook": "growth-plans/h-year-2028/README.md"}
   ]
 }
