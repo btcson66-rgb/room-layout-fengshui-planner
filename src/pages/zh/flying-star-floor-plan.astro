@@ -1,0 +1,144 @@
+---
+import Layout from '../../components/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FlyingStarPlan from '../../components/FlyingStarPlan.astro';
+import { siteUrl } from '../../data/site';
+import { annualStars, cellOf, DIRECTIONS, opposite, planRoom } from '../../scripts/flyingStar';
+
+const title = '2027 九宮方位圖產生器｜把財位、文昌位畫進你家平面圖';
+const description = '輸入房間長寬、門的位置與朝向，直接畫出 2027 年九宮方位落在你家哪一角，並算出文昌位那一格放不放得下書桌。附 2026 對照與手機指南針量法。';
+const canonical = '/zh/flying-star-floor-plan/';
+const chart = '/images/2027-flying-star-nine-palace-chart.webp';
+const stars2026 = annualStars(2026);
+const stars2027 = annualStars(2027);
+const facings = DIRECTIONS.map((facing, index) => {
+  const plan = planRoom({ year: 2027, widthCm: 360, depthCm: 420, door: 'left', facingDegrees: index * 45 });
+  return { facing, sitting: opposite(facing), study: cellOf(plan, '南').label, wealth: cellOf(plan, '東南').label, quiet: cellOf(plan, '北').label };
+});
+const faq = [
+  { q: '2027 年的九宮方位從哪一天開始算？', a: '坊間多以立春為界。2027 年立春是國曆 2 月 4 日上午 9 時 46 分，在那之前仍用 2026 年的方位。工具上方可以切換兩個年份比較。' },
+  { q: '2027 年財位和文昌位在哪個方位？', a: '依流年飛星盤，2027 年九紫入中，八白在東南，民俗上稱流年財位；四綠在正南，稱流年文昌位。這是民俗說法，不保證財運或考試結果。' },
+  { q: '要從整間房子的中心量，還是從房間中心量？', a: '各派做法不同。較常見的是用整間房子的中心定方位；只租一個房間的人，也有人以房間自己為範圍。先選定一種就不要混用，兩種範圍算出來的角落常常不一樣。' },
+  { q: '手機指南針準嗎？', a: '附近有鐵門、鋼筋、喇叭或磁吸手機殼時，讀數可能明顯偏掉。拿掉手機殼，離開門片至少一步，換三個點各量一次。三次差超過 10 度就換地方重量。' },
+  { q: '家裡不是方正的長方形怎麼辦？', a: '工具用外接長方形九等分，L 型或缺角的房子，部分格子會落在室外。這時只看落在室內的格子，或把兩個區域分開各算一次。' },
+  { q: '文昌位那一格剛好是走道或廁所，要改格局嗎？', a: '不需要為了方位施工。先把書桌放在光線、插座和椅子後退都沒問題的位置；方位只當成兩個位置條件差不多時的參考。' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: '九宮方位平面圖工具',
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any',
+    url: `${siteUrl}${canonical}`,
+    description,
+    image: `${siteUrl}${chart}`,
+    inLanguage: 'zh-TW',
+    isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '居家風水與民俗參考', item: `${siteUrl}/zh/category/feng-shui/` },
+      { '@type': 'ListItem', position: 3, name: '九宮方位平面圖', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: '/zh/blog/wealth-corner-study-corner-feng-shui/', title: '財位怎麼找？明財位、流年財位與文昌位的差別' },
+  { href: '/zh/blog/living-room-wall-clock-feng-shui/', title: '客廳掛鐘位置圖與 2027 方位' },
+  { href: '/zh/desk-placement-feng-shui/', title: '書桌擺放參考' },
+  { href: '/zh/room-layout-planner/', title: '房間家具配置工具' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="zh" ogImage={chart} jsonLd={jsonLd} pageType="tool">
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>2027 九宮方位圖：直接畫進你家平面圖</h1>
+        <p class="lead"><strong>2027 年九紫入中：八白（流年財位）在東南，四綠（流年文昌位）在正南，五黃在正北，二黑在正西。</strong></p>
+        <p>難的不是背方位，是知道「東南」在你家是哪一角。填房間長寬、門的位置和朝向，下面會把九格照比例畫出來，並告訴你那一格有多大、放不放得下書桌。內容屬民俗文化參考，不保證財運、考試、健康或任何結果，請見<a href="/disclaimer/">免責聲明</a>。</p>
+      </header>
+
+      <FlyingStarPlan />
+
+      <section class="card" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">2027 年九宮飛星圖與 2026 年對照</h2>
+        <figure class="star-chart">
+          <img src={chart} width="1200" height="1200" loading="lazy" decoding="async" alt="2027 年九宮飛星方位圖：中央九紫、西北一白、西二黑、東北三碧、南四綠文昌位、北五黃、西南六白、東七赤、東南八白流年財位" />
+          <figcaption>上方為北。立春後適用，在那之前仍看 2026 年。</figcaption>
+        </figure>
+        <p>流年盤每年換一次：入中的星逐年減一，其餘八顆照固定順序飛到各方位。2026 年是一白入中，2027 年輪到九紫，所以每個方位都換了星。2026 年照方位放的東西，2027 年不會還在同一格。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="2026 與 2027 年九宮飛星對照表">
+          <table>
+            <thead><tr><th scope="col">方位</th><th scope="col">2026 年（立春前）</th><th scope="col">2027 年（2 月 4 日後）</th></tr></thead>
+            <tbody>
+              {DIRECTIONS.map((direction) => (
+                <tr><th scope="row">{direction}</th><td>{stars2026[direction].name}（{stars2026[direction].folk}）</td><td>{stars2027[direction].name}（{stars2027[direction].folk}）</td></tr>
+              ))}
+              <tr><th scope="row">中央</th><td>{stars2026['中'].name}（{stars2026['中'].folk}）</td><td>{stars2027['中'].name}（{stars2027['中'].folk}）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>方位與立春時間核對自兩篇 2027 年整理：<a href="https://www.hk01.com/開罐/60415180/2027九宮飛星佈局攻略-命理師拆解正財桃花吉位-避開五黃二黑煞" rel="noopener">香港01 九宮飛星佈局</a>與<a href="https://global.hk01.com/开罐/60391220/羊年风水阵2027-九宫飞星图吉凶位-病位化解-催财方位一文睇清" rel="noopener">羊年九宮飛星圖</a>，兩篇的九格位置一致。同一顆星怎麼解讀，各家說法不同。</p>
+      </section>
+
+      <section class="card" aria-labelledby="facing-heading">
+        <h2 id="facing-heading">門朝哪裡，2027 年文昌位和財位就在哪一角</h2>
+        <p>下表以「站在門口、面向室內」描述，流年文昌位只看方位，不代表那裡放得下書桌。例如大門朝南的房子，正南就是門這道牆，所以流年文昌位會落在門邊，而不是房間深處。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="八種門朝向的 2027 年文昌位、財位與五黃位置">
+          <table>
+            <thead><tr><th scope="col">門朝向（房子坐向）</th><th scope="col">流年文昌位（南）</th><th scope="col">流年財位（東南）</th><th scope="col">五黃宜靜（北）</th></tr></thead>
+            <tbody>{facings.map((row) => <tr><th scope="row">門朝{row.facing}（坐{row.sitting}）</th><td>{row.study}</td><td>{row.wealth}</td><td>{row.quiet}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="compass-heading">
+        <h2 id="compass-heading">用手機指南針量門的朝向</h2>
+        <ol>
+          <li><strong>拿掉手機殼，</strong>尤其是磁吸殼。先在空中畫幾次 8 字校正。</li>
+          <li><strong>站在門內一步，面向屋外，</strong>手機平放，記下度數。那就是門的朝向；加減 180 度就是房子的「坐」。</li>
+          <li><strong>換三個點各量一次。</strong>鐵門、鋼筋柱、冰箱和喇叭旁邊都不要量。三次差不到 10 度，取中間那個數。</li>
+        </ol>
+        <p>每個方位占 45 度，正南是 157.5 到 202.5 度。讀到 180 度，偏 10 度仍是南；讀到 200 度，再偏 3 度就變西南，整張圖會跟著轉一格。所以讀數靠近交界時，工具會提醒你重量。</p>
+      </section>
+
+      <section class="card" aria-labelledby="example-heading">
+        <h2 id="example-heading">實例：360 × 420 公分客廳，門朝南、開在左邊</h2>
+        <p>工具預設就是這一間。九等分後每格 120 × 140 公分。</p>
+        <ul>
+          <li><strong>流年文昌位（正南）</strong>在門這道牆的中段。120 × 60 公分書桌加上 60 公分椅子後退，需要 120 × 120 公分，這一格放得下，還剩 20 公分。</li>
+          <li><strong>流年財位（東南）</strong>在門這側的右邊角落。民俗上喜歡放矮櫃或植物，這裡放 80 × 40 公分矮櫃，前面仍有 100 公分。</li>
+          <li><strong>明財位</strong>看的是門，不看方位：門開左邊，就是進門後的右前方角落，在這間屬東北。它和流年財位差了一整面牆。</li>
+        </ul>
+        <p>兩種財位指到不同角落很正常，因為算法不同。要選哪一個、怎麼取捨，見<a href="/zh/blog/wealth-corner-study-corner-feng-shui/">財位與文昌位怎麼找</a>。</p>
+      </section>
+
+      <section class="card" aria-labelledby="limits-heading">
+        <h2 id="limits-heading">這張圖不能告訴你什麼</h2>
+        <p>它不會說你家好或不好，也不預測財運、健康、感情與考試。它用長方形九等分，不處理缺角、斜牆和樓中樓；有些流派改用從中心點放射的八個扇形，靠近格線的家具可能會分到不同方位。</p>
+        <p>方位和實際使用衝突時，先顧走道、門片、插座、採光和防震固定。要搬家具前，把尺寸帶進<a href="/zh/room-layout-planner/">房間家具配置工具</a>看走道剩多少，比換方位更容易看出差別。</p>
+      </section>
+
+      <Faq lang="zh" items={faq} />
+      <RelatedLinks lang="zh" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .star-chart { max-width: 34rem; margin: 0 auto var(--space-5); }
+  .star-chart img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+  .star-chart figcaption { margin-top: var(--space-2); color: var(--color-muted); font-size: var(--text-sm); }
+  .table-scroll { max-width: 100%; margin-bottom: var(--space-4); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { min-width: 7.5rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+  thead th { background: var(--color-surface-muted); }
+  .card :global(a) { overflow-wrap: anywhere; }
+</style>

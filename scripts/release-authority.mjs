@@ -9,8 +9,19 @@ import { adsenseReviewNoindexPaths } from '../src/config/adsense-review.mjs';
 
 export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
   contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-  buildPages: 186,
-  sitemapUrls: 156,
+  buildPages: 188,
+  sitemapUrls: 158,
+  // 2026-12-22 年度方位專題：新增九宮方位圖工具與「財位怎麼找」長青文章；沒有網址被移除或轉址。
+  // 部署前線上 sitemap 是 adsenseLowValue002 之後的 156。
+  yearlyDirection001: Object.freeze({
+    previousBuildPages: 186,
+    previousSitemapUrls: 156,
+    addedRoutes: Object.freeze([
+      '/zh/blog/wealth-corner-study-corner-feng-shui/',
+      '/zh/flying-star-floor-plan/',
+    ]),
+    removedRoutes: Object.freeze([]),
+  }),
   // 2026-12-15 AdSense「缺乏價值的內容」整理：3 篇與房間配置主題無關的清潔文刪檔，
   // 301 到相近主題（src/data/redirects.mjs）。HTML 與 sitemap 各少 3 頁。
   adsenseLowValue002: Object.freeze({
