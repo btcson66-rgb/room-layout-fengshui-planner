@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ROOMFENG_RELEASE_AUTHORITY } from '../release-authority.mjs';
+import { deriveGrowthAuthority, GROWTH_AUTHORITY, GROWTH_BASELINE, ROOMFENG_RELEASE_AUTHORITY } from '../release-authority.mjs';
 import { CONTENT_CLEANUP_TRANSITION } from '../content-cleanup-transition.mjs';
 import { adsenseReviewNoindexPaths } from '../../src/config/adsense-review.mjs';
 
 test('current release authority records the demand consolidation and preserves prior transitions', () => {
   assert.deepEqual(ROOMFENG_RELEASE_AUTHORITY, {
     contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-    buildPages: 191,
-    sitemapUrls: 161,
+    buildPages: GROWTH_BASELINE.buildPages + GROWTH_AUTHORITY.addedRoutes.length,
+    sitemapUrls: GROWTH_BASELINE.sitemapUrls + GROWTH_AUTHORITY.addedRoutes.length,
     lunarYear2027: {
       previousBuildPages: 189,
       previousSitemapUrls: 159,
@@ -76,6 +76,17 @@ test('current release authority records the demand consolidation and preserves p
   });
 });
 
+test('growth releases chain page counts from the 2026-12-22 baseline', () => {
+  assert.deepEqual(GROWTH_BASELINE, { buildPages: 191, sitemapUrls: 161 });
+  assert.deepEqual(deriveGrowthAuthority([]), { buildPages: 191, sitemapUrls: 161, addedRoutes: [], lastRouteRelease: undefined });
+  const pages = { id: 'pages', previousBuildPages: 191, previousSitemapUrls: 161, addedRoutes: ['/a/', '/b/'], removedRoutes: [] };
+  const copyOnly = { id: 'copy', previousBuildPages: 193, previousSitemapUrls: 163, addedRoutes: [], removedRoutes: [] };
+  const current = deriveGrowthAuthority([pages, copyOnly]);
+  assert.equal(current.sitemapUrls, 163);
+  assert.equal(current.lastRouteRelease, pages);
+  assert.throws(() => deriveGrowthAuthority([copyOnly]), /接不上/);
+});
+
 test('post-deploy SEO parity cannot accept the pre-deploy sitemap count', () => {
   const workflow = readFileSync(new URL('../../.github/workflows/deploy-cloudflare-pages.yml', import.meta.url), 'utf8');
   assert.match(workflow, /- name: Run post-deploy production SEO parity gate[\s\S]{0,180}ROOMFENG_SEO_REQUIRE_DEPLOYED: '1'/);
@@ -103,7 +114,7 @@ test('AdSense Week 1 keeps held documents and preserves the remaining search sur
   assert.equal(adsenseLowValue002.previousSitemapUrls - adsenseLowValue002.removedRoutes.length + adsenseLowValue002.addedRoutes.length, yearlyDirection001.previousSitemapUrls);
   assert.equal(yearlyDirection001.previousSitemapUrls - yearlyDirection001.removedRoutes.length + yearlyDirection001.addedRoutes.length, doorwaySightline001.previousSitemapUrls);
   assert.equal(doorwaySightline001.previousSitemapUrls - doorwaySightline001.removedRoutes.length + doorwaySightline001.addedRoutes.length, lunarYear2027.previousSitemapUrls);
-  assert.equal(lunarYear2027.previousSitemapUrls - lunarYear2027.removedRoutes.length + lunarYear2027.addedRoutes.length, sitemapUrls);
+  assert.equal(lunarYear2027.previousSitemapUrls - lunarYear2027.removedRoutes.length + lunarYear2027.addedRoutes.length, GROWTH_BASELINE.sitemapUrls);
 
   const site = 'https://roomfeng.win';
   const dist = new URL('../../dist/', import.meta.url);

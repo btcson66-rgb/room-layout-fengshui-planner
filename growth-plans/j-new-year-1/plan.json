@@ -1,0 +1,69 @@
+{
+  "addedRoutes": [
+    "/zh/blog/spring-couplets-door-guide/",
+    "/zh/blog/altar-cleaning-before-new-year/",
+    "/zh/blog/round-dining-table-size-guide/"
+  ],
+  "touch": [
+    "src/content/blog/entryway-doormat-feng-shui.md",
+    "src/content/blog/dining-room-table-chair-clearance-feng-shui.md",
+    "src/content/blog/dining-table-facing-door-feng-shui.md"
+  ],
+  "replacements": [
+    {
+      "file": "src/data/contentQuality.mjs",
+      "find": "export const editorialApprovedBlogSlugs = new Set([\n",
+      "replace": "export const editorialApprovedBlogSlugs = new Set([\n  'altar-cleaning-before-new-year',\n  'round-dining-table-size-guide',\n  'spring-couplets-door-guide',\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/entryway-doormat-feng-shui/', title: '玄關地墊風水怎麼選', note: '門內門外擺放、門底淨高與尺寸速查' },\n",
+      "replace": "      { href: '/zh/blog/entryway-doormat-feng-shui/', title: '玄關地墊風水怎麼選', note: '門內門外擺放、門底淨高與尺寸速查' },\n      { href: '/zh/blog/spring-couplets-door-guide/', title: '春聯怎麼貼', note: '左右怎麼分、門邊寬度對照與大樓貼法' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/balcony-layout-guide/#排水孔前', title: '陽台排水孔風水怎麼整理', note: '防颱、積水、雜物與逃生動線' },\n",
+      "replace": "      { href: '/zh/blog/altar-cleaning-before-new-year/', title: '2027 清神桌、清囤哪一天', note: '送神與接神日期、香爐與神像清理順序' },\n      { href: '/zh/blog/balcony-layout-guide/#排水孔前', title: '陽台排水孔風水怎麼整理', note: '防颱、積水、雜物與逃生動線' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/square-bedroom-layout/', title: '正方形房間怎麼規劃', note: '床位、衣櫃、書桌三版比較法' },\n      { href: '/zh/blog/long-narrow-bedroom-layout/', title: '長型房間怎麼擺' },\n",
+      "replace": "      { href: '/zh/blog/round-dining-table-size-guide/', title: '圓桌尺寸與人數對照', note: '4 到 10 人要幾公分，連椅子要多大' },\n      { href: '/zh/blog/square-bedroom-layout/', title: '正方形房間怎麼規劃', note: '床位、衣櫃、書桌三版比較法' },\n      { href: '/zh/blog/long-narrow-bedroom-layout/', title: '長型房間怎麼擺' },\n"
+    },
+    {
+      "file": "public/llms.txt",
+      "find": "- 2027 年入厝搬家與安床吉日（民俗參考）",
+      "replace": "- 春聯怎麼貼？從門外面對大門，右手邊貼上聯（最後一字三、四聲）、左手邊貼下聯：https://roomfeng.win/zh/blog/spring-couplets-door-guide/\n- 2027 清神桌、清囤日期（民俗參考）：送神 1 月 31 日（日）之後到除夕前；先神明、後祖先，香灰用湯匙舀：https://roomfeng.win/zh/blog/altar-cleaning-before-new-year/\n- 圓桌尺寸與人數：4 尺約 121 cm 坐 6 人、5 尺約 152 cm 坐 7–8 人、6 尺約 182 cm 坐 9–10 人，連椅子再加 150 cm：https://roomfeng.win/zh/blog/round-dining-table-size-guide/\n- 2027 年入厝搬家與安床吉日（民俗參考）"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "  { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家與安床吉日查詢' },\n",
+      "replace": "  { href: '/zh/blog/altar-cleaning-before-new-year/', title: '送神後清神桌：香爐與神像的清理順序' },\n  { href: '/zh/blog/spring-couplets-door-guide/', title: '春聯怎麼貼：左右、尺寸與大樓窄門' },\n  { href: '/zh/blog/round-dining-table-size-guide/', title: '年夜飯圓桌：幾個人要多大' },\n  { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家與安床吉日查詢' },\n"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "有神桌的家多半照這個。</li>",
+      "replace": "有神桌的家多半照這個，做法見<a href=\"/zh/blog/altar-cleaning-before-new-year/\">清神桌的順序</a>。</li>"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "其他房間的垃圾都從這裡出去。</li>",
+      "replace": "其他房間的垃圾都從這裡出去。門框擦乾淨再<a href=\"/zh/blog/spring-couplets-door-guide/\">貼春聯</a>，灰塵會讓膠黏不住。</li>"
+    },
+    {
+      "file": "src/content/blog/entryway-doormat-feng-shui.md",
+      "find": "時一起量門底淨高。",
+      "replace": "時一起量門底淨高，順便量門邊能貼多寬的[春聯](/zh/blog/spring-couplets-door-guide/)。"
+    },
+    {
+      "file": "src/content/blog/dining-room-table-chair-clearance-feng-shui.md",
+      "find": "若只有節日使用展開狀態，也要在真正需要時提前測試，不要臨時把桌子推到出口。",
+      "replace": "若只有節日使用展開狀態，也要在真正需要時提前測試，不要臨時把桌子推到出口。年夜飯要改用圓桌，先查[圓桌尺寸與人數對照](/zh/blog/round-dining-table-size-guide/)。"
+    },
+    {
+      "file": "src/content/blog/dining-table-facing-door-feng-shui.md",
+      "find": "才換成可延伸的橢圓桌，外框同樣要先貼地測試。",
+      "replace": "才換成可延伸的橢圓桌，外框同樣要先貼地測試。人數和直徑的對照見[圓桌尺寸表](/zh/blog/round-dining-table-size-guide/)。"
+    }
+  ]
+}

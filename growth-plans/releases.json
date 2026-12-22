@@ -1,0 +1,14 @@
+[
+  {
+    "id": "j-new-year-1",
+    "appliedOn": "2026-12-22",
+    "previousBuildPages": 191,
+    "previousSitemapUrls": 161,
+    "addedRoutes": [
+      "/zh/blog/spring-couplets-door-guide/",
+      "/zh/blog/altar-cleaning-before-new-year/",
+      "/zh/blog/round-dining-table-size-guide/"
+    ],
+    "removedRoutes": []
+  }
+]

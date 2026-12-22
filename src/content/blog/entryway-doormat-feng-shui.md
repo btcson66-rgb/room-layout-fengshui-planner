@@ -108,7 +108,7 @@ plans:
 
 八個方位的配色對照自[2027 九宮飛星圖顏色整理](https://jiaofengshuigo.com/2027-annual-flying-stars-feng-shui/)。各家算法不同，有人看大門朝向，有人看大門在整間房子的哪一側，兩種可能得到不同顏色。這是民俗配色，不保證財運或健康。
 
-不確定大門在哪個方位，用[九宮方位圖工具](/zh/flying-star-floor-plan/)量一次。現在的地墊還平整、止滑，就不用為了換年丟掉；要換的話，趁[過年大掃除清玄關](/zh/lunar-new-year-cleaning-planner/)時一起量門底淨高。
+不確定大門在哪個方位，用[九宮方位圖工具](/zh/flying-star-floor-plan/)量一次。現在的地墊還平整、止滑，就不用為了換年丟掉；要換的話，趁[過年大掃除清玄關](/zh/lunar-new-year-cleaning-planner/)時一起量門底淨高，順便量門邊能貼多寬的[春聯](/zh/blog/spring-couplets-door-guide/)。
 
 ## 四種入口方案的取捨
 

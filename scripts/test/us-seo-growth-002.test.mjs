@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
-import { ROOMFENG_RELEASE_AUTHORITY } from '../release-authority.mjs';
+import { GROWTH_AUTHORITY, ROOMFENG_RELEASE_AUTHORITY } from '../release-authority.mjs';
 
 const root = resolve(process.cwd());
 const dist = join(root, 'dist');
@@ -35,8 +35,8 @@ const childSitemap = () => {
 
 test('US SEO Growth 002 retains its core routes during AdSense review', async () => {
   assert.ok(existsSync(dist), 'dist does not exist; run npm.cmd run build first');
-  assert.equal(ROOMFENG_RELEASE_AUTHORITY.buildPages, 191, 'build authority changed unexpectedly');
-  assert.equal(ROOMFENG_RELEASE_AUTHORITY.sitemapUrls, 161, 'Week 1 removed 19 sitemap entries; the 2026-12-15 cleanup removed 3 articles; 2026-12-22 added 5 zh pages');
+  assert.equal(ROOMFENG_RELEASE_AUTHORITY.buildPages, 191 + GROWTH_AUTHORITY.addedRoutes.length, 'build authority changed unexpectedly');
+  assert.equal(ROOMFENG_RELEASE_AUTHORITY.sitemapUrls, 161 + GROWTH_AUTHORITY.addedRoutes.length, 'Week 1 removed 19 sitemap entries; the 2026-12-15 cleanup removed 3 articles; 2026-12-22 added 5 zh pages');
 
   const sitemap = childSitemap();
   const candidateUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);

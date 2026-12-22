@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { ROOMFENG_RELEASE_AUTHORITY } from './release-authority.mjs';
+import { CURRENT_TRANSITION, ROOMFENG_RELEASE_AUTHORITY } from './release-authority.mjs';
 
 const distDir = path.resolve(process.env.ROOMFENG_DIST_DIR ?? 'dist');
 const outputPath = path.resolve(process.env.ROOMFENG_BUILD_AUTHORITY_PATH ?? 'release-evidence/build-authority.json');
@@ -29,7 +29,7 @@ const report = {
   sitemapUrls,
   expectedBuildPages: ROOMFENG_RELEASE_AUTHORITY.buildPages,
   expectedSitemapUrls: ROOMFENG_RELEASE_AUTHORITY.sitemapUrls,
-  authorityTransition: ROOMFENG_RELEASE_AUTHORITY.lunarYear2027,
+  authorityTransition: CURRENT_TRANSITION,
   pass: htmlFiles === ROOMFENG_RELEASE_AUTHORITY.buildPages
     && sitemapUrls === ROOMFENG_RELEASE_AUTHORITY.sitemapUrls,
 };

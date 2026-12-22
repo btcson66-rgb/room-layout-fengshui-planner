@@ -4,13 +4,15 @@ import { reviewReadyBlogSlugs, reviewReadyCategorySlugs } from '../src/data/cont
 import { demandHeldBlogSlugs } from '../src/data/searchDemandPolicy.mjs';
 import { anchorProblems, geometryProblems, parsePlans, renderProblems, textProblems } from './lib/article-plans.mjs';
 import { CLOUDFLARE_STATIC_REDIRECT_LIMIT, redirects } from '../src/data/redirects.mjs';
+import { GROWTH_AUTHORITY } from './release-authority.mjs';
 
 const root = process.cwd();
 const contentRoot = path.join(root, 'src', 'content', 'blog');
 const distRoot = path.join(root, 'dist');
 const failures = [];
 const checks = [];
-const expectedReviewReadyCount = 90;
+// 2026-12-22 的 90 篇，加上之後由 growth-plans 上線的文章。
+const expectedReviewReadyCount = 90 + GROWTH_AUTHORITY.addedRoutes.filter((route) => route.startsWith('/zh/blog/')).length;
 /**
  * 「N 日／N 天／N 晚（觀察、測試）」與「四場景」這類試用期字樣。只比對整個 pattern 就是
  * 這種字樣的情況（例如 /七日/、/7 晚|七晚/、/7 天界線測試/），不會誤傷 /有效日期/、/天窗/。
@@ -5076,6 +5078,7 @@ for (const slug of allSlugs) {
     check(`render:${slug}:no-affiliate`, !/Shopee Affiliate|shopee\.tw/i.test(html), 'held pages must not show affiliate offers');
   } else {
     check(`render:${slug}:substantial-main`, htmlText(html).replace(/\s/g, '').length >= 1800, htmlText(html).replace(/\s/g, '').length);
+    check(`render:${slug}:no-literal-asterisks`, !htmlText(html).includes('**'), '粗體沒有轉換，頁面上會看到星號');
     // 文章內平面圖：錨點、渲染位置、幾何、與內文尺寸一致（見 scripts/lib/article-plans.mjs）。
     const planSource = await fs.readFile(path.join(contentRoot, `${slug}.md`), 'utf8');
     const planBody = bodyFromMarkdown(planSource);

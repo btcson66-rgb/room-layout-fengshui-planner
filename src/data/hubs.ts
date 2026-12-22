@@ -60,6 +60,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/beam-over-desk-bed-layout/#樑下書桌椅子往後退和起身才是關鍵', title: '橫樑壓書桌完整指南', note: '椅子、起身空間、螢幕反光與租屋工作區' },
       { href: '/zh/blog/bed-head-against-wall/', title: '床頭靠牆與床頭靠窗怎麼選', note: '支撐感、溫差與窗邊結露的處理順序' },
       { href: '/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/#床頭靠窗的處理順序', title: '床頭靠窗好嗎？7 晚檢查與改善順序' },
+      { href: '/zh/blog/altar-cleaning-before-new-year/', title: '2027 清神桌、清囤哪一天', note: '送神與接神日期、香爐與神像清理順序' },
       { href: '/zh/blog/balcony-layout-guide/#排水孔前', title: '陽台排水孔風水怎麼整理', note: '防颱、積水、雜物與逃生動線' },
       { href: '/zh/blog/dining-table-facing-door-feng-shui/', title: '開門見餐桌怎麼化解', note: '餐桌對大門的調整與走道尺寸' },
       { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },
@@ -169,6 +170,7 @@ export const hubContent: Record<string, HubContent> = {
     ],
     featured: [
       { href: '/zh/blog/room-circulation-width-guide/', title: '房間走道要留多寬', note: '用門片、抽屜與椅子實測動線' },
+      { href: '/zh/blog/round-dining-table-size-guide/', title: '圓桌尺寸與人數對照', note: '4 到 10 人要幾公分，連椅子要多大' },
       { href: '/zh/blog/square-bedroom-layout/', title: '正方形房間怎麼規劃', note: '床位、衣櫃、書桌三版比較法' },
       { href: '/zh/blog/long-narrow-bedroom-layout/', title: '長型房間怎麼擺' },
       { href: '/zh/blog/furniture-measurement-checklist/#第四步把使用空間加回去', title: '買家具前先做房間配置圖' },
@@ -380,6 +382,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/entryway-mirror-feng-shui/', title: '鏡子對大門怎麼化解', note: '玄關鏡改放側牆、櫃內與三種補救' },
       { href: '/zh/blog/entryway-screen-feng-shui/', title: '玄關屏風風水怎麼做', note: '穿堂視線、採光通風與動線尺寸判斷' },
       { href: '/zh/blog/entryway-doormat-feng-shui/', title: '玄關地墊風水怎麼選', note: '門內門外擺放、門底淨高與尺寸速查' },
+      { href: '/zh/blog/spring-couplets-door-guide/', title: '春聯怎麼貼', note: '左右怎麼分、門邊寬度對照與大樓貼法' },
       { href: '/zh/blog/entryway-bench-feng-shui/', title: '玄關穿鞋椅風水怎麼放', note: '坐下起身、門片、鞋櫃與走道一起量' },
       { href: '/zh/blog/entryway-umbrella-stand-feng-shui/', title: '玄關傘架怎麼放', note: '門片迴轉範圍與排水的實際位置' },
       { href: '/zh/blog/entryway-shoe-cabinet-feng-shui/#資源回收與包裹暫放', title: '玄關包裹暫放風水怎麼規劃', note: '紙箱、隱私、門片與逃生動線' },

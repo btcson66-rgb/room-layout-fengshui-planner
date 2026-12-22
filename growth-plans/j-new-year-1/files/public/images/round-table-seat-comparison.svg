@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 500" role="img" aria-labelledby="title desc">
+  <title id="title">4 尺、5 尺、6 尺圓桌俯視比較</title>
+  <desc id="desc">三張圓桌依同一比例繪製：121 公分坐 6 人、152 公分坐 8 人、182 公分坐 10 人；外圈虛線是椅子後退 75 公分的範圍，直徑分別為 271、302、332 公分。</desc>
+  <rect width="1050" height="500" rx="24" fill="#f7f4eb"/>
+  <g>
+    <circle cx="190" cy="225" r="135.5" fill="#2f7d57" fill-opacity=".08" stroke="#2f7d57" stroke-width="3" stroke-dasharray="10 7"/>
+    <circle cx="190.0" cy="140.5" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="263.2" cy="182.8" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="263.2" cy="267.3" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="190.0" cy="309.5" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="116.8" cy="267.3" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="116.8" cy="182.8" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/>
+    <circle cx="190" cy="225" r="60.5" fill="#fff" stroke="#33443b" stroke-width="4"/>
+    <g font-family="sans-serif" text-anchor="middle" fill="#26352e"><text x="190" y="221" font-size="24" font-weight="700">121 公分</text><text x="190" y="251" font-size="19">直徑</text>
+    <text x="190" y="430" font-size="24" font-weight="700">4 尺・6 人</text><text x="190" y="460" font-size="20" fill="#4a5c52">連椅子 271 公分</text></g>
+  </g>
+  <g>
+    <circle cx="515" cy="225" r="151" fill="#2f7d57" fill-opacity=".08" stroke="#2f7d57" stroke-width="3" stroke-dasharray="10 7"/>
+    <circle cx="515.0" cy="125.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="585.7" cy="154.3" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="615.0" cy="225.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="585.7" cy="295.7" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="515.0" cy="325.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="444.3" cy="295.7" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="415.0" cy="225.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="444.3" cy="154.3" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/>
+    <circle cx="515" cy="225" r="76" fill="#fff" stroke="#33443b" stroke-width="4"/>
+    <g font-family="sans-serif" text-anchor="middle" fill="#26352e"><text x="515" y="221" font-size="24" font-weight="700">152 公分</text><text x="515" y="251" font-size="19">直徑</text>
+    <text x="515" y="430" font-size="24" font-weight="700">5 尺・8 人</text><text x="515" y="460" font-size="20" fill="#4a5c52">連椅子 302 公分</text></g>
+  </g>
+  <g>
+    <circle cx="860" cy="225" r="166" fill="#2f7d57" fill-opacity=".08" stroke="#2f7d57" stroke-width="3" stroke-dasharray="10 7"/>
+    <circle cx="860.0" cy="110.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="927.6" cy="132.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="969.4" cy="189.5" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="969.4" cy="260.5" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="927.6" cy="318.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="860.0" cy="340.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="792.4" cy="318.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="750.6" cy="260.5" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="750.6" cy="189.5" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/><circle cx="792.4" cy="132.0" r="20" fill="#dfe6e1" stroke="#33443b" stroke-width="2"/>
+    <circle cx="860" cy="225" r="91" fill="#fff" stroke="#33443b" stroke-width="4"/>
+    <g font-family="sans-serif" text-anchor="middle" fill="#26352e"><text x="860" y="221" font-size="24" font-weight="700">182 公分</text><text x="860" y="251" font-size="19">直徑</text>
+    <text x="860" y="430" font-size="24" font-weight="700">6 尺・10 人</text><text x="860" y="460" font-size="20" fill="#4a5c52">連椅子 332 公分</text></g>
+  </g>
+</svg>

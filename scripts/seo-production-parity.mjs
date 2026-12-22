@@ -1,14 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import { ROOMFENG_RELEASE_AUTHORITY } from './release-authority.mjs';
+import { CURRENT_TRANSITION, GROWTH_AUTHORITY, ROOMFENG_RELEASE_AUTHORITY } from './release-authority.mjs';
 
 const origin = process.env.ROOMFENG_SEO_ORIGIN ?? 'https://roomfeng.win';
 const evidenceDir = path.resolve(process.env.ROOMFENG_SEO_EVIDENCE_DIR ?? 'docs/uiux/evidence/hardening-003/seo');
 const expectedSitemapUrlCount = ROOMFENG_RELEASE_AUTHORITY.sitemapUrls;
 const pendingRepair = ROOMFENG_RELEASE_AUTHORITY.productionRepair001;
 // The transition currently in flight: production still serves the previous release until this one deploys.
-const pendingTransition = ROOMFENG_RELEASE_AUTHORITY.lunarYear2027;
+const pendingTransition = CURRENT_TRANSITION;
 // The 2026-12-15 cleanup is live: its removed articles must not come back.
 const adsenseLowValue = ROOMFENG_RELEASE_AUTHORITY.adsenseLowValue002;
 // AdSense Week 1 is already live: its noindexed routes stay out of the sitemap in both states.
@@ -73,7 +73,7 @@ check('sitemap has no duplicate URLs', sitemapUrls.length === uniqueSitemapUrls.
 const sitemapSet = new Set(uniqueSitemapUrls);
 const toUrl = (route) => `https://roomfeng.win${route}`;
 const removedInCleanup = new Set([...contentCleanup.removedRoutes, ...adsenseWeek1.removedRoutes, ...adsenseLowValue.removedRoutes, ...pendingTransition.removedRoutes]);
-const pendingUrls = [...pendingRepair.addedRoutes, ...deployedTransition.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002.addedRoutes, ...contentCleanup.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.yearlyDirection001.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.doorwaySightline001.addedRoutes, ...pendingTransition.addedRoutes]
+const pendingUrls = [...pendingRepair.addedRoutes, ...deployedTransition.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002.addedRoutes, ...contentCleanup.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.yearlyDirection001.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.doorwaySightline001.addedRoutes, ...ROOMFENG_RELEASE_AUTHORITY.lunarYear2027.addedRoutes, ...GROWTH_AUTHORITY.addedRoutes]
   .filter((route) => !removedInCleanup.has(route)).map(toUrl);
 const isDeployed = uniqueSitemapUrls.length === expectedSitemapUrlCount;
 const isPreDeploy = uniqueSitemapUrls.length === pendingTransition.previousSitemapUrls;
