@@ -1,0 +1,90 @@
+---
+// 坪數換算器下方的房間俯視圖。讀同一個 .guide 裡 [data-converter] 的長寬，算法在 src/scripts/pingRoom.ts。
+import { describePing, planPing, presetSize, renderPingSvg } from '../scripts/pingRoom.ts';
+
+const presets = [3, 5, 6, 8, 10, 15, 20, 50].map((ping) => ({ ping, ...presetSize(ping) }));
+const layout = planPing(330, 500);
+---
+<figure class="ping-room" data-ping-room>
+  <figcaption>這個大小擺起來像這樣</figcaption>
+  <div class="ping-quick" role="group" aria-label="常用坪數">
+    {presets.map(({ ping, width, length }) => (
+      <button type="button" data-ping={ping} data-width={width} data-length={length} aria-pressed={ping === 5 ? 'true' : 'false'}>{ping} 坪</button>
+    ))}
+  </div>
+  <div class="ping-body">
+    <div class="ping-drawing" data-ping-drawing set:html={renderPingSvg(layout)} />
+    <div class="ping-text">
+      <p class="ping-result" data-ping-result aria-live="polite">{describePing(layout)}</p>
+      <p data-ping-caution hidden></p>
+      <p class="ping-note">格線每格 100 公分。雙人床 152 × 188、單人床 105 × 188、衣櫃 60 × 120、書桌 120 × 60、三人沙發 210 × 90，書桌前留 60 公分給椅子。</p>
+      <p class="ping-note">門以 90 公分寬、開在下方牆面計算，走道抓 60 公分。這是規劃時的估算，不是法規；門的位置不同或房裡有柱子，結果就會不一樣。</p>
+    </div>
+  </div>
+</figure>
+<script>
+  import { describePing, MAX_SIDE_CM, planPing, renderPingSvg, cautionPing } from '../scripts/pingRoom.ts';
+
+  document.querySelectorAll<HTMLElement>('[data-ping-room]').forEach((root) => {
+    const guide = root.parentElement!;
+    const converter = guide.querySelector<HTMLElement>('[data-converter]')!;
+    const [ping, width, length] = converter.querySelectorAll('input');
+    const open = converter.querySelector<HTMLElement>('[data-open-measured]')!;
+    const drawing = root.querySelector<HTMLElement>('[data-ping-drawing]')!;
+    const result = root.querySelector<HTMLElement>('[data-ping-result]')!;
+    const caution = root.querySelector<HTMLElement>('[data-ping-caution]')!;
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-ping]');
+    let shown = '330 × 500';
+    const say = (text: string) => { if (result.textContent !== text) result.textContent = text; };
+
+    const draw = () => {
+      // 無條件捨去：家具放不放得下，寧可少算 1 公分。
+      const [w, l] = [width, length].map((input) => Math.floor(input.valueAsNumber + 1e-6));
+      const usable = !open.dataset.invalid && [ping, width, length].every((input) => input.validity.valid && input.value)
+        && w > 0 && l > 0 && Math.max(w, l) <= MAX_SIDE_CM;
+      root.toggleAttribute('data-stale', !usable);
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(usable && Number(button.dataset.width) === w && Number(button.dataset.length) === l)));
+      if (!usable) {
+        say(`數字填好就會重新畫圖，目前還是 ${shown} 公分的圖。`);
+        caution.hidden = true;
+        return;
+      }
+      const layout = planPing(w, l);
+      if (shown !== `${w} × ${l}`) drawing.innerHTML = renderPingSvg(layout);
+      shown = `${w} × ${l}`;
+      say(describePing(layout));
+      caution.textContent = cautionPing(w, l);
+      caution.hidden = !caution.textContent;
+    };
+
+    // 換算器自己的 input 處理先跑（綁在裡層），這裡接著讀換算後的長寬。
+    guide.addEventListener('input', draw);
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      width.value = button.dataset.width!;
+      length.value = button.dataset.length!;
+      length.dispatchEvent(new Event('input', { bubbles: true }));
+      ping.value = button.dataset.ping!;
+      converter.querySelector('output')!.value = `${ping.value} 坪約 ${(Number(ping.value) / 0.3025).toFixed(2)} 平方公尺，長寬取 5 公分整數`;
+    }));
+    draw();
+  });
+</script>
+{/* is:inline：一般 <style> 會被打包進全部中文文章頁，這段只有坪數換算頁用得到。 */}
+<style is:inline>
+  .ping-room {margin:0 0 1rem;padding:1rem;background:#ebf4ef;border:1px solid #bed6cb;border-radius:14px;color:#16483f}
+  .ping-room figcaption {font-weight:700;margin:0 0 .6rem}
+  .ping-quick {display:grid;grid-template-columns:repeat(8,1fr);gap:.5rem;margin:0 0 .9rem}
+  .ping-quick button {min-height:44px;padding:0 .25rem;font-weight:600;border:1px solid #bed6cb;border-radius:5px;background:#fff;color:#16483f}
+  .ping-quick button[aria-pressed=true] {background:#204e42;border-color:#204e42;color:#fff}
+  .ping-body {display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:1.25rem;align-items:center}
+  .ping-drawing svg {display:block;width:100%;height:auto}
+  [data-stale] .ping-drawing {opacity:.4}
+  .ping-room .ping-text p {margin:0 0 .7rem;line-height:1.7}
+  .ping-room .ping-text .ping-result {font-weight:700}
+  .ping-room .ping-text .ping-note {font-size:.875rem;color:#334c48;margin-bottom:.4rem}
+  @media (scripting:none) {.ping-quick {display:none}}
+  @media (max-width:600px) {
+    .ping-quick {grid-template-columns:repeat(4,1fr)}
+    .ping-body {grid-template-columns:minmax(0,1fr);gap:.8rem}
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import PingRoom from './PingRoom.astro';
+
 interface Props {
   guide: { heading: string; left: string; right: string; preset: string; action: string };
   image: string;
@@ -7,7 +9,7 @@ const { guide, image } = Astro.props;
 const size = { ping5: "套房 330 × 500", square5: "方形房 405 × 405", living: '客餐廳 520 × 380', studio: '套房 420 × 320', double: '雙人房 420 × 360', student: '單人房 330 × 280' };
 ---
 <section class="guide" aria-label={guide.heading}>
-  {image.includes('ping-size-conversion') && (
+  {image.includes('ping-size-conversion') && (<>
     <fieldset data-converter>
       <legend>坪數換算器</legend>
       <label>室內坪數<input name="ping" type="number" min="0.01" step="any" value="5" inputmode="decimal" /></label>
@@ -16,7 +18,8 @@ const size = { ping5: "套房 330 × 500", square5: "方形房 405 × 405", livi
       <output aria-live="polite">改坪數保留寬度，改任一邊長則重算坪數。</output>
       <button type="button" class="button" data-open-measured hidden>用這組長寬開啟空白平面圖 →</button>
     </fieldset>
-  )}
+    <PingRoom />
+  </>)}
   <figure data-compare data-side="left">
     <div class="compare-controls">
       <button type="button" aria-pressed="true">A　{guide.left}</button>

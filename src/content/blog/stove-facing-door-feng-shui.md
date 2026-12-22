@@ -16,7 +16,7 @@ keywords:
   - 廚房風水配置
   - 瓦斯爐位置
   - 廚房爐灶化解
-relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedTools: ["/zh/doorway-sightline-check/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
 relatedPosts: ["kitchen-door-feng-shui", "kitchen-fridge-feng-shui", "kitchen-countertop-zoning-feng-shui"]
 howToName: "廚房爐灶、門與水槽配置檢查"
 howToTotalTime: "PT45M"

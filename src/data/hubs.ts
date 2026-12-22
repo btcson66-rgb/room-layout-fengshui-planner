@@ -66,6 +66,7 @@ export const hubContent: Record<string, HubContent> = {
     ],
     tools: [
       { href: '/zh/flying-star-floor-plan/', title: '2027 九宮方位圖產生器', note: '把財位、文昌位照比例畫進你家平面圖' },
+      { href: '/zh/doorway-sightline-check/', title: '開門見什麼：移位與屏風尺寸計算', note: '衣櫃角、餐桌、床或爐台對門，算要移幾公分' },
       { href: '/zh/feng-shui-bedroom-checker/', title: '臥室風水格局檢查', note: '床、門、窗、鏡子與樑一次檢查' },
       { href: '/zh/bed-door-fix-selector/', title: '床對門化解方案選擇器', note: '依可行性排序化解做法並附最小尺寸' },
       { href: '/zh/beam-layout-fix-check/', title: '樑下配置化解檢查器' },
