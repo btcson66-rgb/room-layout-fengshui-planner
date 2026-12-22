@@ -5,6 +5,7 @@ const thirdPartyHostRoots = [
   'googlesyndication.com',
   'doubleclick.net',
   'adsbygoogle.com',
+  'adtrafficquality.google',
   'cloudflareinsights.com',
   'static.cloudflareinsights.com',
 ];

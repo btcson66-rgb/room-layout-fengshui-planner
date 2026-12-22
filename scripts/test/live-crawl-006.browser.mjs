@@ -2,6 +2,7 @@ import { verifyStudioImage } from './verify-studio-image.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { withoutLiveMeasurement } from '../lib/block-live-measurement.mjs';
 import { classifyConsoleMessage, classifyPageError, classifyUrl, DEFAULT_PRODUCTION_ORIGIN } from '../production-signal-classifier.mjs';
 import { adsenseReviewNoindexPaths } from '../../src/config/adsense-review.mjs';
 
@@ -36,7 +37,7 @@ const headerRoutes = [['zh', '/'], ['en', '/en/']];
 const runs = [];
 const localizationRuns = [];
 const failures = [];
-const browser = await chromium.launch({ headless: true });
+const browser = withoutLiveMeasurement(await chromium.launch({ headless: true }));
 
 const isAdsenseUrl = (value) => /(?:googlesyndication|googleads|doubleclick|adsbygoogle|pagead)/i.test(value);
 const diagnosticText = (item) => `${item?.message ?? ''}\n${item?.stack ?? ''}`;

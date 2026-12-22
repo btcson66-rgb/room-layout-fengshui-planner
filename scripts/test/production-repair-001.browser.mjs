@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
+import { withoutLiveMeasurement } from '../lib/block-live-measurement.mjs';
 
 const origin = process.env.ROOMFENG_REPAIR_ORIGIN || 'http://127.0.0.1:4321';
 const evidenceDir = resolve(process.env.ROOMFENG_REPAIR_EVIDENCE_DIR || 'reports/production-repair-001/browser');
@@ -21,7 +22,7 @@ const routes = [
 const screenshotRoutes = new Set(['/en/about/', '/en/layout-guides/10x10-bedroom-layout/', '/contact/']);
 mkdirSync(evidenceDir, { recursive: true });
 
-const browser = await chromium.launch({ headless: true });
+const browser = withoutLiveMeasurement(await chromium.launch({ headless: true }));
 const findings = [];
 try {
   for (const width of widths) {

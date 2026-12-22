@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { withoutLiveMeasurement } from '../lib/block-live-measurement.mjs';
 
 const baseUrl = process.env.ROOMFENG_PREVIEW_URL ?? 'http://127.0.0.1:4321';
 const evidenceDir = path.resolve(process.env.ROOMFENG_US_SEO_EVIDENCE_DIR ?? 'reports/us-seo-growth/2026-09-21/browser');
@@ -13,7 +14,7 @@ const targetPaths = [
   '/en/furniture-fit-checker/',
 ];
 const widths = [375, 390, 768, 1024, 1440];
-const browser = await chromium.launch({ headless: true });
+const browser = withoutLiveMeasurement(await chromium.launch({ headless: true }));
 const report = { status: 'PASS', baseUrl, widths, pages: [], screenshots: [] };
 
 await fs.mkdir(evidenceDir, { recursive: true });

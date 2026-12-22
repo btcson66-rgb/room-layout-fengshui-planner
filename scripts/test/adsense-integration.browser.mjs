@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { withoutLiveMeasurement } from '../lib/block-live-measurement.mjs';
 import { isValidAdSenseSlot, resolveAdSenseSlot } from '../../src/config/adsense.mjs';
 
 const origin = process.env.ROOMFENG_UIUX_ORIGIN ?? 'http://127.0.0.1:4321';
 const evidenceDir = path.resolve(process.env.ROOMFENG_ADSENSE_EVIDENCE_DIR ?? 'docs/uiux/evidence/live-crawl-006');
-const browser = await chromium.launch({ headless: true });
+const browser = withoutLiveMeasurement(await chromium.launch({ headless: true }));
 const failures = [];
 const routeEvidence = [];
 

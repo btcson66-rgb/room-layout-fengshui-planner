@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { withoutLiveMeasurement } from '../lib/block-live-measurement.mjs';
 import {
   classifyConsoleMessage,
   classifyPageError,
@@ -24,7 +25,7 @@ const routes = [
 const smokeRoutes = routes.filter(([name]) => name.includes('home') || name.includes('planner') || name.includes('fit'));
 const errors = [];
 const runs = [];
-const browser = await chromium.launch({ headless: true });
+const browser = withoutLiveMeasurement(await chromium.launch({ headless: true }));
 const diagnosticText = (item) => `${item?.message ?? ''}\n${item?.stack ?? ''}`;
 const isAdsenseZeroWidthError = (item) => /adsbygoogle\.push\(\).*no slot size for availableWidth=0|no slot size for availableWidth=0/i.test(diagnosticText(item));
 const isDuplicateAdsenseError = (item) => /adsbygoogle.*(already initialized|duplicate initialization|already pushed)/i.test(diagnosticText(item));

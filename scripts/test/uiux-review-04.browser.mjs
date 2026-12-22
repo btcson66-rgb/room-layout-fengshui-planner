@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { withoutLiveMeasurement } from '../lib/block-live-measurement.mjs';
 
 const baseUrl = process.env.ROOMFENG_UIUX_ORIGIN ?? 'http://127.0.0.1:4321';
 const evidenceDir = path.resolve(process.env.ROOMFENG_UIUX_EVIDENCE_DIR ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '../../docs/uiux/evidence/review-04'));
@@ -10,7 +11,7 @@ fs.mkdirSync(evidenceDir, { recursive: true });
 const navigationEvidence = [];
 const viewports = [375, 390, 768, 1024, 1280, 1440];
 
-const browser = await chromium.launch({ headless: true });
+const browser = withoutLiveMeasurement(await chromium.launch({ headless: true }));
 const screenshot = async (page, name, fullPage = true) => page.screenshot({ path: path.join(evidenceDir, name), fullPage });
 const open = async (page, route) => {
   await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
