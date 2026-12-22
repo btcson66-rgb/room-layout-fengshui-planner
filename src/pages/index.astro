@@ -26,6 +26,17 @@ const keyGuides = [
   { href: '/zh/blog/tiny-room-layout-under-5-ping/', title: '5 坪以下房間怎麼設計', text: '先算扣掉樑柱與門片的淨尺寸，再分配床、桌與收納。' },
   { href: '/zh/blog/small-room-storage-zones/', title: '小房間收納分區', text: '先盤點 30 件常用物品，再規劃五個存放區，不要先買收納盒。' },
 ];
+// 人工挑選的過年專區，照準備順序排。元宵（2027-02-20）之後重新建置就會自動收起來。
+const newYearGuides = new Date() < new Date('2027-02-21T00:00:00+08:00') ? [
+  { href: '/zh/blog/moving-before-lunar-new-year/', title: '過年前搬家來得及嗎？', text: '元旦到除夕有 10 個宜入宅日，附約車和打包的倒數時間表。' },
+  { href: '/zh/blog/altar-cleaning-before-new-year/', title: '哪一天可以清神桌？', text: '送神日是 1 月 31 日。先神明、後祖先，香爐留在原位不要移動。' },
+  { href: '/zh/blog/spring-couplets-door-guide/', title: '春聯左右怎麼分？', text: '站在門外面對大門，右手邊貼上聯。大樓門邊太窄也有貼法。' },
+  { href: '/zh/blog/new-year-plants-placement/', title: '金桔、發財樹擺哪裡？', text: '依光線挑位置，另外標出對貓狗有毒的年節植物。' },
+  { href: '/zh/blog/guest-floor-bedding-guide/', title: '親戚來住，地鋪怎麼排？', text: '客廳 360 × 480 公分睡 4 人的平面圖，走道留 60 公分。' },
+  { href: '/zh/blog/offering-table-setup-guide/', title: '拜拜桌子怎麼擺？', text: '祖先和地基主用的桌子高度不同，附 120 × 60 公分供桌擺法。' },
+  { href: '/zh/blog/new-year-eve-lights-guide/', title: '除夕燈要開到幾點？', text: '不用整晚全開。各房間留哪盞燈、一晚多少電費，一張表看完。' },
+  { href: '/zh/blog/new-year-housework-taboos/', title: '初一可以掃地、洗衣服嗎？', text: '初一到初五每天能做哪些家事，習俗上哪天恢復打掃。' },
+] : [];
 const title = 'RoomFeng｜免費房間規劃與風水佈局工具';
 const description = '租屋、搬家或買家具前，輸入房間與家具尺寸，在平面圖上拖曳床、書桌、衣櫃及門窗，檢查開門範圍與走道，再匯出 PNG 或 PDF。免費使用、不需註冊，草稿存於自己的瀏覽器；風水提醒僅供民俗參考。';
 const canonical = '/';
@@ -75,6 +86,7 @@ const tools = [
   { href: '/zh/desk-placement-feng-shui/', title: '書桌擺放參考', text: '檢查自然光、插座、椅子後方空間與書桌風水參考。' },
   { href: '/zh/lunar-new-year-cleaning-planner/', title: '2027 過年日期與大掃除排程', text: '送神、除夕到開工一張表，填幾間房就排好每天掃哪裡。' },
   { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家吉日查詢', text: '排除家人生肖、只看假日，再從搬家日往回排 30 天準備。' },
+  { href: '/zh/doorway-sightline-check/', title: '開門看到床或爐台怎麼擋？', text: '填門和家具的位置，算出要平移幾公分，或屏風要多寬多高。' },
   { href: '/zh/flying-star-floor-plan/', title: '2027 九宮方位圖產生器', text: '填長寬和門的朝向，把流年財位、文昌位照比例畫進你家平面圖。' },
 ];
 ---
@@ -101,7 +113,20 @@ const tools = [
         </div>
       </section>
 
-
+      {newYearGuides.length > 0 && (
+        <section class="card editorial-section" aria-labelledby="new-year-heading">
+          <h2 id="new-year-heading">2027 過年前，家裡先準備這些</h2>
+          <p>除夕是 2 月 5 日，初一是 2 月 6 日。照時間順序排，民俗做法各家不同，僅供參考。</p>
+          <div class="scenario-grid">
+            {newYearGuides.map((guide) => (
+              <article>
+                <h3><a href={guide.href}>{guide.title}</a></h3>
+                <p>{guide.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section class="card editorial-section" aria-labelledby="how-heading">
         <h2 id="how-heading">Room Planner 怎麼用</h2>
