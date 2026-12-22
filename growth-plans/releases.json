@@ -10,5 +10,17 @@
       "/zh/blog/round-dining-table-size-guide/"
     ],
     "removedRoutes": []
+  },
+  {
+    "id": "k-new-year-2",
+    "appliedOn": "2026-12-22",
+    "previousBuildPages": 194,
+    "previousSitemapUrls": 164,
+    "addedRoutes": [
+      "/zh/blog/guest-floor-bedding-guide/",
+      "/zh/blog/new-year-housework-taboos/",
+      "/zh/blog/new-year-plants-placement/"
+    ],
+    "removedRoutes": []
   }
 ]

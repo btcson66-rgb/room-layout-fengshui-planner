@@ -64,6 +64,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/balcony-layout-guide/#排水孔前', title: '陽台排水孔風水怎麼整理', note: '防颱、積水、雜物與逃生動線' },
       { href: '/zh/blog/dining-table-facing-door-feng-shui/', title: '開門見餐桌怎麼化解', note: '餐桌對大門的調整與走道尺寸' },
       { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },
+      { href: '/zh/blog/new-year-housework-taboos/', title: '過年可以掃地、洗衣服嗎', note: '2027 初一到初五家事對照表' },
     ],
     tools: [
       { href: '/zh/flying-star-floor-plan/', title: '2027 九宮方位圖產生器', note: '把財位、文昌位照比例畫進你家平面圖' },
@@ -175,6 +176,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/long-narrow-bedroom-layout/', title: '長型房間怎麼擺' },
       { href: '/zh/blog/furniture-measurement-checklist/#第四步把使用空間加回去', title: '買家具前先做房間配置圖' },
       { href: '/zh/blog/small-room-storage-zones/', title: '小房間收納分區' },
+      { href: '/zh/blog/guest-floor-bedding-guide/', title: '客人打地鋪要多大', note: '單人墊尺寸、間距與客廳睡 4 人平面圖' },
     ],
     tools: [
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具', note: '拖曳家具、檢查動線、匯出 PNG/PDF' },
@@ -277,6 +279,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/living-room-tv-viewing-distance-feng-shui/', title: '客廳電視風水怎麼放', note: '觀看距離、螢幕高度、散熱與沙發動線' },
       { href: '/zh/living-room-furniture-layout/#落地燈與電線', title: '客廳落地燈風水怎麼擺', note: '照明方向、沙發視線、電線與夜間動線' },
       { href: '/zh/blog/living-room-air-conditioner-feng-shui/', title: '客廳冷氣位置怎麼選', note: '沙發、出風角度與坪數的對照' },
+      { href: '/zh/blog/new-year-plants-placement/', title: '過年植物擺哪裡', note: '金桔、發財樹、開運竹的光線與貓狗安全表' },
       { href: '/zh/living-room-furniture-layout/#植物與窗邊', title: '客廳窗戶風水怎麼規劃', note: '家具距離、採光、開窗、通風與防墜' },
     ],
     tools: [
