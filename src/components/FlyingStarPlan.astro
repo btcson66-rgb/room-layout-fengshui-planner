@@ -6,7 +6,7 @@ const initial = planRoom({ year: 2027, widthCm: 360, depthCm: 420, door: 'left',
 ---
 
 <section class="card star-tool" aria-labelledby="star-tool-heading" data-star-tool>
-  <h2 id="star-tool-heading">填四個數字，畫出你家的 2027 九宮方位圖</h2>
+  <h2 id="star-tool-heading">填長寬和門的朝向，畫出你家的 2027 九宮方位圖</h2>
   <div class="star-layout">
     <form class="star-form" data-star-form novalidate>
       <fieldset>
@@ -35,7 +35,7 @@ const initial = planRoom({ year: 2027, widthCm: 360, depthCm: 420, door: 'left',
             {DIRECTIONS.map((direction, index) => <option value={index * 45} selected={direction === '南'}>朝{direction}</option>)}
           </select>
         </label>
-        <label class="star-wide">指南針度數（站在門口、面向屋外）
+        <label class="star-wide">指南針度數（站在門內一步、面向屋外）
           <input name="facingDegrees" type="number" inputmode="numeric" min="0" max="360" step="1" value="180" required aria-describedby="star-degree-help" />
           <small id="star-degree-help">不知道度數就只選方位。北 0、東 90、南 180、西 270。</small>
         </label>
@@ -85,7 +85,9 @@ const initial = planRoom({ year: 2027, widthCm: 360, depthCm: 420, door: 'left',
       error.textContent = message;
       error.hidden = !message;
       download.disabled = Boolean(message);
-      planner.toggleAttribute('aria-disabled', Boolean(message));
+      drawing.hidden = result.hidden = Boolean(message);
+      if (message) planner.setAttribute('aria-disabled', 'true');
+      else planner.removeAttribute('aria-disabled');
       if (message) {
         planner.dataset.plannerHandoff = '';
         return;
@@ -114,7 +116,9 @@ const initial = planRoom({ year: 2027, widthCm: 360, depthCm: 420, door: 'left',
     degrees.addEventListener('input', () => {
       if (degrees.value !== '') facing.value = String((Math.round(Number(degrees.value) / 45) % 8) * 45);
     });
-    form.addEventListener('input', update);
+    // 打字時等停下來再更新，避免「360」打到一半就報錯。
+    let timer = 0;
+    form.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(update, 350); });
     planner.addEventListener('click', (event) => { if (!planner.dataset.plannerHandoff) event.preventDefault(); });
 
     download.addEventListener('click', async () => {

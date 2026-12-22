@@ -152,12 +152,24 @@ const DESKS = [[120, 60], [100, 60], [80, 50]] as const;
 /** 椅子後退與坐下的深度。 */
 export const CHAIR_DEPTH_CM = 60;
 
-/** 這一格放得下的最大書桌（含椅子後退），放不下回傳 null。桌子可沿任一面牆。 */
-export function largestDesk(cell: Pick<Cell, 'widthCm' | 'depthCm'>): readonly [number, number] | null {
-  return DESKS.find(([width, depth]) => {
+export interface DeskPlacement {
+  widthCm: number;
+  depthCm: number;
+  /** 桌子長邊靠左或右牆；false 代表靠最裡面或門這側的牆。 */
+  onSideWall: boolean;
+}
+
+/**
+ * 這一格靠牆放得下的最大書桌（含椅子後退），放不下回傳 null。
+ * 角落兩面牆都能靠；牆中段只能靠那一面；中央沒有牆，不建議放。
+ */
+export function placeDesk(cell: Pick<Cell, 'widthCm' | 'depthCm' | 'column' | 'row'>): DeskPlacement | null {
+  for (const [width, depth] of DESKS) {
     const needed = depth + CHAIR_DEPTH_CM;
-    return (width <= cell.widthCm && needed <= cell.depthCm) || (width <= cell.depthCm && needed <= cell.widthCm);
-  }) ?? null;
+    if (cell.row !== 1 && width <= cell.widthCm && needed <= cell.depthCm) return { widthCm: width, depthCm: depth, onSideWall: false };
+    if (cell.column !== 1 && width <= cell.depthCm && needed <= cell.widthCm) return { widthCm: width, depthCm: depth, onSideWall: true };
+  }
+  return null;
 }
 
 const TONES: Record<Star['tone'], { fill: string; ink: string }> = {

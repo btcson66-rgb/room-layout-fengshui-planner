@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  annualCentre, annualStars, bearingToDirection, cellOf, DIRECTIONS, houseStudyPalace, largestDesk, palaceOf, planRoom, renderPlanSvg,
+  annualCentre, annualStars, bearingToDirection, cellOf, DIRECTIONS, houseStudyPalace, palaceOf, placeDesk, planRoom, renderPlanSvg,
 } from '../../src/scripts/flyingStar.ts';
+import { plannerItems, summarizePlan } from '../../src/scripts/flyingStarSummary.ts';
 
 const names = (year) => Object.fromEntries(Object.entries(annualStars(year)).map(([palace, star]) => [palace, star.number]));
 
@@ -48,10 +49,26 @@ test('the plan is turned by the door direction, with the door at the bottom', ()
   }
 });
 
-test('desk fit includes the chair', () => {
-  assert.deepEqual(largestDesk({ widthCm: 120, depthCm: 140 }), [120, 60]);
-  assert.deepEqual(largestDesk({ widthCm: 110, depthCm: 140 }), [100, 60]);
-  assert.equal(largestDesk({ widthCm: 100, depthCm: 100 }), null);
+test('desk fit includes the chair and needs a wall in that cell', () => {
+  const corner = { column: 0, row: 0 };
+  assert.deepEqual(placeDesk({ ...corner, widthCm: 120, depthCm: 140 }), { widthCm: 120, depthCm: 60, onSideWall: false });
+  assert.deepEqual(placeDesk({ ...corner, widthCm: 120, depthCm: 119 }), { widthCm: 100, depthCm: 60, onSideWall: true });
+  assert.equal(placeDesk({ ...corner, widthCm: 100, depthCm: 100 }), null);
+  assert.equal(placeDesk({ column: 0, row: 1, widthCm: 100, depthCm: 133 }), null);
+  assert.equal(placeDesk({ column: 1, row: 1, widthCm: 300, depthCm: 300 }), null);
+});
+
+test('the text and the planner agree, and a desk never shares a cell with the door', () => {
+  for (const widthCm of [150, 270, 300, 360, 500]) for (const depthCm of [150, 330, 420, 600]) for (const door of ['left', 'center', 'right']) {
+    for (let facingDegrees = 0; facingDegrees < 360; facingDegrees += 45) for (const year of [2026, 2027]) {
+      const plan = planRoom({ year, widthCm, depthCm, door, facingDegrees });
+      const items = plannerItems(plan);
+      const desk = items.find((item) => item.type === 'desk');
+      assert.equal(Boolean(desk), summarizePlan(plan)[0].text.includes('靠牆放得下'));
+      if (desk) assert.equal(plan.cells.find((cell) => cell.star.number === 4).hasDoor, false);
+      for (const item of items) assert.ok(item.xCm >= 0 && item.yCm >= 0 && item.xCm + item.widthCm <= widthCm && item.yCm + item.depthCm <= depthCm);
+    }
+  }
 });
 
 test('the drawing carries the disclaimer and no unresolved values', () => {
