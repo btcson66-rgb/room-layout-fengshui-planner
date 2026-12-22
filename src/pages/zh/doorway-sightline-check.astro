@@ -15,7 +15,7 @@ const details: Record<string, { folk: string; first: string; href: string; link:
   衣櫃: { folk: '櫃角朝人，俗稱「角煞」', first: '櫃角離走道多遠，櫃門打開還能不能過', href: '/zh/blog/wardrobe-facing-bed-feng-shui/', link: '衣櫃角與側面的三種調整' },
   餐桌: { folk: '一進門見膳，俗稱「漏財」', first: '椅子拉開 75 公分會不會碰到門片', href: '/zh/blog/dining-table-facing-door-feng-shui/', link: '開門見餐桌的四種做法' },
   床: { folk: '房門沖床', first: '走道光線、聲音與躺著時的隱私', href: '/zh/blog/bed-facing-door-feng-shui/', link: '床頭與床尾對門分開看' },
-  書桌: { folk: '背後無靠、氣流直沖', first: '椅子後退會不會占到門口走道', href: '/zh/blog/desk-facing-door-layout/', link: '書桌對門與背對門' },
+  書桌: { folk: '書桌正對門，俗稱「門沖」', first: '椅子後退會不會占到門口走道', href: '/zh/blog/desk-facing-door-layout/', link: '書桌對門與背對門' },
   爐台或水槽: { folk: '開門見灶', first: '有人開門時，爐前的人會不會被門片打到', href: '/zh/blog/stove-facing-door-feng-shui/', link: '瓦斯爐與水槽對門' },
   鏡子: { folk: '鏡子對門', first: '半夜開燈的反光，還有玻璃是否固定', href: '/zh/blog/entryway-mirror-feng-shui/', link: '玄關鏡子放哪裡' },
 };
@@ -30,7 +30,7 @@ const faq = [
   { q: '屏風 120 公分高夠嗎？', a: '要看站多遠。眼睛高 155 公分的人站在門口，屏風離門 105 公分、餐桌離門 220 公分時，要 130 公分高才能完全遮住桌面。120 公分會露出靠裡面的桌緣。' },
   { q: '屏風可以放在門一打開的地方嗎？', a: '門往室內開時，屏風至少要離門一個門寬再多 10 公分。85 公分的門，就是 95 公分以上。還要留至少一側 60 公分走道，75 公分會更好走。' },
   { q: '門簾可以代替屏風嗎？', a: '房門可以，前提是門簾不會拖地或纏到門把。掛在廚房門時要離爐火遠一點。大門是逃生出口，不建議掛會擋路或卡住門的布簾。' },
-  { q: '租屋不能移動大衣櫃怎麼辦？', a: '先貼護角、補一盞走道燈，並清空櫃角旁的地面。需要遮視線時選有底座的窄屏風，不要在房東的牆或門框上鑽孔。' },
+  { q: '租屋不能移動大衣櫃怎麼辦？', a: '先貼護角、補一盞走道燈，並清空櫃角旁的地面。需要遮視線時，選 150 公分以下、底座寬而穩的屏風，只遮櫃角和地面雜物。要完全遮住高衣櫃，屏風得更高也必須固定，先問過房東，不要自行在牆或門框上鑽孔。' },
 ];
 const jsonLd = [
   {
@@ -59,7 +59,7 @@ const relatedLinks = [
     <div class="container page-grid">
       <header class="card">
         <h1>開門見衣櫃角、餐桌、床：要移多少，屏風要多大？</h1>
-        <p class="lead"><strong>先試平移，再考慮屏風。多數屏風不是太矮就是太窄，擺了還是看得到。</strong></p>
+        <p class="lead"><strong>先試平移，再考慮屏風。屏風太矮或太窄，擺了還是看得到，買之前先算尺寸。</strong></p>
         <p>選一種家具，改成你家的尺寸。下面會畫出從門口看進去的範圍，算出家具要平移幾公分才離開門洞正前方，以及屏風要多寬、多高，旁邊還剩多少路可以走。「化解」是民俗說法，這裡只算視線和尺寸，不保證運勢或任何結果，請見<a href="/disclaimer/">免責聲明</a>。</p>
       </header>
 
@@ -74,7 +74,7 @@ const relatedLinks = [
               {rows.map((row) => (
                 <tr>
                   <th scope="row">{row.label}</th><td>{row.folk}</td><td>{row.first}</td>
-                  <td>{row.result.shiftRight !== null ? `往右 ${Math.round(row.result.shiftRight)} 公分` : row.result.shiftLeft !== null ? `往左 ${Math.round(row.result.shiftLeft)} 公分` : '兩側都不夠移'}</td>
+                  <td>{row.label.includes('爐') ? '不要自行移動' : row.result.shiftRight !== null ? `往右 ${Math.round(row.result.shiftRight)} 公分` : row.result.shiftLeft !== null ? `往左 ${Math.round(row.result.shiftLeft)} 公分` : '兩側都不夠移'}</td>
                   <td><a href={row.href}>{row.link}</a></td>
                 </tr>
               ))}
@@ -98,11 +98,11 @@ const relatedLinks = [
 
       <section class="card" aria-labelledby="example-heading">
         <h2 id="example-heading">實例：300 × 360 公分臥室，開門見衣櫃側面</h2>
-        <p>房門寬 85 公分，離左牆 20 公分，往室內開。衣櫃 60 公分深、120 公分寬，側面朝門，靠著左牆，離門牆 150 公分。</p>
+        <p>房門寬 85 公分，離左牆 20 公分，往室內開。衣櫃 60 公分深、120 公分寬，側面朝門，靠著左牆，離門牆 150 公分。在工具裡，左右寬填 60、前後深填 120，都以站在門口看進去的方向為準。</p>
         <ol>
           <li><strong>正對：</strong>衣櫃有 {wardrobe.overlap} 公分擋在門洞正前方。門洞還剩 45 公分沒被擋住，直走時要往右閃。</li>
           <li><strong>平移：</strong>要往右移 {wardrobe.shiftRight} 公分才完全錯開。衣櫃離開左牆就沒有靠，這個做法不實際。</li>
-          <li><strong>屏風：</strong>要 {wardrobe.screen!.width} 公分寬、{wardrobe.screen!.height} 公分高，而且後面到衣櫃只剩 {wardrobe.screen!.gapBehind} 公分，櫃門那側會變得難走。</li>
+          <li><strong>屏風：</strong>要 {wardrobe.screen!.width} 公分寬、{wardrobe.screen!.height} 公分高，而且屏風後面到衣櫃側面只剩 {wardrobe.screen!.gapBehind} 公分，這道夾縫不能當走道，只能從右側繞過去。</li>
           <li><strong>比較好的選擇：</strong>把衣櫃改靠右牆或最裡面那道牆。搬不動時，先貼護角、留燈，並讓門口到床邊的路維持 60 公分以上。</li>
         </ol>
       </section>

@@ -155,35 +155,48 @@ export function describeSightline(result: SightlineResult): Array<{ title: strin
   const inDoorway = (x: number) => x > input.doorLeft && x < input.doorLeft + input.doorWidth;
   const edgeInDoorway = overlap < item.width && (inDoorway(item.x) || inDoorway(item.x + item.width));
   const share = r((overlap / item.width) * 100);
+  const hasFire = item.label.includes('爐');
   const lines = [{
     title: '正對多少',
     text: overlap <= 0
       ? `${item.label}不在門洞正前方。從門口仍可能斜著看到，但進門直走不會碰到它。`
-      : `${item.label}有 ${r(overlap)} 公分落在門洞正前方，占它寬度的 ${share}%。${edgeInDoorway ? '直走進來會先碰到它的邊角。' : ''}`,
+      : `${item.label}有 ${Math.ceil(overlap)} 公分落在門洞正前方，占它寬度的 ${share}%。${edgeInDoorway ? '它有邊角落在門洞範圍內，靠那一側走會碰到。' : ''}`,
   }];
   if (result.doorHitsItem) {
     lines.push({ title: '先處理門片', text: `門往內開會打到${item.label}。先移家具或限制開門角度，再談視線。` });
   }
   if (overlap > 0) {
     const moves = [
-      result.shiftLeft === null ? '' : `往左 ${r(result.shiftLeft)} 公分`,
-      result.shiftRight === null ? '' : `往右 ${r(result.shiftRight)} 公分`,
+      result.shiftLeft === null ? '' : `往左 ${Math.ceil(result.shiftLeft)} 公分`,
+      result.shiftRight === null ? '' : `往右 ${Math.ceil(result.shiftRight)} 公分`,
     ].filter(Boolean);
     lines.push({
       title: '平移',
-      text: moves.length
-        ? `${moves.join('，或')}，就會離開門洞正前方。移過去之前先量那一側的插座、窗和走道。`
-        : '左右兩側都不夠它完全移開，可以改試轉 90 度，或只移開最常撞到的那個角。',
+      text: hasFire
+        ? '爐台、水槽和管線不要自行移動，要改位置請找合格人員。先確認有人站在爐前時，門片打不到他。'
+        : moves.length
+          ? `${moves.join('，或')}，就會離開門洞正前方。移過去之前先量那一側的插座、窗和走道。`
+          : `左右兩側都不夠它完全移開，可以${item.depth < item.width ? '改試轉 90 度，或' : ''}只移開最常撞到的那個角。`,
     });
   }
   if (!screen) {
-    lines.push({ title: '屏風', text: `屏風至少要離門 ${r(result.minimumScreenDistance)} 公分，但${item.label}離門只有 ${r(item.y)} 公分，中間放不下。` });
+    lines.push({ title: '屏風', text: `屏風至少要離門 ${r(result.minimumScreenDistance)} 公分，後面還要留 ${SCREEN_CLEARANCE_CM} 公分，但${item.label}離門只有 ${r(item.y)} 公分，中間放不下。` });
   } else {
-    const widest = Math.max(screen.gapLeft, screen.gapRight);
-    const side = screen.gapLeft >= screen.gapRight ? '左' : '右';
+    // 往室內開的門全開時停在鉸鏈那一側，可能剛好堵住屏風旁的路。
+    const leafX = input.hinge === 'left' ? input.doorLeft : input.doorLeft + input.doorWidth;
+    const sides = [
+      { name: '左', gap: screen.gapLeft, toLeaf: screen.left - leafX, hinged: input.hinge === 'left' },
+      { name: '右', gap: screen.gapRight, toLeaf: leafX - screen.left - screen.width, hinged: input.hinge === 'right' },
+    ].map((side) => ({
+      ...side,
+      blocked: input.swing === 'in' && side.hinged
+        && Math.hypot(Math.max(0, side.toLeaf), screen.distance - input.doorWidth) < NARROW_WALKWAY_CM,
+    })).sort((a, b) => b.gap - a.gap);
+    const best = sides.find((side) => side.gap >= NARROW_WALKWAY_CM && !side.blocked) ?? sides[0];
+    const widest = best.gap;
     const verdict = widest < NARROW_WALKWAY_CM
       ? `兩側最寬只剩 ${r(widest)} 公分，走不過去，不建議放。`
-      : `${side}側留 ${r(widest)} 公分可走${widest < WALKWAY_CM ? '，單人勉強' : ''}。${screen.gapBehind < NARROW_WALKWAY_CM ? `屏風後面到${item.label}只有 ${r(screen.gapBehind)} 公分，不能當走道。` : ''}`;
+      : `${best.name}側留 ${r(widest)} 公分可走${widest < WALKWAY_CM ? '，單人勉強' : ''}。${best.blocked ? '門片也開在這一側，全開時會擋住這條路，要先關門才走得過去。' : ''}${screen.gapBehind < NARROW_WALKWAY_CM ? `屏風後面到${item.label}只有 ${r(screen.gapBehind)} 公分，不能當走道。` : ''}`;
     lines.push({
       title: '屏風',
       text: `放在離門 ${r(screen.distance)} 公分處，要 ${screen.width} 公分寬、${screen.height} 公分高才能完全遮住。${verdict}`,
@@ -192,6 +205,7 @@ export function describeSightline(result: SightlineResult): Array<{ title: strin
       lines.push({ title: '高度提醒', text: '這個高度的屏風重心高，要固定在牆或地面。只想遮住雜亂處，可以降低高度，但會看到上半部。' });
     }
   }
+  if (hasFire) lines.push({ title: '爐火安全', text: '屏風和門簾都不是防火設備，不要靠近爐火，也不要擋住爐前站位、排煙和出口。' });
   return lines;
 }
 
