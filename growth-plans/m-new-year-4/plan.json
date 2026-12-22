@@ -1,0 +1,59 @@
+{
+  "addedRoutes": [
+    "/zh/blog/new-year-bedding-change-guide/",
+    "/zh/blog/treasure-bowl-placement-guide/",
+    "/zh/blog/new-year-home-decoration-guide/"
+  ],
+  "touch": [
+    "src/content/blog/new-year-housework-taboos.md",
+    "src/content/blog/spring-couplets-door-guide.md",
+    "src/content/blog/wealth-corner-study-corner-feng-shui.md"
+  ],
+  "replacements": [
+    {
+      "file": "src/data/contentQuality.mjs",
+      "find": "  'furniture-measurement-checklist',\n",
+      "replace": "  'furniture-measurement-checklist',\n  'new-year-bedding-change-guide',\n  'treasure-bowl-placement-guide',\n  'new-year-home-decoration-guide',\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },\n",
+      "replace": "      { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },\n      { href: '/zh/blog/treasure-bowl-placement-guide/', title: '聚寶盆放哪裡', note: '客廳、玄關、高度與鹽燈安全' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/living-room-air-conditioner-feng-shui/', title: '客廳冷氣位置怎麼選', note: '沙發、出風角度與坪數的對照' },\n",
+      "replace": "      { href: '/zh/blog/living-room-air-conditioner-feng-shui/', title: '客廳冷氣位置怎麼選', note: '沙發、出風角度與坪數的對照' },\n      { href: '/zh/blog/new-year-home-decoration-guide/', title: '過年客廳、玄關怎麼佈置', note: '三個位置與燈籠掛高對照表' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/humid-bedroom-layout/', title: '潮濕房間怎麼配置' },\n",
+      "replace": "      { href: '/zh/blog/humid-bedroom-layout/', title: '潮濕房間怎麼配置' },\n      { href: '/zh/blog/new-year-bedding-change-guide/', title: '過年要換床單嗎', note: '2027 換洗日期、曬被套與顏色' },\n"
+    },
+    {
+      "file": "public/llms.txt",
+      "find": "- 2027 年入厝搬家與安床吉日（民俗參考）",
+      "replace": "- 過年換床單（民俗參考）：2027 年 2 月 3 日或 4 日換，除夕前洗完：https://roomfeng.win/zh/blog/new-year-bedding-change-guide/\n- 聚寶盆位置（民俗參考）：常見說法是大門斜對角的矮櫃上，附鹽燈用電與寵物安全：https://roomfeng.win/zh/blog/treasure-bowl-placement-guide/\n- 過年佈置：大門、玄關櫃、客廳一角三處就夠，走道上方的燈籠底部離地至少 200 公分：https://roomfeng.win/zh/blog/new-year-home-decoration-guide/\n- 2027 年入厝搬家與安床吉日（民俗參考）"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "  { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家與安床吉日查詢' },\n",
+      "replace": "  { href: '/zh/blog/new-year-bedding-change-guide/', title: '過年要換床單嗎，哪天換洗' },\n  { href: '/zh/blog/new-year-home-decoration-guide/', title: '過年客廳、玄關佈置與燈籠掛高' },\n  { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家與安床吉日查詢' },\n"
+    },
+    {
+      "file": "src/content/blog/new-year-housework-taboos.md",
+      "find": "客人睡過的，等客人離開再洗。",
+      "replace": "客人睡過的，等客人離開再洗。日期和曬被套的方法見[過年要換床單嗎](/zh/blog/new-year-bedding-change-guide/)。"
+    },
+    {
+      "file": "src/content/blog/spring-couplets-door-guide.md",
+      "find": "改貼一張斗方比較好看。",
+      "replace": "改貼一張斗方比較好看。\n\n### 貼完春聯，客廳還要佈置什麼？\n\n玄關櫃一盆花、客廳一角一對燈籠就夠，位置和掛高見[過年客廳、玄關怎麼佈置](/zh/blog/new-year-home-decoration-guide/)。"
+    },
+    {
+      "file": "src/content/blog/wealth-corner-study-corner-feng-shui.md",
+      "find": "## 財位放什麼？先看重量、插座和走道\n",
+      "replace": "## 財位放什麼？先看重量、插座和走道\n\n想放聚寶盆或鹽燈，櫃子高度、深度和用電安全另外整理在[聚寶盆放哪裡](/zh/blog/treasure-bowl-placement-guide/)。\n"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
   "plans": [
     {"id": "j-new-year-1", "letter": "J", "title": "過年第一批：春聯怎麼貼、清神桌日期、圓桌尺寸", "say": "執行 roomfeng 方案 J", "notAfter": "2027-01-25"},
     {"id": "k-new-year-2", "letter": "K", "title": "過年第二批：初一到初五家事、客人打地鋪、過年植物", "say": "執行 roomfeng 方案 K", "notAfter": "2027-01-25", "requires": ["j-new-year-1"]},
+    {"id": "l-new-year-3", "letter": "L", "title": "過年第三批：除夕留燈、供桌擺法、過年前搬家", "say": "執行 roomfeng 方案 L", "notAfter": "2027-01-15"},
+    {"id": "m-new-year-4", "letter": "M", "title": "過年第四批：換床單、聚寶盆與鹽燈、客廳玄關佈置", "say": "執行 roomfeng 方案 M", "notAfter": "2027-01-20", "requires": ["l-new-year-3"]},
     {"id": "a-moving-in", "letter": "A", "title": "搬家入住：入厝儀式、換床墊看日子", "say": "執行 roomfeng 方案 A"},
     {"id": "b-size-viewing", "letter": "B", "title": "尺寸與看房：家具尺寸表、看房檢查表", "say": "執行 roomfeng 方案 B"},
     {"id": "c-packing-ghost-month", "letter": "C", "title": "搬家旺季：打包順序、農曆七月搬家", "say": "執行 roomfeng 方案 C", "notBefore": "2027-05-01", "notAfter": "2027-08-20"},
