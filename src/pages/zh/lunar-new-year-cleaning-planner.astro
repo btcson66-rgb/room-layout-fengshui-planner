@@ -1,0 +1,146 @@
+---
+import Layout from '../../components/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import CleaningPlanner from '../../components/CleaningPlanner.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { LUNAR_DAYS } from '../../data/lunar2027';
+import { siteUrl } from '../../data/site';
+import { longDate, lunarDate, pickDays } from '../../scripts/lunarDays';
+
+const title = '2027 大掃除吉日與過年日期表｜送神、除夕到開工，排好每天掃哪裡';
+const description = '2027 年送神 1/31、除夕 2/5、初一 2/6、接神 2/9。填家裡幾間房和每天能打掃多久，自動排到除夕前，可加入手機行事曆。附大掃除吉日、開工日與清潔劑安全提醒。';
+const canonical = '/zh/lunar-new-year-cleaning-planner/';
+const chart = '/images/2027-lunar-new-year-dates.webp';
+const dayOf = new Map(LUNAR_DAYS.map((day) => [day.d, day]));
+const keyDates = [
+  ['2027-01-23', '尾牙', '也是「除日」，遇到週六，適合開始大掃除。'],
+  ['2027-01-31', '送神', '送神後才搬動神像、清神桌。'],
+  ['2027-02-04', '立春、連假第一天', '上午 9 時 46 分立春。香港俗語「年廿八，洗邋遢」就是這天。'],
+  ['2027-02-05', '除夕', '十二月只有 29 天，沒有年三十。年夜飯前換好春聯、收掉打掃工具。'],
+  ['2027-02-06', '初一', '民俗上不掃地、不倒垃圾。打翻東西還是要馬上擦。'],
+  ['2027-02-07', '初二', '回娘家。'],
+  ['2027-02-09', '初四接神', '俗語「送神早，接神晚」，多在下午。'],
+  ['2027-02-10', '初五、連假最後一天', '不少人從這天恢復打掃、倒垃圾。'],
+  ['2027-02-11', '初六', '公務機關年後第一個上班日。'],
+  ['2027-02-14', '初九天公生', '遇到週日。'],
+  ['2027-02-20', '元宵節', '遇到週六。'],
+] as const;
+const removalDays = LUNAR_DAYS.filter((day) => day.o === '除' && day.d >= '2027-01-08' && day.d <= '2027-02-05');
+const openDays = pickDays(LUNAR_DAYS, { action: 'K', from: '2027-02-06' }).slice(0, 5);
+
+const faq = [
+  { q: '2027 年除夕是哪一天？', a: '國曆 2 月 5 日星期五。農曆十二月只有 29 天，所以十二月廿九就是除夕，沒有年三十。初一是 2 月 6 日星期六。' },
+  { q: '2027 年大掃除哪天開始比較好？', a: '不清神桌的區域隨時可以做，1 月 23 日星期六是「除日」又放假，適合當起點。神桌等 1 月 31 日送神後再清。最晚在 2 月 5 日年夜飯前收工。' },
+  { q: '2027 年春節放幾天？', a: '公務機關從 2 月 4 日星期四放到 2 月 10 日星期三，共 7 天。民間企業依勞動部規定與公司公告。' },
+  { q: '初一到初五真的不能掃地嗎？', a: '這是民俗習慣，各家做法不同。湯汁、碎玻璃和廚餘會讓人滑倒或引來蟲，直接清掉；想守習俗，就把一般灰塵留到初五再掃。' },
+  { q: '沒有拜神，還要等送神嗎？', a: '不用。沒有神桌的家，照自己的假日排就好。' },
+  { q: '2027 年哪天開工？', a: '公務機關 2 月 11 日初六恢復上班。本頁資料裡，年後最早宜開市的是 2 月 8 日初三和 2 月 14 日初九。照常上班和開工拜拜可以是不同天。' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: '2027 過年大掃除排程工具', applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any', url: `${siteUrl}${canonical}`, description, image: `${siteUrl}${chart}`, inLanguage: 'zh-TW', isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '居家風水與民俗參考', item: `${siteUrl}/zh/category/feng-shui/` },
+      { '@type': 'ListItem', position: 3, name: '2027 過年日期與大掃除', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家與安床吉日查詢' },
+  { href: '/zh/blog/entryway-doormat-feng-shui/', title: '玄關地墊怎麼選，附 2027 方位配色' },
+  { href: '/zh/flying-star-floor-plan/', title: '2027 九宮方位圖產生器' },
+  { href: '/zh/blog/small-room-storage-zones/', title: '小房間收納分區：先盤點再買收納盒' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="zh" ogImage={chart} jsonLd={jsonLd} pageType="tool">
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>2027 過年日期表與大掃除排程</h1>
+        <p class="lead"><strong>送神是 1 月 31 日（日），除夕 2 月 5 日（五），初一 2 月 6 日（六）。</strong>頭尾算進去只有 6 天，週一到週三還要上班，等送神後才開始很趕。</p>
+        <p>比較輕鬆的做法是把大掃除拆開：和神桌無關的房間從 1 月中旬的週末開始，送神後只留神桌和玄關。下面填你家的狀況，會排出每天掃哪裡。</p>
+      </header>
+
+      <CleaningPlanner />
+
+      <section class="card" aria-labelledby="dates-heading">
+        <h2 id="dates-heading">2027 年過年日期：尾牙、送神到元宵</h2>
+        <figure class="date-chart">
+          <img src={chart} width="1200" height="1200" loading="lazy" decoding="async" alt="2027 年過年日期表：1 月 31 日送神、2 月 4 日立春、2 月 5 日除夕、2 月 6 日初一、2 月 9 日接神、2 月 14 日天公生、2 月 20 日元宵" />
+        </figure>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="2027 年過年重要日期對照表">
+          <table>
+            <thead><tr><th scope="col">國曆</th><th scope="col">農曆</th><th scope="col">日子與家裡的事</th></tr></thead>
+            <tbody>{keyDates.map(([date, name, note]) => <tr><th scope="row">{longDate(date)}</th><td>{lunarDate(dayOf.get(date)!)}</td><td><strong>{name}</strong><br />{note}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>放假日依<a href="https://www.dgpa.gov.tw/information?pid=12983&uid=82" rel="noopener">行政院核定的 116 年辦公日曆表</a>。送神後才清神桌的說法，見<a href="https://folk.tw/festivals/draft-week-11-songshen-xietaisui/" rel="noopener">引用《臺灣民俗文物辭典》的整理</a>。</p>
+        <p><strong>看到有日曆寫初一是 2 月 7 日，不要照著訂票。</strong>這次新月在台灣時間 2 月 6 日晚上 11 時 56 分，離午夜只差約 4 分鐘，有些程式的內建農曆會多算一天。台灣的官方假期以 2 月 6 日為初一。</p>
+      </section>
+
+      <section class="card" aria-labelledby="lucky-heading">
+        <h2 id="lucky-heading">2027 大掃除吉日怎麼看</h2>
+        <p>農民曆有一個項目叫「掃舍」，就是打掃房屋。在我們使用的曆法資料裡，從農曆十二月初一到除夕，<strong>沒有一天列出宜掃舍</strong>，年後第一次出現是 2 月 22 日。所以網路上的年前大掃除吉日，多半是用別的方法選的，常見三種：</p>
+        <ul>
+          <li><strong>看「除日」：</strong>取除舊的意思。年前有 {removalDays.map((day) => longDate(day.d)).join('、')}。只有 1 月 23 日遇到週末。</li>
+          <li><strong>送神後：</strong>1 月 31 日到 2 月 5 日。有神桌的家多半照這個。</li>
+          <li><strong>年廿八：</strong>港澳習慣，2027 年是 2 月 4 日，剛好連假第一天。</li>
+        </ul>
+        <p>三種都是習俗，挑家人有空的那天就好。各地還有不同的日子，以家中長輩的做法為準。</p>
+      </section>
+
+      <section class="card" aria-labelledby="order-heading">
+        <h2 id="order-heading">打掃順序：少做一次白工</h2>
+        <ol>
+          <li><strong>先丟，再擦。</strong>要丟的東西還在房間裡，等於多搬好幾次。床墊、沙發等大件向當地清潔隊預約，年前名額常常先滿，春節期間的收運時間也會調整。</li>
+          <li><strong>由高到低。</strong>燈罩、櫃頂、冷氣濾網、窗簾，最後才是地板。順序反過來，地板要拖兩次。</li>
+          <li><strong>廚房排在採買前。</strong>冰箱清空後才有位置放年菜。</li>
+          <li><strong>浴室和廚房分開做。</strong>這兩間最容易同時拿出好幾瓶清潔劑。排在同一天，就先收好上一間的瓶子、沖乾淨，再開始下一間。</li>
+          <li><strong>玄關最後。</strong>其他房間的垃圾都從這裡出去。</li>
+        </ol>
+        <p><strong>漂白水不要和鹽酸、酸性浴廁清潔劑或含氨的清潔劑一起用，也不要接著倒在同一個地方，</strong>會產生有毒氣體。急診醫師提過，<a href="https://health.tvbs.com.tw/medical/331507" rel="noopener">過年期間常有人因此中毒</a>。一次只用一種，開窗、戴手套；一聞到刺鼻味就離開，到通風處再求助。</p>
+        <p>擦高處用穩的梯子，不要踩有輪子的椅子。外牆窗戶和高樓外側不要探身出去擦。</p>
+      </section>
+
+      <section class="card" aria-labelledby="furniture-heading">
+        <h2 id="furniture-heading">家具都移開了，順便量三個尺寸</h2>
+        <p>一年大概只有這次會把床和沙發拉開。趁地板空著，量好牆長、門片開到底的位置、插座離牆角多遠，拍照存起來。之後想換擺法或買家具，把數字帶進<a href="/zh/room-layout-planner/">房間家具配置工具</a>，不用再搬一次。</p>
+        <p>想在立春後調整位置的人，可以先用<a href="/zh/flying-star-floor-plan/">2027 九宮方位圖</a>看方位落在哪一角，再決定家具要不要移回原位。</p>
+      </section>
+
+      <section class="card" aria-labelledby="work-heading">
+        <h2 id="work-heading">2027 年開工日與開市吉日</h2>
+        <p>公務機關 2 月 11 日（四）初六恢復上班。依本頁使用的曆法資料，那天列為忌開市；年後宜開市的前幾天是：</p>
+        <ul>{openDays.map((day) => <li>{longDate(day.d)}，農曆{lunarDate(day)}，沖{day.c}</li>)}</ul>
+        <p>初三多數人還在放假，初九是週日，所以不少公司會照常上班，另外挑一天拜拜。每本農民曆不同，由主事者決定用哪一本。</p>
+      </section>
+
+      <section class="card" aria-labelledby="limits-heading">
+        <h2 id="limits-heading">這張排程不能替你判斷的事</h2>
+        <p>宜忌取自開放原始碼的曆法資料 <a href="https://github.com/6tail/lunar-javascript" rel="noopener">lunar-javascript</a>，屬民俗參考，不保證財運、健康或任何結果，請見<a href="/disclaimer/">免責聲明</a>。清潔劑依瓶身標示使用；發霉面積大、電線受潮或瓦斯設備有異味，找合格人員處理，不要當成一般打掃。</p>
+      </section>
+
+      <Faq lang="zh" items={faq} />
+      <RelatedLinks lang="zh" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .date-chart { max-width: 34rem; margin: 0 auto var(--space-5); }
+  .date-chart img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+  .table-scroll { max-width: 100%; margin-bottom: var(--space-4); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+  tbody th, td:nth-child(2) { white-space: nowrap; }
+  @media (max-width: 480px) { th, td { padding: var(--space-2); } tbody th, td:nth-child(2) { white-space: normal; } }
+  thead th { background: var(--color-surface-muted); }
+  .card :global(a) { overflow-wrap: anywhere; }
+</style>

@@ -1,0 +1,151 @@
+---
+import Layout from '../../components/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import MovingDatePicker from '../../components/MovingDatePicker.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { LUNAR_DAYS, SECOND_ALMANAC_MISSING } from '../../data/lunar2027';
+import { siteUrl } from '../../data/site';
+import { isDayOff, isGhostMonth, isYearBreaker, pickDays, shortDate, weekdayName, ZODIACS, type LunarDay } from '../../scripts/lunarDays';
+
+const in2027 = LUNAR_DAYS;
+const moveIn = pickDays(in2027, { action: 'R' });
+const moveInOff = moveIn.filter((day) => isDayOff(day.d));
+const bed = pickDays(in2027, { action: 'B' });
+const bedOff = bed.filter((day) => isDayOff(day.d));
+const both = moveInOff.filter((day) => day.y.includes('B'));
+const breakers = moveIn.filter(isYearBreaker);
+const ghost = moveIn.filter(isGhostMonth);
+
+const title = '2027 入厝搬家吉日查詢｜排除家人生肖、只看假日，附安床吉日';
+const description = `2027 年宜入宅 ${moveIn.length} 天，其中週末與國定假日 ${moveInOff.length} 天。勾選同住家人的生肖，排除相沖的日子，再依搬家日排出 30 天準備倒數。附每月入厝與安床吉日表。`;
+const canonical = '/zh/lunar-moving-date-picker/';
+const chart = '/images/2027-moving-weekend-dates.webp';
+const months = Array.from({ length: 12 }, (_, index) => index + 1);
+const inMonth = (days: LunarDay[], month: number, off: boolean) => days.filter((day) => Number(day.d.slice(5, 7)) === month && isDayOff(day.d) === off);
+const label = (day: LunarDay) => `${shortDate(day.d)}（${weekdayName(day.d)}）沖${day.c}`;
+const dates = (days: LunarDay[]) => days.map((day) => shortDate(day.d)).join('、');
+
+const faq = [
+  { q: '2027 年搬家入厝有哪些假日可以選？', a: `依本頁資料，宜入宅又遇到週末或國定假日的有 ${moveInOff.length} 天，其中同一天也宜安床的是 ${dates(both)}。還要排除沖到同住家人生肖的日子。` },
+  { q: '2027 年農曆七月是哪幾天？', a: `國曆 8 月 2 日到 8 月 31 日。民俗上不少人避開這個月搬家，但農民曆在這段期間仍會列出宜入宅的日子，本頁資料有 ${ghost.length} 天。介意的話勾選「避開農曆七月」。` },
+  { q: '入宅、移徙、安床差在哪裡？', a: '移徙指搬動、換地方住；入宅指正式住進新家；安床是把床定位。只是換租屋處，多數人看移徙或入宅其中一項；換床位或買新床，看安床。' },
+  { q: '同一天，為什麼兩本農民曆寫的不一樣？', a: '各家通書採用的擇日規則不同，有的還會再排除歲破日或特定神煞。先決定你家要看哪一本，再用本頁縮小範圍，不要拿三本互相比對。' },
+  { q: '搬家日一定要等家具都到齊嗎？', a: '不用。至少讓床、衛浴用品、照明和一條走道當天能用。沒到的家具先在地上貼出外框，免得箱子堆在那個位置。' },
+  { q: '搬家公司只剩不宜的日子怎麼辦？', a: '有人把搬運和入宅分開：先在有車的日子把東西搬進去，等選好的日子再正式住進去。租約、天氣和人手比日子難調整，先顧這三項。' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: '2027 入厝搬家選日工具', applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any', url: `${siteUrl}${canonical}`, description, image: `${siteUrl}${chart}`, inLanguage: 'zh-TW', isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '搬家與入住', item: `${siteUrl}/zh/category/moving/` },
+      { '@type': 'ListItem', position: 3, name: '2027 入厝搬家吉日', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: '/zh/moving-furniture-size-check/', title: '搬家家具尺寸檢查：門、電梯與轉角' },
+  { href: '/zh/blog/moving-furniture-checklist/', title: '搬家前家具要量什麼' },
+  { href: '/zh/lunar-new-year-cleaning-planner/', title: '2027 過年日期與大掃除排程' },
+  { href: '/zh/flying-star-floor-plan/', title: '2027 九宮方位圖產生器' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="zh" ogImage={chart} jsonLd={jsonLd} pageType="tool">
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>2027 入厝搬家吉日：選出你家真的能搬的那幾天</h1>
+        <p class="lead"><strong>2027 年宜入宅的日子有 {moveIn.length} 天，遇到週末或國定假日的只有 {moveInOff.length} 天。</strong>同一天也宜安床的假日剩 {both.length} 天：{dates(both)}。</p>
+        <p>日子很多，難的是同時配合家人生肖、放假和搬家公司。下面先篩日子，再從選定的那天往回排 30 天。內容屬民俗參考，不保證任何結果，請見<a href="/disclaimer/">免責聲明</a>。</p>
+      </header>
+
+      <MovingDatePicker />
+
+      <section class="card" aria-labelledby="month-heading">
+        <h2 id="month-heading">2027 年每月入厝吉日表</h2>
+        <figure class="date-chart">
+          <img src={chart} width="1200" height="1200" loading="lazy" decoding="async" alt={`2027 年宜入宅的週末與國定假日，共 ${moveInOff.length} 天，依月份排列並標示當日沖的生肖`} />
+          <figcaption>只列週末與國定假日。平日的日子在下表。</figcaption>
+        </figure>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="2027 年每月宜入宅日期與沖的生肖">
+          <table>
+            <thead><tr><th scope="col">月份</th><th scope="col">週末與國定假日</th><th scope="col">平日</th></tr></thead>
+            <tbody>{months.map((month) => (
+              <tr><th scope="row">{month} 月</th>
+                {[true, false].map((off) => <td>{inMonth(moveIn, month, off).length ? <ul>{inMonth(moveIn, month, off).map((day) => <li>{label(day)}</li>)}</ul> : '無'}</td>)}
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p>國定假日依<a href="https://www.dgpa.gov.tw/information?pid=12983&uid=82" rel="noopener">行政院核定的 116 年辦公日曆表</a>。2 月 5 日是除夕，表上雖然列為宜入宅，但搬家公司、管理室和垃圾清運多半休息，選之前先問。</p>
+      </section>
+
+      <section class="card" aria-labelledby="zodiac-heading">
+        <h2 id="zodiac-heading">家人的生肖要排除哪幾天</h2>
+        <p>每一天都會沖一個生肖。民俗做法是避開沖到戶長或同住家人的日子。下表只列 2027 年宜入宅的日子，家裡有幾個生肖就劃掉幾列。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="十二生肖在 2027 年入宅日中相沖的日期">
+          <table>
+            <thead><tr><th scope="col">生肖</th><th scope="col">要避開的假日</th><th scope="col">平日另有</th></tr></thead>
+            <tbody>{ZODIACS.map((zodiac) => {
+              const hit = moveIn.filter((day) => day.c === zodiac);
+              const off = hit.filter((day) => isDayOff(day.d));
+              return <tr><th scope="row">{zodiac}</th><td>{dates(off) || '無'}</td><td>{hit.length - off.length} 天</td></tr>;
+            })}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="bed-heading">
+        <h2 id="bed-heading">2027 年安床吉日</h2>
+        <p>宜安床的有 {bed.length} 天，其中假日 {bedOff.length} 天。換床位、買新床或重新組裝床架，民俗上看這一欄。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="2027 年每月宜安床日期">
+          <table>
+            <thead><tr><th scope="col">月份</th><th scope="col">週末與國定假日</th><th scope="col">平日</th></tr></thead>
+            <tbody>{months.map((month) => <tr><th scope="row">{month} 月</th><td><ul>{inMonth(bed, month, true).map((day) => <li>{label(day)}</li>)}</ul></td><td><ul>{inMonth(bed, month, false).map((day) => <li>{shortDate(day.d)}</li>)}</ul></td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>日子只決定哪天動手，床放哪裡更影響每天使用。先看<a href="/zh/blog/bed-head-against-wall/">床頭要不要靠牆</a>，再確認<a href="/zh/blog/bed-size-room-guide/">床兩側剩多少走道</a>。</p>
+      </section>
+
+      <section class="card" aria-labelledby="order-heading">
+        <h2 id="order-heading">挑日子的順序：先刪掉做不到的</h2>
+        <ol>
+          <li><strong>先問三個人：</strong>房東或建商哪天交屋、管理室哪天能搬、搬家公司哪天有車。沒有共同的日子，其他都不用看。</li>
+          <li><strong>再排除家人生肖：</strong>以同住的人為主。1 月到 2 月中出生的人，生肖可能因為看立春或農曆初一而不同，先問清楚家裡用哪一種。</li>
+          <li><strong>決定要不要避歲破日：</strong>歲破日是當天地支沖到太歲的日子，部分通書整天不選。宜入宅的日子裡有 {breakers.length} 天屬於這種：{dates(breakers)}。</li>
+          <li><strong>最後看農曆七月：</strong>2027 年是 8 月 2 日到 31 日。</li>
+        </ol>
+        <p>年度以立春為界：2027 年 2 月 4 日上午 9 時 46 分之前仍算丙午年，之後才是丁未年，歲破日也從子日換成丑日。</p>
+      </section>
+
+      <section class="card" aria-labelledby="source-heading">
+        <h2 id="source-heading">資料從哪裡來，跟你家農民曆差多少</h2>
+        <p>宜忌取自開放原始碼的曆法資料 <a href="https://github.com/6tail/lunar-javascript" rel="noopener">lunar-javascript</a>，不是某一本台灣印刷的農民曆。我們拿 2027 年的入宅日與<a href="https://www.yourchineseastrology.com/hk/rili/2027/residence-relocation.htm" rel="noopener">另一份公開黃曆</a>逐日比對：這裡列 {moveIn.length} 天，對方列 {moveIn.length - SECOND_ALMANAC_MISSING.length} 天，都包含在內；只差 {SECOND_ALMANAC_MISSING.map(shortDate).join('、')}。工具會在這幾天標示「有黃曆沒列」。</p>
+        <p>家中長輩有慣用的農民曆，就以那一本為準，這裡用來縮小範圍。本頁不排八字，也不提供個人吉時。</p>
+      </section>
+
+      <Faq lang="zh" items={faq} />
+      <RelatedLinks lang="zh" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .date-chart { max-width: 36rem; margin: 0 auto var(--space-5); }
+  .date-chart img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+  .date-chart figcaption { margin-top: var(--space-2); color: var(--color-muted); font-size: var(--text-sm); }
+  .table-scroll { max-width: 100%; margin-bottom: var(--space-4); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+  tbody th { white-space: nowrap; }
+  thead th { background: var(--color-surface-muted); }
+  td ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: 0; padding: 0; list-style: none; }
+  td li { white-space: nowrap; }
+  .card :global(a) { overflow-wrap: anywhere; }
+</style>

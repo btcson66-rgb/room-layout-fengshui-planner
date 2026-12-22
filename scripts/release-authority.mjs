@@ -9,8 +9,15 @@ import { adsenseReviewNoindexPaths } from '../src/config/adsense-review.mjs';
 
 export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
   contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-  buildPages: 189,
-  sitemapUrls: 159,
+  buildPages: 191,
+  sitemapUrls: 161,
+  // 2026-12-22 2027 農曆工具：入厝搬家選日、過年日期與大掃除排程；沒有網址被移除或轉址。
+  lunarYear2027: Object.freeze({
+    previousBuildPages: 189,
+    previousSitemapUrls: 159,
+    addedRoutes: Object.freeze(['/zh/lunar-moving-date-picker/', '/zh/lunar-new-year-cleaning-planner/']),
+    removedRoutes: Object.freeze([]),
+  }),
   // 2026-12-22 開門視線計算工具；部署前線上 sitemap 是 yearlyDirection001 之後的 158。
   doorwaySightline001: Object.freeze({
     previousBuildPages: 188,
