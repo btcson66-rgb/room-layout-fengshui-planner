@@ -38,7 +38,7 @@ plans:
       - { x: 305, y: 15, width: 50, depth: 50, label: "發財樹", className: storage, hideSize: true }
       - { x: 0, y: 110, width: 90, depth: 210, label: "沙發" }
       - { x: 320, y: 110, width: 40, depth: 150, label: "電視櫃", className: desk, hideSize: true }
-      - { x: 320, y: 270, width: 40, depth: 40, label: "開運竹", className: storage, hideSize: true, labelPlacement: below }
+      - { x: 320, y: 300, width: 40, depth: 40, label: "開運竹", className: storage, hideSize: true, labelPlacement: below }
     openings:
       - { kind: window, wall: top, offset: 60, width: 180, label: "落地窗" }
       - { kind: door, wall: bottom, offset: 220, width: 90, swing: in, hinge: end, label: "大門" }
@@ -49,7 +49,7 @@ plans:
 
 先看光線，再談吉利的位置：**金桔放最亮的窗邊；發財樹放明亮、太陽不直曬的地方；開運竹可以離窗遠一點，但要定期換水**。放錯位置，年還沒過完葉子就會黃。
 
-家裡有貓狗，先看下面的安全表再買。百合、水仙和金桔都不適合放在寵物碰得到的地方。
+家裡有貓狗，先看下面的安全表再買。養貓的家庭，百合不要進門。水仙、金桔和開運竹對貓狗都有毒，要放在寵物碰不到的地方。
 
 ## 七種過年植物：光線、位置、寵物安全
 
@@ -63,9 +63,11 @@ plans:
 | 百合 | 中等 | 寵物家庭不要買 | **有致命風險** | 無毒 |
 | 聖誕紅 | 明亮 | 窗邊 | 會刺激口腔和腸胃 | 會刺激口腔和腸胃 |
 
-寵物安全查自美國防止虐待動物協會（ASPCA）的植物資料：[金桔（四季桔）](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calamondin-orange)、[發財樹](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/money-tree)、[開運竹所屬的龍血樹屬](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/dracaena)、[水仙](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/narcissus)、[百合](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lily)。「無毒」不代表可以吃，啃多了一樣會吐。
+寵物安全查自美國防止虐待動物協會（ASPCA）的植物資料：[金桔（四季桔）](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calamondin-orange)、[發財樹](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/money-tree)、[開運竹所屬的龍血樹屬](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/dracaena)、[水仙](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/narcissus)、[百合](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lily)、[蝴蝶蘭](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/phalaenopsis-orchid)、[聖誕紅](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/poinsettia)。「無毒」不代表可以吃，啃多了一樣會吐。
 
-新北市動保處也提醒，[百合全株對貓有劇毒，沾到花粉或喝到花瓶的水都有危險](https://udn.com/news/story/7470/9510072)。貓誤食時，馬上帶著植物照片去動物醫院，不要自己催吐。
+家裡有小孩也要留意：水仙全株有毒，球莖和葉子容易被誤認成蒜頭、蒜苗，不要放在廚房或和蔬菜擺在一起。小孩誤食任何觀賞植物，帶著植物或照片馬上就醫。
+
+新北市動保處也提醒，[百合全株對貓有劇毒，沾到花粉或喝到花瓶的水都有危險](https://udn.com/news/story/7470/9510072)。貓只要吃到、身上沾到花粉或喝到花瓶水，就算還沒有症狀，也要馬上帶著植物照片去動物醫院，報導提到黃金時間是 4 小時內。不要自己催吐。
 
 ## 360 × 450 公分客廳：三盆植物放哪裡
 
@@ -73,7 +75,7 @@ plans:
 
 - **金桔**，盆子約 45 × 45 公分，放在窗前左側，太陽照得到。
 - **發財樹**，連葉子約 50 × 50 公分，放右上角的窗邊牆前。這裡亮，但中午的陽光不會直接照在葉子上。
-- **開運竹**，放電視櫃旁 40 × 40 公分的小桌，離電視和插座有一段距離，水打翻也不會流進電器。
+- **開運竹**，放電視櫃旁 40 × 40 公分的小桌，離電視櫃 40 公分。瓶子要放穩，底下墊接水盤，旁邊的地上不要放延長線，打翻時才不容易流到插頭。
 
 沙發到電視櫃之間還有 230 公分，不會因為多了三盆植物變擠。大門進來到沙發的路上，一盆都不放。
 
@@ -133,7 +135,7 @@ plans:
 
 ### 家裡有貓，過年想擺花可以買什麼？
 
-蝴蝶蘭是比較安全的選擇，擺在貓跳不上去的地方。收到別人送的花束，先挑掉百合，花瓶的水也不要讓貓喝到。
+蝴蝶蘭是比較安全的選擇，擺在貓跳不上去的地方。收到的花束裡有百合，整束都不要帶進家裡，花粉可能已經沾到其他花和包裝紙。
 
 ## 這些資料的界線
 
