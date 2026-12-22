@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import test from 'node:test';
 
 import { isValidAdSenseSlot, resolveAdSenseSlot } from '../../src/config/adsense.mjs';
+import { thresholdFailures } from '../lib/lighthouse-gate.mjs';
 
 const adSlot = await fs.readFile(new URL('../../src/components/AdSlot.astro', import.meta.url), 'utf8');
 const baseHead = await fs.readFile(new URL('../../src/components/BaseHead.astro', import.meta.url), 'utf8');
@@ -48,7 +49,14 @@ test('Article pages never emit empty AdSense containers', async () => {
 });
 
 test('Lighthouse applies LCP and TBT thresholds to Planner entries', () => {
-  assert.match(lighthouse, /entry\.metrics\.lcp === null \|\| entry\.metrics\.lcp > 2500/);
-  assert.match(lighthouse, /entry\.metrics\.tbt === null \|\| entry\.metrics\.tbt > 200/);
+  const planner = (lcp, tbt) => thresholdFailures({
+    planner: true,
+    scores: { accessibility: 100, 'best-practices': 100, seo: 100 },
+    metrics: { lcp, tbt, cls: 0 },
+  });
+  assert.deepEqual(planner(2500, 200), []);
+  assert.deepEqual(planner(2501, 201), ['LCP 2501ms > 2500ms', 'TBT 201ms > 200ms']);
+  assert.equal(planner(null, null).length, 2);
+  assert.match(lighthouse, /entry\.failures = thresholdFailures\(entry\)/);
   assert.doesNotMatch(lighthouse, /if \(!entry\.planner\)/);
 });

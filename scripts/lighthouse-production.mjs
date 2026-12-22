@@ -4,6 +4,7 @@ import process from 'node:process';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { LIGHTHOUSE_BLOCKED_URL_PATTERNS, LIGHTHOUSE_HOST_RESOLVER_RULES } from './lib/block-live-measurement.mjs';
+import { cpuSlowdownFor, judgeRetest, LIMITS, onlyPerfFailures, REFERENCE_BENCHMARK, RETEST_RUNS, thresholdFailures } from './lib/lighthouse-gate.mjs';
 
 const execFileAsync = promisify(execFile);
 const origin = process.env.ROOMFENG_LIGHTHOUSE_ORIGIN ?? 'https://roomfeng.win';
@@ -40,24 +41,16 @@ function slug(urlPath) {
   return urlPath === '/' ? 'home' : urlPath.replace(/^\/+|\/+$/g, '').replaceAll('/', '--');
 }
 
-function thresholdFailures(entry) {
-  const failures = [];
-  for (const category of ['accessibility', 'best-practices', 'seo']) {
-    if (entry.scores[category] === null || entry.scores[category] < 95) failures.push(`${category} ${entry.scores[category] ?? 'unavailable'} < 95`);
-  }
-  if (entry.metrics.cls === null || entry.metrics.cls > 0.1) failures.push(`CLS ${entry.metrics.cls ?? 'unavailable'} > 0.1`);
-  if (entry.metrics.lcp === null || entry.metrics.lcp > 2500) failures.push(`LCP ${entry.metrics.lcp ?? 'unavailable'}ms > 2500ms`);
-  if (entry.metrics.tbt === null || entry.metrics.tbt > 200) failures.push(`TBT ${entry.metrics.tbt ?? 'unavailable'}ms > 200ms`);
-  return failures;
-}
-
 function buildEntry(report, pathname, url, mode, warning) {
+  const { benchmarkIndex } = report.environment ?? {};
   const entry = {
     origin,
     mode,
     url,
     path: pathname,
     planner: plannerPaths.has(pathname),
+    benchmarkIndex: benchmarkIndex ?? null,
+    cpuSlowdown: report.configSettings?.throttling?.cpuSlowdownMultiplier ?? null,
     scores: {
       performance: score(report, 'performance'),
       accessibility: score(report, 'accessibility'),
@@ -82,7 +75,7 @@ await fs.mkdir(evidenceDir, { recursive: true });
 const lighthouseCli = path.resolve('node_modules/lighthouse/cli/index.js');
 const results = [];
 
-async function runOnce(pathname, mode, reportPath) {
+async function runOnce(pathname, mode, reportPath, cpuSlowdown) {
   const url = `${origin}${pathname}`;
   const modeArgs = mode === 'mobile'
     ? ['--form-factor=mobile', '--screenEmulation.mobile', '--screenEmulation.width=390', '--screenEmulation.height=844', '--screenEmulation.deviceScaleFactor=1']
@@ -93,6 +86,7 @@ async function runOnce(pathname, mode, reportPath) {
       '--output=json',
       `--output-path=${reportPath}`,
       ...modeArgs,
+      ...(cpuSlowdown ? [`--throttling.cpuSlowdownMultiplier=${cpuSlowdown}`] : []),
       '--only-categories=performance,accessibility,best-practices,seo',
       '--skip-audits=third-party-cookies,errors-in-console,inspector-issues',
       `--chrome-flags=--headless=new --no-sandbox --disable-dev-shm-usage --host-resolver-rules="${LIGHTHOUSE_HOST_RESOLVER_RULES}"`,
@@ -111,26 +105,11 @@ async function runOnce(pathname, mode, reportPath) {
   }
 }
 
-// 2026-12-11：lab 的 TBT／LCP 在 runner 上會隨機擺動（12-06 首頁手機 TBT 208ms、12-08
-// 三頁 TBT 216～275ms 與一頁 LCP 2751ms，同一個 commit 其他次都過），一次量測就判紅，
-// 部署平均幾天就紅一次。Lighthouse 官方建議以多次量測的中位數判讀，所以：
-// 只有效能指標（LCP／CLS／TBT）沒過時，同一頁再量兩次，用三次的中位數判門檻。
+// 2026-12-11：lab 的 TBT／LCP 在 runner 上會隨機擺動，一次量測就判紅，部署平均幾天就紅一次。
+// 只有效能指標（LCP／CLS／TBT）沒過時，同一頁再量 5 次，用中位數判門檻；慢機器校正 CPU 倍率。
+// 首次失敗的那次不算進中位數，否則等於先扣一票：`/en/` 單次約四分之一會超過 LCP 門檻（廣告程式
+// 與 LCP 圖片誰先載入完，lab 推估就差約 900ms），舊的「連首次共三次」約有 12% 會誤判紅燈。
 // 無障礙／最佳做法／SEO 分數是決定性的，不重量；中位數仍超標就照樣讓 job 變紅。
-const PERF_METRICS = ['lcp', 'cls', 'tbt'];
-const EXTRA_RUNS_ON_PERF_FAILURE = 2;
-
-function onlyPerfFailures(entry) {
-  return Boolean(entry.metrics)
-    && entry.failures.length > 0
-    && entry.failures.every((failure) => /^(LCP|CLS|TBT) /.test(failure));
-}
-
-function median(values) {
-  const sorted = values.filter((value) => typeof value === 'number').sort((a, b) => a - b);
-  if (!sorted.length) return null;
-  return sorted[Math.floor(sorted.length / 2)];
-}
-
 for (const mode of modes) {
   for (const pathname of urls) {
     const reportPath = path.join(evidenceDir, `${slug(pathname)}-${mode}.json`);
@@ -139,19 +118,12 @@ for (const mode of modes) {
       results.push(first);
       continue;
     }
-    const attempts = [first];
-    for (let extra = 1; extra <= EXTRA_RUNS_ON_PERF_FAILURE; extra += 1) {
-      const retryPath = path.join(evidenceDir, `${slug(pathname)}-${mode}-retry${extra}.json`);
-      const retry = await runOnce(pathname, mode, retryPath);
-      if (retry.metrics) attempts.push(retry);
+    const cpuSlowdown = mode === 'mobile' ? cpuSlowdownFor(mode, first.benchmarkIndex) : undefined;
+    const retests = [];
+    for (let run = 1; run <= RETEST_RUNS; run += 1) {
+      retests.push(await runOnce(pathname, mode, path.join(evidenceDir, `${slug(pathname)}-${mode}-retry${run}.json`), cpuSlowdown));
     }
-    const entry = { ...first, metrics: { ...first.metrics } };
-    for (const key of PERF_METRICS) entry.metrics[key] = median(attempts.map((attempt) => attempt.metrics[key]));
-    entry.attempts = attempts.map((attempt) => ({ metrics: attempt.metrics, failures: attempt.failures }));
-    entry.failures = thresholdFailures(entry);
-    entry.pass = entry.failures.length === 0;
-    entry.judgedOn = `median of ${attempts.length} runs`;
-    results.push(entry);
+    results.push(judgeRetest(first, retests, cpuSlowdown ?? first.cpuSlowdown));
   }
 }
 
@@ -160,12 +132,13 @@ const summary = {
   modes,
   generatedAt: new Date().toISOString(),
   thresholds: {
-    contentScores: 95,
-    plannerScores: 95,
-    lcpMs: 2500,
-    cls: 0.1,
-    tbtMs: 200,
-    perfMetricsJudgedOn: 'one run; median of 3 runs when LCP, CLS or TBT misses',
+    contentScores: LIMITS.score,
+    plannerScores: LIMITS.score,
+    lcpMs: LIMITS.lcpMs,
+    cls: LIMITS.cls,
+    tbtMs: LIMITS.tbtMs,
+    perfMetricsJudgedOn: `one run; median of ${RETEST_RUNS} retests when LCP, CLS or TBT misses`,
+    referenceBenchmark: REFERENCE_BENCHMARK,
     skippedExternalAudits: ['third-party-cookies', 'errors-in-console', 'inspector-issues'],
   },
   results,
