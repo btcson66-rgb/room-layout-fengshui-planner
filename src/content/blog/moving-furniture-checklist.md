@@ -2,7 +2,7 @@
 title: "搬家前家具要量什麼？搬得進、放得下、用得順三關檢查"
 description: "搬家卡關幾乎都卡在同一件事：家具在新家放得下，但搬不進去。本文把檢查拆成三關——搬得進去（路徑最窄處）、放得下（房間扣掉走道）、用得順（開闔與動線）——並附拆解決策、當天的落點標示法與搬家公司該問的事。"
 date: "2026-06-28"
-updated: "2026-12-03"
+updated: "2026-12-22"
 category: "moving"
 tags:
   - 搬家
@@ -14,7 +14,7 @@ keywords:
   - 搬家前檢查
   - 家具搬得進去
   - 新家家具配置
-relatedTools: ["/zh/rental-room-layout/#租屋改善先分三級", "/zh/moving-furniture-size-check/", "/zh/room-layout-planner/"]
+relatedTools: ["/zh/lunar-moving-date-picker/", "/zh/rental-room-layout/#租屋改善先分三級", "/zh/moving-furniture-size-check/", "/zh/room-layout-planner/"]
 relatedPosts: ["room-circulation-width-guide", "furniture-measurement-checklist"]
 ---
 

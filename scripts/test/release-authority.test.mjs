@@ -8,8 +8,14 @@ import { adsenseReviewNoindexPaths } from '../../src/config/adsense-review.mjs';
 test('current release authority records the demand consolidation and preserves prior transitions', () => {
   assert.deepEqual(ROOMFENG_RELEASE_AUTHORITY, {
     contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-    buildPages: 189,
-    sitemapUrls: 159,
+    buildPages: 191,
+    sitemapUrls: 161,
+    lunarYear2027: {
+      previousBuildPages: 189,
+      previousSitemapUrls: 159,
+      addedRoutes: ['/zh/lunar-moving-date-picker/', '/zh/lunar-new-year-cleaning-planner/'],
+      removedRoutes: [],
+    },
     doorwaySightline001: {
       previousBuildPages: 188,
       previousSitemapUrls: 158,
@@ -90,13 +96,14 @@ test('content cleanup registers an exact Chinese-only sitemap transition', () =>
 });
 
 test('AdSense Week 1 keeps held documents and preserves the remaining search surface', () => {
-  const { adsenseReviewWeek1, adsenseLowValue002, yearlyDirection001, doorwaySightline001, sitemapUrls } = ROOMFENG_RELEASE_AUTHORITY;
+  const { adsenseReviewWeek1, adsenseLowValue002, yearlyDirection001, doorwaySightline001, lunarYear2027, sitemapUrls } = ROOMFENG_RELEASE_AUTHORITY;
   assert.equal(adsenseReviewWeek1.removedRoutes.length, 19);
   assert.equal(new Set(adsenseReviewWeek1.removedRoutes).size, 19);
   assert.equal(adsenseReviewWeek1.previousSitemapUrls - adsenseReviewWeek1.removedRoutes.length, adsenseLowValue002.previousSitemapUrls);
   assert.equal(adsenseLowValue002.previousSitemapUrls - adsenseLowValue002.removedRoutes.length + adsenseLowValue002.addedRoutes.length, yearlyDirection001.previousSitemapUrls);
   assert.equal(yearlyDirection001.previousSitemapUrls - yearlyDirection001.removedRoutes.length + yearlyDirection001.addedRoutes.length, doorwaySightline001.previousSitemapUrls);
-  assert.equal(doorwaySightline001.previousSitemapUrls - doorwaySightline001.removedRoutes.length + doorwaySightline001.addedRoutes.length, sitemapUrls);
+  assert.equal(doorwaySightline001.previousSitemapUrls - doorwaySightline001.removedRoutes.length + doorwaySightline001.addedRoutes.length, lunarYear2027.previousSitemapUrls);
+  assert.equal(lunarYear2027.previousSitemapUrls - lunarYear2027.removedRoutes.length + lunarYear2027.addedRoutes.length, sitemapUrls);
 
   const site = 'https://roomfeng.win';
   const dist = new URL('../../dist/', import.meta.url);

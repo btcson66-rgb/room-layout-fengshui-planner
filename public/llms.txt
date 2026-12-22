@@ -21,6 +21,8 @@
 - 5 坪多大？1 坪 ≈ 3.3058 平方公尺（約 180×180 cm，約 1 張標準雙人床墊或 2 張榻榻米）；5 坪 ≈ 16.53 平方公尺（常見 360×450 cm 或 330×500 cm，約 5 張雙人床大）：https://roomfeng.win/zh/blog/tiny-room-layout-under-5-ping/
 - 一坪是多少平方公尺？1～50 坪換算表（m² × 0.3025 = 坪；坪 × 3.306 = m²）與房間家具配置體感對照：https://roomfeng.win/zh/blog/ping-size-conversion-guide/
 - 2027 年九宮方位（民俗參考）：立春 2 月 4 日後九紫入中，八白（流年財位）在東南、四綠（流年文昌位）在正南、五黃在正北、二黑在正西；可把方位畫進自家平面圖：https://roomfeng.win/zh/flying-star-floor-plan/
+- 2027 年過年日期：送神 1 月 31 日（日）、立春 2 月 4 日、除夕 2 月 5 日（五，農曆十二月只有 29 天）、初一 2 月 6 日（六）、初四接神 2 月 9 日、元宵 2 月 20 日；可依房間數與每日時間排大掃除：https://roomfeng.win/zh/lunar-new-year-cleaning-planner/
+- 2027 年入厝搬家與安床吉日（民俗參考）：可排除家人相沖生肖、只看週末與國定假日，農曆七月為 8 月 2 日至 31 日：https://roomfeng.win/zh/lunar-moving-date-picker/
 - 財位怎麼找？明財位看門的位置（門開左看右前角、門開右看左前角），流年財位與文昌位看方位，屬民俗說法：https://roomfeng.win/zh/blog/wealth-corner-study-corner-feng-shui/
 - 客廳掛鐘位置圖（鐘面中心離地約 160–180 公分、沙發牆與玄關動線）：https://roomfeng.win/zh/blog/living-room-wall-clock-feng-shui/
 - 全室與臥室時鐘擺放禁忌（不掛床頭正上方、不對床尾、不正對大門）：https://roomfeng.win/zh/blog/clock-placement-feng-shui/
@@ -53,6 +55,8 @@
 - [家具尺寸適配檢查](https://roomfeng.win/zh/furniture-fit-checker/)
 - [臥室風水格局檢查](https://roomfeng.win/zh/feng-shui-bedroom-checker/)
 - [九宮方位圖產生器](https://roomfeng.win/zh/flying-star-floor-plan/)
+- [2027 入厝搬家吉日查詢](https://roomfeng.win/zh/lunar-moving-date-picker/)
+- [2027 過年日期與大掃除排程](https://roomfeng.win/zh/lunar-new-year-cleaning-planner/)
 - [開門視線與屏風尺寸計算](https://roomfeng.win/zh/doorway-sightline-check/)
 - [搬家家具尺寸檢查](https://roomfeng.win/zh/moving-furniture-size-check/)
 - [小房間配置指南](https://roomfeng.win/zh/small-bedroom-layout/)

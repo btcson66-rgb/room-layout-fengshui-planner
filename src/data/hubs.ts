@@ -66,6 +66,7 @@ export const hubContent: Record<string, HubContent> = {
     ],
     tools: [
       { href: '/zh/flying-star-floor-plan/', title: '2027 九宮方位圖產生器', note: '把財位、文昌位照比例畫進你家平面圖' },
+      { href: '/zh/lunar-new-year-cleaning-planner/', title: '2027 過年日期與大掃除排程', note: '送神到除夕，填幾間房就排好每天掃哪裡' },
       { href: '/zh/doorway-sightline-check/', title: '開門見什麼：移位與屏風尺寸計算', note: '衣櫃角、餐桌、床或爐台對門，算要移幾公分' },
       { href: '/zh/feng-shui-bedroom-checker/', title: '臥室風水格局檢查', note: '床、門、窗、鏡子與樑一次檢查' },
       { href: '/zh/bed-door-fix-selector/', title: '床對門化解方案選擇器', note: '依可行性排序化解做法並附最小尺寸' },
@@ -239,6 +240,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/bed-size-room-guide/#租屋買床搬得進拆得出', title: '租屋買床要注意什麼' },
     ],
     tools: [
+      { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家吉日查詢', note: '排除家人生肖、只看假日，附安床日與準備倒數' },
       { href: '/zh/moving-furniture-size-check/', title: '搬家家具尺寸檢查' },
       { href: '/zh/furniture-fit-checker/', title: '家具尺寸適配檢查' },
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具' },

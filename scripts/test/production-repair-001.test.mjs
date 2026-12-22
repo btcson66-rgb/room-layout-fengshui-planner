@@ -41,7 +41,7 @@ test('English 10 ft and both retained 3 m guides preserve distinct room envelope
 });
 
 test('home count and visitor-facing contact and privacy copy match the current site', async () => {
-  assert.match(await html('/'), />11 tools<\/span>/);
+  assert.match(await html('/'), />13 tools<\/span>/);
   const contact = await html('/contact/');
   assert.doesNotMatch(contact, /license-audit\.md|reference repo|靜態網站骨架|部署文件|MIT repository/);
   const privacy = await html('/privacy/');

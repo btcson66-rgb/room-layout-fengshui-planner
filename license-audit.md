@@ -10,6 +10,7 @@ This audit covers the direct dependencies installed for this project. Licenses w
 | `jspdf` | 4.2.1 | MIT | PDF export | Used by the planner tool's "Export PDF" feature. PNG export uses the native Canvas API with no extra dependency. |
 | `typescript` | 6.0.3 | Apache-2.0 | Type checking | Installed package metadata reports Apache-2.0. |
 | `sharp` | 0.34.5 | Apache-2.0 | Build-time brand asset generation | Dev dependency used by `scripts/generate-brand-assets.mjs` to rasterize self-made SVG artwork into committed PNG files. |
+| `lunar-javascript` | 1.7.9 | MIT | Lunar calendar data generation | Dev dependency used only by `scripts/generate-lunar-2027.mjs` to write `src/data/lunar2027.json`; not shipped to the browser. |
 | `exceljs` | 4.4.0 | MIT | On-demand XLSX generation | Loaded only when a Moving OS purchaser requests an XLSX export. |
 
 ## Self-Made Assets

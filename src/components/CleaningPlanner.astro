@@ -1,0 +1,166 @@
+---
+import { buildTasks, CLEANING_ROOMS, NEW_YEAR_EVE } from '../data/cleaningTasks';
+import { formatMinutes, longDate, planCleaning } from '../scripts/lunarDays';
+
+const START = '2027-01-16';
+const initial = planCleaning(buildTasks({}), { start: START, end: '2027-02-04', weekdayMinutes: 0, dayOffMinutes: 180 });
+---
+
+<section class="card clean-tool" aria-labelledby="clean-tool-heading" data-clean-tool>
+  <h2 id="clean-tool-heading">填你家幾間、每天多少時間，排到除夕前</h2>
+  <form class="clean-form" data-clean-form novalidate>
+    <div class="clean-fields">
+      <label>哪天開始<input type="date" name="start" value={START} min="2026-12-22" max={NEW_YEAR_EVE} required /></label>
+      <label>最晚哪天做完<input type="date" name="end" value="2027-02-04" min="2026-12-22" max={NEW_YEAR_EVE} required /></label>
+      <label>平日每天
+        <select name="weekdayMinutes"><option value="0" selected>不打掃</option><option value="30">30 分鐘</option><option value="60">1 小時</option><option value="120">2 小時</option></select>
+      </label>
+      <label>假日每天
+        <select name="dayOffMinutes"><option value="60">1 小時</option><option value="120">2 小時</option><option value="180" selected>3 小時</option><option value="300">5 小時</option></select>
+      </label>
+    </div>
+    <details>
+      <summary>調整空間與時間</summary>
+      <div class="clean-rooms">
+        {CLEANING_ROOMS.map((room) => (
+          <div class="clean-room" role="group" aria-label={room.name}>
+            {room.countable
+              ? <label>{room.name}<select name={`count-${room.id}`}>{[0, 1, 2, 3, 4].map((count) => <option value={count} selected={count === room.defaultCount}>{count} 間</option>)}</select></label>
+              : <label class="clean-check"><input type="checkbox" name={`count-${room.id}`} value="1" checked={room.defaultCount > 0} /> {room.name}</label>}
+            <label class="clean-minutes">{room.countable ? '每間' : '需要'}<input type="number" inputmode="numeric" name={`minutes-${room.id}`} min="10" max="600" step="10" value={room.minutes} aria-label={`${room.name}${room.countable ? '每間' : ''}需要幾分鐘`} />分鐘</label>
+          </div>
+        ))}
+      </div>
+    </details>
+    <p class="clean-error" role="alert" data-clean-error hidden></p>
+  </form>
+  <p class="clean-summary" role="status" data-clean-summary>總共約 {formatMinutes(initial.totalMinutes)}，分 {initial.days.length} 天做完。</p>
+  <ol class="clean-days" data-clean-days>
+    {initial.days.map((day) => (
+      <li>
+        <div class="clean-date"><time datetime={day.date}>{longDate(day.date)}</time><span>{formatMinutes(day.used)}</span></div>
+        <ul>{day.slots.map((slot) => <li><strong>{slot.name}{slot.part ? `（${slot.part}）` : ''}</strong>，{formatMinutes(slot.minutes)}<p>{slot.text}</p></li>)}</ul>
+      </li>
+    ))}
+  </ol>
+  <button class="button" type="button" data-clean-ics>加入手機行事曆（.ics）</button>
+  <p class="muted clean-note">分鐘數是方便開始的預設值，每家差很多，請改成自己的。資料只留在瀏覽器裡。</p>
+</section>
+
+<script>
+  import { buildTasks, CLEANING_ROOMS, NEW_YEAR_EVE, SEND_OFF_DAY } from '../data/cleaningTasks';
+  import { downloadIcs, formatMinutes, localToday, longDate, planCleaning, type CleaningPlan } from '../scripts/lunarDays';
+
+  const tool = document.querySelector<HTMLElement>('[data-clean-tool]');
+  const form = tool?.querySelector<HTMLFormElement>('[data-clean-form]');
+  if (tool && form) {
+    const summary = tool.querySelector<HTMLElement>('[data-clean-summary]')!;
+    const list = tool.querySelector<HTMLOListElement>('[data-clean-days]')!;
+    const error = tool.querySelector<HTMLElement>('[data-clean-error]')!;
+    const ics = tool.querySelector<HTMLButtonElement>('[data-clean-ics]')!;
+    const start = form.elements.namedItem('start') as HTMLInputElement;
+    const end = form.elements.namedItem('end') as HTMLInputElement;
+    const today = localToday();
+    let plan: CleaningPlan | null = null;
+
+    const make = (tag: string, text = '') => Object.assign(document.createElement(tag), { textContent: text });
+
+    const update = () => {
+      const data = new FormData(form);
+      const counts: Record<string, number> = {};
+      const minutes: Record<string, number> = {};
+      for (const room of CLEANING_ROOMS) {
+        counts[room.id] = Number(data.get(`count-${room.id}`) ?? 0);
+        minutes[room.id] = Number(data.get(`minutes-${room.id}`));
+      }
+      const badMinutes = CLEANING_ROOMS.some((room) => counts[room.id] > 0 && !(minutes[room.id] >= 10 && minutes[room.id] <= 600));
+      const message = today > NEW_YEAR_EVE ? '2027 年除夕已過，年前排程停用。下面的日期表仍可查。'
+        : !start.value || !end.value || !start.validity.valid || !end.validity.valid ? '日期請選 2026 年 12 月 22 日到 2027 年 2 月 5 日之間。'
+        : start.value > end.value ? '開始日要早於完成日。'
+        : badMinutes ? '每項時間請填 10 到 600 分鐘。' : '';
+      error.textContent = message;
+      error.hidden = !message;
+      list.hidden = Boolean(message);
+      summary.hidden = Boolean(message);
+      ics.disabled = Boolean(message);
+      plan = null;
+      if (message) return;
+      plan = planCleaning(buildTasks(counts, minutes), {
+        start: start.value, end: end.value,
+        weekdayMinutes: Number(data.get('weekdayMinutes')), dayOffMinutes: Number(data.get('dayOffMinutes')),
+      });
+      const early = plan.leftover.filter((item) => item.tooEarly);
+      const crowded = plan.leftover.filter((item) => !item.tooEarly);
+      const short = crowded.reduce((sum, item) => sum + item.minutes, 0);
+      const notes = [
+        early.length && `${early.map((item) => item.name).join('、')}要等 ${longDate(SEND_OFF_DAY)}送神後才清，請把完成日改到那天之後。`,
+        short && `還差 ${formatMinutes(short)}，排不下：${crowded.map((item) => item.name).join('、')}。提早開始、加長每天時間，或先放掉一項。`,
+      ].filter(Boolean);
+      summary.textContent = !plan.totalMinutes ? '還沒選要打掃的空間。'
+        : notes.length ? notes.join('')
+        : `總共約 ${formatMinutes(plan.totalMinutes)}，分 ${plan.days.length} 天做完。`;
+      ics.disabled = !plan.days.length;
+      list.replaceChildren(...plan.days.map((day) => {
+        const item = document.createElement('li');
+        const head = make('div');
+        head.className = 'clean-date';
+        const time = make('time', longDate(day.date));
+        time.setAttribute('datetime', day.date);
+        head.append(time, make('span', formatMinutes(day.used)));
+        const slots = document.createElement('ul');
+        for (const slot of day.slots) {
+          const row = document.createElement('li');
+          row.append(make('strong', `${slot.name}${slot.part ? `（${slot.part}）` : ''}`), `，${formatMinutes(slot.minutes)}`, make('p', slot.text));
+          slots.append(row);
+        }
+        item.append(head, slots);
+        return item;
+      }));
+    };
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('change', update);
+    ics.addEventListener('click', () => {
+      if (!plan) return;
+      downloadIcs(plan.days.map((day) => ({
+        date: day.date,
+        title: `大掃除：${day.slots.map((slot) => slot.name).join('、')}`,
+        text: day.slots.map((slot) => `${slot.name} ${formatMinutes(slot.minutes)}。${slot.text}`).join('\n'),
+      })), 'roomfeng-cleaning-2027.ics', 'clean');
+    });
+    // 過了預設開始日，就從今天排起；除夕當天只排當天。
+    if (today > start.value && today <= NEW_YEAR_EVE) start.value = today;
+    if (start.value > end.value) end.value = start.value;
+    update();
+  }
+</script>
+
+<style>
+  .clean-tool h2 { margin-top: 0; }
+  .clean-form { display: grid; gap: var(--space-4); }
+  .clean-fields { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+  .clean-fields label, .clean-room > label { display: grid; gap: var(--space-2); min-width: 0; font-weight: 700; }
+  .clean-form input:not([type='checkbox']), .clean-form select { width: 100%; min-width: 0; min-height: 2.75rem; padding: 0.6rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); color: inherit; font: inherit; font-weight: 400; }
+  .clean-form summary { min-height: 44px; padding-block: 0.6rem; font-weight: 700; cursor: pointer; }
+  .clean-rooms { display: grid; }
+  .clean-room { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding-block: var(--space-2); border-top: 1px solid var(--color-border); }
+  .clean-room > label { display: flex; align-items: center; }
+  .clean-room select { width: auto; }
+  .clean-check { min-height: 44px; }
+  .clean-room .clean-minutes { font-weight: 400; }
+  .clean-room .clean-minutes input { width: 5rem; }
+  .clean-error { margin: 0; padding: var(--space-3); border-left: 0.35rem solid #9b2c2c; background: rgba(155, 44, 44, 0.07); }
+  .clean-summary { margin: var(--space-5) 0 var(--space-3); font-weight: 700; }
+  .clean-days { margin: 0 0 var(--space-5); padding: 0; list-style: none; }
+  .clean-days > :global(li) { display: grid; gap: var(--space-2) var(--space-5); padding-block: var(--space-4); border-top: 1px solid var(--color-border); }
+  .clean-days :global(.clean-date) { display: flex; gap: var(--space-3); align-items: baseline; }
+  .clean-days :global(time) { font-weight: 700; }
+  .clean-days :global(.clean-date span) { color: var(--color-muted); }
+  .clean-days :global(ul) { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .clean-days :global(p) { margin: 0; color: var(--color-muted); }
+  .clean-note { margin: var(--space-4) 0 0; }
+  @media (min-width: 760px) {
+    .clean-days > :global(li) { grid-template-columns: 11rem minmax(0, 1fr); }
+    .clean-days :global(.clean-date) { display: grid; gap: 0; align-content: start; }
+  }
+</style>
