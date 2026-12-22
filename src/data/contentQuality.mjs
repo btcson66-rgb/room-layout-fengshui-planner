@@ -2,6 +2,9 @@ import { demandHeldBlogSlugs } from './searchDemandPolicy.mjs';
 
 // 編輯審核通過的文章（內容品質閘門）。是否真的可索引還要再過搜尋需求閘門，見下方。
 export const editorialApprovedBlogSlugs = new Set([
+  'altar-cleaning-before-new-year',
+  'round-dining-table-size-guide',
+  'spring-couplets-door-guide',
   'balcony-air-conditioner-outdoor-unit-feng-shui',
   'balcony-layout-guide',
   'balcony-privacy-screen-feng-shui',

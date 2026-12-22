@@ -81,3 +81,14 @@ export function computePlan(id, { root = process.cwd(), date }) {
   if (writes.size === 0) problems.push('方案沒有任何改動');
   return { plan, writes, addedRoutes, problems };
 }
+
+/** 「**重點。**後面接字」這種寫法 Markdown 不會變粗體，星號會直接露在頁面上。標點要放到 ** 外面。 */
+export function brokenBold(markdown) {
+  return markdown.split('\n').flatMap((line) => {
+    const parts = line.split('**');
+    if (parts.length % 2 === 0) return [line];
+    return parts.filter((part, index) => index % 2 === 1 && part
+      && ((/[\p{P}\p{S}]$/u.test(part) && /^[^\s\p{P}\p{S}]/u.test(parts[index + 1]))
+        || (/^[\p{P}\p{S}]/u.test(part) && /[^\s\p{P}\p{S}]$/u.test(parts[index - 1]))));
+  });
+}

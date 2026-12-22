@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { redirects } from '../../src/data/redirects.mjs';
-import { computePlan, MAX_NEW_PAGES, PLAN_ROOT, planBlockers, readCatalogue, readReleases } from '../lib/growth-plans.mjs';
+import { brokenBold, computePlan, MAX_NEW_PAGES, PLAN_ROOT, planBlockers, readCatalogue, readReleases } from '../lib/growth-plans.mjs';
 
 const catalogue = readCatalogue();
 const releases = readReleases();
@@ -35,6 +35,7 @@ for (const entry of waiting) {
       const text = writes.get(`src/content/blog/${slug}.md`);
       const length = text.split(/^---\s*$/m).slice(2).join('').replace(/\s/g, '').length;
       assert.ok(length >= 1800, `${slug}: ${length} characters`);
+      assert.deepEqual(brokenBold(text), [], slug);
       assert.ok(writes.get('src/data/contentQuality.mjs')?.includes(`'${slug}'`), `${slug} is not in the approved list`);
       assert.ok([...writes].some(([file, value]) => !file.endsWith(`${slug}.md`) && value.includes(`/zh/blog/${slug}/`)), `${slug} has no internal link`);
     }
@@ -68,4 +69,10 @@ test('computePlan rejects ambiguous anchors, existing targets and undeclared pag
   assert.deepEqual(good.problems, []);
   assert.equal(good.writes.get('a.txt'), '$& 2027-01-01 two two');
   assert.equal(good.writes.get('src/content/blog/new.md'), '2027-01-01');
+});
+
+test('brokenBold finds bold text that Markdown would print as asterisks', () => {
+  assert.deepEqual(brokenBold('**先量門。**再買'), ['先量門。']);
+  assert.deepEqual(brokenBold('前面**「上聯」**在右'), ['「上聯」', ]);
+  assert.deepEqual(brokenBold('**先量門**。再買\n- **電線**：檢查\n**結尾。**'), []);
 });

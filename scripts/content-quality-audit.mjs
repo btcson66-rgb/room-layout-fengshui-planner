@@ -5078,6 +5078,7 @@ for (const slug of allSlugs) {
     check(`render:${slug}:no-affiliate`, !/Shopee Affiliate|shopee\.tw/i.test(html), 'held pages must not show affiliate offers');
   } else {
     check(`render:${slug}:substantial-main`, htmlText(html).replace(/\s/g, '').length >= 1800, htmlText(html).replace(/\s/g, '').length);
+    check(`render:${slug}:no-literal-asterisks`, !htmlText(html).includes('**'), '粗體沒有轉換，頁面上會看到星號');
     // 文章內平面圖：錨點、渲染位置、幾何、與內文尺寸一致（見 scripts/lib/article-plans.mjs）。
     const planSource = await fs.readFile(path.join(contentRoot, `${slug}.md`), 'utf8');
     const planBody = bodyFromMarkdown(planSource);
