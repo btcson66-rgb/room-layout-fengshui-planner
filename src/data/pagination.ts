@@ -5,5 +5,6 @@
  * （分頁前 /zh/blog/ 是 857 KB），同時分頁導覽列出全部頁碼，
  * 任何一篇文章都在索引頁的兩次點擊內。
  */
-export const BLOG_PAGE_SIZE = 50;
+/** /zh/blog/3/ 以後的舊分頁已設 301；一頁 60 篇，文章在 120 篇以內就不會重新產生第 3 頁。 */
+export const BLOG_PAGE_SIZE = 60;
 export const CATEGORY_PAGE_SIZE = 50;

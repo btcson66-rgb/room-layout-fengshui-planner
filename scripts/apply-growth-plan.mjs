@@ -9,6 +9,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { computePlan, countArticles, isArticleRoute, paginationRoutes, planBlockers, PLAN_ROOT, readCatalogue, readReleases } from './lib/growth-plans.mjs';
 import { ROOMFENG_RELEASE_AUTHORITY } from './release-authority.mjs';
+import { redirects } from '../src/data/redirects.mjs';
 
 const args = process.argv.slice(2);
 const option = (name) => { const index = args.indexOf(name); return index === -1 ? undefined : args[index + 1]; };
@@ -28,6 +29,9 @@ if (entry.runbook) stop([`方案 ${entry.letter} 是操作手冊，請照 ${entr
 const releases = readReleases();
 const result = computePlan(entry.id, { date });
 const problems = [...planBlockers(entry, releases, date), ...result.problems];
+const addedRoutes = [...result.addedRoutes, ...paginationRoutes(countArticles(releases), result.addedRoutes.filter(isArticleRoute).length)];
+const redirected = new Set(redirects.map((redirect) => redirect.from));
+for (const route of addedRoutes) if (redirected.has(route)) problems.push(`${route} 目前是轉址來源，會和新頁面衝突；先處理 redirects 或調整每頁篇數`);
 if (!checkOnly && execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], { encoding: 'utf8' }).trim()) problems.push('工作目錄有未提交的修改，先提交再套用');
 
 const { buildPages, sitemapUrls } = ROOMFENG_RELEASE_AUTHORITY;
@@ -40,7 +44,6 @@ if (!args.includes('--offline')) {
 if (problems.length) stop(problems);
 
 const files = [...result.writes.keys()];
-const addedRoutes = [...result.addedRoutes, ...paginationRoutes(countArticles(releases), result.addedRoutes.filter(isArticleRoute).length)];
 if (checkOnly) {
   console.log(`方案 ${entry.letter}（${entry.id}）可以套用：${files.length} 個檔案，新增 ${result.addedRoutes.length} 頁`);
 } else {

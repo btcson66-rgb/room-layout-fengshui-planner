@@ -47,9 +47,9 @@ test('article counting ignores pagination and predicts the extra index page', ()
   assert.equal(isArticleRoute('/zh/blog/3/'), false);
   assert.equal(isArticleRoute('/zh/blog/5-ping-room/'), true);
   assert.equal(countArticles([{ addedRoutes: ['/zh/blog/a/', '/zh/blog/3/', '/zh/tool/'], removedRoutes: [] }]), 91);
-  assert.deepEqual(paginationRoutes(98, 2), []);
-  assert.deepEqual(paginationRoutes(99, 2), ['/zh/blog/3/']);
-  assert.deepEqual(paginationRoutes(101, 2), []);
+  assert.deepEqual(paginationRoutes(118, 2), []);
+  assert.deepEqual(paginationRoutes(119, 2), ['/zh/blog/3/']);
+  assert.deepEqual(paginationRoutes(121, 2), []);
 });
 
 test('linePrefix replaces the whole line and needs exactly one match', (t) => {

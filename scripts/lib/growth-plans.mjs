@@ -9,7 +9,7 @@ export const MAX_NEW_PAGES = 3;
 const DATE_TOKEN = '{{DATE}}';
 /** 2026-12-22 建立方案機制時的文章數，與 src/data/pagination.ts 的每頁篇數。 */
 export const BASELINE_ARTICLES = 90;
-export const ARTICLES_PER_PAGE = 50;
+export const ARTICLES_PER_PAGE = 60;
 
 /** 文章網址；/zh/blog/3/ 這種分頁不算文章。 */
 export const isArticleRoute = (route) => /^\/zh\/blog\/(?!\d+\/$)[^/]+\/$/.test(route);
