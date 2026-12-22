@@ -45,14 +45,14 @@ plans:
     roomWidthCm: 240
     roomLengthCm: 320
     caption: "朝屋內拜的擺法：人站在後門內側，矮桌在前方，面向客廳。流理台和矮桌之間留 70 公分可以走。"
-    ariaLabel: "240 乘 320 公分廚房平面圖：左牆是 60 乘 220 公分流理台，上牆右側是向外開的後門，門內是 60 乘 60 公分站立位置，前方是 60 乘 45 公分矮桌，下牆開口通往客廳"
+    ariaLabel: "240 乘 320 公分廚房平面圖：左牆是 60 乘 220 公分流理台，上牆右側是後門，門內是 60 乘 60 公分站立位置，前方是 60 乘 45 公分矮桌，下牆開口通往客廳"
     furniture:
       - { x: 0, y: 60, width: 60, depth: 220, label: "流理台", className: storage }
       - { x: 130, y: 90, width: 60, depth: 45, label: "矮桌", className: desk }
     zones:
       - { x: 130, y: 15, width: 60, depth: 60, label: "人站這裡" }
     openings:
-      - { kind: door, wall: top, offset: 125, width: 80, swing: out, hinge: end, label: "後門" }
+      - { kind: opening, wall: top, offset: 125, width: 80, label: "後門" }
       - { kind: opening, wall: bottom, offset: 100, width: 100, label: "往客廳" }
 ---
 

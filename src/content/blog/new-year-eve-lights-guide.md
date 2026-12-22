@@ -42,7 +42,7 @@ plans:
     wallItems:
       - { wall: right, offset: 60, width: 14, label: "夜燈" }
       - { wall: bottom, offset: 120, width: 40, label: "玄關燈" }
-    route: "M 285 12 L 285 290 L 265 345"
+    route: "M 285 42 L 285 290 L 265 345"
 ---
 
 # 除夕燈要全開嗎？開到幾點、睡覺能不能關：各房間留燈表
