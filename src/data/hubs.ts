@@ -64,6 +64,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/balcony-layout-guide/#排水孔前', title: '陽台排水孔風水怎麼整理', note: '防颱、積水、雜物與逃生動線' },
       { href: '/zh/blog/dining-table-facing-door-feng-shui/', title: '開門見餐桌怎麼化解', note: '餐桌對大門的調整與走道尺寸' },
       { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },
+      { href: '/zh/blog/offering-table-setup-guide/', title: '拜拜桌子怎麼擺', note: '高度、三排供品與祖先、地基主平面圖' },
       { href: '/zh/blog/new-year-housework-taboos/', title: '過年可以掃地、洗衣服嗎', note: '2027 初一到初五家事對照表' },
     ],
     tools: [
@@ -241,6 +242,7 @@ export const hubContent: Record<string, HubContent> = {
     featured: [
       { href: '/zh/blog/moving-furniture-checklist/', title: '搬家家具尺寸檢查清單', note: '新家放得下，也要搬得進去、用得順' },
       { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },
+      { href: '/zh/blog/moving-before-lunar-new-year/', title: '過年前搬家好嗎', note: '2027 元旦到除夕的入宅日與 30 天時間表' },
       { href: '/zh/blog/bed-size-room-guide/#租屋買床搬得進拆得出', title: '租屋買床要注意什麼' },
     ],
     tools: [
@@ -279,6 +281,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/living-room-tv-viewing-distance-feng-shui/', title: '客廳電視風水怎麼放', note: '觀看距離、螢幕高度、散熱與沙發動線' },
       { href: '/zh/living-room-furniture-layout/#落地燈與電線', title: '客廳落地燈風水怎麼擺', note: '照明方向、沙發視線、電線與夜間動線' },
       { href: '/zh/blog/living-room-air-conditioner-feng-shui/', title: '客廳冷氣位置怎麼選', note: '沙發、出風角度與坪數的對照' },
+      { href: '/zh/blog/new-year-eve-lights-guide/', title: '除夕燈要全開嗎', note: '各房間留燈表與一晚電費' },
       { href: '/zh/blog/new-year-plants-placement/', title: '過年植物擺哪裡', note: '金桔、發財樹、開運竹的光線與貓狗安全表' },
       { href: '/zh/living-room-furniture-layout/#植物與窗邊', title: '客廳窗戶風水怎麼規劃', note: '家具距離、採光、開窗、通風與防墜' },
     ],

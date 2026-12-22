@@ -22,5 +22,25 @@
       "/zh/blog/new-year-plants-placement/"
     ],
     "removedRoutes": []
+  },
+  {
+    "id": "d-links-lunar",
+    "appliedOn": "2026-12-22",
+    "previousBuildPages": 197,
+    "previousSitemapUrls": 167,
+    "addedRoutes": [],
+    "removedRoutes": []
+  },
+  {
+    "id": "l-new-year-3",
+    "appliedOn": "2026-12-22",
+    "previousBuildPages": 197,
+    "previousSitemapUrls": 167,
+    "addedRoutes": [
+      "/zh/blog/new-year-eve-lights-guide/",
+      "/zh/blog/offering-table-setup-guide/",
+      "/zh/blog/moving-before-lunar-new-year/"
+    ],
+    "removedRoutes": []
   }
 ]

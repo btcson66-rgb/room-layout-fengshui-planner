@@ -1,0 +1,58 @@
+{
+  "addedRoutes": [
+    "/zh/blog/new-year-eve-lights-guide/",
+    "/zh/blog/offering-table-setup-guide/",
+    "/zh/blog/moving-before-lunar-new-year/"
+  ],
+  "touch": [
+    "src/content/blog/altar-cleaning-before-new-year.md",
+    "src/content/blog/moving-furniture-checklist.md"
+  ],
+  "replacements": [
+    {
+      "file": "src/data/contentQuality.mjs",
+      "find": "  'furniture-measurement-checklist',\n",
+      "replace": "  'furniture-measurement-checklist',\n  'new-year-eve-lights-guide',\n  'offering-table-setup-guide',\n  'moving-before-lunar-new-year',\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },\n",
+      "replace": "      { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },\n      { href: '/zh/blog/offering-table-setup-guide/', title: '拜拜桌子怎麼擺', note: '高度、三排供品與祖先、地基主平面圖' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/living-room-air-conditioner-feng-shui/', title: '客廳冷氣位置怎麼選', note: '沙發、出風角度與坪數的對照' },\n",
+      "replace": "      { href: '/zh/blog/living-room-air-conditioner-feng-shui/', title: '客廳冷氣位置怎麼選', note: '沙發、出風角度與坪數的對照' },\n      { href: '/zh/blog/new-year-eve-lights-guide/', title: '除夕燈要全開嗎', note: '各房間留燈表與一晚電費' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n",
+      "replace": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n      { href: '/zh/blog/moving-before-lunar-new-year/', title: '過年前搬家好嗎', note: '2027 元旦到除夕的入宅日與 30 天時間表' },\n"
+    },
+    {
+      "file": "public/llms.txt",
+      "find": "- 2027 年入厝搬家與安床吉日（民俗參考）",
+      "replace": "- 除夕留燈（民俗參考）：不必整晚全開，睡覺時在客廳或玄關留一盞小燈到初一天亮：https://roomfeng.win/zh/blog/new-year-eve-lights-guide/\n- 拜拜桌子：拜祖先用約 74 公分高的桌子放神桌前，拜地基主用矮桌放廚房或後門附近：https://roomfeng.win/zh/blog/offering-table-setup-guide/\n- 過年前搬家：2027 年元旦到除夕有 10 個宜入宅日，週末是 1/2、1/17、1/23：https://roomfeng.win/zh/blog/moving-before-lunar-new-year/\n- 2027 年入厝搬家與安床吉日（民俗參考）"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "  { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家與安床吉日查詢' },\n",
+      "replace": "  { href: '/zh/blog/new-year-eve-lights-guide/', title: '除夕燈要全開嗎，開到幾點' },\n  { href: '/zh/blog/offering-table-setup-guide/', title: '拜拜桌子高度、方向與供品位置' },\n  { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家與安床吉日查詢' },\n"
+    },
+    {
+      "file": "src/pages/zh/lunar-moving-date-picker.astro",
+      "find": "  { href: '/zh/blog/moving-furniture-checklist/', title: '搬家前家具要量什麼' },\n",
+      "replace": "  { href: '/zh/blog/moving-before-lunar-new-year/', title: '過年前搬家：元旦到除夕的入宅日與時間表' },\n  { href: '/zh/blog/moving-furniture-checklist/', title: '搬家前家具要量什麼' },\n"
+    },
+    {
+      "file": "src/content/blog/altar-cleaning-before-new-year.md",
+      "find": "平時不要為了年度方位搬動神桌。",
+      "replace": "平時不要為了年度方位搬動神桌。除夕要加一張供桌的話，尺寸和供品位置見[拜拜桌子怎麼擺](/zh/blog/offering-table-setup-guide/)。"
+    },
+    {
+      "file": "src/content/blog/moving-furniture-checklist.md",
+      "find": "- **樓層費與距離費怎麼算？** 沒電梯的樓層通常另計。",
+      "replace": "- **樓層費與距離費怎麼算？** 沒電梯的樓層通常另計。過年前是旺季，約車時間見[過年前搬家時間表](/zh/blog/moving-before-lunar-new-year/)。"
+    }
+  ]
+}
