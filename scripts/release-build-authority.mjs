@@ -29,7 +29,7 @@ const report = {
   sitemapUrls,
   expectedBuildPages: ROOMFENG_RELEASE_AUTHORITY.buildPages,
   expectedSitemapUrls: ROOMFENG_RELEASE_AUTHORITY.sitemapUrls,
-  authorityTransition: ROOMFENG_RELEASE_AUTHORITY.adsenseLowValue002,
+  authorityTransition: ROOMFENG_RELEASE_AUTHORITY.yearlyDirection001,
   pass: htmlFiles === ROOMFENG_RELEASE_AUTHORITY.buildPages
     && sitemapUrls === ROOMFENG_RELEASE_AUTHORITY.sitemapUrls,
 };

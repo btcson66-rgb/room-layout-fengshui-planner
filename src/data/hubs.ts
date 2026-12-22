@@ -54,6 +54,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '陽台的排水與逃生要怎麼一起顧？', a: '先確認排水孔不被雜物堵住、避難通道不被堆放物佔用，再談擺設的風水說法。', href: '/zh/blog/balcony-layout-guide/#排水孔前', linkText: '陽台排水孔風水怎麼整理' },
     ],
     featured: [
+      { href: '/zh/blog/wealth-corner-study-corner-feng-shui/', title: '財位怎麼找？明財位、流年財位與文昌位', note: '四種位置畫在同一張客廳平面圖，附 2026／2027 對照' },
       { href: '/zh/blog/bed-facing-door-feng-shui/', title: '床頭對門、床尾對門要分開處理', note: '臥室最常見的風水問題，附實牆與開門視線判斷' },
       { href: '/zh/blog/beam-over-desk-bed-layout/', title: '橫樑壓床完整指南', note: '床型、床邊家具與不能移床時的完整處理順序' },
       { href: '/zh/blog/beam-over-desk-bed-layout/#樑下書桌椅子往後退和起身才是關鍵', title: '橫樑壓書桌完整指南', note: '椅子、起身空間、螢幕反光與租屋工作區' },
@@ -64,6 +65,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },
     ],
     tools: [
+      { href: '/zh/flying-star-floor-plan/', title: '2027 九宮方位圖產生器', note: '把財位、文昌位照比例畫進你家平面圖' },
       { href: '/zh/feng-shui-bedroom-checker/', title: '臥室風水格局檢查', note: '床、門、窗、鏡子與樑一次檢查' },
       { href: '/zh/bed-door-fix-selector/', title: '床對門化解方案選擇器', note: '依可行性排序化解做法並附最小尺寸' },
       { href: '/zh/beam-layout-fix-check/', title: '樑下配置化解檢查器' },

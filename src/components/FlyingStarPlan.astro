@@ -1,0 +1,171 @@
+---
+import { DIRECTIONS, planRoom, renderPlanSvg } from '../scripts/flyingStar';
+import { summarizePlan } from '../scripts/flyingStarSummary';
+
+const initial = planRoom({ year: 2027, widthCm: 360, depthCm: 420, door: 'left', facingDegrees: 180 });
+---
+
+<section class="card star-tool" aria-labelledby="star-tool-heading" data-star-tool>
+  <h2 id="star-tool-heading">填四個數字，畫出你家的 2027 九宮方位圖</h2>
+  <div class="star-layout">
+    <form class="star-form" data-star-form novalidate>
+      <fieldset>
+        <legend>年份</legend>
+        <div class="star-options">
+          <label><input type="radio" name="year" value="2027" checked /> 2027（2 月 4 日立春後）</label>
+          <label><input type="radio" name="year" value="2026" /> 2026（立春前仍適用）</label>
+        </div>
+      </fieldset>
+      <div class="star-fields">
+        <label>門這面牆的長度（公分）
+          <input name="widthCm" type="number" inputmode="numeric" min="150" max="2000" step="1" value="360" required />
+        </label>
+        <label>門到對面牆的距離（公分）
+          <input name="depthCm" type="number" inputmode="numeric" min="150" max="2000" step="1" value="420" required />
+        </label>
+        <label>進門面向室內，門開在
+          <select name="door">
+            <option value="left" selected>左邊</option>
+            <option value="center">中間</option>
+            <option value="right">右邊</option>
+          </select>
+        </label>
+        <label>門朝哪個方位
+          <select name="facing">
+            {DIRECTIONS.map((direction, index) => <option value={index * 45} selected={direction === '南'}>朝{direction}</option>)}
+          </select>
+        </label>
+        <label class="star-wide">指南針度數（站在門口、面向屋外）
+          <input name="facingDegrees" type="number" inputmode="numeric" min="0" max="360" step="1" value="180" required aria-describedby="star-degree-help" />
+          <small id="star-degree-help">不知道度數就只選方位。北 0、東 90、南 180、西 270。</small>
+        </label>
+      </div>
+      <p class="star-error" data-star-error role="alert" hidden></p>
+      <div class="star-actions">
+        <button class="button" type="button" data-star-download>下載這張圖</button>
+        <a class="button secondary" href="/zh/room-layout-planner/?rf_quick_handoff=1" data-star-planner data-planner-handoff="">帶進房間規劃工具</a>
+      </div>
+    </form>
+    <div class="star-drawing" data-star-drawing set:html={renderPlanSvg(initial)} />
+  </div>
+  <div class="star-result" aria-live="polite" data-star-result>
+    <ul>{summarizePlan(initial).map((line) => <li><strong>{line.title}：</strong>{line.text}</li>)}</ul>
+  </div>
+  <p class="muted star-note">星名旁的「財位」「文昌位」「宜靜」是民俗稱呼，不代表真的會發生什麼。所有計算都在你的瀏覽器裡完成，尺寸不會上傳。請先讀 <a href="/disclaimer/">免責聲明</a>。</p>
+</section>
+
+<script>
+  import { planRoom, renderPlanSvg, type DoorPosition, type RoomPlan } from '../scripts/flyingStar';
+  import { plannerItems, summarizePlan } from '../scripts/flyingStarSummary';
+  import { createQuickHandoff, installPlannerHandoffLinks } from '../planner/quick-handoff';
+
+  const tool = document.querySelector<HTMLElement>('[data-star-tool]');
+  const form = tool?.querySelector<HTMLFormElement>('[data-star-form]');
+  if (tool && form) {
+    const drawing = tool.querySelector<HTMLElement>('[data-star-drawing]')!;
+    const result = tool.querySelector<HTMLElement>('[data-star-result]')!;
+    const error = tool.querySelector<HTMLElement>('[data-star-error]')!;
+    const planner = tool.querySelector<HTMLAnchorElement>('[data-star-planner]')!;
+    const download = tool.querySelector<HTMLButtonElement>('[data-star-download]')!;
+    const facing = form.elements.namedItem('facing') as HTMLSelectElement;
+    const degrees = form.elements.namedItem('facingDegrees') as HTMLInputElement;
+    let plan: RoomPlan | null = null;
+
+    const update = () => {
+      const data = new FormData(form);
+      const widthCm = Number(data.get('widthCm'));
+      const depthCm = Number(data.get('depthCm'));
+      const facingDegrees = Number(data.get('facingDegrees'));
+      const sizeOk = [widthCm, depthCm].every((value) => value >= 150 && value <= 2000);
+      const ratioOk = Math.max(widthCm, depthCm) <= Math.min(widthCm, depthCm) * 4;
+      const degreesOk = degrees.value !== '' && facingDegrees >= 0 && facingDegrees <= 360;
+      const message = !sizeOk ? '長度請填 150 到 2000 公分。'
+        : !ratioOk ? '長邊超過短邊的 4 倍，九等分後每格太窄，請分成兩個區域各算一次。'
+        : !degreesOk ? '度數請填 0 到 360。' : '';
+      error.textContent = message;
+      error.hidden = !message;
+      download.disabled = Boolean(message);
+      planner.toggleAttribute('aria-disabled', Boolean(message));
+      if (message) {
+        planner.dataset.plannerHandoff = '';
+        return;
+      }
+      plan = planRoom({ year: Number(data.get('year')), widthCm, depthCm, door: data.get('door') as DoorPosition, facingDegrees });
+      drawing.innerHTML = renderPlanSvg(plan);
+      const list = document.createElement('ul');
+      for (const line of summarizePlan(plan)) {
+        const item = document.createElement('li');
+        const title = document.createElement('strong');
+        title.textContent = `${line.title}：`;
+        item.append(title, line.text);
+        list.append(item);
+      }
+      result.replaceChildren(list);
+      planner.dataset.plannerHandoff = JSON.stringify(createQuickHandoff({
+        source: 'flying-star-floor-plan',
+        roomWidthCm: widthCm,
+        roomLengthCm: depthCm,
+        items: plannerItems(plan),
+      }));
+    };
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    facing.addEventListener('change', () => { degrees.value = facing.value; update(); });
+    degrees.addEventListener('input', () => {
+      if (degrees.value !== '') facing.value = String((Math.round(Number(degrees.value) / 45) % 8) * 45);
+    });
+    form.addEventListener('input', update);
+    planner.addEventListener('click', (event) => { if (!planner.dataset.plannerHandoff) event.preventDefault(); });
+
+    download.addEventListener('click', async () => {
+      const svg = drawing.querySelector('svg');
+      if (!svg || !plan) return;
+      const { width, height } = svg.viewBox.baseVal;
+      const scale = 1600 / Math.max(width, height);
+      const copy = svg.cloneNode(true) as SVGSVGElement;
+      copy.setAttribute('width', String(width * scale));
+      copy.setAttribute('height', String(height * scale));
+      const image = new Image();
+      image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+      canvas.getContext('2d')?.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const link = document.createElement('a');
+      link.download = `roomfeng-${plan.input.year}-${plan.input.widthCm}x${plan.input.depthCm}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    update();
+    installPlannerHandoffLinks(tool);
+  }
+</script>
+
+<style>
+  .star-tool h2 { margin-top: 0; }
+  .star-layout { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  .star-form { display: grid; gap: var(--space-4); align-content: start; }
+  .star-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .star-form legend { padding: 0; font-weight: 700; }
+  .star-options { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); }
+  .star-options label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+  .star-fields { display: grid; gap: var(--space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .star-fields label { display: grid; gap: var(--space-2); min-width: 0; font-weight: 700; }
+  .star-wide { grid-column: 1 / -1; }
+  .star-fields small { color: var(--color-muted); font-weight: 400; }
+  .star-fields input, .star-fields select {
+    width: 100%; min-height: 2.75rem; padding: 0.6rem; border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm); background: var(--color-surface); color: inherit;
+  }
+  .star-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .star-actions [aria-disabled], .star-actions button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .star-error { margin: 0; padding: var(--space-3); border-left: 0.35rem solid #9b2c2c; background: rgba(155, 44, 44, 0.07); }
+  .star-drawing :global(svg) { display: block; width: 100%; max-height: 40rem; margin-inline: auto; }
+  .star-result { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+  .star-result :global(ul) { display: grid; gap: var(--space-3); margin: 0; padding-left: 1.2rem; }
+  .star-note { margin: var(--space-5) 0 0; }
+  @media (max-width: 420px) { .star-fields { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 860px) { .star-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+</style>

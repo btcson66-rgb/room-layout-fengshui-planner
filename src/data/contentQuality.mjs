@@ -91,6 +91,7 @@ export const editorialApprovedBlogSlugs = new Set([
   'under-bed-storage-feng-shui',
   'wardrobe-facing-bed-feng-shui',
   'wardrobe-placement-bedroom',
+  'wealth-corner-study-corner-feng-shui',
 ]);
 
 // 可索引文章 = 編輯審核通過 − 搜尋需求不足（GSC 3 個月 clicks／impressions 未達門檻）。
