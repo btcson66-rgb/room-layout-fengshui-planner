@@ -4,13 +4,15 @@ import { reviewReadyBlogSlugs, reviewReadyCategorySlugs } from '../src/data/cont
 import { demandHeldBlogSlugs } from '../src/data/searchDemandPolicy.mjs';
 import { anchorProblems, geometryProblems, parsePlans, renderProblems, textProblems } from './lib/article-plans.mjs';
 import { CLOUDFLARE_STATIC_REDIRECT_LIMIT, redirects } from '../src/data/redirects.mjs';
+import { GROWTH_AUTHORITY } from './release-authority.mjs';
 
 const root = process.cwd();
 const contentRoot = path.join(root, 'src', 'content', 'blog');
 const distRoot = path.join(root, 'dist');
 const failures = [];
 const checks = [];
-const expectedReviewReadyCount = 90;
+// 2026-12-22 的 90 篇，加上之後由 growth-plans 上線的文章。
+const expectedReviewReadyCount = 90 + GROWTH_AUTHORITY.addedRoutes.filter((route) => route.startsWith('/zh/blog/')).length;
 /**
  * 「N 日／N 天／N 晚（觀察、測試）」與「四場景」這類試用期字樣。只比對整個 pattern 就是
  * 這種字樣的情況（例如 /七日/、/7 晚|七晚/、/7 天界線測試/），不會誤傷 /有效日期/、/天窗/。

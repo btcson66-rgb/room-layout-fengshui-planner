@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">春聯位置圖</title>
+  <desc id="desc">從門外面對大門的立面圖：右手邊貼上聯，左手邊貼下聯，橫批貼在門框上方，福字貼在門片中間。</desc>
+  <rect width="960" height="640" rx="24" fill="#f7f4eb"/>
+  <rect x="180" y="40" width="600" height="520" fill="#fff" stroke="#33443b" stroke-width="4"/>
+  <path d="M60 560H900" stroke="#33443b" stroke-width="8"/>
+  <rect x="378" y="128" width="204" height="432" fill="#dfe6e1" stroke="#33443b" stroke-width="4"/>
+  <rect x="390" y="140" width="180" height="420" fill="#c9d5ce" stroke="#33443b" stroke-width="3"/>
+  <circle cx="548" cy="370" r="9" fill="#33443b"/>
+  <circle cx="480" cy="232" r="5" fill="#33443b"/>
+  <rect x="606" y="150" width="34" height="213" fill="#b54a46"/>
+  <rect x="320" y="150" width="34" height="213" fill="#b54a46"/>
+  <rect x="400" y="72" width="160" height="34" fill="#b54a46"/>
+  <path d="M480 256L526 302L480 348L434 302Z" fill="#b54a46"/>
+  <g font-family="sans-serif" text-anchor="middle" fill="#fff" font-weight="700">
+    <text x="623" y="232" font-size="24">上</text><text x="623" y="264" font-size="24">聯</text>
+    <text x="337" y="232" font-size="24">下</text><text x="337" y="264" font-size="24">聯</text>
+    <text x="480" y="97" font-size="23">橫批</text><text x="480" y="314" font-size="34">福</text>
+  </g>
+  <g font-family="sans-serif" fill="#26352e" font-size="22">
+    <text x="800" y="200" font-weight="700">右手邊</text><text x="800" y="230">最後一字</text><text x="800" y="258">三、四聲</text>
+    <text x="70" y="200" font-weight="700">左手邊</text><text x="70" y="230">最後一字</text><text x="70" y="258">一、二聲</text>
+    <text x="480" y="608" text-anchor="middle" fill="#4a5c52">從門外面對大門看。門 90 × 210 公分，春聯 15.8 × 106.5 公分，依比例繪製。</text>
+  </g>
+  <path d="M790 215H652M790 215M168 215H308" stroke="#2f7d57" stroke-width="3"/>
+</svg>

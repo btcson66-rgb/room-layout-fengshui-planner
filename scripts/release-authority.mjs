@@ -5,12 +5,33 @@
  * provenance. Historical baselines remain in their original evidence files.
  */
 import { CONTENT_CLEANUP_TRANSITION } from './content-cleanup-transition.mjs';
+import { readFileSync } from 'node:fs';
 import { adsenseReviewNoindexPaths } from '../src/config/adsense-review.mjs';
+
+/** 2026-12-22 之後的頁數由 growth-plans/releases.json 逐筆累加，不再手改數字。 */
+export const GROWTH_BASELINE = Object.freeze({ buildPages: 191, sitemapUrls: 161 });
+
+/** releases：scripts/apply-growth-plan.mjs 寫入的紀錄。每筆的 previous* 必須接得上前一筆。 */
+export function deriveGrowthAuthority(releases, baseline = GROWTH_BASELINE) {
+  const current = { ...baseline };
+  for (const release of releases) {
+    if (release.previousBuildPages !== current.buildPages || release.previousSitemapUrls !== current.sitemapUrls) {
+      throw new Error(`growth-plans/releases.json：${release.id} 的前一版頁數接不上 ${current.buildPages}/${current.sitemapUrls}`);
+    }
+    const change = release.addedRoutes.length - release.removedRoutes.length;
+    current.buildPages += change;
+    current.sitemapUrls += change;
+  }
+  const routeReleases = releases.filter((release) => release.addedRoutes.length + release.removedRoutes.length > 0);
+  return { ...current, addedRoutes: releases.flatMap((release) => release.addedRoutes), lastRouteRelease: routeReleases.at(-1) };
+}
+
+export const GROWTH_AUTHORITY = deriveGrowthAuthority(JSON.parse(readFileSync(new URL('../growth-plans/releases.json', import.meta.url), 'utf8')));
 
 export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
   contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-  buildPages: 191,
-  sitemapUrls: 161,
+  buildPages: GROWTH_AUTHORITY.buildPages,
+  sitemapUrls: GROWTH_AUTHORITY.sitemapUrls,
   // 2026-12-22 2027 農曆工具：入厝搬家選日、過年日期與大掃除排程；沒有網址被移除或轉址。
   lunarYear2027: Object.freeze({
     previousBuildPages: 189,
@@ -123,3 +144,6 @@ export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
     baselineCorrectionPullRequest: 104,
   }),
 });
+
+/** 最近一次增減網址的發布；部署前線上仍是它的 previous 數字。 */
+export const CURRENT_TRANSITION = GROWTH_AUTHORITY.lastRouteRelease ?? ROOMFENG_RELEASE_AUTHORITY.lunarYear2027;
