@@ -2,7 +2,7 @@
 title: "小房間收納怎麼分區？先盤點 30 件常用物品再買收納盒"
 description: "不要先買收納盒。先列出每天會拿的 30 件物品，分成五個存放區，再依剩餘空間決定盒子尺寸。"
 date: "2026-06-28"
-updated: "2026-12-21"
+updated: "2026-12-22"
 category: "room-planning"
 tags:
   - 小房間收納
@@ -196,7 +196,7 @@ relatedPosts: ["furniture-measurement-checklist", "room-circulation-width-guide"
 2. 再換衣物與寢具。
 3. 最後才減量和微調位置。
 
-發現發霉，先找出水氣從哪裡來，再清潔。
+發現發霉，先找出水氣從哪裡來，再清潔。年前大掃除也會把家具移開，可以用[2027 過年大掃除排程](/zh/lunar-new-year-cleaning-planner/)排在同一天檢查。
 
 ## 高櫃與層架的防傾倒檢查
 
