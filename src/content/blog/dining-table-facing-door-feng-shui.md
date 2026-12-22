@@ -16,7 +16,7 @@ keywords:
   - 餐桌擺放位置
   - 客餐廳風水動線
   - 小宅餐桌配置
-relatedTools: ["/zh/category/feng-shui/", "/zh/room-layout-planner/", "/zh/living-room-furniture-layout/", "/zh/furniture-fit-checker/"]
+relatedTools: ["/zh/doorway-sightline-check/", "/zh/category/feng-shui/", "/zh/room-layout-planner/", "/zh/living-room-furniture-layout/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["entryway-shoe-cabinet-feng-shui", "living-room-coffee-table-feng-shui"]
 howToName: "餐桌與大門動線檢查"
 howToTotalTime: "PT45M"

@@ -16,7 +16,7 @@ keywords:
   - 書桌背對門
   - 書桌風水
   - 讀書桌擺放
-relatedTools: ["/zh/bed-desk-wardrobe-layout/", "/zh/small-bedroom-layout/", "/zh/room-layout-planner/"]
+relatedTools: ["/zh/doorway-sightline-check/", "/zh/bed-desk-wardrobe-layout/", "/zh/small-bedroom-layout/", "/zh/room-layout-planner/"]
 relatedPosts: ["student-room-layout-guide", "bed-head-against-wall", "room-circulation-width-guide", "home-office-bedroom-layout"]
 howToName: "書桌對門檢查：通行帶、椅後空間與分心來源"
 howToTotalTime: "PT30M"

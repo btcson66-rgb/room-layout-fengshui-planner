@@ -53,6 +53,7 @@
 - [家具尺寸適配檢查](https://roomfeng.win/zh/furniture-fit-checker/)
 - [臥室風水格局檢查](https://roomfeng.win/zh/feng-shui-bedroom-checker/)
 - [九宮方位圖產生器](https://roomfeng.win/zh/flying-star-floor-plan/)
+- [開門視線與屏風尺寸計算](https://roomfeng.win/zh/doorway-sightline-check/)
 - [搬家家具尺寸檢查](https://roomfeng.win/zh/moving-furniture-size-check/)
 - [小房間配置指南](https://roomfeng.win/zh/small-bedroom-layout/)
 - [床桌衣櫃配置](https://roomfeng.win/zh/bed-desk-wardrobe-layout/)

@@ -1,0 +1,141 @@
+---
+import Layout from '../../components/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import DoorSightlineTool from '../../components/DoorSightlineTool.astro';
+import { SIGHTLINE_PRESETS } from '../../data/doorSightline';
+import { siteUrl } from '../../data/site';
+import { analyzeSightline } from '../../scripts/doorSightline';
+
+const title = '開門見衣櫃角、餐桌、床怎麼辦？移位與屏風尺寸計算';
+const description = '開門就看到衣櫃角、餐桌、床或爐台？填門和家具的位置，算出要平移幾公分才錯開，屏風要多寬、多高才遮得住，還有旁邊剩多少走道。';
+const canonical = '/zh/doorway-sightline-check/';
+const find = (label: string) => SIGHTLINE_PRESETS.find((preset) => preset.label === label)!;
+const details: Record<string, { folk: string; first: string; href: string; link: string }> = {
+  衣櫃: { folk: '櫃角朝人，俗稱「角煞」', first: '櫃角離走道多遠，櫃門打開還能不能過', href: '/zh/blog/wardrobe-facing-bed-feng-shui/', link: '衣櫃角與側面的三種調整' },
+  餐桌: { folk: '一進門見膳，俗稱「漏財」', first: '椅子拉開 75 公分會不會碰到門片', href: '/zh/blog/dining-table-facing-door-feng-shui/', link: '開門見餐桌的四種做法' },
+  床: { folk: '房門沖床', first: '走道光線、聲音與躺著時的隱私', href: '/zh/blog/bed-facing-door-feng-shui/', link: '床頭與床尾對門分開看' },
+  書桌: { folk: '背後無靠、氣流直沖', first: '椅子後退會不會占到門口走道', href: '/zh/blog/desk-facing-door-layout/', link: '書桌對門與背對門' },
+  爐台或水槽: { folk: '開門見灶', first: '有人開門時，爐前的人會不會被門片打到', href: '/zh/blog/stove-facing-door-feng-shui/', link: '瓦斯爐與水槽對門' },
+  鏡子: { folk: '鏡子對門', first: '半夜開燈的反光，還有玻璃是否固定', href: '/zh/blog/entryway-mirror-feng-shui/', link: '玄關鏡子放哪裡' },
+};
+const rows = SIGHTLINE_PRESETS.map((preset) => ({ label: preset.label, ...details[preset.label], result: analyzeSightline(preset.input) }));
+const table = find('餐桌').input;
+const screenFor = (height: number, y: number) => analyzeSightline({ ...table, item: { ...table.item, y, height } }).screen!;
+const distances = [150, 220, 300];
+const heights = [{ height: 75, label: '桌面（75 公分）' }, { height: 120, label: '矮櫃（120 公分）' }, { height: 200, label: '衣櫃（200 公分）' }];
+const wardrobe = analyzeSightline(find('衣櫃').input);
+const faq = [
+  { q: '開門見衣櫃角一定要化解嗎？', a: '不一定。先看走路會不會碰到櫃角、櫃門能不能全開。都沒問題，只是心裡在意，把櫃角移出門洞正前方，或在櫃側放一盆不擋路的植物就夠了。' },
+  { q: '屏風 120 公分高夠嗎？', a: '要看站多遠。眼睛高 155 公分的人站在門口，屏風離門 105 公分、餐桌離門 220 公分時，要 130 公分高才能完全遮住桌面。120 公分會露出靠裡面的桌緣。' },
+  { q: '屏風可以放在門一打開的地方嗎？', a: '門往室內開時，屏風至少要離門一個門寬再多 10 公分。85 公分的門，就是 95 公分以上。還要留至少一側 60 公分走道，75 公分會更好走。' },
+  { q: '門簾可以代替屏風嗎？', a: '房門可以，前提是門簾不會拖地或纏到門把。掛在廚房門時要離爐火遠一點。大門是逃生出口，不建議掛會擋路或卡住門的布簾。' },
+  { q: '租屋不能移動大衣櫃怎麼辦？', a: '先貼護角、補一盞走道燈，並清空櫃角旁的地面。需要遮視線時選有底座的窄屏風，不要在房東的牆或門框上鑽孔。' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: '開門視線與屏風尺寸計算器', applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any', url: `${siteUrl}${canonical}`, description, inLanguage: 'zh-TW', isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '居家風水與民俗參考', item: `${siteUrl}/zh/category/feng-shui/` },
+      { '@type': 'ListItem', position: 3, name: '開門視線計算', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: '/zh/blog/entryway-screen-feng-shui/', title: '玄關屏風：穿堂視線、採光與動線' },
+  { href: '/zh/blog/wardrobe-facing-bed-feng-shui/', title: '開門見衣櫃角或側面怎麼辦' },
+  { href: '/zh/blog/dining-table-facing-door-feng-shui/', title: '開門見餐桌的解決方法' },
+  { href: '/zh/flying-star-floor-plan/', title: '九宮方位圖產生器' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="zh" jsonLd={jsonLd} pageType="tool">
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>開門見衣櫃角、餐桌、床：要移多少，屏風要多大？</h1>
+        <p class="lead"><strong>先試平移，再考慮屏風。多數屏風不是太矮就是太窄，擺了還是看得到。</strong></p>
+        <p>選一種家具，改成你家的尺寸。下面會畫出從門口看進去的範圍，算出家具要平移幾公分才離開門洞正前方，以及屏風要多寬、多高，旁邊還剩多少路可以走。「化解」是民俗說法，這裡只算視線和尺寸，不保證運勢或任何結果，請見<a href="/disclaimer/">免責聲明</a>。</p>
+      </header>
+
+      <DoorSightlineTool />
+
+      <section class="card" aria-labelledby="kinds-heading">
+        <h2 id="kinds-heading">開門看到不同東西，先檢查的地方不一樣</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="開門看到六種家具時的民俗說法與檢查重點">
+          <table>
+            <thead><tr><th scope="col">開門看到</th><th scope="col">民俗說法</th><th scope="col">實際先看什麼</th><th scope="col">範例要移多少</th><th scope="col">延伸做法</th></tr></thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th><td>{row.folk}</td><td>{row.first}</td>
+                  <td>{row.result.shiftRight !== null ? `往右 ${Math.round(row.result.shiftRight)} 公分` : row.result.shiftLeft !== null ? `往左 ${Math.round(row.result.shiftLeft)} 公分` : '兩側都不夠移'}</td>
+                  <td><a href={row.href}>{row.link}</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>「範例要移多少」用的是工具裡每種家具的預設尺寸。門離牆多遠、家具多寬，一改結果就不同，請填自己家的數字。</p>
+      </section>
+
+      <section class="card" aria-labelledby="height-heading">
+        <h2 id="height-heading">屏風要多高？越靠近門，要越接近眼睛高度</h2>
+        <p>屏風離你近，家具離你遠。要遮的東西比眼睛低時，家具越遠，視線越平，屏風反而要越高。下表假設眼睛高 155 公分，門寬 95 公分，屏風離門 105 公分，家具寬 120、深 75 公分。</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="不同家具高度與距離需要的屏風寬高">
+          <table>
+            <thead><tr><th scope="col">要遮住的家具</th>{distances.map((y) => <th scope="col">離門 {y} 公分</th>)}</tr></thead>
+            <tbody>{heights.map(({ height, label }) => <tr><th scope="row">{label}</th>{distances.map((y) => { const s = screenFor(height, y); return <td>寬 {s.width}、高 {s.height} 公分</td>; })}</tr>)}</tbody>
+          </table>
+        </div>
+        <p>所以常見的 120 公分半高屏風，遮不住 2 公尺外的餐桌。只想擋住桌面雜物，把桌面收乾淨比換一座更高的屏風省事。身高不同，結果也不同；家裡最高的人站在門口量一次眼睛高度，再填進工具。</p>
+      </section>
+
+      <section class="card" aria-labelledby="example-heading">
+        <h2 id="example-heading">實例：300 × 360 公分臥室，開門見衣櫃側面</h2>
+        <p>房門寬 85 公分，離左牆 20 公分，往室內開。衣櫃 60 公分深、120 公分寬，側面朝門，靠著左牆，離門牆 150 公分。</p>
+        <ol>
+          <li><strong>正對：</strong>衣櫃有 {wardrobe.overlap} 公分擋在門洞正前方。門洞還剩 45 公分沒被擋住，直走時要往右閃。</li>
+          <li><strong>平移：</strong>要往右移 {wardrobe.shiftRight} 公分才完全錯開。衣櫃離開左牆就沒有靠，這個做法不實際。</li>
+          <li><strong>屏風：</strong>要 {wardrobe.screen!.width} 公分寬、{wardrobe.screen!.height} 公分高，而且後面到衣櫃只剩 {wardrobe.screen!.gapBehind} 公分，櫃門那側會變得難走。</li>
+          <li><strong>比較好的選擇：</strong>把衣櫃改靠右牆或最裡面那道牆。搬不動時，先貼護角、留燈，並讓門口到床邊的路維持 60 公分以上。</li>
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="order-heading">
+        <h2 id="order-heading">不花錢的先做，最後才買屏風</h2>
+        <ol>
+          <li><strong>門片能不能全開。</strong>打得到家具就先移家具。這是每天都會碰到的問題。</li>
+          <li><strong>平移 30 到 60 公分。</strong>用紙膠帶貼出新位置，走兩天再搬。</li>
+          <li><strong>轉 90 度。</strong>餐桌和書桌最適合。轉完重新量椅子後退的空間。</li>
+          <li><strong>整理看得到的那一面。</strong>收桌面、關櫃門、換一盞燈，視線的焦點就不同了。</li>
+          <li><strong>屏風。</strong>確認寬、高和走道都夠再買。高過 150 公分要固定，家裡有小孩或寵物時更要防傾倒。</li>
+        </ol>
+        <p>大門和通往大門的路不要被屏風、鞋櫃或門簾擋住。電箱、對講機和瓦斯開關也要碰得到。</p>
+      </section>
+
+      <section class="card" aria-labelledby="limit-heading">
+        <h2 id="limit-heading">計算方式與限制</h2>
+        <p>工具假設人站在門框內，眼睛離兩側門框至少 20 公分，再把眼睛和家具的邊角連成視線範圍。屏風寬度取這個範圍的寬，高度取眼睛到家具頂端的連線，都進位到 5 公分。</p>
+        <p>空間以長方形計算，不處理斜牆、柱子和轉角玄關，也沒有算屏風的厚度、底座和縫隙。站在門外較遠處，看到的範圍會比較窄。下單前，用紙箱或布先擋出同樣大小，站在門口看一次。</p>
+      </section>
+
+      <Faq lang="zh" items={faq} />
+      <RelatedLinks lang="zh" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .card ol { display: grid; gap: var(--space-3); padding-left: 1.3rem; }
+  .table-scroll { max-width: 100%; margin-bottom: var(--space-4); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { min-width: 7.5rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+  thead th { background: var(--color-surface-muted); }
+</style>

@@ -9,8 +9,15 @@ import { adsenseReviewNoindexPaths } from '../src/config/adsense-review.mjs';
 
 export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
   contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-  buildPages: 188,
-  sitemapUrls: 158,
+  buildPages: 189,
+  sitemapUrls: 159,
+  // 2026-12-22 開門視線計算工具；部署前線上 sitemap 是 yearlyDirection001 之後的 158。
+  doorwaySightline001: Object.freeze({
+    previousBuildPages: 188,
+    previousSitemapUrls: 158,
+    addedRoutes: Object.freeze(['/zh/doorway-sightline-check/']),
+    removedRoutes: Object.freeze([]),
+  }),
   // 2026-12-22 年度方位專題：新增九宮方位圖工具與「財位怎麼找」長青文章；沒有網址被移除或轉址。
   // 部署前線上 sitemap 是 adsenseLowValue002 之後的 156。
   yearlyDirection001: Object.freeze({

@@ -1,0 +1,165 @@
+---
+import { analyzeSightline, describeSightline, renderSightlineSvg } from '../scripts/doorSightline';
+import { SIGHTLINE_DEFAULT, SIGHTLINE_PRESETS } from '../data/doorSightline';
+
+const initial = analyzeSightline(SIGHTLINE_DEFAULT);
+const { item } = SIGHTLINE_DEFAULT;
+const roomFields = [
+  ['roomWidth', '門這面牆多長', SIGHTLINE_DEFAULT.roomWidth],
+  ['roomDepth', '門到對面牆多遠', SIGHTLINE_DEFAULT.roomDepth],
+  ['doorLeft', '門框離左牆', SIGHTLINE_DEFAULT.doorLeft],
+  ['doorWidth', '門寬', SIGHTLINE_DEFAULT.doorWidth],
+] as const;
+const itemFields = [
+  ['x', '離左牆', item.x],
+  ['y', '離門這面牆', item.y],
+  ['width', '左右寬', item.width],
+  ['depth', '前後深', item.depth],
+  ['height', '高度', item.height],
+] as const;
+---
+
+<section class="card sight-tool" aria-labelledby="sight-tool-heading" data-sight-tool>
+  <h2 id="sight-tool-heading">量出視線：移幾公分，或屏風要多大</h2>
+  <div class="sight-layout">
+    <form class="sight-form" data-sight-form novalidate>
+      <fieldset>
+        <legend>開門看到什麼</legend>
+        <div class="sight-presets">
+          {SIGHTLINE_PRESETS.map((preset, index) => (
+            <label><input type="radio" name="preset" value={index} checked={index === 0} /><span>{preset.label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>空間與門（公分，站在門口面向室內）</legend>
+        <div class="sight-fields">
+          {roomFields.map(([name, label, value]) => <label>{label}<input name={name} type="number" inputmode="decimal" step="any" value={value} required /></label>)}
+          <label>鉸鏈在
+            <select name="hinge"><option value="left" selected>左邊</option><option value="right">右邊</option></select>
+          </label>
+          <label>門往
+            <select name="swing"><option value="in" selected>室內開</option><option value="out">室外開或拉門</option></select>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>家具（公分）</legend>
+        <div class="sight-fields">
+          {itemFields.map(([name, label, value]) => <label>{label}<input name={name} type="number" inputmode="decimal" step="any" value={value} required /></label>)}
+          <label>你的眼睛高度<input name="eyeHeight" type="number" inputmode="decimal" step="any" value={SIGHTLINE_DEFAULT.eyeHeight} required /></label>
+        </div>
+      </fieldset>
+      <p class="sight-error" data-sight-error role="alert" hidden></p>
+      <a class="button secondary" href="/zh/room-layout-planner/?rf_quick_handoff=1" data-sight-planner data-planner-handoff="">帶進房間規劃工具</a>
+    </form>
+    <div>
+      <div data-sight-drawing class="sight-drawing" set:html={renderSightlineSvg(initial)} />
+      <p class="muted sight-key">藍色：門洞正前方。黃色：從門口看到家具的範圍。紅色：剛好遮住的屏風。</p>
+      <div data-sight-result class="sight-result" aria-live="polite">
+        <ul>{describeSightline(initial).map((line) => <li><strong>{line.title}：</strong>{line.text}</li>)}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { analyzeSightline, describeSightline, renderSightlineSvg, validateSightline, type HingeSide, type SightlineInput, type Swing } from '../scripts/doorSightline';
+  import { SIGHTLINE_PRESETS } from '../data/doorSightline';
+  import { createQuickHandoff, installPlannerHandoffLinks, type QuickHandoffItem } from '../planner/quick-handoff';
+
+  const tool = document.querySelector<HTMLElement>('[data-sight-tool]');
+  const form = tool?.querySelector<HTMLFormElement>('[data-sight-form]');
+  if (tool && form) {
+    const drawing = tool.querySelector<HTMLElement>('[data-sight-drawing]')!;
+    const result = tool.querySelector<HTMLElement>('[data-sight-result]')!;
+    const error = tool.querySelector<HTMLElement>('[data-sight-error]')!;
+    const planner = tool.querySelector<HTMLAnchorElement>('[data-sight-planner]')!;
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const number = (name: string) => (field(name).value === '' ? Number.NaN : Number(field(name).value));
+    const preset = () => SIGHTLINE_PRESETS[Number(new FormData(form).get('preset'))];
+
+    const update = () => {
+      const input: SightlineInput = {
+        roomWidth: number('roomWidth'), roomDepth: number('roomDepth'),
+        doorLeft: number('doorLeft'), doorWidth: number('doorWidth'),
+        hinge: field('hinge').value as HingeSide, swing: field('swing').value as Swing, eyeHeight: number('eyeHeight'),
+        item: { label: preset().label, x: number('x'), y: number('y'), width: number('width'), depth: number('depth'), height: number('height') },
+      };
+      const message = validateSightline(input);
+      error.textContent = message;
+      error.hidden = !message;
+      drawing.hidden = result.hidden = Boolean(message);
+      if (message) {
+        planner.setAttribute('aria-disabled', 'true');
+        planner.dataset.plannerHandoff = '';
+        return;
+      }
+      planner.removeAttribute('aria-disabled');
+      const analysis = analyzeSightline(input);
+      drawing.innerHTML = renderSightlineSvg(analysis);
+      const list = document.createElement('ul');
+      for (const line of describeSightline(analysis)) {
+        const entry = document.createElement('li');
+        const title = document.createElement('strong');
+        title.textContent = `${line.title}：`;
+        entry.append(title, line.text);
+        list.append(entry);
+      }
+      result.replaceChildren(list);
+
+      // 規劃工具的 y 從最裡面的牆量起，這裡從門牆量起，要翻過來。
+      const items: QuickHandoffItem[] = [
+        { id: 'door', type: 'door', label: '門', widthCm: input.doorWidth, depthCm: 12, xCm: input.doorLeft, yCm: input.roomDepth - 12 },
+        { id: 'item', type: preset().plannerType, label: input.item.label, widthCm: input.item.width, depthCm: input.item.depth, xCm: input.item.x, yCm: input.roomDepth - input.item.y - input.item.depth },
+      ];
+      planner.dataset.plannerHandoff = JSON.stringify(createQuickHandoff({
+        source: 'doorway-sightline-check', roomWidthCm: input.roomWidth, roomLengthCm: input.roomDepth, items,
+      }));
+    };
+
+    let timer = 0;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', (event) => {
+      if ((event.target as HTMLInputElement).name === 'preset') {
+        const chosen = preset().input;
+        for (const name of ['roomWidth', 'roomDepth', 'doorLeft', 'doorWidth', 'hinge', 'swing'] as const) field(name).value = String(chosen[name]);
+        for (const name of ['x', 'y', 'width', 'depth', 'height'] as const) field(name).value = String(chosen.item[name]);
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(update, 350);
+    });
+    planner.addEventListener('click', (event) => { if (!planner.dataset.plannerHandoff) event.preventDefault(); });
+    update();
+    installPlannerHandoffLinks(tool);
+  }
+</script>
+
+<style>
+  .sight-tool h2 { margin-top: 0; }
+  .sight-layout { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  .sight-form { display: grid; gap: var(--space-5); align-content: start; }
+  .sight-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .sight-form legend { margin-bottom: var(--space-2); padding: 0; font-weight: 700; }
+  .sight-presets { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .sight-presets label { position: relative; }
+  .sight-presets input { position: absolute; opacity: 0; }
+  .sight-presets span {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4);
+    border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface);
+  }
+  .sight-presets input:checked + span { background: #204e42; border-color: #204e42; color: #fff; }
+  .sight-presets input:focus-visible + span { outline: 3px solid #d88b2a; outline-offset: 2px; }
+  .sight-fields { display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  .sight-fields label { display: grid; gap: var(--space-1); min-width: 0; font-size: 0.95rem; }
+  .sight-fields input, .sight-fields select {
+    width: 100%; min-height: 2.75rem; padding: 0.55rem; border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm); background: var(--color-surface); color: inherit; font-size: 1rem;
+  }
+  .sight-form [aria-disabled] { opacity: 0.55; cursor: not-allowed; }
+  .sight-error { margin: 0; padding: var(--space-3); border-left: 0.35rem solid #9b2c2c; background: rgba(155, 44, 44, 0.07); }
+  .sight-drawing :global(svg) { display: block; width: 100%; max-height: 34rem; margin-inline: auto; }
+  .sight-key { margin: var(--space-3) 0; font-size: var(--text-sm); }
+  .sight-result :global(ul) { display: grid; gap: var(--space-3); margin: 0; padding-left: 1.2rem; }
+  @media (min-width: 900px) { .sight-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

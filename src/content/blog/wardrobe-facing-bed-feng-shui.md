@@ -16,7 +16,7 @@ keywords:
   - 臥室衣櫃擺放
   - 衣櫃鏡子對床
   - 小房間衣櫃動線
-relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedTools: ["/zh/doorway-sightline-check/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["wardrobe-placement-bedroom", "bedroom-wardrobe-door-opening-clearance-feng-shui", "mirror-facing-bed-bedroom"]
 howToName: "衣櫃與床的開門動線檢查"
 howToTotalTime: "PT45M"
