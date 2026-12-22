@@ -2,7 +2,7 @@
 // 坪數換算器下方的房間俯視圖。讀同一個 .guide 裡 [data-converter] 的長寬，算法在 src/scripts/pingRoom.ts。
 import { describePing, planPing, presetSize, renderPingSvg } from '../scripts/pingRoom.ts';
 
-const presets = [3, 5, 6, 8, 10, 20].map((ping) => ({ ping, ...presetSize(ping) }));
+const presets = [3, 5, 6, 8, 10, 15, 20, 50].map((ping) => ({ ping, ...presetSize(ping) }));
 const layout = planPing(330, 500);
 ---
 <figure class="ping-room" data-ping-room>
@@ -73,7 +73,7 @@ const layout = planPing(330, 500);
 <style is:inline>
   .ping-room {margin:0 0 1rem;padding:1rem;background:#ebf4ef;border:1px solid #bed6cb;border-radius:14px;color:#16483f}
   .ping-room figcaption {font-weight:700;margin:0 0 .6rem}
-  .ping-quick {display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin:0 0 .9rem}
+  .ping-quick {display:grid;grid-template-columns:repeat(8,1fr);gap:.5rem;margin:0 0 .9rem}
   .ping-quick button {min-height:44px;padding:0 .25rem;font-weight:600;border:1px solid #bed6cb;border-radius:5px;background:#fff;color:#16483f}
   .ping-quick button[aria-pressed=true] {background:#204e42;border-color:#204e42;color:#fff}
   .ping-body {display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:1.25rem;align-items:center}
@@ -84,7 +84,7 @@ const layout = planPing(330, 500);
   .ping-room .ping-text .ping-note {font-size:.875rem;color:#334c48;margin-bottom:.4rem}
   @media (scripting:none) {.ping-quick {display:none}}
   @media (max-width:600px) {
-    .ping-quick {grid-template-columns:repeat(3,1fr)}
+    .ping-quick {grid-template-columns:repeat(4,1fr)}
     .ping-body {grid-template-columns:minmax(0,1fr);gap:.8rem}
   }
 </style>

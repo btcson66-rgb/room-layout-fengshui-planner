@@ -20,8 +20,8 @@ add(150, 1000, 1200, 25);
 const sweep = (check) => layouts.forEach(([layout, name]) => check(layout, name));
 
 test('quick sizes are 3:4 rectangles rounded to 5 cm, except the existing 5 ping default', () => {
-  assert.deepEqual([3, 5, 6, 8, 10, 20].map((ping) => Object.values(presetSize(ping))), [
-    [275, 365], [330, 500], [385, 515], [445, 595], [500, 665], [705, 940],
+  assert.deepEqual([3, 5, 6, 8, 10, 15, 20, 50].map((ping) => Object.values(presetSize(ping))), [
+    [275, 365], [330, 500], [385, 515], [445, 595], [500, 665], [610, 815], [705, 940], [1115, 1485],
   ]);
 });
 
