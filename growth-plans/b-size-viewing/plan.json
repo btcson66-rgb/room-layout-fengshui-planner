@@ -1,0 +1,42 @@
+{
+  "addedRoutes": [
+    "/zh/blog/furniture-standard-dimensions/",
+    "/zh/blog/house-viewing-checklist/"
+  ],
+  "touch": [
+    "src/content/blog/furniture-measurement-checklist.md",
+    "src/content/blog/moving-furniture-checklist.md"
+  ],
+  "replacements": [
+    {
+      "file": "src/data/contentQuality.mjs",
+      "find": "  'furniture-measurement-checklist',\n",
+      "replace": "  'furniture-measurement-checklist',\n  'furniture-standard-dimensions',\n  'house-viewing-checklist',\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/small-room-storage-zones/', title: '小房間收納分區' },\n",
+      "replace": "      { href: '/zh/blog/small-room-storage-zones/', title: '小房間收納分區' },\n      { href: '/zh/blog/furniture-standard-dimensions/', title: '家具尺寸表', note: '沙發、餐桌、書桌、衣櫃，連前方空間一起算' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n",
+      "replace": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n      { href: '/zh/blog/house-viewing-checklist/', title: '看房 20 分鐘檢查表', note: '先量門和牆，再看漏水與熱水器' },\n"
+    },
+    {
+      "file": "public/llms.txt",
+      "find": "- 2027 年入厝搬家與安床吉日（民俗參考）",
+      "replace": "- 常見家具尺寸：三人沙發長 180–240 cm、四人餐桌長 130–150 cm、書桌高 72–75 cm、吊衣櫃深 55–60 cm：https://roomfeng.win/zh/blog/furniture-standard-dimensions/\n- 看房檢查表：20 分鐘先量大門、電梯和最長的牆，再查漏水與熱水器位置：https://roomfeng.win/zh/blog/house-viewing-checklist/\n- 2027 年入厝搬家與安床吉日（民俗參考）"
+    },
+    {
+      "file": "src/content/blog/furniture-measurement-checklist.md",
+      "find": "買家具前不要只問「房間夠不夠大」。",
+      "replace": "買家具前不要只問「房間夠不夠大」。還不清楚一般家具多大，先查[家具尺寸表](/zh/blog/furniture-standard-dimensions/)。"
+    },
+    {
+      "file": "src/content/blog/moving-furniture-checklist.md",
+      "find": "先跟房東或前手要平面圖，並至少確認房門淨寬與電梯尺寸。這兩個數字決定了大件家具能不能帶。",
+      "replace": "先跟房東或前手要平面圖，並至少確認房門淨寬與電梯尺寸。這兩個數字決定了大件家具能不能帶。還在找房子的話，看房當天就照[20 分鐘檢查表](/zh/blog/house-viewing-checklist/)一起量。"
+    }
+  ]
+}

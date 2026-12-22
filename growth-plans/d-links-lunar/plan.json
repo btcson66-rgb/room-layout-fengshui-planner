@@ -1,0 +1,30 @@
+{
+  "touch": [
+    "src/content/blog/small-room-storage-zones.md",
+    "src/content/blog/bed-direction-feng-shui.md",
+    "src/content/blog/floor-mattress-feng-shui.md",
+    "src/content/blog/furniture-measurement-checklist.md"
+  ],
+  "replacements": [
+    {
+      "file": "src/content/blog/small-room-storage-zones.md",
+      "find": "發現發霉，先找出水氣從哪裡來，再清潔。",
+      "replace": "發現發霉，先找出水氣從哪裡來，再清潔。年前大掃除也會把家具移開，可以用[2027 過年大掃除排程](/zh/lunar-new-year-cleaning-planner/)排在同一天檢查。"
+    },
+    {
+      "file": "src/content/blog/bed-direction-feng-shui.md",
+      "find": "不需要為方位搬家具。",
+      "replace": "不需要為方位搬家具。家裡習慣挑日子才動床的話，可以查[2027 安床吉日](/zh/lunar-moving-date-picker/)。"
+    },
+    {
+      "file": "src/content/blog/floor-mattress-feng-shui.md",
+      "find": "床墊離牆有縫，量一次濕度再決定是否買床架。",
+      "replace": "床墊離牆有縫，量一次濕度再決定是否買床架。搬家日還沒定，用[2027 入厝搬家吉日查詢](/zh/lunar-moving-date-picker/)往回排 30 天準備。"
+    },
+    {
+      "file": "src/content/blog/furniture-measurement-checklist.md",
+      "find": "這比到貨後才退換更省時間與成本。",
+      "replace": "這比到貨後才退換更省時間與成本。要配合搬家日送貨，先用[搬家選日工具](/zh/lunar-moving-date-picker/)把日期定下來。"
+    }
+  ]
+}

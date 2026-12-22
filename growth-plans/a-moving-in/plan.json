@@ -1,0 +1,52 @@
+{
+  "addedRoutes": [
+    "/zh/blog/moving-in-ritual-checklist/",
+    "/zh/blog/replace-mattress-lucky-day/"
+  ],
+  "touch": [
+    "src/content/blog/moving-furniture-checklist.md",
+    "src/content/blog/bed-size-room-guide.md"
+  ],
+  "replacements": [
+    {
+      "file": "src/data/contentQuality.mjs",
+      "find": "  'furniture-measurement-checklist',\n",
+      "replace": "  'furniture-measurement-checklist',\n  'moving-in-ritual-checklist',\n  'replace-mattress-lucky-day',\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n",
+      "replace": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n      { href: '/zh/blog/moving-in-ritual-checklist/', title: '入厝儀式怎麼辦', note: '簡易流程、租屋版與當天時間表' },\n"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/blog/humid-bedroom-layout/', title: '潮濕房間怎麼配置' },\n",
+      "replace": "      { href: '/zh/blog/humid-bedroom-layout/', title: '潮濕房間怎麼配置' },\n      { href: '/zh/blog/replace-mattress-lucky-day/', title: '換床墊要看日子嗎', note: '安床的分界與搬進房間的尺寸' },\n"
+    },
+    {
+      "file": "public/llms.txt",
+      "find": "- 2027 年入厝搬家與安床吉日（民俗參考）",
+      "replace": "- 入厝儀式（民俗參考）：先打掃通風，帶米和鹽進門，開燈、開水、煮一鍋湯圓；租屋可簡化：https://roomfeng.win/zh/blog/moving-in-ritual-checklist/\n- 換床墊要不要看日子（民俗參考）：只換床墊、床架不動，多數人不看；移動床位才看安床：https://roomfeng.win/zh/blog/replace-mattress-lucky-day/\n- 2027 年入厝搬家與安床吉日（民俗參考）"
+    },
+    {
+      "file": "src/pages/zh/lunar-moving-date-picker.astro",
+      "find": "  { href: '/zh/blog/moving-furniture-checklist/', title: '搬家前家具要量什麼' },\n",
+      "replace": "  { href: '/zh/blog/moving-furniture-checklist/', title: '搬家前家具要量什麼' },\n  { href: '/zh/blog/moving-in-ritual-checklist/', title: '入厝儀式：簡易流程與租屋版' },\n"
+    },
+    {
+      "file": "src/pages/zh/lunar-moving-date-picker.astro",
+      "find": "換床位、買新床或重新組裝床架，民俗上看這一欄。",
+      "replace": "換床位、買新床或重新組裝床架，民俗上看這一欄。只換床墊的情況，見<a href=\"/zh/blog/replace-mattress-lucky-day/\">換床墊要不要看日子</a>。"
+    },
+    {
+      "file": "src/content/blog/moving-furniture-checklist.md",
+      "find": "- **新家入住第一天先拍照**：牆面、地板、門窗、既有損壞全部拍下來。",
+      "replace": "- **新家入住第一天先拍照**：牆面、地板、門窗、既有損壞全部拍下來。要辦入厝的話，流程見[入厝儀式與當天時間表](/zh/blog/moving-in-ritual-checklist/)。"
+    },
+    {
+      "file": "src/content/blog/bed-size-room-guide.md",
+      "find": "本文的公分數是檢查起點而非規範，實際採購請以商品標示與現場量測為準；",
+      "replace": "本文的公分數是檢查起點而非規範，實際採購請以商品標示與現場量測為準；只換床墊、不換床架，先看[換床墊的尺寸與日子](/zh/blog/replace-mattress-lucky-day/)；"
+    }
+  ]
+}

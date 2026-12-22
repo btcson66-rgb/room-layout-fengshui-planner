@@ -1,0 +1,14 @@
+{
+  "replacements": [
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "linePrefix": "const title = ",
+      "replace": "const title = '2027 過年是哪天？除夕 2/5、初一 2/6，送神到開工日期表與大掃除排程';"
+    },
+    {
+      "file": "src/pages/zh/lunar-moving-date-picker.astro",
+      "linePrefix": "const title = ",
+      "replace": "const title = '2027 入厝吉日一覽表｜每月搬家好日子、週末假日與安床日';"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { redirects } from '../../src/data/redirects.mjs';
-import { brokenBold, computePlan, MAX_NEW_PAGES, PLAN_ROOT, planBlockers, readCatalogue, readReleases } from '../lib/growth-plans.mjs';
+import { ARTICLES_PER_PAGE, brokenBold, computePlan, countArticles, isArticleRoute, MAX_NEW_PAGES, paginationRoutes, PLAN_ROOT, planBlockers, readCatalogue, readReleases } from '../lib/growth-plans.mjs';
 
 const catalogue = readCatalogue();
 const releases = readReleases();
@@ -41,6 +41,28 @@ for (const entry of waiting) {
     }
   });
 }
+
+test('article counting ignores pagination and predicts the extra index page', () => {
+  assert.match(fs.readFileSync('src/data/pagination.ts', 'utf8'), new RegExp(`BLOG_PAGE_SIZE = ${ARTICLES_PER_PAGE};`));
+  assert.equal(isArticleRoute('/zh/blog/3/'), false);
+  assert.equal(isArticleRoute('/zh/blog/5-ping-room/'), true);
+  assert.equal(countArticles([{ addedRoutes: ['/zh/blog/a/', '/zh/blog/3/', '/zh/tool/'], removedRoutes: [] }]), 91);
+  assert.deepEqual(paginationRoutes(118, 2), []);
+  assert.deepEqual(paginationRoutes(119, 2), ['/zh/blog/3/']);
+  assert.deepEqual(paginationRoutes(121, 2), []);
+});
+
+test('linePrefix replaces the whole line and needs exactly one match', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'growth-plan-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(root, 'growth-plans/p'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'a.txt'), 'title: old\nbody\nbody');
+  const plan = (linePrefix) => fs.writeFileSync(path.join(root, 'growth-plans/p/plan.json'), JSON.stringify({ replacements: [{ file: 'a.txt', linePrefix, replace: 'title: new' }] }));
+  plan('title: ');
+  assert.equal(computePlan('p', { root, date: '2027-01-01' }).writes.get('a.txt'), 'title: new\nbody\nbody');
+  plan('body');
+  assert.match(computePlan('p', { root, date: '2027-01-01' }).problems.join(), /有 2 行/);
+});
 
 test('planBlockers covers date window, prerequisites and repeat runs', () => {
   const entry = { id: 'x', letter: 'X', notBefore: '2027-02-11', notAfter: '2027-03-01', requires: ['y'] };

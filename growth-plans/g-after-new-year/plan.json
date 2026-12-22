@@ -1,0 +1,84 @@
+{
+  "replacements": [
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "linePrefix": "const title = ",
+      "replace": "const title = '2028 過年是哪一天？除夕 1/25、初一 1/26，附送神與元宵日期表';"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "linePrefix": "const description = ",
+      "replace": "const description = '2028 年除夕是 1 月 25 日星期二，初一是 1 月 26 日星期三，送神 1 月 20 日，元宵 2 月 9 日。附 2027 年日期對照、大掃除順序與清潔劑安全提醒。';"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "import CleaningPlanner from '../../components/CleaningPlanner.astro';\n",
+      "replace": ""
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "    '@context': 'https://schema.org', '@type': 'WebApplication', name: '2027 過年大掃除排程工具', applicationCategory: 'LifestyleApplication',\n    operatingSystem: 'Any', url: `${siteUrl}${canonical}`, description, image: `${siteUrl}${chart}`, inLanguage: 'zh-TW', isAccessibleForFree: true,",
+      "replace": "    '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: `${siteUrl}${canonical}`, description, inLanguage: 'zh-TW', isAccessibleForFree: true,"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "name: '2027 過年日期與大掃除', item:",
+      "replace": "name: '過年日期表', item:"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "<h1>2027 過年日期表與大掃除排程</h1>",
+      "replace": "<h1>2028 過年是哪一天？日期表與大掃除順序</h1>"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "linePrefix": "        <p class=\"lead\"><strong>送神是 1 月 31 日",
+      "replace": "        <p class=\"lead\"><strong>2028 年除夕是 1 月 25 日（二），初一是 1 月 26 日（三）。</strong>送神在 1 月 20 日（四），元宵在 2 月 9 日（三）。</p>"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "linePrefix": "        <p>比較輕鬆的做法是把大掃除拆開",
+      "replace": "        <p>下面先列 2028 年的日子，再留著 2027 年的日期表方便對照。打掃順序每年都一樣，可以直接照做。</p>"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "      <CleaningPlanner />\n",
+      "replace": "      <section class=\"card\" aria-labelledby=\"next-heading\">\n        <h2 id=\"next-heading\">2028 年過年日期：送神、除夕到元宵</h2>\n        <div class=\"table-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"2028 年過年重要日期表\">\n          <table>\n            <thead><tr><th scope=\"col\">國曆</th><th scope=\"col\">日子</th><th scope=\"col\">說明</th></tr></thead>\n            <tbody>\n              <tr><th scope=\"row\">1 月 12 日（三）</th><td><strong>尾牙</strong></td><td>農曆十二月十六</td></tr>\n              <tr><th scope=\"row\">1 月 20 日（四）</th><td><strong>送神</strong></td><td>農曆十二月廿四，之後才清神桌</td></tr>\n              <tr><th scope=\"row\">1 月 24 日（一）</th><td><strong>小年夜</strong></td><td>農曆十二月廿八</td></tr>\n              <tr><th scope=\"row\">1 月 25 日（二）</th><td><strong>除夕</strong></td><td>農曆十二月廿九，沒有年三十</td></tr>\n              <tr><th scope=\"row\">1 月 26 日（三）</th><td><strong>初一</strong></td><td>正月初一，猴年開始</td></tr>\n              <tr><th scope=\"row\">1 月 29 日（六）</th><td><strong>初四接神</strong></td><td>多在下午</td></tr>\n              <tr><th scope=\"row\">1 月 30 日（日）</th><td><strong>初五</strong></td><td>不少人恢復打掃、倒垃圾</td></tr>\n              <tr><th scope=\"row\">2 月 3 日（四）</th><td><strong>初九天公生</strong></td><td>平日</td></tr>\n              <tr><th scope=\"row\">2 月 9 日（三）</th><td><strong>元宵節</strong></td><td>平日</td></tr>\n            </tbody>\n          </table>\n        </div>\n        <p>2028 年的除夕是星期二，比 2027 年早 11 天。1 月就要開始大掃除，1 月上旬的週末適合當起點。</p>\n        <p><strong>放假天數以行政院人事行政總處公告的 117 年辦公日曆表為準。</strong>訂車票和請假前，先看正式公告有沒有補班或補假。</p>\n      </section>\n"
+    },
+    {
+      "file": "src/pages/zh/lunar-new-year-cleaning-planner.astro",
+      "find": "const faq = [\n",
+      "replace": "const faq = [\n  { q: '2028 年過年是幾月幾號？', a: '除夕是 1 月 25 日星期二，初一是 1 月 26 日星期三。農曆十二月只有 29 天，所以沒有年三十。' },\n  { q: '2028 年送神、接神是哪天？', a: '送神是農曆十二月廿四，國曆 1 月 20 日星期四。接神是正月初四，國曆 1 月 29 日星期六。' },\n"
+    },
+    {
+      "file": "src/pages/index.astro",
+      "find": "title: '2027 過年日期與大掃除排程', text: '送神、除夕到開工一張表，填幾間房就排好每天掃哪裡。'",
+      "replace": "title: '2028 過年是哪一天？', text: '除夕 1/25、初一 1/26，送神到元宵一張表，附打掃順序。'"
+    },
+    {
+      "file": "src/data/hubs.ts",
+      "find": "title: '2027 過年日期與大掃除排程', note: '送神到除夕，填幾間房就排好每天掃哪裡'",
+      "replace": "title: '過年日期表：2028 除夕、初一與 2027 對照', note: '送神、除夕到元宵，附大掃除順序'"
+    },
+    {
+      "file": "src/pages/zh/blog/[slug].astro",
+      "find": "'2027 過年日期與大掃除排程'",
+      "replace": "'過年日期表：2028 除夕、初一與 2027 對照'"
+    },
+    {
+      "file": "src/pages/zh/flying-star-floor-plan.astro",
+      "find": "'2027 過年日期與大掃除排程'",
+      "replace": "'過年日期表：2028 除夕、初一與 2027 對照'"
+    },
+    {
+      "file": "src/pages/zh/lunar-moving-date-picker.astro",
+      "find": "'2027 過年日期與大掃除排程'",
+      "replace": "'過年日期表：2028 除夕、初一與 2027 對照'"
+    },
+    {
+      "file": "public/llms.txt",
+      "find": "[2027 過年日期與大掃除排程]",
+      "replace": "[過年日期表：2028 除夕、初一與 2027 對照]"
+    }
+  ]
+}

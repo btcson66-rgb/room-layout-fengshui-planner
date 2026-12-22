@@ -1,0 +1,30 @@
+{
+  "touch": [
+    "src/content/blog/tiny-room-layout-under-5-ping.md",
+    "src/content/blog/ping-size-conversion-guide.md",
+    "src/content/blog/stove-facing-door-feng-shui.md",
+    "src/content/blog/entryway-mirror-feng-shui.md"
+  ],
+  "replacements": [
+    {
+      "file": "src/content/blog/tiny-room-layout-under-5-ping.md",
+      "linePrefix": "title: ",
+      "replace": "title: \"5坪房間多大？長寬約 4 × 4 公尺，雙人床、書桌、衣櫃擺法圖\""
+    },
+    {
+      "file": "src/content/blog/ping-size-conversion-guide.md",
+      "linePrefix": "title: ",
+      "replace": "title: \"20坪、50坪多大？1～50 坪換算表，附 3、6、10 坪家具擺法圖\""
+    },
+    {
+      "file": "src/content/blog/stove-facing-door-feng-shui.md",
+      "linePrefix": "title: ",
+      "replace": "title: \"水槽對門、瓦斯爐對門怎麼化解？先量門片到爐前的距離\""
+    },
+    {
+      "file": "src/content/blog/entryway-mirror-feng-shui.md",
+      "linePrefix": "title: ",
+      "replace": "title: \"大門後面可以放鏡子嗎？玄關鏡位置圖與鏡子對大門 3 種補救\""
+    }
+  ]
+}
