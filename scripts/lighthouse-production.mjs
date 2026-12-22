@@ -3,6 +3,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { LIGHTHOUSE_BLOCKED_URL_PATTERNS, LIGHTHOUSE_HOST_RESOLVER_RULES } from './lib/block-live-measurement.mjs';
 
 const execFileAsync = promisify(execFile);
 const origin = process.env.ROOMFENG_LIGHTHOUSE_ORIGIN ?? 'https://roomfeng.win';
@@ -94,7 +95,8 @@ async function runOnce(pathname, mode, reportPath) {
       ...modeArgs,
       '--only-categories=performance,accessibility,best-practices,seo',
       '--skip-audits=third-party-cookies,errors-in-console,inspector-issues',
-      '--chrome-flags=--headless=new --no-sandbox --disable-dev-shm-usage',
+      `--chrome-flags=--headless=new --no-sandbox --disable-dev-shm-usage --host-resolver-rules="${LIGHTHOUSE_HOST_RESOLVER_RULES}"`,
+      ...LIGHTHOUSE_BLOCKED_URL_PATTERNS.map((pattern) => `--blocked-url-patterns=${pattern}`),
       '--quiet',
     ], { windowsHide: true, maxBuffer: 8 * 1024 * 1024 });
     const report = JSON.parse(await fs.readFile(reportPath, 'utf8'));
