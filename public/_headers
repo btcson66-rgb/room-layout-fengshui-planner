@@ -1,0 +1,12 @@
+# Without these rules Cloudflare checks the origin again on every image and script
+# request (100-370 ms each), which makes the home page picture arrive late.
+# File names under /_astro/ change with their content. The pictures keep their names:
+# to replace one, use a new file name, or visitors may see the old one for a day.
+/_astro/*
+  Cache-Control: public, max-age=604800, immutable
+/studio-*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/room-previews/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/room-guides/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
