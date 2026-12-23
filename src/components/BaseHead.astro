@@ -248,7 +248,7 @@ const jsonItems = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map(
 
 <title>{title}</title>
 <meta name="description" content={description} />
-{!noindex && ogImage?.startsWith("/room-guides/") && <meta name="robots" content="max-image-preview:large" />}
+{!noindex && ogImage && <meta name="robots" content="max-image-preview:large" />}
 {noindex && <meta name="robots" content="noindex, follow" />}
 <link rel="canonical" href={url} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -260,8 +260,8 @@ const jsonItems = (Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []).map(
 <meta property="og:locale" content={locale} />
 <meta property="og:site_name" content="RoomFeng" />
 <meta property="og:image" content={imageUrl} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+{!ogImage && <meta property="og:image:width" content="1200" />}
+{!ogImage && <meta property="og:image:height" content="630" />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
