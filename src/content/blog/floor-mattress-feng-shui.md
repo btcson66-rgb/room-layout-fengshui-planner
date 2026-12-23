@@ -2,7 +2,7 @@
 title: "床墊放地上風水有影響嗎？直鋪和架高通風圖解"
 description: "睡地上無法判定財運。直鋪床墊可在起床後立起檢查底面，若常有水氣，先處理潮濕來源，再依床墊支撐要求選排骨架。架高仍要留通風口。"
 date: "2026-08-29"
-updated: "2026-12-22"
+updated: "2026-12-23"
 category: "feng-shui"
 structure: "answer-first"
 tags:
@@ -16,7 +16,7 @@ keywords:
   - 落地床墊潮濕
   - 床墊不放床架
   - 床架風水
-relatedTools: ["/zh/bed-height-calculator/", "/zh/room-layout-planner/", "/zh/feng-shui-bedroom-checker/", "/zh/furniture-fit-checker/"]
+relatedTools: ["/zh/bed-height-calculator/", "/zh/dehumidifier-size-calculator/", "/zh/room-layout-planner/", "/zh/feng-shui-bedroom-checker/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["under-bed-storage-feng-shui", "bed-head-against-wall", "humid-bedroom-layout"]
 howToName: "床墊落地的通風、離牆與走道檢查"
 howToTotalTime: "PT30M"
@@ -53,7 +53,7 @@ plans:
 | 情況 | 建議 |
 |---|---|
 | 木地板、室內濕度長期低於 60%、床墊離牆有縫 | 可以落地，每週翻起檢查底面 |
-| 磁磚或水泥地、梅雨季、濕度常超過 60% | 先除濕；仍然高就改用 10 到 15 公分高的薄床架或排骨架，讓底面透氣 |
+| 磁磚或水泥地、梅雨季、濕度常超過 60% | 先除濕（[幾坪要幾公升](/zh/dehumidifier-size-calculator/)）；仍然高就改用 10 到 15 公分高的薄床架或排骨架，讓底面透氣 |
 | 床墊底面出現水氣、霉點或異味 | 停止落地，先曬乾與處理濕氣來源，再決定是否買床架 |
 | 床墊每天要立起來收，白天騰出空間 | 先算搬動成本，立起時不能擋門窗、插座與消防設備 |
 | 長輩、膝蓋不好的人使用 | 起身困難，建議床面高度到膝蓋附近，不要太低，見[床架加床墊總高度怎麼量](/zh/blog/bedroom-mattress-height-feng-shui/) |

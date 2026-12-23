@@ -1,0 +1,140 @@
+---
+import Layout from '../../components/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import RugSizeTool from '../../components/RugSizeTool.astro';
+import { siteUrl } from '../../data/site';
+import { analyzeRug, BEDS, BORDER, CHAIR, feetInches, RUG_DEFAULT, rugMargins, rugName, RUGS, type RugInput } from '../../scripts/rugSize';
+
+const title = 'Rug Size Calculator: Living Room, Bedroom and Dining Room';
+const description = 'Enter your room and your sofa, bed or table to get the smallest standard rug that works, the next size up and the bare floor left at each wall, drawn to scale.';
+const canonical = '/en/rug-size-calculator/';
+
+const BIG = 360;
+const size = (change: Partial<RugInput>) => {
+  const input = { ...RUG_DEFAULT, roomAcross: BIG, roomAlong: BIG, ...change };
+  const result = analyzeRug(input);
+  const best = result.best!;
+  const margin = rugMargins(input, result, best);
+  return { best, margin, room: `${feetInches(best.across + 2 * BORDER)} × ${feetInches(input.room === 'dining' ? best.along + 2 * BORDER : result.start + best.along + BORDER)}` };
+};
+const beds = BEDS.map((bed) => ({ bed, ...size({ room: 'bed', bed: bed.key }) }));
+const tables = [
+  { label: '48 × 30 in, seats 4', tableLong: 48, tableWide: 30 }, { label: '60 × 36 in, seats 4 to 6', tableLong: 60, tableWide: 36 },
+  { label: '72 × 40 in, seats 6', tableLong: 72, tableWide: 40 }, { label: '84 × 40 in, seats 6 to 8', tableLong: 84, tableWide: 40 },
+  { label: '96 × 42 in, seats 8', tableLong: 96, tableWide: 42 },
+].map((table) => ({ ...table, ...size({ room: 'dining', tableLong: table.tableLong, tableWide: table.tableWide }) }));
+const rounds = [36, 48, 60, 72].map((tableLong) => ({ tableLong, round: analyzeRug({ ...RUG_DEFAULT, room: 'dining', roundTable: true, tableLong, roomAcross: BIG, roomAlong: BIG }).round! }));
+const sofas = [72, 84, 96, 108].map((sofaLong) => ({ sofaLong, front: size({ sofaLong }).best, all: size({ sofaLong, allLegs: true }).best }));
+const sizes = RUGS.map(([short, long]) => ({ name: rugName(short, long), area: short * long / 144, cm: `${Math.round(short * 2.54)} × ${Math.round(long * 2.54)}`, room: `${feetInches(short + 2 * BORDER)} × ${feetInches(long + 2 * BORDER)}` }));
+const faq = [
+  { q: 'What size rug goes under a queen bed?', a: 'An 8 × 10 ft rug. Turned with the 10 ft side parallel to the headboard, it shows 30 inches on each side of the bed. You need a wall of at least 12 ft to keep a foot of bare floor beside it.' },
+  { q: 'What size rug goes under a king bed?', a: 'An 8 × 10 ft rug shows 22 inches on each side. A 9 × 12 ft rug shows 34 inches and looks less tight, but it needs a wall of about 14 ft.' },
+  { q: 'What size rug do I need for a 10 × 10 room?', a: 'With a foot of bare floor at every wall, the limit is 8 × 8 ft, so 5 × 8 ft is the usual choice. Under a queen bed it shows 18 inches on each side but only about 4 inches past the foot. Two runners beside the bed are another option.' },
+  { q: 'How far should a rug extend past a dining table?', a: 'At least 24 inches on every side, so the back legs of a chair stay on the rug when someone pulls it out. Measure your own chairs. Deep armchairs can need more.' },
+  { q: 'Should the sofa sit on the rug?', a: 'Front legs on the rug is the usual layout and needs the smaller rug. Putting the whole sofa on it takes a deeper rug and only works when the sofa stands away from the wall.' },
+  { q: 'Are rugs exactly the size on the label?', a: 'Often not. An "8 × 10" may measure about 7 ft 10 in × 10 ft 2 in. Read the exact size on the product page before you buy, most of all when the fit is within a few inches.' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Rug Size Calculator', applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any', url: `${siteUrl}${canonical}`, description, inLanguage: 'en-US', isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/en/` },
+      { '@type': 'ListItem', position: 2, name: 'Rug size calculator', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: '/en/room-layout-planner/', title: 'Free room layout planner' },
+  { href: '/en/square-feet-visualizer/', title: 'Square feet visualizer' },
+  { href: '/en/12x12-bedroom-layout/', title: '12 × 12 bedroom layouts' },
+  { href: '/en/living-room-layout-with-fireplace-and-tv/', title: 'Living room layout with a fireplace and TV' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="en" jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>Rug size calculator</h1>
+        <p class="lead"><strong>The right rug is big enough for the furniture and still leaves about a foot of bare floor at the walls.</strong></p>
+        <p>Those two limits often pull in opposite directions. Pick a room, enter the walls and the furniture, and the tool finds the smallest standard size that meets both. When none does, it says how far off the closest one is.</p>
+      </header>
+
+      <RugSizeTool />
+
+      <section class="card calc-tool" aria-labelledby="bed-heading">
+        <h2 id="bed-heading">What size rug for each bed</h2>
+        <p>The rug starts {feetInches(24)} from the headboard wall, clear of the nightstands. It should show at least 18 inches beside a queen or king and 12 inches beside a twin or full.</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="Smallest standard rug for each bed size">
+          <table>
+            <thead><tr><th scope="col">Bed</th><th scope="col">Smallest rug</th><th scope="col">Shows on each side</th><th scope="col">Smallest room for it</th></tr></thead>
+            <tbody>{beds.map((row) => <tr><th scope="row">{row.bed.label} ({row.bed.wide} × {row.bed.long} in)</th><td>{row.best.name}</td><td>{row.margin.side} in</td><td>{row.room}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>The room column leaves {BORDER} inches of floor at the walls and lists the headboard wall first. A <a href="/en/queen-bed-in-10x10-room/">queen bed in a 10 × 10 room</a> misses it, which is why that rug usually looks cramped or gets cut down to 5 × 8.</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="dining-heading">
+        <h2 id="dining-heading">Dining room rug size by table</h2>
+        <p>Add {CHAIR} inches to every side of the table. That is {CHAIR * 2} inches on the length and {CHAIR * 2} on the width.</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="Smallest standard rug for each dining table">
+          <table>
+            <thead><tr><th scope="col">Table</th><th scope="col">Smallest rug</th><th scope="col">Smallest room for it</th></tr></thead>
+            <tbody>
+              {tables.map((row) => <tr><th scope="row">{row.label}</th><td>{row.best.name}</td><td>{row.room}</td></tr>)}
+              {rounds.map((row) => <tr><th scope="row">{row.tableLong} in round</th><td>{row.round / 12} ft round</td><td>{feetInches(row.round + 2 * BORDER)} each way</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>If the table has leaves, use the extended length. Then check the drawing: the chairs have to pull out inside the room as well as on the rug.</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="living-heading">
+        <h2 id="living-heading">Living room rug size by sofa</h2>
+        <p>The rug runs at least 6 inches past each end of the sofa and 18 inches past a {RUG_DEFAULT.coffeeDeep}-inch-deep coffee table.</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="Smallest standard rug for each sofa length">
+          <table>
+            <thead><tr><th scope="col">Sofa length</th><th scope="col">Front legs on the rug</th><th scope="col">Whole sofa on the rug</th></tr></thead>
+            <tbody>{sofas.map((row) => <tr><th scope="row">{row.sofaLong} in ({feetInches(row.sofaLong)})</th><td>{row.front.name}</td><td>{row.all.name}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>These are minimums. With armchairs across from the sofa, go one size up so their front legs land on the rug too. For a sectional, enter the longer side as the sofa length and the chaise as the depth, then choose "Whole sofa on the rug".</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="standard-heading">
+        <h2 id="standard-heading">Standard rug sizes and the room each one needs</h2>
+        <div class="calc-table" tabindex="0" role="region" aria-label="Standard rug sizes with area, metric size and smallest room">
+          <table>
+            <thead><tr><th scope="col">Rug</th><th scope="col">Square feet</th><th scope="col">Centimeters</th><th scope="col">Smallest room</th></tr></thead>
+            <tbody>{sizes.map((row) => <tr><th scope="row">{row.name}</th><td>{row.area}</td><td>{row.cm}</td><td>{row.room}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>Before you order, mark the rug on the floor with painter's tape. Open every door across it and walk your usual path. Tape shows a door that will catch on the pile, which no size chart can.</p>
+      </section>
+
+      <section class="card" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">Where the numbers come from</h2>
+        <ul>
+          <li><strong>Dining chairs:</strong> 24 inches past the table is the figure used by <a href="https://ruggable.com/blogs/rug-under-dining-table-size-guide">Ruggable</a> and <a href="https://www.worldmarket.com/inspiration/buying-guides/rugs/rug-size-buying-guide.html">World Market</a>.</li>
+          <li><strong>Beds:</strong> 18 inches beside a queen or king and 12 beside a twin or full come from a <a href="https://www.houzz.com/magazine/11-area-rug-rules-and-how-to-break-them-stsetivw-vs~222609">Houzz guide to rug rules</a>.</li>
+          <li><strong>Bare floor:</strong> guides differ, from about 8 inches in a small room to 36 in a large one. The tool uses {BORDER} inches as the minimum.</li>
+          <li><strong>Sofas:</strong> 6 inches past each end, 16 inches to the coffee table and 18 past it are RoomFeng planning targets.</li>
+        </ul>
+        <p>They are style and comfort guides, not safety rules. A rug on a hard floor still needs a pad or grip that stops it from sliding.</p>
+      </section>
+
+      <Faq lang="en" items={faq} />
+      <RelatedLinks lang="en" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .card > ul { display: grid; gap: var(--space-3); padding-left: 1.3rem; }
+</style>

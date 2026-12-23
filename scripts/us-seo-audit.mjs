@@ -31,6 +31,7 @@ const records = [
   ['living room layout with fireplace and TV', '/en/living-room-layout-with-fireplace-and-tv/', 'new'],
   ['couch fit through door calculator', '/en/couch-fit-through-door-calculator/', 'new'],
   ['square feet visualizer', '/en/square-feet-visualizer/', 'new'],
+  ['rug size calculator', '/en/rug-size-calculator/', 'new'],
   ['furniture fit calculator', '/en/furniture-fit-calculator/', 'new'],
   ['bed room fit calculator', '/en/bed-room-fit-calculator/', 'new'],
   ['queen bed in 10x10 room', '/en/queen-bed-in-10x10-room/', 'new'],
@@ -95,7 +96,7 @@ for (const [intent, path, mode] of records) {
   assert.ok(!/lorem ipsum|coming soon|TODO|undefined/i.test(html), `${intent}: placeholder text found`);
   assert.ok(/room-layout-planner|roomfeng-planner|Room Planner/i.test(html), `${intent}: no planner CTA/contextual link`);
   if (mode === 'new') assert.ok(knownRoutes.has(path), `${intent}: new route is not in built route inventory`);
-  if (path.includes('calculator')) assert.ok(/id="run-calculation"|Check dimensions/i.test(html), `${intent}: calculator control missing`);
+  if (path.includes('calculator')) assert.ok(/id="run-calculation"|Check dimensions|<form class="calc-form"/i.test(html), `${intent}: calculator control missing`);
   if (path.includes('layout') && !path.includes('calculator')) assert.ok(/<svg\b/i.test(html), `${intent}: static diagram missing`);
 }
 
@@ -138,6 +139,6 @@ for (const [path, html] of targetHtml) {
   }
 }
 
-assert.equal(records.length, 21 + expectedAnswerPages002, 'record list must cover the original 20 intents, the square feet visualizer and the registered answer pages');
+assert.equal(records.length, 22 + expectedAnswerPages002, 'record list must cover the original 20 intents, the two size calculators and the registered answer pages');
 for (const route of ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002.addedRoutes) assert.ok(targetPaths.includes(route), `${route}: registered route is missing from the audit records`);
 console.log(`[us-seo-audit] PASS: ${records.length} intents, ${expectedNewUrls} US SEO URLs + ${expectedAnswerPages002} answer pages + ${expectedCommercialRoutes} commercial route, ${expectedSitemapUrls} sitemap URLs, noindex/canonical/title/H1/internal-link checks passed.`);

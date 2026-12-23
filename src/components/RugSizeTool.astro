@@ -1,0 +1,101 @@
+---
+import '../styles/calc-tool.css';
+import { analyzeRug, BEDS, describeRug, renderRugSvg, RUG_DEFAULT } from '../scripts/rugSize';
+
+const initial = analyzeRug(RUG_DEFAULT);
+const rooms = [['living', 'Living room'], ['bed', 'Bedroom'], ['dining', 'Dining room']] as const;
+---
+
+<section class="card calc-tool" aria-labelledby="rug-tool-heading" data-rug-tool>
+  <h2 id="rug-tool-heading">Find the rug size for your room</h2>
+  <div class="calc-layout">
+    <form class="calc-form" novalidate>
+      <fieldset>
+        <legend>Room</legend>
+        <div class="calc-choices">{rooms.map(([value, label]) => <label><input type="radio" name="room" value={value} checked={value === RUG_DEFAULT.room} /><span>{label}</span></label>)}</div>
+        <div class="calc-fields" style="margin-top:.75rem">
+          <label><span data-across-label>Wall behind the sofa (ft)</span><input name="roomAcross" type="number" inputmode="decimal" step="any" min="5" value={RUG_DEFAULT.roomAcross / 12} /></label>
+          <label><span data-along-label>Side wall (ft)</span><input name="roomAlong" type="number" inputmode="decimal" step="any" min="5" value={RUG_DEFAULT.roomAlong / 12} /></label>
+        </div>
+      </fieldset>
+      <fieldset data-room="living">
+        <legend>Sofa and coffee table (inches)</legend>
+        <div class="calc-fields">
+          <label>Sofa length<input name="sofaLong" type="number" inputmode="decimal" step="any" min="40" value={RUG_DEFAULT.sofaLong} /></label>
+          <label>Sofa depth<input name="sofaDeep" type="number" inputmode="decimal" step="any" min="24" value={RUG_DEFAULT.sofaDeep} /></label>
+          <label>Coffee table depth<input name="coffeeDeep" type="number" inputmode="decimal" step="any" min="0" value={RUG_DEFAULT.coffeeDeep} /></label>
+        </div>
+        <div class="calc-choices" style="margin-top:.75rem">
+          <label><input type="radio" name="legs" value="front" checked /><span>Front legs on the rug</span></label>
+          <label><input type="radio" name="legs" value="all" /><span>Whole sofa on the rug</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-room="bed" hidden>
+        <legend>Bed</legend>
+        <div class="calc-choices">{BEDS.map((bed) => <label><input type="radio" name="bed" value={bed.key} checked={bed.key === RUG_DEFAULT.bed} /><span>{bed.label}</span></label>)}</div>
+      </fieldset>
+      <fieldset data-room="dining" hidden>
+        <legend>Table (inches)</legend>
+        <div class="calc-choices">
+          <label><input type="radio" name="shape" value="rectangle" checked /><span>Rectangle</span></label>
+          <label><input type="radio" name="shape" value="round" /><span>Round</span></label>
+        </div>
+        <div class="calc-fields" style="margin-top:.75rem">
+          <label><span data-table-label>Table length</span><input name="tableLong" type="number" inputmode="decimal" step="any" min="24" value={RUG_DEFAULT.tableLong} /></label>
+          <label data-table-width>Table width<input name="tableWide" type="number" inputmode="decimal" step="any" min="24" value={RUG_DEFAULT.tableWide} /></label>
+        </div>
+      </fieldset>
+      <p class="calc-error" data-error role="alert" hidden></p>
+    </form>
+    <div>
+      <div class="calc-drawing" data-drawing set:html={renderRugSvg(RUG_DEFAULT, initial)} />
+      <p class="muted calc-note">Drawn to scale from above. The dashed outline is the rug; the circle is the round option for a round table.</p>
+      <div class="calc-result" data-result aria-live="polite"><ul>{describeRug(RUG_DEFAULT, initial).map((line) => <li><strong>{line.title}: </strong>{line.text}</li>)}</ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { analyzeRug, describeRug, renderRugSvg, validateRug, type RugInput } from '../scripts/rugSize';
+  import { numberOf, onSettledInput, showLines } from '../scripts/calcTool';
+
+  const tool = document.querySelector<HTMLElement>('[data-rug-tool]');
+  const form = tool?.querySelector('form');
+  if (tool && form) {
+    const find = (name: string) => tool.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [error, drawing, result, acrossLabel, alongLabel, tableLabel, tableWidth] = ['error', 'drawing', 'result', 'across-label', 'along-label', 'table-label', 'table-width'].map(find);
+    const chosen = (name: string) => String(new FormData(form).get(name));
+    const LABELS: Record<string, [string, string]> = {
+      living: ['Wall behind the sofa (ft)', 'Side wall (ft)'],
+      bed: ['Wall behind the bed (ft)', 'Side wall (ft)'],
+      dining: ['Room side along the table (ft)', 'Other side (ft)'],
+    };
+
+    const update = () => {
+      const room = chosen('room') as RugInput['room'];
+      const roundTable = chosen('shape') === 'round';
+      tool.querySelectorAll<HTMLElement>('fieldset[data-room]').forEach((part) => { part.hidden = part.dataset.room !== room; });
+      [acrossLabel.textContent, alongLabel.textContent] = LABELS[room];
+      tableLabel.textContent = roundTable ? 'Table diameter' : 'Table length';
+      tableWidth.hidden = roundTable;
+      const input: RugInput = {
+        room, roundTable, allLegs: chosen('legs') === 'all', bed: chosen('bed') as RugInput['bed'],
+        roomAcross: numberOf(form, 'roomAcross') * 12, roomAlong: numberOf(form, 'roomAlong') * 12,
+        sofaLong: numberOf(form, 'sofaLong'), sofaDeep: numberOf(form, 'sofaDeep'), coffeeDeep: numberOf(form, 'coffeeDeep'),
+        tableLong: numberOf(form, 'tableLong'), tableWide: numberOf(form, 'tableWide'),
+      };
+      const message = validateRug(input);
+      error.textContent = message;
+      error.hidden = !message;
+      drawing.hidden = result.hidden = Boolean(message);
+      if (message) return;
+      const analysis = analyzeRug(input);
+      drawing.innerHTML = renderRugSvg(input, analysis);
+      showLines(result, describeRug(input, analysis), ': ');
+    };
+
+    form.addEventListener('change', (event) => { if ((event.target as HTMLInputElement).type === 'radio') update(); });
+    onSettledInput(form, update);
+    update();
+  }
+</script>

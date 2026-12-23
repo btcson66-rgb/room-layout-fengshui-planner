@@ -1,0 +1,100 @@
+---
+import '../styles/calc-tool.css';
+import { analyzeQuick, describeQuick, DEED_DEFAULT, QUICK_DEFAULT, renderShareSvg } from '../scripts/floorShare';
+
+const { total, ratio } = QUICK_DEFAULT;
+const { common, inside } = analyzeQuick(total, ratio);
+---
+
+<section class="card calc-tool" aria-labelledby="share-tool-heading" data-share-tool>
+  <h2 id="share-tool-heading">算公設比與室內坪數</h2>
+  <div class="calc-layout">
+    <form class="calc-form" novalidate>
+      <fieldset>
+        <legend>手上有什麼資料？</legend>
+        <div class="calc-choices">
+          <label><input type="radio" name="mode" value="quick" checked /><span>只知道坪數和公設比</span></label>
+          <label><input type="radio" name="mode" value="deed" /><span>有權狀或面積表</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-quick>
+        <legend>廣告或仲介給的數字</legend>
+        <div class="calc-fields">
+          <label>權狀坪數（不含車位）<input name="total" type="number" inputmode="decimal" step="any" min="1" value={total} /></label>
+          <label>公設比（%）<input name="ratio" type="number" inputmode="decimal" step="any" min="0" max="70" value={ratio} /></label>
+        </div>
+      </fieldset>
+      <fieldset data-deed hidden>
+        <legend>權狀上的面積</legend>
+        <div class="calc-choices">
+          <label><input type="radio" name="unit" value="m2" checked /><span>平方公尺</span></label>
+          <label><input type="radio" name="unit" value="ping" /><span>坪</span></label>
+        </div>
+        <div class="calc-fields" style="margin-top:.75rem">
+          <label>主建物<input name="main" type="number" inputmode="decimal" step="any" min="0" value={DEED_DEFAULT.main} /></label>
+          <label>附屬建物（陽台等）<input name="sub" type="number" inputmode="decimal" step="any" min="0" value={DEED_DEFAULT.sub} /></label>
+          <label>共有部分總面積<input name="common" type="number" inputmode="decimal" step="any" min="0" value={DEED_DEFAULT.common} /></label>
+          <label>車位（含在共有部分裡）<input name="parking" type="number" inputmode="decimal" step="any" min="0" value={DEED_DEFAULT.parking} /></label>
+          <label>權利範圍：分子<input name="shareTop" type="number" inputmode="decimal" step="any" min="0" value={DEED_DEFAULT.shareTop} /></label>
+          <label>權利範圍：分母<input name="shareBottom" type="number" inputmode="decimal" step="any" min="1" value={DEED_DEFAULT.shareBottom} /></label>
+        </div>
+      </fieldset>
+      <fieldset data-deed hidden>
+        <legend>價格（萬元，可填 0）</legend>
+        <div class="calc-fields">
+          <label>總價（含車位）<input name="price" type="number" inputmode="decimal" step="any" min="0" value={DEED_DEFAULT.price} /></label>
+          <label>其中車位價<input name="parkingPrice" type="number" inputmode="decimal" step="any" min="0" value={DEED_DEFAULT.parkingPrice} /></label>
+        </div>
+      </fieldset>
+      <p class="calc-error" data-error role="alert" hidden></p>
+    </form>
+    <div>
+      <div class="calc-drawing" data-drawing set:html={renderShareSvg({ main: inside, sub: 0, common, parking: 0 }, '主建物＋陽台')} />
+      <p class="muted calc-note">數字在你的瀏覽器裡計算，不會上傳。</p>
+      <div class="calc-result" data-result aria-live="polite"><ul>{describeQuick(total, ratio).map((line) => <li><strong>{line.title}：</strong>{line.text}</li>)}</ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { analyzeDeed, analyzeQuick, describeDeed, describeQuick, renderShareSvg, validateDeed, validateQuick, type DeedInput } from '../scripts/floorShare';
+  import { numberOf, onSettledInput, showLines } from '../scripts/calcTool';
+
+  const tool = document.querySelector<HTMLElement>('[data-share-tool]');
+  const form = tool?.querySelector('form');
+  if (tool && form) {
+    const find = (name: string) => tool.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [error, drawing, result] = ['error', 'drawing', 'result'].map(find);
+    const chosen = (name: string) => String(new FormData(form).get(name));
+    const read = (name: keyof DeedInput) => numberOf(form, name);
+
+    const update = () => {
+      const quick = chosen('mode') === 'quick';
+      tool.querySelectorAll<HTMLElement>('[data-quick]').forEach((part) => { part.hidden = !quick; });
+      tool.querySelectorAll<HTMLElement>('[data-deed]').forEach((part) => { part.hidden = quick; });
+      const [total, ratio] = [numberOf(form, 'total'), numberOf(form, 'ratio')];
+      const deed: DeedInput = {
+        unit: chosen('unit') === 'ping' ? 'ping' : 'm2', main: read('main'), sub: read('sub'), common: read('common'),
+        shareTop: read('shareTop'), shareBottom: read('shareBottom'), parking: read('parking'), price: read('price'), parkingPrice: read('parkingPrice'),
+      };
+      const message = quick ? validateQuick(total, ratio) : validateDeed(deed);
+      error.textContent = message;
+      error.hidden = !message;
+      drawing.hidden = result.hidden = Boolean(message);
+      if (message) return;
+      if (quick) {
+        const { common, inside } = analyzeQuick(total, ratio);
+        drawing.innerHTML = renderShareSvg({ main: inside, sub: 0, common, parking: 0 }, '主建物＋陽台');
+        showLines(result, describeQuick(total, ratio));
+        return;
+      }
+      const shares = analyzeDeed(deed);
+      drawing.innerHTML = renderShareSvg(shares);
+      showLines(result, describeDeed(deed, shares));
+    };
+
+    form.addEventListener('change', (event) => { if ((event.target as HTMLInputElement).type === 'radio') update(); });
+    onSettledInput(form, update);
+    update();
+  }
+</script>

@@ -55,5 +55,18 @@
       "/en/square-feet-visualizer/"
     ],
     "removedRoutes": []
+  },
+  {
+    "id": "home-calculators-w52",
+    "kind": "tools",
+    "appliedOn": "2026-12-23",
+    "previousBuildPages": 203,
+    "previousSitemapUrls": 173,
+    "addedRoutes": [
+      "/zh/public-area-ratio-calculator/",
+      "/zh/dehumidifier-size-calculator/",
+      "/en/rug-size-calculator/"
+    ],
+    "removedRoutes": []
   }
 ]
