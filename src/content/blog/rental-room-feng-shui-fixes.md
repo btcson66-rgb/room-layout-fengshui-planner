@@ -37,7 +37,7 @@ relatedPosts: ["renter-no-drill-storage", "toilet-door-facing-bed", "room-circul
 鏡子多半是可移動的。夜間半醒時看到自己的影像會受驚，這是實際的生理反應，不需要民俗解釋就值得處理。若是固定式衣櫃鏡門，見下方第 7 項。
 
 **3. 清空房間最安定的角落**
-房門斜對角通常是離動線最遠的角落，民俗稱明財位。租屋常把它拿來堆行李箱與紙箱。清空它、擺一盞燈，是零成本且立即有感的改變。判斷方式見 [臥室財位在哪裡](/zh/feng-shui-bedroom-checker/)。
+房門斜對角通常是離動線最遠的角落，民俗稱明財位。租屋常把它拿來堆行李箱與紙箱。清空它、擺一盞燈，是零成本且立即有感的改變。判斷方式見 [明財位怎麼找](/zh/blog/wealth-corner-study-corner-feng-shui/)。
 
 **4. 讓進門第一眼不是床或垃圾桶**
 不必買屏風。把一個既有的矮櫃或書架轉個方向當隔屏，或單純把垃圾桶、髒衣籃移出視線，效果就出來了。
@@ -68,7 +68,7 @@ relatedPosts: ["renter-no-drill-storage", "toilet-door-facing-bed", "room-circul
 昏暗的角落在民俗上「不聚氣」，在生活上就是堆雜物的死角。一盞立燈的改善幅度通常比任何化解物明顯。照明分層作法見 [臥室照明三層規劃](/zh/blog/bedroom-ceiling-light-feng-shui/#臥室照明分三層)。
 
 **12. 免釘收納釋放地面**
-地面淨空本身就是最有效的「改運」——通道順、不絆倒、視覺不亂。免鑽孔的做法見 [租屋免釘收納](/zh/blog/renter-no-drill-storage/)。
+地面淨空最直接的好處是通道順、不絆倒、視覺不亂。免鑽孔的做法見 [租屋免釘收納](/zh/blog/renter-no-drill-storage/)。
 
 ## 三種常見租屋房型的第一個動作
 
@@ -83,7 +83,7 @@ relatedPosts: ["renter-no-drill-storage", "toilet-door-facing-bed", "room-circul
 
 ## 兩人合租時額外要處理的
 
-兩人共用一間租屋，除了上面的做法，還要先切清楚收納配額與地面淨空標準——這兩項是最常引發摩擦的地方，而且跟風水無關。分配方式見 [兩人租屋的房間配置](/zh/blog/room-circulation-width-guide/)。
+兩人共用一間租屋，除了上面的做法，還要先切清楚收納配額與地面淨空標準——這兩項是最常引發摩擦的地方，而且跟風水無關。兩人會錯身的走道要留多寬，見 [房間走道寬度指南](/zh/blog/room-circulation-width-guide/)。
 
 作息不同時，各自可獨立開關的床頭燈比任何化解物都有效，因為它處理的是每天真正會發生的干擾。
 

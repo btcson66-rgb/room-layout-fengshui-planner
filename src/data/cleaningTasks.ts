@@ -18,7 +18,7 @@ export const CLEANING_ROOMS: readonly CleaningRoom[] = [
   { id: 'kitchen', name: '廚房', minutes: 150, defaultCount: 1, text: '冰箱先清空過期品再採買年菜；抽油煙機先泡濾網，等待時擦櫃門。' },
   { id: 'bathroom', name: '浴室', minutes: 60, countable: true, defaultCount: 1, text: '一次只用一種清潔劑，打開抽風扇。漂白水不要碰到酸性清潔劑。' },
   { id: 'balcony', name: '陽台、洗衣區', minutes: 60, defaultCount: 1, text: '先掃落葉再沖水，確認排水孔沒有堵住。' },
-  { id: 'altar', name: '神桌', minutes: 60, defaultCount: 0, notBefore: SEND_OFF_DAY, text: '送神後再清。先拍下神像、香爐與祖先牌位的位置，清完照原位放回。' },
+  { id: 'altar', name: '神桌', minutes: 90, defaultCount: 0, notBefore: SEND_OFF_DAY, text: '送神後再清。先拍下神像、香爐與祖先牌位的位置，清完照原位放回。' },
   { id: 'entry', name: '玄關、門片', minutes: 60, defaultCount: 1, after: 'altar', text: '最後做，前面掃出來的灰塵才不會又踩進來。地墊拿起來，擦門片與門檻，舊春聯撕乾淨。' },
 ];
 

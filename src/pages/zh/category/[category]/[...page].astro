@@ -94,8 +94,9 @@ if (isHubPage && hub.faq.length > 0) {
           <a href="/">首頁</a> / <a href="/zh/blog/">文章主題</a> / <span aria-current="page">{meta.title}</span>
         </nav>
         <h1>{meta.title}</h1>
-        <p class="lead">{meta.intro}</p>
-        {page.currentPage === 1 && categoryIntros[category ?? ''] && <div class="category-intro" set:html={categoryIntros[category ?? '']} />}
+        {page.currentPage === 1 && categoryIntros[category ?? '']
+          ? <div class="category-intro" set:html={categoryIntros[category ?? '']} />
+          : <p class="lead">{meta.intro}</p>}
         {isHubPage && hub.lead.map((paragraph) => <p>{paragraph}</p>)}
         {folkCustomCategorySlugs.has(category ?? '') && (
           <p class="disclaimer-note">

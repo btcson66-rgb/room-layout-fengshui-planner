@@ -116,7 +116,7 @@ const ctaSubjects = [
 const ctaHaystack = [post.data.title, post.data.description, ...post.data.tags].join(' ');
 const ctaMatched = ctaSubjects.filter((subject) => subject.pattern.test(ctaHaystack)).map((subject) => subject.label);
 const ctaItems = (ctaMatched.length > 0 ? ctaMatched : ['床', '書桌', '門片開啟範圍']).slice(0, 3);
-const plannerCtaText = `照這篇量到的尺寸，用 Room Planner 把${ctaItems.join('、')}的位置畫進平面圖，工具會即時檢查走道寬度、門口是否被擋住，並列出床對門、鏡子對床等格局提醒。`;
+const plannerCtaText = `照這篇量到的尺寸，用 Room Planner 把${ctaItems.join('、')}的位置畫進平面圖，工具會即時檢查走道寬度、門口是否被擋住${post.data.category === 'bedroom' || post.data.category === 'feng-shui' ? '，並列出床對門、鏡子對床等格局提醒' : ''}。`;
 
 const relatedLinks = [
   ...post.data.relatedTools
