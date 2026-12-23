@@ -84,9 +84,9 @@ const bedroomBedToDeskGapCm = bedroomDesk.yCm - (bedroomBed.yCm + bedroomBed.dep
               { x: 16, y: 280, width: 100, depth: 45, label: 'DESK', className: 'desk' },
             ]} route="M 220 370 L 220 20" />
           </div>
-          <div class="measured-facts"><dl><dt>房間內徑</dt><dd>{bedroomRoomWidthCm} × {bedroomRoomLengthCm} cm</dd><dt>睡眠錨點</dt><dd>105 × 188 cm</dd><dt>窄桌</dt><dd>100 × 45 cm</dd><dt>右側主通道</dt><dd>{bedroomRightRouteCm} cm</dd></dl><div class="measured-check"><strong>先檢查這件事</strong><span>床右側主通道由 {bedroomRoomWidthCm} − ({bedroomBed.xCm} + {bedroomBed.widthCm}) 計算為 {bedroomRightRouteCm} cm；床尾到桌前的縱向間隔由幾何座標計算為 {bedroomBedToDeskGapCm} cm，仍要代入實際門窗與椅後操作區。</span></div><PlannerHandoffLink href="/zh/room-layout-planner/?rf_quick_handoff=1" label="Try this size in Planner" roomWidthCm={bedroomRoomWidthCm} roomLengthCm={bedroomRoomLengthCm} source="small-bedroom-layout" items={bedroomItems} /></div>
+          <div class="measured-facts"><dl><dt>房間內徑</dt><dd>{bedroomRoomWidthCm} × {bedroomRoomLengthCm} cm</dd><dt>睡眠錨點</dt><dd>105 × 188 cm</dd><dt>窄桌</dt><dd>100 × 45 cm</dd><dt>右側主通道</dt><dd>{bedroomRightRouteCm} cm</dd></dl><div class="measured-check"><strong>先檢查這件事</strong><span>床右側主通道由 {bedroomRoomWidthCm} − ({bedroomBed.xCm} + {bedroomBed.widthCm}) 計算為 {bedroomRightRouteCm} cm；床尾到桌前的縱向間隔由幾何座標計算為 {bedroomBedToDeskGapCm} cm，仍要代入實際門窗與椅後操作區。</span></div><PlannerHandoffLink href="/zh/room-layout-planner/?rf_quick_handoff=1" label="用這個尺寸開啟規劃工具" roomWidthCm={bedroomRoomWidthCm} roomLengthCm={bedroomRoomLengthCm} source="small-bedroom-layout" items={bedroomItems} /></div>
         </div>
-        <div class="measured-flow"><div><span>01 · MEASURE</span><strong>量內徑與障礙物</strong></div><div><span>02 · PLAN</span><strong>先放最大件床</strong></div><div><span>03 · CHECK</span><strong>看椅後與門口</strong></div></div>
+        <div class="measured-flow"><div><span>01 · 量</span><strong>量內徑與障礙物</strong></div><div><span>02 · 排</span><strong>先放最大件床</strong></div><div><span>03 · 查</span><strong>看椅後與門口</strong></div></div>
       </section>
       <article class="card seo-article">
         <h2>小房間家具配置原則</h2>
@@ -98,15 +98,15 @@ const bedroomBedToDeskGapCm = bedroomDesk.yCm - (bedroomBed.yCm + bedroomBed.dep
         <h2>小房間常用間距</h2>
         <p>主要走道可用約 60 公分作為基本參考，若只能留更窄，要確認不是每天頻繁通過的位置。床尾到牆或衣櫃之間若低於可自然側身通過的寬度，換床單和打掃會比較辛苦。書桌前方要能坐下、拉椅、站起來，衣櫃前方要能蹲下或彎腰拿物。小房間可以接受局部緊湊，但不要讓門口、床邊、桌前和衣櫃前全部同時緊。</p>
 
-        <h2>3 坪、4 坪、6 坪的實測尺寸情境</h2>
+        <h2>3 坪、4 坪、6 坪的尺寸試算</h2>
         <p>以下都用矩形房的室內淨尺寸計算，不把牆厚、樑柱或櫃體算成可用面積。數字的用途是先判斷「這組家具是否值得畫進平面圖」，不是保證任何同坪數房間都能照放；只要門窗位置不同，就要在<a href="/zh/room-layout-planner/">規劃器</a>重新排一次。</p>
 
         <h3>3 坪：約 248 × 400 公分，單人睡眠＋窄桌</h3>
-        <p>這個 prototype 將 105 × 188 公分單人床與 100 × 45 公分窄桌放在左側帶狀區，右側保留由房間寬度與床右緣推導的 {bedroomRightRouteCm} 公分主通道；床尾到桌前另保留 {bedroomBedToDeskGapCm} 公分縱向間隔。椅子後退、門片開啟與實際床架外擴仍須重新量測，不能把通道數字當成通用保證。</p>
+        <p>這個範例將 105 × 188 公分單人床與 100 × 45 公分窄桌放在左側帶狀區，右側保留由房間寬度與床右緣推導的 {bedroomRightRouteCm} 公分主通道；床尾到桌前另保留 {bedroomBedToDeskGapCm} 公分縱向間隔。椅子後退、門片開啟與實際床架外擴仍須重新量測，不能把通道數字當成通用保證。</p>
         <p>衣物收納可放在床尾外的長邊餘量：400－188＝212 公分。選 90 寬 × 50 深公分拉門衣櫃後，仍要在平面圖確認它沒有占到房門開啟區；若床下也要收納，先用<a href="/zh/storage-bed-selector/">收納床／掀床選型規劃器</a>比較抽屜全拉與掀床操作空間，不能只看床架關閉尺寸。</p>
 
         <h3>4 坪：約 287 × 460 公分，加大單人床＋工作桌</h3>
-        <p>採 105 × 188 公分加大單人床靠長牆，對牆放 120 × 50 公分桌，固定淨寬是 287－105－50＝132 公分。椅子向後抓 60 公分後，尚有 72 公分通行；即使椅子正在使用，也比 3 坪情境多 14 公分。床尾可放 120 寬 × 60 深公分衣櫃，但衣櫃若是平開門，還要把約 50～60 公分門片開啟深度畫出來，不能讓門片與桌椅區重疊。</p>
+        <p>採 105 × 188 公分加大單人床靠長牆，對牆放 120 × 50 公分桌，固定淨寬是 287－105－50＝132 公分。椅子向後抓 60 公分後，尚有 72 公分通行。床尾可放 120 寬 × 60 深公分衣櫃，但衣櫃若是平開門，還要把約 50～60 公分門片開啟深度畫出來，不能讓門片與桌椅區重疊。</p>
         <p>若房間短邊實量不到 287 公分，直接代入「短邊－105－50－60」計算椅後通道；結果低於 60 公分時，先把桌深降到 45 公分或改成床尾書桌，不要靠縮小椅子活動區掩蓋問題。</p>
 
         <h3>6 坪：約 347 × 570 公分，雙人床＋兩側上下床</h3>

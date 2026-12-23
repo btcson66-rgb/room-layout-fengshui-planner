@@ -3,6 +3,7 @@
 // 指定的 H2 之後（該段第一個段落之後）插入 <ArticlePlan> 示意圖。
 // Astro 7 的 Sätteri 處理器不支援 Markdown 的 `components` 覆寫，所以在渲染後的 HTML 上定位。
 // 找不到錨點 H2 時直接丟錯讓 build 失敗，圖不會靜默消失。
+import { readFileSync } from 'node:fs';
 import ArticlePlan from './ArticlePlan.astro';
 
 interface Props {
@@ -14,12 +15,23 @@ interface Props {
 const { plans = [], slug } = Astro.props;
 let html: string = await Astro.slots.render('default');
 
-// Illustrated guides display the same H1 and anchor before the summary.
+// The article page shows the same H1 and anchor in its header, before the summary.
 if (Astro.props.titleInHeader) {
   const title = /^\s*<h1\b[^>]*>[\s\S]*?<\/h1>/;
   if (!title.test(html)) throw new Error('Expected one leading title in ' + slug);
   html = html.replace(title, '');
 }
+
+// Diagram text is small on a phone, so each diagram opens at full size. Size attributes
+// come from the SVG itself and keep the text below from jumping while it loads.
+html = html.replace(/<img\b([^>]*?)src="(\/images\/[^"]+\.svg)"([^>]*?)\/?>/g, (_, before, src, after) => {
+  const viewBox = readFileSync(`public${src}`, 'utf8').match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if (!viewBox) throw new Error(`[article-diagrams] ${slug}: ${src} needs a viewBox starting at 0 0`);
+  return `<a class="diagram-link" href="${src}"><img${before}src="${src}"${after} width="${viewBox[1]}" height="${viewBox[2]}" loading="lazy" decoding="async"><span>點圖放大</span></a>`;
+});
+
+// Checklist boxes are decoration: the list text already carries the meaning.
+html = html.replace(/<input type="checkbox" disabled(?: checked)?>/g, (box) => box.replace('<input', '<input aria-hidden="true"'));
 
 const decode = (value: string) =>
   value

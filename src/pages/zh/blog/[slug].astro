@@ -22,6 +22,9 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
+// 標題顯示在頁首卡片，讀者先看到標題再看摘要；內文裡的 H1 由 ArticleBody 移除。
+const titleHeading = headings.find((heading: { depth: number }) => heading.depth === 1);
+if (!titleHeading) throw new Error(`Expected one H1 in ${post.id}`);
 // 帶有平面示意圖的文章：由 ArticleBody 在錨點 H2 之後渲染（見該元件說明）。
 const articlePlans = post.data.plans ?? [];
 const canonical = `/zh/blog/${post.id}/`;
@@ -116,7 +119,7 @@ const ctaSubjects = [
 const ctaHaystack = [post.data.title, post.data.description, ...post.data.tags].join(' ');
 const ctaMatched = ctaSubjects.filter((subject) => subject.pattern.test(ctaHaystack)).map((subject) => subject.label);
 const ctaItems = (ctaMatched.length > 0 ? ctaMatched : ['床', '書桌', '門片開啟範圍']).slice(0, 3);
-const plannerCtaText = `照這篇量到的尺寸，用 Room Planner 把${ctaItems.join('、')}的位置畫進平面圖，工具會即時檢查走道寬度、門口是否被擋住，並列出床對門、鏡子對床等格局提醒。`;
+const plannerCtaText = `照這篇量到的尺寸，用 Room Planner 把${ctaItems.join('、')}的位置畫進平面圖，工具會即時檢查走道寬度、門口是否被擋住${post.data.category === 'bedroom' || post.data.category === 'feng-shui' ? '，並列出床對門、鏡子對床等格局提醒' : ''}。`;
 
 const relatedLinks = [
   ...post.data.relatedTools
@@ -183,20 +186,6 @@ if (faqMatches.length > 0) {
     })),
   });
 }
-if (post.data.howToSteps.length > 0) {
-  const howTo: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: post.data.howToName ?? post.data.title,
-    step: post.data.howToSteps.map((text: string, index: number) => ({
-      '@type': 'HowToStep',
-      position: index + 1,
-      text,
-    })),
-  };
-  if (post.data.howToTotalTime) howTo.totalTime = post.data.howToTotalTime;
-  jsonLd.push(howTo);
-}
 ---
 
 <Layout title={`${post.data.title}｜RoomFeng`} description={post.data.description} canonical={canonical} lang="zh" ogImage={image} ogType="article" jsonLd={jsonLd} noindex={!reviewReady}>
@@ -204,7 +193,7 @@ if (post.data.howToSteps.length > 0) {
     <div class="container page-grid">
       <header class="card article-meta">
         <p><a href="/zh/blog/">文章</a> / <a href={`/zh/category/${post.data.category}/`}>{category?.title ?? post.data.category}</a></p>
-        {(guide || doorGuide) && <h1 class="guide-title" id={headings.find((h: { depth: number }) => h.depth === 1)?.slug}>{post.data.title}</h1>}
+        <h1 class="guide-title" id={titleHeading.slug}>{guide || doorGuide ? post.data.title : titleHeading.text}</h1>
         <p class="lead">{post.data.description}</p>
         {guide && image && <RoomGuide guide={guide} image={image} />}
         <p class="byline">
@@ -231,7 +220,7 @@ if (post.data.howToSteps.length > 0) {
       )}
       <div class="card article-body">
         {post.id === 'tiny-room-layout-under-5-ping' && <WardrobeClearance />}
-        <ArticleBody titleInHeader={Boolean(guide || doorGuide)} plans={articlePlans} slug={post.id}><Content /></ArticleBody>
+        <ArticleBody titleInHeader plans={articlePlans} slug={post.id}><Content /></ArticleBody>
       </div>
 
       <PlannerCta preset={plannerPreset} text={plannerCtaText} />
@@ -273,6 +262,15 @@ if (post.data.howToSteps.length > 0) {
 
   .article-body :global(li) {
     margin-bottom: var(--space-2);
+  }
+
+  .article-body :global(.diagram-link) {
+    display: block;
+    font-size: var(--text-sm);
+  }
+
+  .article-body :global(.diagram-link img) {
+    height: auto;
   }
 
   .article-body :global(figure) {
