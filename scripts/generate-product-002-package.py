@@ -333,7 +333,7 @@ def build_listing_graphics() -> None:
                 door = door_points(item, furniture)
                 draw.line((*at(*door["hinge"]), *at(*door["latch"])), fill="#f7f5f0", width=20)
                 draw.line((*at(*door["hinge"]), *at(*door["leaf"])), fill="#b86b3d", width=10)
-                for index in range(0, 20, 2): draw.line((*at(*door["arc"][index]), *at(*door["arc"][index + 1])), fill="#b86b3d", width=4)
+                for dash in range(0, 20, 2): draw.line((*at(*door["arc"][dash]), *at(*door["arc"][dash + 1])), fill="#b86b3d", width=4)
         draw.text((60, 1260), "Dimension-validated starting point", fill="#26352f", font=small)
         draw.text((60, 1310), "Compare the trade-off · customize in Planner", fill="#69736b", font=small)
         image.save(graphics / f"listing-{index:02d}-{layout_id}.png", optimize=True)
