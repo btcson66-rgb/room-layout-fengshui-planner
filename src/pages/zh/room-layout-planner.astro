@@ -2,7 +2,6 @@
 import RoomExamples from '../../components/RoomExamples.astro';
 import Layout from '../../components/Layout.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import AffiliateRecs from '../../components/AffiliateRecs.astro';
 import Faq from '../../components/Faq.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import MovingOsContextCta from '../../components/MovingOsContextCta.astro';
@@ -65,7 +64,7 @@ const relatedArticles = [
 ];
 ---
 
-<Layout title={title} description={description} canonical={canonical} lang="zh" pageType="planner" adsenseDeferred={true} alternates={alternates} jsonLd={jsonLd}>
+<Layout title={title} description={description} canonical={canonical} lang="zh" adsenseDeferred={true} alternates={alternates} jsonLd={jsonLd}>
   <section class="section">
     <div class="container page-grid">
       <header class="tool-page-intro">
@@ -138,8 +137,6 @@ const relatedArticles = [
           {relatedArticles.map((a) => <li><a href={a.href}>{a.title}</a></li>)}
         </ul>
       </section>
-
-      <AffiliateRecs productIds={['hopma-four-door-storage-cabinet', 'custom-wall-hanging']} />
       <Faq lang="zh" items={faqItems} />
       <RelatedLinks lang="zh" links={relatedLinks} />
     </div>

@@ -36,22 +36,10 @@ jobs:
       - name: Build PRODUCT-002 package fixture for integrity tests
         run: python -m pip install --disable-pip-version-check reportlab pillow && python scripts/generate-product-002-package.py
 
-      - name: Refresh Amazon Product Advertising Content
-        run: npm run amazon:refresh
-        env:
-          AMAZON_AFFILIATE_BOOTSTRAP_MODE: auto
-          AMAZON_CREATORS_API_CLIENT_ID: ${{ secrets.AMAZON_CREATORS_API_CLIENT_ID }}
-          AMAZON_CREATORS_API_CLIENT_SECRET: ${{ secrets.AMAZON_CREATORS_API_CLIENT_SECRET }}
-          AMAZON_CREATORS_API_VERSION: ${{ secrets.AMAZON_CREATORS_API_VERSION }}
-          AMAZON_CREATORS_API_MARKETPLACE: www.amazon.com
-
       # astro check + build + audit:content + test:www-redirect
       - run: npm run preflight
         env:
-          AMAZON_AFFILIATE_BOOTSTRAP_MODE: auto
           PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
-          PUBLIC_AFFILIATE_GA_ID: G-Q78WN8NZ0R
-          PUBLIC_AFFILIATE_SUPPORT_LINK_ENABLED: ${{ vars.PUBLIC_AFFILIATE_SUPPORT_LINK_ENABLED }}
           PUBLIC_MOVING_OS_PAYHIP_CHECKOUT_URL: ${{ vars.PUBLIC_MOVING_OS_PAYHIP_CHECKOUT_URL }}
           PUBLIC_MOVING_OS_PAYHIP_PRODUCT_LINK: ${{ vars.PUBLIC_MOVING_OS_PAYHIP_PRODUCT_LINK }}
           PUBLIC_MOVING_OS_GUMROAD_CHECKOUT_URL: ${{ vars.PUBLIC_MOVING_OS_GUMROAD_CHECKOUT_URL }}
@@ -73,9 +61,6 @@ jobs:
         run: node scripts/release-build-authority.mjs
         env:
           ROOMFENG_BUILD_AUTHORITY_PATH: docs/uiux/evidence/ci-build-authority.json
-
-      - name: Verify PRODUCT-002 analytics routing
-        run: node --test tests/affiliate-ga4-routing.test.mjs tests/affiliate-ga4.test.mjs
 
       - name: Verify PRODUCT-002 Phase 3 gates
         run: npm run test:product-002:phase3
@@ -107,7 +92,6 @@ jobs:
       - run: npm run build
         env:
           PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
-          PUBLIC_AFFILIATE_GA_ID: G-Q78WN8NZ0R
           PUBLIC_ADSENSE_CLIENT: ca-pub-9117672212804270
 
       - name: Compare built asset sizes
@@ -167,7 +151,6 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
         env:
-          PUBLIC_AFFILIATE_GA_ID: G-Q78WN8NZ0R
           PUBLIC_ADSENSE_CLIENT: ca-pub-9117672212804270
       - name: Start Astro preview for Lighthouse candidate audit
         shell: bash

@@ -41,14 +41,6 @@ jobs:
       - name: Build PRODUCT-002 package fixture for integrity tests
         run: python -m pip install --disable-pip-version-check reportlab pillow && python scripts/generate-product-002-package.py
 
-      - run: npm run amazon:refresh
-        env:
-          AMAZON_AFFILIATE_BOOTSTRAP_MODE: auto
-          AMAZON_CREATORS_API_CLIENT_ID: ${{ secrets.AMAZON_CREATORS_API_CLIENT_ID }}
-          AMAZON_CREATORS_API_CLIENT_SECRET: ${{ secrets.AMAZON_CREATORS_API_CLIENT_SECRET }}
-          AMAZON_CREATORS_API_VERSION: ${{ secrets.AMAZON_CREATORS_API_VERSION }}
-          AMAZON_CREATORS_API_MARKETPLACE: www.amazon.com
-
       # 2026-09-02: 這個 job 過去只跑 `npm run build`，所以 astro check、
       # content-quality-audit.mjs 與 www-redirect 測試從來沒有在 CI 執行過。
       # 下面把 `npm run preflight` 的四個步驟攤開跑，順序與它一致
@@ -59,10 +51,7 @@ jobs:
 
       - run: npm run build
         env:
-          AMAZON_AFFILIATE_BOOTSTRAP_MODE: auto
           PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
-          PUBLIC_AFFILIATE_GA_ID: G-Q78WN8NZ0R
-          PUBLIC_AFFILIATE_SUPPORT_LINK_ENABLED: ${{ vars.PUBLIC_AFFILIATE_SUPPORT_LINK_ENABLED }}
           PUBLIC_MOVING_OS_PAYHIP_CHECKOUT_URL: ${{ vars.PUBLIC_MOVING_OS_PAYHIP_CHECKOUT_URL }}
           PUBLIC_MOVING_OS_PAYHIP_PRODUCT_LINK: ${{ vars.PUBLIC_MOVING_OS_PAYHIP_PRODUCT_LINK }}
           PUBLIC_MOVING_OS_GUMROAD_CHECKOUT_URL: ${{ vars.PUBLIC_MOVING_OS_GUMROAD_CHECKOUT_URL }}
@@ -106,9 +95,6 @@ jobs:
         run: npm run test:seo-production-parity
 
       - run: npm run test:www-redirect
-
-      - name: Verify PRODUCT-002 analytics routing
-        run: node --test tests/affiliate-ga4-routing.test.mjs tests/affiliate-ga4.test.mjs
 
       - name: Verify PRODUCT-002 Phase 3 gates
         run: npm run test:product-002:phase3

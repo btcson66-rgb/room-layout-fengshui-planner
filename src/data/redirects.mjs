@@ -4630,6 +4630,11 @@ export const redirects = [
     "to": "/zh/blog/balcony-layout-guide/",
     "note": "陽台除濕機排水管怎麼整理？"
   },
+  {
+    "from": "/support/",
+    "to": "/about/",
+    "note": "2026-12-23 移除聯盟行銷：商品頁刪除，轉到關於本站"
+  },
   ...legacyCoverageRedirects,
 ];
 export const redirectSources = new Set(redirects.map((entry) => entry.from));

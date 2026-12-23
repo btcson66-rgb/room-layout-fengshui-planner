@@ -28,9 +28,12 @@ export function deriveGrowthAuthority(releases, baseline = GROWTH_BASELINE) {
 
 export const GROWTH_AUTHORITY = deriveGrowthAuthority(JSON.parse(readFileSync(new URL('../growth-plans/releases.json', import.meta.url), 'utf8')));
 
+/** 原本就 noindex、不在 sitemap 的頁面刪除後，只有 HTML 頁數會少。2026-12-23 移除聯盟行銷商品頁。 */
+export const RETIRED_NOINDEX_PAGES = Object.freeze(['/support/']);
+
 export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
   contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-  buildPages: GROWTH_AUTHORITY.buildPages,
+  buildPages: GROWTH_AUTHORITY.buildPages - RETIRED_NOINDEX_PAGES.length,
   sitemapUrls: GROWTH_AUTHORITY.sitemapUrls,
   // 2026-12-22 2027 農曆工具：入厝搬家選日、過年日期與大掃除排程；沒有網址被移除或轉址。
   lunarYear2027: Object.freeze({
@@ -73,7 +76,7 @@ export const ROOMFENG_RELEASE_AUTHORITY = Object.freeze({
   adsenseReviewWeek1: Object.freeze({
     previousSitemapUrls: 178,
     addedRoutes: Object.freeze([]),
-    removedRoutes: adsenseReviewNoindexPaths,
+    removedRoutes: Object.freeze([...RETIRED_NOINDEX_PAGES, ...adsenseReviewNoindexPaths]),
   }),
   // 2026-12-03 內容精簡：217 合併、112 移除、1 新文章、2 分類 noindex。
   // 詳細覆核見 docs/seo-cleanup-review-20261203.md；已核准發布；部署狀態由線上 readback 驗證。

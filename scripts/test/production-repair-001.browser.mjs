@@ -54,15 +54,6 @@ try {
       assert.ok(await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'About' }).isVisible(), 'mobile About navigation');
       await page.locator('.site-nav-panel a[lang="zh"]').click();
       assert.equal(new URL(page.url()).pathname, '/about/', 'trust-page language switch');
-      await page.goto(`${origin}/en/bed-desk-wardrobe-layout/`);
-      const data = await page.locator('[data-affiliate-amazon="true"] script[data-affiliate-products]').first().textContent();
-      assert.ok(data, 'Amazon product pool is rendered');
-      const products = JSON.parse(data);
-      assert.equal(new Set(products.map((product) => product.name)).size, products.length, 'Amazon titles must distinguish different ASINs');
-      assert.ok(products.every((product) => product.affiliate_url.includes('tag=roomfeng-20')), 'Amazon tag preserved');
-      assert.ok(products.every((product) => product.description.includes(product.product_id)), 'fallback description identifies catalog ASIN');
-      const link = page.locator('[data-affiliate-amazon="true"] a[data-affiliate-product-link]').first();
-      assert.equal(await link.getAttribute('rel'), 'sponsored nofollow noopener', 'affiliate rel preserved');
     }
     await context.close();
   }

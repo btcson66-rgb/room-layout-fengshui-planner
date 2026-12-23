@@ -6,7 +6,6 @@ import Faq from '../components/Faq.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import PlannerCta from '../components/PlannerCta.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
-import { AFFILIATE_POLICY_LINE } from '../config/affiliate';
 import { reviewReadyCategorySlugs } from '../data/contentQuality.mjs';
 import { hubContent } from '../data/hubs';
 import { categoryMeta, siteUrl } from '../data/site';
@@ -180,9 +179,9 @@ const tools = [
           <li>先量房間、門窗、插座與家具外徑，再寫配置結論。</li>
           <li>數字只作規劃起點，不能取代建築、消防、無障礙或專業設計規範。</li>
           <li>風水只分開標示為民俗文化參考，不包裝成健康或人生結果。</li>
-          <li>{AFFILIATE_POLICY_LINE}</li>
+          <li>本站沒有聯盟行銷連結，也不放代賣商品。網站可能顯示 Google 廣告，另外販售自己製作的數位商品；兩者都不影響文章與工具的結論。</li>
         </ul>
-        <p>內容方法、作者說明與更正方式可查看 <a href="/about/#editorial-process">編輯與審查流程</a>。</p>
+        <p>每個數字怎麼量、怎麼算、錯了怎麼改，寫在<a href="/about/#how-we-check">數字怎麼核對</a>。</p>
       </section>
       <NewsletterSignup placement="home" />
       <Faq lang="zh" items={faq} />
