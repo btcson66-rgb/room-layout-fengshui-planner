@@ -59,8 +59,10 @@ test('free preview keeps the English matcher and redirects its merged Chinese ro
   const component = read('src/components/LayoutVaultPreview.astro');
   assert.match(component, /data-layout-preview/);
   for (const page of ['src/pages/en/room-layout-matcher.astro']) {
-    const source = read(page); assert.doesNotMatch(source, /noindex/); assert.match(source, /sampleIds/); assert.match(source, /room-layout-planner/);
+    const source = read(page); assert.doesNotMatch(source, /noindex/); assert.match(source, /PREVIEW_SAMPLE_IDS\.map/); assert.match(source, /room-layout-planner/);
   }
+  const samples = read('src/small-space/previewMatch.ts').match(/PREVIEW_SAMPLE_IDS = \[([^\]]*)\]/)[1].match(/'(?:BR|ST)-[^']+'/g);
+  assert.equal(samples.length, 6, 'the free preview must not ship the paid layouts');
   assert.equal(fs.existsSync(path.join(root, 'src/pages/zh/room-layout-matcher.astro')), false);
   assert.equal(redirectBySource.get('/zh/room-layout-matcher/'), '/zh/room-size-layout-templates/');
   assert.equal((read('src/pages/en/room-layout-matcher.astro').match(/'BR-|'/g) ?? []).length > 0, true);

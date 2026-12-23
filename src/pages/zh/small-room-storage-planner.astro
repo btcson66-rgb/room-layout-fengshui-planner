@@ -67,10 +67,10 @@ const relatedLinks = [
           </fieldset>
 
           <div class="dimension-fields" data-dimension-fields>
-            <label>房間長（m）<input type="number" name="roomLength" min="1.5" max="20" step="0.1" value="3.2" required /></label>
-            <label>房間寬（m）<input type="number" name="roomWidth" min="1.5" max="20" step="0.1" value="2.7" required /></label>
+            <label>房間長（m）<input type="number" name="roomLength" min="1.5" max="20" step="0.01" value="3.2" required /></label>
+            <label>房間寬（m）<input type="number" name="roomWidth" min="1.5" max="20" step="0.01" value="2.7" required /></label>
           </div>
-          <label class="ping-field" data-ping-field hidden>房間坪數<input type="number" name="roomPing" min="1" max="100" step="0.1" value="3" /></label>
+          <label class="ping-field" data-ping-field hidden>房間坪數<input type="number" name="roomPing" min="1" max="100" step="0.1" value="3" required disabled /></label>
 
           <label>床型
             <select name="bedType">
@@ -128,9 +128,10 @@ const relatedLinks = [
       const usePing = mode === 'ping';
       dimensionFields.hidden = usePing;
       pingField.hidden = !usePing;
-      form.elements.roomLength.required = !usePing;
-      form.elements.roomWidth.required = !usePing;
-      form.elements.roomPing.required = usePing;
+      // A hidden field must not stop the form from being sent.
+      form.elements.roomLength.disabled = usePing;
+      form.elements.roomWidth.disabled = usePing;
+      form.elements.roomPing.disabled = !usePing;
     }
 
     function recommendations(roomArea, remaining, hasWardrobe) {
@@ -196,6 +197,12 @@ const relatedLinks = [
     });
     form.addEventListener('submit', render);
     setMode();
+  </script>
+
+  <script>
+    import { markStaleOnEdit } from '../../scripts/staleResult';
+
+    markStaleOnEdit(document.querySelector<HTMLElement>('[data-storage-form]'), document.querySelector<HTMLElement>('[data-storage-result]'));
   </script>
 </Layout>
 

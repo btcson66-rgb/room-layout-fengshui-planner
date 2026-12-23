@@ -118,6 +118,7 @@ const relatedLinks = [
 
   <script>
     import { rankStorageBeds } from '../../scripts/storageBedSelector';
+    import { markStaleOnEdit } from '../../scripts/staleResult';
 
     const form = document.querySelector<HTMLFormElement>('[data-selector-form]');
     const result = document.querySelector<HTMLElement>('[data-selector-result]');
@@ -166,6 +167,7 @@ const relatedLinks = [
     }
 
     form?.addEventListener('submit', render);
+    markStaleOnEdit(form, result);
   </script>
 </Layout>
 
@@ -200,6 +202,7 @@ const relatedLinks = [
 
   .check-row {
     display: flex;
+    min-height: 44px;
     align-items: center;
     gap: var(--space-2);
   }

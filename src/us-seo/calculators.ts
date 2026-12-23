@@ -84,6 +84,16 @@ export const MATTRESS_DIMENSIONS_IN = {
   'California King': { width: 72, length: 84 },
 } as const;
 
+/** Centimetres shown when a visitor switches a feet and inches field to metric. */
+export function feetInchesToCm(feet: number, inches: number): number {
+  return Math.round((feet * 30.48 + inches * 2.54) * 10) / 10;
+}
+
+export function cmToFeetInches(cm: number): { feet: number; inches: number } {
+  const tenths = Math.round((cm / 2.54) * 10);
+  return { feet: Math.floor(tenths / 120), inches: (tenths % 120) / 10 };
+}
+
 function finitePositive(value: number, label: string): number {
   if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${label} must be greater than zero.`);
   return value;

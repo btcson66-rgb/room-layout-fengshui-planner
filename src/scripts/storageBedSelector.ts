@@ -90,6 +90,10 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
   const seatedHeadTop = Math.round(input.userHeight * 0.52 + 45);
   const loftDeskHeadroom = 145 - seatedHeadTop;
 
+  // Say what blocks a bed; the passing text is used only when nothing does.
+  const reasonFor = (passes: string, problems: Array<string | false>): string => problems.filter(Boolean).join('') || passes;
+  const tooLow = (limit: number): string | false => input.ceilingHeight < limit && `天花板 ${input.ceilingHeight} 公分，低於這款床試算用的 ${limit} 公分。`;
+
   const makeResult = (
     result: Omit<StorageBedResult, 'feasible' | 'score'>,
     floorFits: boolean,
@@ -132,7 +136,7 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
       bedSize: `${mattressWidth} × ${mattressLength} 公分床墊；試算床架 ${frameWidth} × ${frameLength} 公分`,
       minimumClearance: `床架加可操作長側約 ${frameWidth + 60} × ${frameLength} 公分${input.needsDesk ? '，並另排 100 × 120 公分桌椅區' : ''}。`,
       openingEnvelope: `承板以長邊為軸掀起，迴旋半徑約等於床寬 ${mattressWidth} 公分；實際最高點依五金限制角度、床墊厚度與床箱高度而變。`,
-      reason: sideFits ? '可保留一側 60 公分站立操作區，側掀方向有選擇空間。' : '無法同時容納床架、長側站立區與其他需求。',
+      reason: reasonFor('可保留一側 60 公分站立操作區，側掀方向有選擇空間。', [!sideFits && '無法同時容納床架、長側站立區與其他需求。', tooLow(190)]),
       notSuitable: '只有床尾能站立、兩側都被牆或櫃夾住，或使用者難以從長側抬起床板時不適用。',
       alternative: '改看上掀床；購買前確認氣壓棒承重範圍與床墊重量，不以本頁代替五金規格。',
     }, sideFits, input.ceilingHeight >= 190, input.shared ? 5 : 12),
@@ -142,7 +146,7 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
       bedSize: `${mattressWidth} × ${mattressLength} 公分床墊；試算床架 ${frameWidth} × ${frameLength} 公分`,
       minimumClearance: `床架加床尾站立區約 ${frameWidth} × ${frameLength + 60} 公分${input.needsDesk ? '，並另排 100 × 120 公分桌椅區' : ''}。`,
       openingEnvelope: `承板以床頭短邊為軸，迴旋半徑約等於床長 ${mattressLength} 公分；實際掀起角度通常由五金限制，務必查商品開啟圖的最高點。`,
-      reason: topFits ? '床尾可保留 60 公分操作區，床側不必預留抽屜全開深度。' : '床尾操作區與其他家具無法一起排入目前房間。',
+      reason: reasonFor('床尾可保留 60 公分操作區，床側不必預留抽屜全開深度。', [!topFits && '床尾操作區與其他家具無法一起排入目前房間。', tooLow(195)]),
       notSuitable: '床尾緊鄰牆、矮櫃或書桌，或天花板有低樑且商品未標最高點時不適用。',
       alternative: '改選側掀床；現場量「床箱頂到最低樑」並與店家提供的掀起最高點比較。',
     }, topFits, input.ceilingHeight >= 195, input.shared ? 10 : 9),
@@ -154,9 +158,15 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
         ? `含梯側操作區約 165 × 206 公分；下方假設淨高 145 公分。使用者坐姿頭頂估約 ${seatedHeadTop} 公分，剩餘約 ${loftDeskHeadroom} 公分。`
         : '含梯側操作區約 165 × 206 公分；下方作收納使用，仍須依實品確認床下淨高。',
       openingEnvelope: '沒有掀床弧線，但梯側先保留 60 公分；上層床面到天花板以至少 75 公分作初篩。',
-      reason: loftVerticalFits
-        ? input.needsDesk ? '樓高與坐姿頭部餘量通過初篩，可把書桌收進床下。' : '樓高通過初篩，可把收納集中到垂直空間。'
-        : input.shared ? '高架床試算只供一人睡眠，無法滿足兩人共用。' : '樓高不足 240 公分，或床下坐姿頭部餘量低於 10 公分。',
+      reason: reasonFor(
+        input.needsDesk ? '樓高與坐姿頭部餘量通過初篩，可把書桌收進床下。' : '樓高通過初篩，可把收納集中到垂直空間。',
+        [
+          input.shared && '高架床試算只供一人睡眠，無法滿足兩人共用。',
+          !loftFloorFits && `房間地面排不下含梯側操作區的 ${loftZone.w} × ${loftZone.h} 公分。`,
+          tooLow(240),
+          input.needsDesk && loftDeskHeadroom < 10 && '床下坐姿頭部餘量低於 10 公分。',
+        ],
+      ),
       notSuitable: '兩人同睡、樓高不足、上舖使用者不適合攀爬，或吊扇與冷氣出風口侵入上層區域時不適用。',
       alternative: '改用抽屜床或掀床；若仍選高架床，要用實品的床面高度重新計算床上與床下淨高。',
     }, loftFloorFits, loftVerticalFits, input.needsDesk ? 22 : 4),
@@ -166,9 +176,11 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
       bedSize: '以兩張 90 × 190 公分床墊、床架約 105 × 200 公分試算',
       minimumClearance: `含梯側操作區約 175 × 206 公分；上舖床面假設高 155 公分，床面到天花板約 ${bunkTopClearance} 公分。`,
       openingEnvelope: '沒有掀床弧線；梯子與上下床動作以床側 70 公分操作區試算。',
-      reason: bunkVerticalFits
-        ? '兩人共用且上舖床面到天花板達 75 公分初篩值。'
-        : input.shared ? '上舖床面到天花板不足 75 公分。' : '單人使用不需要用上下舖換取第二個睡眠位。',
+      reason: reasonFor('兩人共用且上舖床面到天花板達 75 公分初篩值。', [
+        !input.shared && '單人使用不需要用上下舖換取第二個睡眠位。',
+        !bunkFloorFits && `房間地面排不下含梯側操作區的 ${bunkZone.w} × ${bunkZone.h} 公分。`,
+        bunkTopClearance < 75 && '上舖床面到天花板不足 75 公分。',
+      ]),
       notSuitable: '只有一人使用、樓高不足、使用者不適合攀爬，或無法固定防傾倒時不適用。',
       alternative: '兩人共用可比較雙人掀床；需要書桌時改看兩張單人床或符合使用者身高的高架床。',
     }, bunkFloorFits, bunkVerticalFits, input.shared ? 24 : -8),

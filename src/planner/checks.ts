@@ -1,9 +1,12 @@
-import type { Design, FurnitureItem, PlannerStrings, PlannerWarning } from './types';
+import type { Design, FurnitureItem, PlannerStrings, PlannerWarning, Room } from './types';
 
 import { footprint } from './footprint.ts';
 
 const WALKWAY_THRESHOLD_CM = 60;
 const WALL_TOLERANCE_CM = 18;
+export const TIGHT_GAP_CM = 45;
+// Shared edges and inch conversions leave tiny overlaps that nobody would see on the plan.
+const OVERLAP_TOLERANCE_CM = 1;
 
 interface Box {
   left: number;
@@ -26,27 +29,74 @@ function overlaps(a: Box, b: Box): boolean {
   return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 }
 
-function doorClearance(door: FurnitureItem): Box {
-  const horizontal = Math.abs(door.rotation % 180) < 45 || Math.abs(door.rotation % 180) > 135;
-  if (horizontal) {
-    return {
-      left: Math.max(0, door.x),
-      right: door.x + Math.max(door.w, 90),
-      top: door.y,
-      bottom: door.y + Math.max(door.w, 90),
-    };
+/**
+ * A door is drawn swinging towards its lower edge at 0°. Handoffs and saved designs also place doors on
+ * the bottom or side walls with that same rotation, so turn the swing round when most of it would land
+ * outside the room.
+ */
+export function doorRotation(door: FurnitureItem, room: Pick<Room, 'w' | 'h'>): number {
+  return door.keepSwing || opensInside(door, room) ? door.rotation : (door.rotation + 180) % 360;
+}
+
+function opensInside(door: FurnitureItem, room: Pick<Room, 'w' | 'h'>): boolean {
+  const angle = (door.rotation * Math.PI) / 180;
+  const reach = (door.h + door.w) / 2;
+  const x = door.x + door.w / 2 - Math.sin(angle) * reach;
+  const y = door.y + door.h / 2 + Math.cos(angle) * reach;
+  return x >= 0 && y >= 0 && x <= room.w && y <= room.h;
+}
+
+function doorClearance(door: FurnitureItem, room: Room): Box {
+  const rotation = doorRotation(door, room);
+  const angle = (rotation * Math.PI) / 180;
+  const depth = Math.max(door.h + door.w, 90);
+  const shift = (depth - door.h) / 2;
+  return boxFor({
+    ...door,
+    rotation,
+    h: depth,
+    x: door.x - Math.sin(angle) * shift,
+    y: door.y - shift + Math.cos(angle) * shift,
+  });
+}
+
+function isPassable(item: FurnitureItem): boolean {
+  return item.type === 'window' || item.type === 'door' || item.type === 'mirror';
+}
+
+export function overlappingPair(design: Design): [FurnitureItem, FurnitureItem] | undefined {
+  const blocks = design.items.filter((item) => !isPassable(item));
+  for (const [index, a] of blocks.entries()) {
+    const first = boxFor(a);
+    const b = blocks.slice(index + 1).find((item) => {
+      const second = boxFor(item);
+      return Math.min(first.right, second.right) - Math.max(first.left, second.left) > OVERLAP_TOLERANCE_CM
+        && Math.min(first.bottom, second.bottom) - Math.max(first.top, second.top) > OVERLAP_TOLERANCE_CM;
+    });
+    if (b) return [a, b];
   }
-  return {
-    left: door.x - Math.max(door.h, 12),
-    right: door.x + Math.max(door.w, 90),
-    top: Math.max(0, door.y - Math.max(door.w, 90)),
-    bottom: door.y + Math.max(door.h, 12),
-  };
+  return undefined;
+}
+
+// Only compare facing edges with a shared projection. A gap is not a pathfinding result.
+export function closestGap(design: Design) {
+  const blocks = design.items.filter((item) => !isPassable(item)).map(footprint);
+  let nearest: { distance: number; a: FurnitureItem; b: FurnitureItem } | undefined;
+  blocks.forEach((a, i) => {
+    for (const b of blocks.slice(i + 1)) {
+      const dx = Math.max(a.x - b.x - b.w, b.x - a.x - a.w);
+      const dy = Math.max(a.y - b.y - b.h, b.y - a.y - a.h);
+      if (dx >= 0 && dy >= 0) continue;
+      const distance = Math.max(0, dx, dy);
+      if (!nearest || distance < nearest.distance) nearest = { distance, a, b };
+    }
+  });
+  return nearest;
 }
 
 function sortedGaps(items: FurnitureItem[], roomSize: number, axis: 'x' | 'y'): number[] {
   const segments = items
-    .filter((item) => item.type !== 'door' && item.type !== 'window' && item.type !== 'mirror')
+    .filter((item) => !isPassable(item))
     .map(footprint)
     .map((item) => (axis === 'x' ? [item.x, item.x + item.w] : [item.y, item.y + item.h]))
     .sort((a, b) => a[0] - b[0]);
@@ -70,12 +120,21 @@ export function runStructuralChecks(design: Design, strings: PlannerStrings): Pl
     warnings.push({ id: 'bounds', severity: 'warn', message: strings.warnings.bounds });
   }
 
+  const gap = closestGap(design);
+  if (overlappingPair(design)) {
+    warnings.push({ id: 'overlap', severity: 'warn', message: strings.warnings.overlap });
+  } else if (gap && gap.distance < TIGHT_GAP_CM) {
+    warnings.push({ id: 'gap', severity: 'info', message: strings.warnings.gap });
+  }
+
   const door = design.items.find((item) => item.type === 'door');
   if (door) {
-    const zone = doorClearance(door);
+    const zone = doorClearance(door, design.room);
     const blocked = design.items.some((item) => item.id !== door.id && item.type !== 'window' && overlaps(zone, boxFor(item)));
     if (blocked) {
       warnings.push({ id: 'door', severity: 'warn', message: strings.warnings.door });
+    } else if (door.keepSwing && !opensInside(door, design.room)) {
+      warnings.push({ id: 'door-outward', severity: 'info', message: strings.warnings.doorOutward });
     }
   }
 
@@ -113,14 +172,15 @@ export function runFengShuiChecks(design: Design, strings: PlannerStrings): Plan
   }
 
   if (desk) {
-    const nearWall = desk.x < WALL_TOLERANCE_CM || desk.y < WALL_TOLERANCE_CM || design.room.w - (desk.x + desk.w) < WALL_TOLERANCE_CM || design.room.h - (desk.y + desk.h) < WALL_TOLERANCE_CM;
+    const { left, top, right, bottom } = boxFor(desk);
+    const nearWall = Math.min(left, top, design.room.w - right, design.room.h - bottom) < WALL_TOLERANCE_CM;
     if (!nearWall) {
       notes.push({ id: 'fs-desk-support', severity: 'info', message: strings.fengShui.deskNoSupport });
     }
   }
 
   if (door) {
-    const zone = doorClearance(door);
+    const zone = doorClearance(door, design.room);
     const blocked = design.items.some((item) => item.id !== door.id && item.type !== 'window' && overlaps(zone, boxFor(item)));
     if (blocked) {
       notes.push({ id: 'fs-doorway-blocked', severity: 'info', message: strings.fengShui.doorwayBlocked });
@@ -128,7 +188,10 @@ export function runFengShuiChecks(design: Design, strings: PlannerStrings): Plan
   }
 
   if (bed) {
-    const headAgainstWall = bed.y < WALL_TOLERANCE_CM || bed.x < WALL_TOLERANCE_CM || design.room.w - (bed.x + bed.w) < WALL_TOLERANCE_CM || design.room.h - (bed.y + bed.h) < WALL_TOLERANCE_CM;
+    // The pillow end is the top edge at 0°, then right, bottom and left for each quarter turn.
+    const { left, top, right, bottom } = boxFor(bed);
+    const quarter = ((Math.round(bed.rotation / 90) % 4) + 4) % 4;
+    const headAgainstWall = [top, design.room.w - right, design.room.h - bottom, left][quarter] < WALL_TOLERANCE_CM;
     if (!headAgainstWall) {
       notes.push({ id: 'fs-headboard-wall', severity: 'info', message: strings.fengShui.headboardNoWall });
     }

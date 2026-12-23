@@ -135,6 +135,7 @@ const relatedLinks = [
   <script>
     import { buildRoomTemplates } from '../../scripts/roomSizeLayoutTemplates';
     import type { LayoutPriority, RoomSizeKey } from '../../scripts/roomSizeLayoutTemplates';
+    import { markStaleOnEdit } from '../../scripts/staleResult';
 
     const form = document.querySelector<HTMLFormElement>('[data-en-template-form]');
     const result = document.querySelector<HTMLElement>('[data-en-template-result]');
@@ -174,6 +175,7 @@ const relatedLinks = [
     }
 
     form?.addEventListener('submit', render);
+    markStaleOnEdit(form, result);
   </script>
 </Layout>
 

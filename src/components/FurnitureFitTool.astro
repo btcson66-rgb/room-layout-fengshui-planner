@@ -98,6 +98,7 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
 <script>
   import { calculateFurnitureFit, fromFurnitureFitCm, getFurnitureFitPlacement, isValidFurnitureFitInput, toFurnitureFitCm, type FurnitureFitUnit } from '../tools/furniture-fit';
   import { createQuickHandoff, writeQuickHandoff } from '../planner/quick-handoff';
+  import { markStaleOnEdit } from '../scripts/staleResult';
 
   const root = document.querySelector<HTMLElement>('[data-furniture-fit-tool]');
   if (root) {
@@ -115,7 +116,7 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
     const copy = isEnglish ? {
       pass: 'PASS', fail: 'FAIL', available: 'Available orientation', none: 'None', physical: 'Physical fit', requested: 'Requested clearance', note: 'Orientation results compare the room plane and entered footprint only. Check door width, turns, stairs, fire access, and on-site tolerance separately.', invalid: 'Enter positive room and furniture dimensions; clearances cannot be negative.', exact: 'Open this exact configuration in Room Planner', room: 'room', furniture: 'furniture', clearance: 'requested clearance',
     } : {
-      pass: 'PASS', fail: 'FAIL', available: '可用方向', none: '無', physical: '本體適配', requested: '要求淨空', note: '方向結果只比較房間平面與你輸入的外框；門寬、轉角、樓梯、消防與現場誤差仍需另外核對。', invalid: '請輸入有效的正數房間、家具尺寸；淨空不可小於 0。', exact: '把這組尺寸帶入 Room Planner', room: '房間', furniture: '家具', clearance: '要求淨空',
+      pass: '放得下', fail: '放不下', available: '可用方向', none: '無', physical: '本體適配', requested: '要求淨空', note: '方向結果只比較房間平面與你輸入的外框；門寬、轉角、樓梯、消防與現場誤差仍需另外核對。', invalid: '請輸入有效的正數房間、家具尺寸；淨空不可小於 0。', exact: '把這組尺寸帶入 Room Planner', room: '房間', furniture: '家具', clearance: '要求淨空',
     };
     const status = (pass: boolean): string => `<strong class="fit-status ${pass ? 'is-pass' : 'is-fail'}">${pass ? copy.pass : copy.fail}</strong>`;
     const displayValue = (value: number): string => String(Math.round(value * 1000000) / 1000000);
@@ -180,10 +181,11 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
 
     unit?.addEventListener('change', () => { const previous = (unit.dataset.previousUnit ?? 'cm') as FurnitureFitUnit; const next = unit.value as FurnitureFitUnit; names.forEach((name) => { const input = getInput(name); if (input) input.value = displayValue(fromFurnitureFitCm(toFurnitureFitCm(Number(input.value), previous), next)); }); unit.dataset.previousUnit = next; calculate(); });
     type?.addEventListener('change', calculate);
-    form?.addEventListener('submit', (event) => { event.preventDefault(); calculate(); });
+    form?.addEventListener('submit', (event) => { event.preventDefault(); calculate(); result?.scrollIntoView({ block: 'nearest' }); });
     inputs.forEach((input) => input.addEventListener('change', calculate));
     root.querySelectorAll('[data-route-width]').forEach(field => field.addEventListener('input', calculate));
     root.querySelectorAll<HTMLButtonElement>('[data-fit-preset]').forEach((button) => button.addEventListener('click', () => { const selectedUnit = (unit?.value ?? 'cm') as FurnitureFitUnit; ['roomWidth', 'roomLength', 'furnitureWidth', 'furnitureDepth'].forEach((name) => { const source = name === 'roomWidth' ? button.dataset.roomWidth : name === 'roomLength' ? button.dataset.roomLength : name === 'furnitureWidth' ? button.dataset.furnitureWidth : button.dataset.furnitureDepth; const input = getInput(name); if (input && source) input.value = displayValue(fromFurnitureFitCm(Number(source), selectedUnit)); }); if (type && button.dataset.furnitureType) type.value = button.dataset.furnitureType; calculate(); result?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }));
+    markStaleOnEdit(form, result);
     calculate();
   }
 </script>

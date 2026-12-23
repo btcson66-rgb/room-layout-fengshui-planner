@@ -106,7 +106,8 @@
 </section>
 
 <script>
-  import { analyzeDeskDoor } from '../scripts/deskDoorFix';
+  import { analyzeDeskDoor, deskDoorErrorText } from '../scripts/deskDoorFix';
+  import { markStaleOnEdit } from '../scripts/staleResult';
   import type { DeskDoorInput, DoorSwing, MovementResult, Wall } from '../scripts/deskDoorFix';
 
   const directionLabel: Record<Wall, string> = { north: '北', south: '南', west: '西', east: '東' };
@@ -140,6 +141,7 @@
     const syncWindowFields = () => windowControls.forEach((control) => { control.disabled = !windowToggle?.checked; });
     windowToggle?.addEventListener('change', syncWindowFields);
     syncWindowFields();
+    markStaleOnEdit(form, result ?? null);
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
@@ -173,7 +175,7 @@
       };
       const analysis = analyzeDeskDoor(input);
       if (analysis.errors.length > 0) {
-        result.innerHTML = `<div class="tool-error" role="alert"><h3>輸入無法計算</h3><p>請確認所有尺寸為有效公分數、門窗開口沒有超出牆面，而且書桌本體完整留在房內。門口走路帶需介於 60～75 公分。</p><p><code>${analysis.errors.join(', ')}</code></p></div>`;
+        result.innerHTML = `<div class="tool-error" role="alert"><h3>輸入無法計算</h3><p>請確認所有尺寸為有效公分數、門窗開口沒有超出牆面，而且書桌本體完整留在房內。門口走路帶需介於 60～75 公分。</p><ul>${analysis.errors.map((code) => `<li>${deskDoorErrorText(code)}</li>`).join('')}</ul></div>`;
         return;
       }
 
@@ -259,6 +261,7 @@
     display: flex;
     gap: var(--space-2);
     align-items: center;
+    min-height: 44px;
     margin-bottom: var(--space-4);
   }
 

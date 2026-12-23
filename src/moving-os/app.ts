@@ -44,6 +44,11 @@ function currency(project: MovingProject, value: number): string {
 
 function makeCell(value: unknown): HTMLTableCellElement { const cell = document.createElement('td'); setText(cell, value); return cell; }
 function emptyRow(message: string, columns: number): HTMLTableRowElement { const row = document.createElement('tr'); const cell = makeCell(message); cell.colSpan = columns; cell.className = 'os-empty-cell'; row.append(cell); return row; }
+const zhStatus: Record<string, string> = {
+  likely: '應可通過', review: '待確認', fail: '過不了', pass: '放得下', tight: '偏緊', comfortable: '夠用', conflict: '不足',
+  keep: '保留', 'keep-disassemble': '保留，拆開搬', 'review-mover': '先請搬家公司確認', sell: '售出、捐出或回收', replace: '換較小的尺寸',
+};
+
 function statusBadge(label: string, status: 'pass' | 'review' | 'fail'): HTMLSpanElement {
   const badge = document.createElement('span'); badge.className = `os-status ${status}`;
   const icon = status === 'pass' ? '✓' : status === 'review' ? '!' : '×'; badge.textContent = `${icon} ${label}`; return badge;
@@ -52,6 +57,7 @@ function statusBadge(label: string, status: 'pass' | 'review' | 'fail'): HTMLSpa
 export function initMovingOs(root: HTMLElement): void {
   const locale = (root.dataset.locale === 'zh-TW' ? 'zh-TW' : 'en') as Locale;
   const zh = locale === 'zh-TW';
+  const statusText = (status: string): string => zh ? zhStatus[status] ?? status : status;
   let project = loadProject(createSampleProject(locale));
   const live = q<HTMLElement>(root, '[data-live]');
   const announce = (message: string, error = false): void => { live.textContent = message; live.style.color = error ? '#7b2520' : ''; live.style.background = error ? '#f9e1df' : ''; };
@@ -112,10 +118,10 @@ export function initMovingOs(root: HTMLElement): void {
     const list = q(root, '[data-furniture-list]'); list.replaceChildren();
     if (!project.furniture.length) { const empty = document.createElement('p'); empty.textContent = zh ? '還沒有家具。先加入床、衣櫃或沙發。' : 'No furniture yet. Add the bed, wardrobe, or sofa first.'; list.append(empty); return; }
     project.furniture.forEach((item) => {
-      const assessment = assessFurniture(project, item); const card = document.createElement('article'); card.className = 'os-furniture-card';
+      const assessment = assessFurniture(project, item, zh); const card = document.createElement('article'); card.className = 'os-furniture-card';
       const heading = document.createElement('div'); const title = document.createElement('h3'); title.textContent = item.name; const meta = document.createElement('p'); meta.textContent = `${item.id} · ${fromMm(item.dimensions.width, project.project.unit)} × ${fromMm(item.dimensions.depth, project.project.unit)} × ${fromMm(item.dimensions.height, project.project.unit)} ${project.project.unit}`; heading.append(title, meta, button(zh ? `刪除 ${item.name}` : `Delete ${item.name}`, () => { project.furniture = project.furniture.filter((candidate) => candidate.id !== item.id); persist(); }));
-      const result = document.createElement('div'); const statuses = document.createElement('div'); statuses.className = 'os-status-row'; statuses.append(statusBadge(`${zh ? '入口' : 'Entry'}: ${assessment.entry}`, assessment.entry === 'likely' ? 'pass' : assessment.entry === 'review' ? 'review' : 'fail'), statusBadge(`${zh ? '房間' : 'Room'}: ${assessment.room}`, assessment.room === 'pass' ? 'pass' : assessment.room === 'tight' ? 'review' : 'fail'), statusBadge(`${zh ? '使用' : 'Use'}: ${assessment.usability}`, assessment.usability === 'comfortable' ? 'pass' : assessment.usability === 'tight' ? 'review' : 'fail'));
-      const recommendation = document.createElement('p'); recommendation.innerHTML = `<strong>${zh ? '建議' : 'Recommendation'}:</strong> `; recommendation.append(document.createTextNode(assessment.recommendation.toUpperCase()));
+      const result = document.createElement('div'); const statuses = document.createElement('div'); statuses.className = 'os-status-row'; statuses.append(statusBadge(`${zh ? '入口' : 'Entry'}: ${statusText(assessment.entry)}`, assessment.entry === 'likely' ? 'pass' : assessment.entry === 'review' ? 'review' : 'fail'), statusBadge(`${zh ? '房間' : 'Room'}: ${zh && assessment.room === 'fail' ? '放不下' : statusText(assessment.room)}`, assessment.room === 'pass' ? 'pass' : assessment.room === 'tight' ? 'review' : 'fail'), statusBadge(`${zh ? '使用' : 'Use'}: ${statusText(assessment.usability)}`, assessment.usability === 'comfortable' ? 'pass' : assessment.usability === 'tight' ? 'review' : 'fail'));
+      const recommendation = document.createElement('p'); recommendation.innerHTML = `<strong>${zh ? '建議' : 'Recommendation'}:</strong> `; recommendation.append(document.createTextNode(zh ? statusText(assessment.recommendation) : assessment.recommendation.toUpperCase()));
       const details = document.createElement('details'); const summary = document.createElement('summary'); summary.textContent = zh ? '為什麼？' : 'Why?'; const reasons = document.createElement('ul'); assessment.reasons.forEach((reason) => { const li = document.createElement('li'); li.textContent = reason; reasons.append(li); }); details.append(summary, reasons); result.append(statuses, recommendation, details); card.append(heading, result); list.append(card);
     });
   }

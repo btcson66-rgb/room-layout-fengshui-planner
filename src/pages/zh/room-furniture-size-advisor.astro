@@ -60,8 +60,8 @@ const relatedLinks = [
       <section class="card advisor-card" aria-labelledby="advisor-heading">
         <h2 id="advisor-heading">輸入房間淨尺寸</h2>
         <form class="advisor-form" data-size-form>
-          <label>房間長（m）<input type="number" name="roomLength" min="1.8" max="20" step="0.1" value="3.2" required /></label>
-          <label>房間寬（m）<input type="number" name="roomWidth" min="1.8" max="20" step="0.1" value="2.7" required /></label>
+          <label>房間長（m）<input type="number" name="roomLength" min="1.8" max="20" step="0.01" value="3.2" required /></label>
+          <label>房間寬（m）<input type="number" name="roomWidth" min="1.8" max="20" step="0.01" value="2.7" required /></label>
           <button class="button" type="submit">取得尺寸建議</button>
         </form>
         <div class="advisor-result" data-size-result aria-live="polite">
@@ -154,6 +154,12 @@ const relatedLinks = [
     }
 
     form.addEventListener('submit', render);
+  </script>
+
+  <script>
+    import { markStaleOnEdit } from '../../scripts/staleResult';
+
+    markStaleOnEdit(document.querySelector<HTMLElement>('[data-size-form]'), document.querySelector<HTMLElement>('[data-size-result]'));
   </script>
 </Layout>
 

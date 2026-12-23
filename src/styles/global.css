@@ -192,6 +192,8 @@ p { margin: 0 0 var(--space-4); }
 .faq-item { border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-strong); padding: var(--space-4); }
 .related-links { padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-strong); }
 
+.stale-note { margin: 0 0 var(--space-3); padding: 0.6rem 0.8rem; border-inline-start: 4px solid #c58112; background: #fdf3dc; color: #5f3f05; font-weight: 700; }
+
 /* 廣告版位在沒有填充時收合，避免空白框改變閱讀節奏。 */
 .ad-slot { display: grid; place-items: center; }
 .ad-slot:has(> [data-ad-status='unfilled']) { display: none !important; }

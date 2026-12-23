@@ -77,8 +77,8 @@ const relatedLinks = [
               <option value="head">床頭正對門（較少見）</option>
             </select>
           </label>
-          <label>房間長（m，室內淨長）<input type="number" name="roomLength" min="1.8" max="10" step="0.1" value="3.6" required /></label>
-          <label>房間寬（m，室內淨寬）<input type="number" name="roomWidth" min="1.8" max="10" step="0.1" value="2.8" required /></label>
+          <label>房間長（m，室內淨長）<input type="number" name="roomLength" min="1.8" max="10" step="0.01" value="3.6" required /></label>
+          <label>房間寬（m，室內淨寬）<input type="number" name="roomWidth" min="1.8" max="10" step="0.01" value="2.8" required /></label>
           <label>床可移動程度
             <select name="movable">
               <option value="free">可自由移動或轉向</option>
@@ -117,6 +117,10 @@ const relatedLinks = [
     </div>
   </section>
 
+  <script>
+    import { markStaleOnEdit } from '../../scripts/staleResult';
+    markStaleOnEdit(document.querySelector('[data-fix-form]'), document.querySelector('[data-fix-result]'));
+  </script>
   <script is:inline>
     const form = document.querySelector('[data-fix-form]');
     const result = document.querySelector('[data-fix-result]');
