@@ -273,6 +273,12 @@ const relatedLinks = [
 
     form.addEventListener('submit', render);
   </script>
+
+  <script>
+    import { markStaleOnEdit } from '../../scripts/staleResult';
+
+    markStaleOnEdit(document.querySelector<HTMLElement>('[data-template-form]'), document.querySelector<HTMLElement>('[data-template-result]'));
+  </script>
 </Layout>
 
 <style>

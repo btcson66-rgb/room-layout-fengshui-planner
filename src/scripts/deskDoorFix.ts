@@ -392,6 +392,20 @@ function validate(input: DeskDoorInput) {
   return errors;
 }
 
+const fieldLabel: Record<string, string> = {
+  roomWidth: '房間東西寬', roomLength: '房間南北長', doorOffset: '牆角到門洞起點', doorWidth: '門洞寬', circulationWidth: '門口走路帶',
+  windowOffset: '牆角到窗洞起點', windowWidth: '窗洞寬', deskX: '書桌 X', deskY: '書桌 Y', deskWidth: '桌寬', deskDepth: '桌深', chairClearance: '椅子活動深度',
+};
+
+/** Turns an analysis error code such as `desk:outside` into words a visitor can act on. */
+export function deskDoorErrorText(code: string): string {
+  const [field, problem] = code.split(':');
+  if (problem === 'positive') return `${fieldLabel[field]}要大於 0。`;
+  if (problem === 'nonnegative') return `${fieldLabel[field]}不能小於 0。`;
+  if (problem === 'range') return `${fieldLabel[field]}要在 60 到 75 公分之間。`;
+  return { door: '門洞超出所在牆面。', window: '窗洞超出所在牆面。', desk: '書桌超出房間。' }[field] ?? '請核對輸入的尺寸。';
+}
+
 export function analyzeDeskDoor(input: DeskDoorInput): DeskDoorAnalysis {
   const errors = validate(input);
   const currentDesk = deskRect(input);

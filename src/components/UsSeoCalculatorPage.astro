@@ -69,13 +69,14 @@ const fields = kind === 'couch'
     </div>
   </section>
 <script>
-  import { calculateBedRoomFit, calculateDoorOpeningFit, calculateFurnitureFit, MATTRESS_DIMENSIONS_IN } from '../us-seo/calculators';
+  import { calculateBedRoomFit, calculateDoorOpeningFit, calculateFurnitureFit, cmToFeetInches, feetInchesToCm, MATTRESS_DIMENSIONS_IN } from '../us-seo/calculators';
+  import { markStaleOnEdit } from '../scripts/staleResult';
   import { convertToMm } from '../small-space/units';
   import type { CalculationStatus, DimensionInput } from '../us-seo/calculators';
   type CalculatorKind = 'couch' | 'furniture' | 'bed';
   const kind = (document.querySelector('[data-calculator]')?.getAttribute('data-calculator') ?? 'furniture') as CalculatorKind;
   const unitSystem = document.querySelector<HTMLSelectElement>('#unit-system');
-  const result = document.querySelector('#calculation-result');
+  const result = document.querySelector<HTMLElement>('#calculation-result');
   const runButton = document.querySelector('#run-calculation');
   const bedSize = document.querySelector<HTMLSelectElement>('#bed-size');
   const customBedFields = document.querySelector('#custom-bed-fields');
@@ -83,9 +84,23 @@ const fields = kind === 'couch'
   const number = (id: string) => { const value = Number(document.querySelector<HTMLInputElement>(`#${id}`)?.value ?? ''); if (!Number.isFinite(value) || value < 0) throw new Error(`Enter a valid value for ${id.replaceAll('-', ' ')}.`); return value; };
   const measure = (id: string, optional = false) => { if (unitSystem?.value === 'metric') { const value = number(`${id}-cm`); if (optional && value === 0) return 0; return convertToMm(value, 'cm'); } const feet = number(`${id}-ft`); const inches = number(`${id}-in`); if (inches >= 12) throw new Error(`Keep ${id.replaceAll('-', ' ')} inches below 12.`); if (optional && feet === 0 && inches === 0) return 0; const value = convertToMm(feet, 'ft') + convertToMm(inches, 'in'); if (value <= 0) throw new Error(`Enter a value for ${id.replaceAll('-', ' ')}.`); return value; };
   const show = (element: Element | null, visible: boolean) => { if (element instanceof HTMLElement) element.hidden = !visible; };
-  const setUnits = () => { const metric = unitSystem?.value === 'metric'; document.querySelectorAll('.imperial-inputs').forEach((element) => show(element, !metric)); document.querySelectorAll('.metric-input').forEach((element) => show(element, metric)); };
+  const isMetric = () => unitSystem?.value === 'metric';
+  const setUnits = () => { document.querySelectorAll('.imperial-inputs').forEach((element) => show(element, !isMetric())); document.querySelectorAll('.metric-input').forEach((element) => show(element, isMetric())); };
+  const placeholder = result?.innerHTML ?? '';
+  const convertUnits = () => {
+    document.querySelectorAll('.us-seo-measure').forEach((field) => {
+      const [feet, inches] = field.querySelectorAll<HTMLInputElement>('.imperial-inputs input');
+      const cm = field.querySelector<HTMLInputElement>('.metric-input input');
+      if (!feet || !inches || !cm) return;
+      if (isMetric()) { cm.value = feet.value || inches.value ? String(feetInchesToCm(Number(feet.value), Number(inches.value))) : ''; return; }
+      const converted = cm.value ? cmToFeetInches(Number(cm.value)) : null;
+      feet.value = converted ? String(converted.feet) : '';
+      inches.value = converted ? String(converted.inches) : '';
+    });
+    if (result) result.innerHTML = placeholder;
+  };
   const statusLabel = (status: CalculationStatus) => status === 'fit' ? 'PASSED' : status === 'tight' ? 'TIGHT' : 'FAILED';
-  const formatMm = (value: number) => `${(value / 25.4).toFixed(1)} in`;
+  const formatMm = (value: number) => isMetric() ? `${(value / 10).toFixed(1)} cm` : `${(value / 25.4).toFixed(1)} in`;
   const track = (eventName: string, status: string) => { const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag; if (typeof gtag === 'function') gtag('event', eventName, { calculator_id: kind, result: status }); };
   const render = (titleText: string, lines: string[], status: CalculationStatus) => { if (!result) return; result.innerHTML = `<h3>${titleText}</h3><p class="result-status result-${status}">${statusLabel(status)}</p><ul>${lines.map((line) => `<li>${line}</li>`).join('')}</ul>`; track('roomfeng_calculator_result', status); };
   const doorStatus = (orientation: { fits: boolean; widthRemainingMm: number; heightRemainingMm: number }): CalculationStatus => !orientation.fits ? 'fail' : Math.min(orientation.widthRemainingMm, orientation.heightRemainingMm) <= convertToMm(2, 'in') ? 'tight' : 'fit';
@@ -97,7 +112,7 @@ const fields = kind === 'couch'
       return;
     }
     if (kind === 'furniture') {
-      const output = calculateFurnitureFit({ roomWidth: dim(measure('room-width')), roomLength: dim(measure('room-length')), furnitureWidth: dim(measure('furniture-width')), furnitureDepth: dim(measure('furniture-depth')), left: dim(measure('clear-left')), right: dim(measure('clear-right')), front: dim(measure('clear-front')), back: dim(measure('clear-back')) });
+      const output = calculateFurnitureFit({ roomWidth: dim(measure('room-width')), roomLength: dim(measure('room-length')), furnitureWidth: dim(measure('furniture-width')), furnitureDepth: dim(measure('furniture-depth')), left: dim(measure('clear-left', true)), right: dim(measure('clear-right', true)), front: dim(measure('clear-front', true)), back: dim(measure('clear-back', true)) });
       const best = output.orientations.find((orientation) => orientation.requestedClearanceFit) ?? output.orientations.find((orientation) => orientation.physicalFit) ?? output.orientations[0];
       render(`Furniture fit: ${output.requestedClearanceFit ? 'ACCESS FIT' : output.physicalFit ? 'PHYSICAL FIT ONLY' : 'NO FIT'}`, [`Orientation A: ${output.orientations[0].physicalFit ? 'physical fit' : 'no physical fit'}; ${output.orientations[0].requestedClearanceFit ? 'requested clearances fit' : 'requested clearances do not fit'}.`, `Orientation B: ${output.orientations[1].physicalFit ? 'physical fit' : 'no physical fit'}; ${output.orientations[1].requestedClearanceFit ? 'requested clearances fit' : 'requested clearances do not fit'}.`, `Best tested item envelope: ${formatMm(best.itemWidthMm)} × ${formatMm(best.itemLengthMm)}.`, 'Check doors, windows, drawer travel, chair pullback and the route separately.'], output.requestedClearanceFit ? 'fit' : output.physicalFit ? 'tight' : 'fail');
       return;
@@ -105,13 +120,14 @@ const fields = kind === 'couch'
     const preset = bedSize?.value ?? 'Queen';
     const mattress = MATTRESS_DIMENSIONS_IN[preset as keyof typeof MATTRESS_DIMENSIONS_IN] ?? MATTRESS_DIMENSIONS_IN.Queen;
     const bed = preset === 'Custom' ? { width: measure('custom-bed-width'), depth: measure('custom-bed-length') } : { width: convertToMm(mattress.width, 'in'), depth: convertToMm(mattress.length, 'in') };
-    const output = calculateBedRoomFit({ roomWidth: dim(measure('bed-room-width')), roomLength: dim(measure('bed-room-length')), bedWidth: dim(bed.width), bedLength: dim(bed.depth), left: dim(measure('bed-clear-left')), right: dim(measure('bed-clear-right')), foot: dim(measure('bed-clear-foot')), head: dim(measure('bed-clear-head', true)) });
+    const output = calculateBedRoomFit({ roomWidth: dim(measure('bed-room-width')), roomLength: dim(measure('bed-room-length')), bedWidth: dim(bed.width), bedLength: dim(bed.depth), left: dim(measure('bed-clear-left', true)), right: dim(measure('bed-clear-right', true)), foot: dim(measure('bed-clear-foot', true)), head: dim(measure('bed-clear-head', true)) });
     render(`Bed room fit: ${output.requestedClearanceFit ? 'ACCESS FIT' : output.physicalFit ? 'PHYSICAL FIT ONLY' : 'NO FIT'}`, [`Orientation A: ${output.orientations[0].physicalFit ? 'physical fit' : 'no physical fit'}; ${output.orientations[0].requestedClearanceFit ? 'requested access fits' : 'requested access does not fit'}.`, `Orientation B: ${output.orientations[1].physicalFit ? 'physical fit' : 'no physical fit'}; ${output.orientations[1].requestedClearanceFit ? 'requested access fits' : 'requested access does not fit'}.`, `Bed footprint used: ${formatMm(bed.width)} × ${formatMm(bed.depth)}.`, 'Confirm the actual frame, headboard, closet operation, doors, windows and route on site.'], output.requestedClearanceFit ? 'fit' : output.physicalFit ? 'tight' : 'fail');
   };
-  unitSystem?.addEventListener('change', setUnits);
+  unitSystem?.addEventListener('change', () => { convertUnits(); setUnits(); });
   bedSize?.addEventListener('change', () => show(customBedFields, bedSize.value === 'Custom'));
   runButton?.addEventListener('click', () => { try { readCalculator(); track('roomfeng_calculator_use', 'submitted'); } catch (error) { if (result) result.innerHTML = `<p class="result-status result-fail">CHECK INPUTS</p><p>${error instanceof Error ? error.message : 'Enter valid measurements.'}</p>`; } });
   setUnits();
+  markStaleOnEdit(document.querySelector<HTMLElement>('[data-calculator]'), result);
 </script>
 
 </Layout>

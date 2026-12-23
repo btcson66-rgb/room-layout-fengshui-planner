@@ -335,6 +335,33 @@ function validate(input: BeamLayoutInput) {
   return errors;
 }
 
+const fieldLabel: Record<string, [string, string]> = {
+  roomWidth: ['房間東西寬', 'Room width'], roomLength: ['房間南北長', 'Room length'],
+  beamDistance: ['樑離牆距離', 'Beam distance from the wall'], beamWidth: ['樑寬', 'Beam width'], beamDrop: ['樑下降高度', 'Beam drop'], ceilingHeight: ['天花板高度', 'Ceiling height'],
+  bedX: ['床 X', 'Bed X'], bedY: ['床 Y', 'Bed Y'], bedWidth: ['床寬', 'Bed width'], bedLength: ['床長', 'Bed length'],
+  deskX: ['書桌 X', 'Desk X'], deskY: ['書桌 Y', 'Desk Y'], deskWidth: ['桌寬', 'Desk width'], deskDepth: ['桌深', 'Desk depth'], seatDepth: ['座位深度', 'Seat depth'],
+  hingeOffset: ['鉸鏈位置', 'Hinge position'], doorWidth: ['門寬', 'Door width'], walkwayWidth: ['走道寬', 'Walkway width'],
+};
+const problemText: Record<string, [string, string]> = {
+  'beamDrop:ceiling': ['樑下降高度要小於天花板高度。', 'The beam drop must be smaller than the ceiling height.'],
+  'beam:outside': ['樑超出房間。', 'The beam reaches outside the room.'],
+  'bed:outside': ['床超出房間。', 'The bed reaches outside the room.'],
+  'desk:outside': ['書桌超出房間。', 'The desk reaches outside the room.'],
+  'seat:outside': ['座位區超出房間。', 'The seat zone reaches outside the room.'],
+  'door:hinge': ['鉸鏈位置超出所在牆面。', 'The hinge is beyond the end of its wall.'],
+  'door:span': ['門片超出所在牆面。', 'The door leaf reaches past the end of its wall.'],
+};
+
+/** Turns an analysis error code such as `beam:outside` into words a visitor can act on. */
+export function beamErrorText(code: string, lang: 'zh' | 'en'): string {
+  const index = lang === 'zh' ? 0 : 1;
+  if (problemText[code]) return problemText[code][index];
+  const [field, problem] = code.split(':');
+  const label = fieldLabel[field]?.[index] ?? field;
+  if (problem === 'positive') return lang === 'zh' ? `${label}要大於 0。` : `${label} must be greater than 0.`;
+  return lang === 'zh' ? `${label}不能小於 0。` : `${label} cannot be below 0.`;
+}
+
 export function analyzeBeamLayout(input: BeamLayoutInput): BeamLayoutAnalysis {
   const errors = validate(input);
   const emptyCheck = { underBeam: false, overlap: 0, clearanceNeeded: 0 };

@@ -22,7 +22,8 @@ function roomFor(project: MovingProject, item: FurnitureItem): RoomMeasurement |
   return project.rooms.find((room) => room.id === item.destinationRoomId);
 }
 
-export function assessFurniture(project: MovingProject, item: FurnitureItem): FurnitureAssessment {
+export function assessFurniture(project: MovingProject, item: FurnitureItem, zh = false): FurnitureAssessment {
+  const say = (chinese: string, english: string): string => zh ? chinese : english;
   const reasons: string[] = [];
   const dims = effectiveDimensions(item);
   const [small, middle, large] = sorted(dims);
@@ -39,24 +40,24 @@ export function assessFurniture(project: MovingProject, item: FurnitureItem): Fu
   const routeHeight = narrowestPositive([route.oldHomeExitHeightMm, ...pathHeights, route.entranceHeightMm, route.interiorDoorHeightMm]);
   let entry: FurnitureAssessment['entry'] = 'review';
   if (!routeComplete || !routeWidth || !routeHeight) {
-    reasons.push('Entry route measurements are incomplete, so mover review is required.');
+    reasons.push(say('搬運路線還沒量完整，請搬家公司到場確認。', 'Entry route measurements are incomplete, so mover review is required.'));
   } else if (small > routeWidth || middle > routeHeight) {
     entry = 'fail';
-    reasons.push(`Current measured orientation does not pass the narrowest route (${routeWidth} × ${routeHeight} mm).`);
+    reasons.push(say(`照目前量到的尺寸，過不了路線最窄處（${routeWidth} × ${routeHeight} 公釐）。`, `Current measured orientation does not pass the narrowest route (${routeWidth} × ${routeHeight} mm).`));
   } else if (large > turnDepth) {
     entry = 'review';
-    reasons.push('The item may clear openings but needs a turning-space review.');
+    reasons.push(say('門洞可能過得去，但轉彎空間還要確認。', 'The item may clear openings but needs a turning-space review.'));
   } else {
     entry = 'likely';
-    reasons.push('The item clears the measured route in at least one simple orientation.');
+    reasons.push(say('至少有一個直放方向可以通過量到的路線。', 'The item clears the measured route in at least one simple orientation.'));
   }
-  if (item.canDisassemble && item.disassembledDimensions) reasons.push('Entry check uses the recorded disassembled dimensions.');
+  if (item.canDisassemble && item.disassembledDimensions) reasons.push(say('入口檢查用的是你填的拆解後尺寸。', 'Entry check uses the recorded disassembled dimensions.'));
 
   const room = roomFor(project, item);
   let roomStatus: FurnitureAssessment['room'] = 'fail';
   let usability: FurnitureAssessment['usability'] = 'conflict';
   if (!room) {
-    reasons.push('Choose a destination room to calculate room fit.');
+    reasons.push(say('請先選要放進哪個房間，才能計算是否放得下。', 'Choose a destination room to calculate room fit.'));
   } else {
     const orientations = [
       { w: item.dimensions.width, d: item.dimensions.depth },
@@ -64,20 +65,22 @@ export function assessFurniture(project: MovingProject, item: FurnitureItem): Fu
     ];
     const fitting = orientations.filter((o) => o.w <= room.lengthMm && o.d <= room.widthMm);
     if (!fitting.length || item.dimensions.height > room.ceilingMm) {
-      reasons.push('Furniture exceeds the destination room boundary or ceiling in both 90° orientations.');
+      reasons.push(say('家具轉 90° 前後都超出房間邊界或天花板高度。', 'Furniture exceeds the destination room boundary or ceiling in both 90° orientations.'));
     } else {
       const clearance = Math.max(...fitting.map((o) => Math.min(room.lengthMm - o.w, room.widthMm - o.d)));
       roomStatus = clearance < 100 ? 'tight' : 'pass';
-      reasons.push(roomStatus === 'pass' ? 'Furniture fits the room boundary in a 0° or 90° orientation.' : 'Furniture fits with less than 100 mm spare on one axis.');
+      reasons.push(roomStatus === 'pass'
+        ? say('家具在 0° 或 90° 其中一個方向放得進房間。', 'Furniture fits the room boundary in a 0° or 90° orientation.')
+        : say('放得下，但有一邊只剩不到 100 公釐。', 'Furniture fits with less than 100 mm spare on one axis.'));
       const needed = MIN_COMFORT_MM[item.category] ?? 600;
       usability = clearance >= needed ? 'comfortable' : clearance >= Math.max(300, needed / 2) ? 'tight' : 'conflict';
       reasons.push(usability === 'comfortable'
-        ? `At least ${needed} mm remains on the limiting axis for basic use.`
-        : `Remaining clearance is below the ${needed} mm review target for this category.`);
+        ? say(`較緊的一邊還留有至少 ${needed} 公釐，可供一般使用。`, `At least ${needed} mm remains on the limiting axis for basic use.`)
+        : say(`剩餘空間低於這類家具建議核對的 ${needed} 公釐。`, `Remaining clearance is below the ${needed} mm review target for this category.`));
       if (room.fixedObjects.length) {
         if (roomStatus === 'pass') roomStatus = 'tight';
         if (usability === 'comfortable') usability = 'tight';
-        reasons.push('Fixed objects are recorded in this room; confirm their exact footprint and position in the integrated layout planner.');
+        reasons.push(say('這個房間有固定物件，請在平面圖工具核對它們的外框和位置。', 'Fixed objects are recorded in this room; confirm their exact footprint and position in the integrated layout planner.'));
       }
     }
   }
@@ -88,6 +91,6 @@ export function assessFurniture(project: MovingProject, item: FurnitureItem): Fu
   else if (entry === 'fail' || entry === 'review' || usability === 'conflict') recommendation = 'review-mover';
   else if (item.canDisassemble && item.disassembledDimensions) recommendation = 'keep-disassemble';
 
-  reasons.push('Preliminary measurement check only; complex 3D rotation, materials, obstacles, and mover technique are not modelled.');
+  reasons.push(say('這只是初步尺寸檢查，沒有計算立體翻轉、材質、障礙物和搬運手法。', 'Preliminary measurement check only; complex 3D rotation, materials, obstacles, and mover technique are not modelled.'));
   return { entry, room: roomStatus, usability, recommendation, reasons };
 }

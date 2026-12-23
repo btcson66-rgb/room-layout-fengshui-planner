@@ -2,12 +2,12 @@
 import Layout from '../../components/Layout.astro';
 import LayoutVaultPreview from '../../components/LayoutVaultPreview.astro';
 import { approvedLayouts } from '../../small-space/approved-layouts';
+import { PREVIEW_SAMPLE_IDS } from '../../small-space/previewMatch';
 
 const title = 'Free Room Layout Matcher Preview | RoomFeng';
 const description = 'Try a free, local-first matcher preview with real room dimensions, bed size, furniture requirements, and one validated small-space layout result.';
 const canonical = '/en/room-layout-matcher/';
-const sampleIds = ['BR-SQ-001', 'BR-1012-001', 'BR-MN-001', 'BR-N-001', 'ST-MICRO-001', 'ST-SMALL-001'];
-const samples = sampleIds.map((id) => approvedLayouts.find((layout) => layout.id === id)).filter((layout): layout is (typeof approvedLayouts)[number] => Boolean(layout));
+const samples = PREVIEW_SAMPLE_IDS.map((id) => approvedLayouts.find((layout) => layout.id === id)).filter((layout): layout is (typeof approvedLayouts)[number] => Boolean(layout));
 const familyCount = new Set(approvedLayouts.map((layout) => layout.family)).size;
 const areasSqm = approvedLayouts.map((layout) => layout.areaMm2 / 1_000_000);
 const minSqm = Math.min(...areasSqm).toFixed(1);
