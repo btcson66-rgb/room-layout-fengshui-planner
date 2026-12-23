@@ -14,7 +14,7 @@
 .layout-sales-mark-plans { display:grid; grid-template-columns:repeat(3,1fr); gap:.55rem; padding-top:.8rem; }
 .layout-sales-mark-plans figure { margin:0; padding:.45rem; background:#fbfaf5; border:1px solid #bcc5bc; }
 .layout-sales-mini-plan { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.layout-sales-mini-plan svg { display:block; width:100%; height:auto; }
+.layout-sales-mini-plan svg { display:block; width:100%; height:100%; }
 .layout-sales-mark-plans figcaption { display:flex; gap:.4rem; align-items:baseline; padding-top:.45rem; color:#526862; font-size:.72rem; line-height:1.25; }
 .layout-sales-mark-plans figcaption span { color:var(--lv-accent); font:700 1.2rem Georgia,serif; }
 .layout-sales-proof { padding-block:clamp(4rem,9vw,8rem); }

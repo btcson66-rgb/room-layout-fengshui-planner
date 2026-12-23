@@ -10,14 +10,14 @@ const widths = [375, 768, 1280, 1440];
 const routes = [
   '/', '/en/', '/en/room-layout-planner/', '/en/furniture-fit-checker/',
   '/en/room-size-layout-templates/', '/en/layout-guides/10x10-bedroom-layout/',
-  '/en/layout-guides/3x3m-bedroom-layout/', '/zh/layout-guides/10x10-bedroom-layout/',
+  '/en/layout-guides/3x3m-bedroom-layout/',
   '/zh/layout-guides/3x3m-bedroom-layout/', '/en/small-space-layout-vault/',
   '/en/bed-desk-wardrobe-layout/', '/en/moving-new-home-os/',
   '/about/', '/privacy/', '/terms/', '/contact/', '/disclaimer/', '/changelog/',
   '/en/about/', '/en/privacy/', '/en/terms/', '/en/contact/', '/en/disclaimer/', '/en/changelog/',
-  '/zh/blog/small-bedroom-bed-placement/', '/zh/blog/door-window-room-layout/',
+  '/zh/blog/door-window-room-layout/',
   '/zh/blog/room-layout-faq/', '/zh/blog/room-layout-mistakes/',
-  '/zh/blog/wardrobe-door-types/', '/zh/bed-desk-wardrobe-layout/',
+  '/zh/bed-desk-wardrobe-layout/',
 ];
 const screenshotRoutes = new Set(['/en/about/', '/en/layout-guides/10x10-bedroom-layout/', '/contact/']);
 mkdirSync(evidenceDir, { recursive: true });

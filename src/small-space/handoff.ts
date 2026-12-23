@@ -33,7 +33,7 @@ export function createPlannerHandoff(layout: LayoutRecord, locale: 'en' | 'zh' =
     items: layout.furniture.map((item) => ({
       id: item.id,
       type: item.type,
-      label: item.label ?? (locale === 'zh' ? zhLabels[item.type] : undefined) ?? item.type,
+      label: item.label ?? (locale === 'zh' ? zhLabels[item.type] : undefined) ?? `${item.type[0].toUpperCase()}${item.type.slice(1).replace('-', ' ')}`,
       xMm: item.xMm,
       yMm: item.yMm,
       widthMm: item.widthMm,
@@ -62,8 +62,6 @@ export function handoffToPlannerDesign(handoff: LayoutVaultHandoff): Design {
     h: Math.max(1, cm(item.depthMm)),
     rotation: item.rotationDeg,
     label: item.label,
-    // The layouts are drawn and checked with this swing, so the planner must not turn it round.
-    ...(item.type === 'door' ? { keepSwing: true } : {}),
   }));
   return {
     room: { w: cm(handoff.room.widthMm), h: cm(handoff.room.lengthMm), unit: 'cm' },

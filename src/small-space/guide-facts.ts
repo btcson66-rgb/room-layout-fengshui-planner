@@ -5,7 +5,7 @@ import type { LayoutRecord } from './types.ts';
  * Plain-language dimension facts for the /layout-guides/ pages.
  *
  * Everything here is derived from the layout records themselves (room envelope,
- * furniture footprints, authored clearances) plus fixed unit constants. Nothing
+ * furniture footprints, measured clearances) plus fixed unit constants. Nothing
  * is estimated or invented: the guides previously showed only the SVG and a
  * caption, which left each page with very little text that was not boilerplate.
  */
@@ -65,14 +65,14 @@ const bedPresetLabels: Record<GuideLocale, Record<string, string>> = {
   en: { 'us-queen': 'Queen', 'us-full': 'Full', 'us-twin': 'Twin', 'tw-5-ft': 'Taiwan 5 ft', 'eu-single': 'EU single' },
 };
 
-const clearanceLabels: Record<GuideLocale, Record<string, string>> = {
+export const clearanceLabels: Record<GuideLocale, Record<string, string>> = {
   zh: {
     'bed-side-mm': '床邊通道',
     'wardrobe-opening-mm': '衣櫃前方',
     'dresser-opening-mm': '抽屜櫃前方',
     'chair-pullback-mm': '椅子後退',
     'primary-route-mm': '主要動線',
-    'studio-entry-mm': '套房入口',
+    'studio-entry-mm': '進門直線距離',
   },
   en: {
     'bed-side-mm': 'Bed side',
@@ -80,7 +80,7 @@ const clearanceLabels: Record<GuideLocale, Record<string, string>> = {
     'dresser-opening-mm': 'In front of dresser',
     'chair-pullback-mm': 'Chair pull-back',
     'primary-route-mm': 'Main route',
-    'studio-entry-mm': 'Studio entry',
+    'studio-entry-mm': 'Straight in from the door',
   },
 };
 
@@ -99,12 +99,18 @@ export function describeArea(widthMm: number, lengthMm: number, locale: GuideLoc
 export function describeGuideLayouts(layouts: LayoutRecord[], locale: GuideLocale): GuideLayoutFacts[] {
   return layouts.map((layout) => {
     const furniture = layout.furniture.filter((item) => item.type !== 'door' && item.type !== 'window');
-    const items = furniture
+    const names = furniture
       .map((item) => {
         const name = itemLabels[locale][item.type] ?? item.type;
         const preset = item.type === 'bed' && item.presetId ? bedPresetLabels[locale][item.presetId] : undefined;
         const label = preset ? `${name}（${preset}）` : name;
         return `${label} ${item.widthMm} × ${item.depthMm}`;
+      });
+    const items = [...new Set(names)]
+      .map((name) => {
+        const count = names.filter((entry) => entry === name).length;
+        if (count === 1) return name;
+        return locale === 'zh' ? `${name}（${count} 件）` : `${name} (${count} pieces)`;
       })
       .join(locale === 'zh' ? '；' : '; ');
     const clearances = Object.entries(layout.clearances).map(([key, mm]) => {
@@ -113,7 +119,7 @@ export function describeGuideLayouts(layouts: LayoutRecord[], locale: GuideLocal
     });
     return {
       id: layout.id,
-      archetype: layout.archetype ?? layout.id,
+      archetype: (locale === 'zh' ? layout.zh?.archetype : undefined) ?? layout.archetype ?? layout.id,
       roomMm: `${layout.roomWidthMm} × ${layout.roomLengthMm} mm`,
       area: describeArea(layout.roomWidthMm, layout.roomLengthMm, locale),
       items,

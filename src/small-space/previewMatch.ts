@@ -4,7 +4,7 @@ import { BED_PRESETS, findBedPreset, type BedPreset } from './presets.ts';
 import type { FurnitureType, LayoutMatch, LayoutRecord, LayoutUnit, SizeMm } from './types.ts';
 
 /** The free preview ships these layouts only, so every claim on the page must hold for this list. */
-export const PREVIEW_SAMPLE_IDS = ['BR-SQ-001', 'BR-1012-001', 'BR-MN-001', 'BR-N-001', 'ST-MICRO-001', 'ST-SMALL-001'];
+export const PREVIEW_SAMPLE_IDS = ['BR-SQ-002', 'BR-1012-001', 'BR-MN-001', 'BR-N-001', 'ST-MICRO-001', 'ST-SMALL-001'];
 
 export type PreviewPiece = 'desk' | 'wardrobe';
 export interface PreviewRequest {

@@ -23,7 +23,7 @@ const demoIds = ['BR-1012-001', 'BR-1012-002', 'BR-1012-003'];
 const demoLayouts = demoIds.map((id) => layouts.find((layout) => layout.id === id)).filter(Boolean) as LayoutRecord[];
 const hasCheckout = (provider: Provider) => provider.enabled && Boolean(provider.checkoutUrl);
 const productId = 'roomfeng-layout-vault-v1';
-const strategies = zh ? ['工作優先', '開闊動線', '收納平衡'] : ['Work-first', 'Open circulation', 'Storage-balanced'];
+const strategies = zh ? ['床與書桌兼顧', '收納優先', '大書桌＋大衣櫃'] : ['Bed and desk', 'Storage-first', 'Full desk and wardrobe'];
 ---
 
 <div class="layout-sales" data-product-id={productId}>
@@ -40,7 +40,7 @@ const strategies = zh ? ['工作優先', '開闊動線', '收納平衡'] : ['Wor
         <p class="layout-sales-micro">{zh ? '一次購買 · US$17.99 · 不需帳號 · 不是 AI · 尺寸驗證規則可追溯' : 'One-time purchase · US$17.99 · No account · No AI · Traceable dimension-validation rules'}</p>
       </div>
       <div class="layout-sales-hero-mark" aria-label={zh ? '同一個房間的三種驗證策略' : 'Three validated strategies for the same room'}>
-        <div class="layout-sales-mark-label"><span>10 × 12 ft</span><span>Queen · Desk · Wardrobe</span></div>
+        <div class="layout-sales-mark-label"><span>10 × 12 ft</span><span>{zh ? '同一個房間，三種擺法' : 'One room, three plans'}</span></div>
         <div class="layout-sales-mark-plans">{demoLayouts.map((layout, index) => <figure><div class="layout-sales-mini-plan">{layout && <Fragment set:html={renderLayoutSvg(layout, { locale: zh ? 'zh' : 'en', mode: 'simple' })} />}</div><figcaption><span>0{index + 1}</span>{strategies[index]}</figcaption></figure>)}</div>
       </div>
     </div>
@@ -49,8 +49,8 @@ const strategies = zh ? ['工作優先', '開闊動線', '收納平衡'] : ['Wor
   <section class="layout-sales-proof container" aria-labelledby="proof-heading">
     <p class="layout-sales-kicker">THE DECISION, NOT THE GALLERY</p>
     <h2 id="proof-heading">{zh ? '先看到同一個房間的取捨，再決定要不要調整。' : 'See the trade-offs for one room before you start rearranging everything.'}</h2>
-    <p class="layout-sales-intro">{zh ? '這三個方案不是把床平移幾公分，而是三種不同的生活優先順序。' : 'These are not three near-duplicates. They are three different answers to the same room and furniture brief.'}</p>
-    <div class="layout-sales-strategy-grid">{demoLayouts.map((layout, index) => <article><div class="layout-sales-strategy-plan">{layout && <Fragment set:html={renderLayoutSvg(layout, { locale: zh ? 'zh' : 'en', mode: 'measurements' })} />}</div><div><p class="layout-sales-index">0{index + 1} / {strategies[index]}</p><h3>{zh ? ['工作先行', '衣櫃集中', '床桌平衡'][index] : ['Work zone first', 'Storage wall first', 'Bed–desk balance'][index]}</h3><p>{zh ? [ '把可用工作面放在最清楚的位置，換來一側床邊較緊。', '把收納集中在一面牆，中央動線更容易維持。', '在床位、書桌與衣櫃之間保留可執行的折衷。' ][index] : [ 'A clear work zone wins; one side of the bed becomes the tighter approach.', 'Storage is concentrated on one wall so the centre can stay open.', 'A measured compromise between bed access, desk usability and storage.' ][index]}</p></div></article>)}</div>
+    <p class="layout-sales-intro">{zh ? '這三個方案不是把床平移幾公分，而是三種不同的生活優先順序。' : 'These are not three near-duplicates. They are three different answers to the same room.'}</p>
+    <div class="layout-sales-strategy-grid">{demoLayouts.map((layout, index) => <article><div class="layout-sales-strategy-plan">{layout && <Fragment set:html={renderLayoutSvg(layout, { locale: zh ? 'zh' : 'en', mode: 'measurements' })} />}</div><div><p class="layout-sales-index">0{index + 1} / {strategies[index]}</p><h3>{zh ? ['書桌靠窗，床兩側都能下', '床尾一整面衣櫃', '床靠牆，換來更大的書桌'][index] : ['Desk by the window, bed open on both sides', 'One wall of wardrobe', 'Bed to the wall, bigger desk'][index]}</h3><p>{zh ? [ '兩個人都能從自己那一側下床。書桌椅往後拉時，會用到靠窗那一側的空間。', '兩公尺衣櫃收下兩人衣物，床的兩側仍有 76 公分。代價是沒有牆可以放書桌。', '床只有一側能上下，換來 120 公分書桌和 120 公分衣櫃。' ][index] : [ 'Both people get out on their own side. The desk chair shares its floor with the window side of the bed.', 'A 2 m wardrobe holds clothes for two, with 76 cm on each side of the bed. There is no wall left for a desk.', 'You get out of bed on one side only. In return you get a 1.2 m desk and a 1.2 m wardrobe.' ][index]}</p></div></article>)}</div>
   </section>
 
   <section class="layout-sales-section layout-sales-dark">

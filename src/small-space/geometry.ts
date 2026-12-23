@@ -3,7 +3,7 @@ import type { LayoutItem, LayoutRecord, LayoutValidationIssue, LayoutValidationR
 const EPSILON_MM = 0.001;
 const FIXTURE_TYPES = new Set(['door', 'window']);
 
-interface Rect {
+export interface Rect {
   left: number;
   top: number;
   right: number;
@@ -43,14 +43,18 @@ function addIssue(issues: LayoutValidationIssue[], code: string, message: string
   issues.push({ code, message, ...(itemId ? { itemId } : {}), ...(relatedItemId ? { relatedItemId } : {}) });
 }
 
-function doorSwingRect(item: LayoutItem): Rect | null {
+/** The square a door leaf sweeps: the width of the opening, one leaf deep, on the side it opens to. */
+export function doorSwingRect(item: LayoutItem): Rect | null {
   if (item.type !== 'door' || !item.swingMm || item.swingMm <= 0) return null;
   const base = itemRect(item);
-  if (item.rotationDeg === 0) return { left: base.left, top: base.top, right: base.right + item.swingMm, bottom: base.bottom + item.swingMm };
-  if (item.rotationDeg === 90) return { left: base.left - item.swingMm, top: base.top, right: base.right, bottom: base.bottom + item.swingMm };
-  if (item.rotationDeg === 180) return { left: base.left - item.swingMm, top: base.top - item.swingMm, right: base.right, bottom: base.bottom };
-  return { left: base.left, top: base.top - item.swingMm, right: base.right + item.swingMm, bottom: base.bottom };
+  if (item.rotationDeg === 0) return { ...base, bottom: base.bottom + item.swingMm };
+  if (item.rotationDeg === 90) return { ...base, left: base.left - item.swingMm };
+  if (item.rotationDeg === 180) return { ...base, top: base.top - item.swingMm };
+  return { ...base, right: base.right + item.swingMm };
 }
+
+// A desk, bed or low chest may stand under a window; these would cover the glass.
+const TALL_TYPES = new Set(['wardrobe', 'shelving', 'storage-cabinet']);
 
 export function validateLayoutGeometry(layout: Pick<LayoutRecord, 'roomWidthMm' | 'roomLengthMm' | 'furniture'>): LayoutValidationResult {
   const issues: LayoutValidationIssue[] = [];
@@ -79,11 +83,13 @@ export function validateLayoutGeometry(layout: Pick<LayoutRecord, 'roomWidthMm' 
     const item = layout.furniture[i];
     const itemBase = itemRect(item);
     const swing = doorSwingRect(item);
+    if (swing && !contains(room, swing)) addIssue(issues, 'door-opens-outside', 'The door leaf swings outside the room.', item.id);
     for (let j = i + 1; j < layout.furniture.length; j += 1) {
       const other = layout.furniture[j];
       const otherBase = itemRect(other);
+      const underWindow = item.type === 'window' ? !FIXTURE_TYPES.has(other.type) : other.type === 'window' && !FIXTURE_TYPES.has(item.type);
       const baseOverlap = intersects(itemBase, otherBase);
-      if (baseOverlap) addIssue(issues, 'overlap', 'Items overlap; edge contact is allowed but area overlap is not.', item.id, other.id);
+      if (baseOverlap && !underWindow) addIssue(issues, 'overlap', 'Items overlap; edge contact is allowed but area overlap is not.', item.id, other.id);
       if (!FIXTURE_TYPES.has(item.type) && !FIXTURE_TYPES.has(other.type)) {
         if (intersects(itemRect(item, item.clearanceMm), otherBase) || intersects(itemRect(other, other.clearanceMm), itemBase)) {
           addIssue(issues, 'clearance-blocked', 'A required furniture clearance zone is blocked.', item.id, other.id);
@@ -94,8 +100,8 @@ export function validateLayoutGeometry(layout: Pick<LayoutRecord, 'roomWidthMm' 
         const otherSwing = doorSwingRect(other);
         if (otherSwing && intersects(otherSwing, itemBase)) addIssue(issues, 'door-swing-blocked', 'Furniture blocks the required door swing/access zone.', item.id, other.id);
       }
-      if (item.type === 'window' && !FIXTURE_TYPES.has(other.type) && intersects(itemBase, otherBase)) addIssue(issues, 'window-blocked', 'Furniture blocks a window opening.', other.id, item.id);
-      if (other.type === 'window' && !FIXTURE_TYPES.has(item.type) && intersects(otherBase, itemBase)) addIssue(issues, 'window-blocked', 'Furniture blocks a window opening.', item.id, other.id);
+      if (item.type === 'window' && TALL_TYPES.has(other.type) && intersects(itemBase, otherBase)) addIssue(issues, 'window-blocked', 'Furniture blocks a window opening.', other.id, item.id);
+      if (other.type === 'window' && TALL_TYPES.has(item.type) && intersects(otherBase, itemBase)) addIssue(issues, 'window-blocked', 'Furniture blocks a window opening.', item.id, other.id);
     }
   }
 

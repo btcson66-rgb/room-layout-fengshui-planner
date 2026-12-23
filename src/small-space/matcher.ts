@@ -9,6 +9,8 @@ const SCORE_WEIGHTS = { geometry: 40, requiredFurniture: 25, circulation: 20, pr
 // against a nominal 12 ft (3,657.6 mm) input; furniture tolerances remain
 // separate and data-driven.
 const ROOM_ROUNDING_TOLERANCE_MM = 2;
+/** Room to walk past, or to pull a chair out. */
+const EASY_GAP_MM = 750;
 
 function countRequired(layout: LayoutRecord, requested: FurnitureType[]): number {
   if (requested.length === 0) return 1;
@@ -40,10 +42,8 @@ function priorityScore(layout: LayoutRecord, priorities: string[]): number {
 
 function circulationScore(layout: LayoutRecord, validation: ReturnType<typeof validateLayoutGeometry>): number {
   if (!validation.valid) return 0;
-  const target = layout.furniture.filter((item) => item.type !== 'door' && item.type !== 'window');
-  if (target.length === 0) return 0;
-  const clearances = target.filter((item) => item.clearanceMm >= 600).length;
-  return clearances / target.length;
+  const gaps = Object.values(layout.clearances);
+  return gaps.length ? gaps.filter((gap) => gap >= EASY_GAP_MM).length / gaps.length : 0;
 }
 
 function explain(layout: LayoutRecord, request: MatcherRequest, breakdown: LayoutMatch['scoreBreakdown']): Pick<LayoutMatch, 'whyItMatches' | 'tradeoffs'> {
@@ -52,8 +52,8 @@ function explain(layout: LayoutRecord, request: MatcherRequest, breakdown: Layou
   if (breakdown.requiredFurniture === SCORE_WEIGHTS.requiredFurniture) whyItMatches.push('Includes all requested furniture types.');
   else if (breakdown.requiredFurniture > 0) tradeoffs.push('One or more requested furniture types are not in this layout.');
   if (breakdown.shape === SCORE_WEIGHTS.shape) whyItMatches.push(`Matches the requested ${request.shape} room shape.`);
-  if (breakdown.circulation === SCORE_WEIGHTS.circulation) whyItMatches.push('All placed furniture meets the v1 circulation threshold.');
-  else tradeoffs.push('Circulation is tighter than the preferred 600 mm threshold.');
+  if (breakdown.circulation === SCORE_WEIGHTS.circulation) whyItMatches.push(`Every measured gap is at least ${EASY_GAP_MM} mm.`);
+  else if (Object.keys(layout.clearances).length) tradeoffs.push(`The tightest measured gap is ${Math.min(...Object.values(layout.clearances))} mm.`);
   if (layout.warnings.length > 0) tradeoffs.push(...layout.warnings);
   if (whyItMatches.length === 0) whyItMatches.push('Fits the requested room dimensions after deterministic geometry checks.');
   return { whyItMatches, tradeoffs };
