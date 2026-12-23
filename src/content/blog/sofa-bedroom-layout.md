@@ -30,7 +30,7 @@ relatedPosts: ["room-circulation-width-guide", "room-layout-mistakes"]
 
 **一、放進去之後，走道還剩多少？**
 
-沙發加上坐下時腿伸出的空間（約 40 公分），前方需要留出足夠深度。放完之後主動線仍要維持 55–60 公分（見[房間走道寬度指南](/zh/blog/room-circulation-width-guide/)）。
+沙發加上坐下時腿伸出的空間（約 40 公分），前方需要留出足夠深度。放完之後主動線仍要維持至少 60 公分（見[房間走道寬度指南](/zh/blog/room-circulation-width-guide/)）。
 
 這是最常被跳過的一步，也是最常導致後悔的一步——沙發放進去之後房間變得處處要側身，那個「可以坐著看書」的想像就再也不會實現。
 

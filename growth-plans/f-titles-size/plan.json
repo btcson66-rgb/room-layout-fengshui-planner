@@ -14,12 +14,12 @@
     {
       "file": "src/content/blog/ping-size-conversion-guide.md",
       "linePrefix": "title: ",
-      "replace": "title: \"20坪、50坪多大？1～50 坪換算表，附 3、6、10 坪家具擺法圖\""
+      "replace": "title: \"20坪、50坪多大？1～50 坪換算表，附 4、6、8、10 坪家具擺法圖\""
     },
     {
       "file": "src/content/blog/stove-facing-door-feng-shui.md",
       "linePrefix": "title: ",
-      "replace": "title: \"水槽對門、瓦斯爐對門怎麼化解？先量門片到爐前的距離\""
+      "replace": "title: \"水槽對門、瓦斯爐對門怎麼化解？先量門片到水槽、爐前的距離\""
     },
     {
       "file": "src/content/blog/entryway-mirror-feng-shui.md",
