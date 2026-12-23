@@ -186,20 +186,6 @@ if (faqMatches.length > 0) {
     })),
   });
 }
-if (post.data.howToSteps.length > 0) {
-  const howTo: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: post.data.howToName ?? post.data.title,
-    step: post.data.howToSteps.map((text: string, index: number) => ({
-      '@type': 'HowToStep',
-      position: index + 1,
-      text,
-    })),
-  };
-  if (post.data.howToTotalTime) howTo.totalTime = post.data.howToTotalTime;
-  jsonLd.push(howTo);
-}
 ---
 
 <Layout title={`${post.data.title}｜RoomFeng`} description={post.data.description} canonical={canonical} lang="zh" ogImage={image} ogType="article" jsonLd={jsonLd} noindex={!reviewReady}>
@@ -276,6 +262,15 @@ if (post.data.howToSteps.length > 0) {
 
   .article-body :global(li) {
     margin-bottom: var(--space-2);
+  }
+
+  .article-body :global(.diagram-link) {
+    display: block;
+    font-size: var(--text-sm);
+  }
+
+  .article-body :global(.diagram-link img) {
+    height: auto;
   }
 
   .article-body :global(figure) {

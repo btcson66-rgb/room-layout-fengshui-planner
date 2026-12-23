@@ -6,7 +6,7 @@ const text = await fs.readFile(new URL('../../dist/_headers', import.meta.url), 
 const paths = text.split(/\r?\n/).filter((line) => line.startsWith('/'));
 
 test('only scripts, styles and pictures get a cache lifetime', () => {
-  assert.deepEqual(paths, ['/_astro/*', '/studio-*.webp', '/room-previews/*', '/room-guides/*']);
+  assert.deepEqual(paths, ['/_astro/*', '/studio-*.webp', '/room-previews/*', '/room-guides/*', '/images/*']);
   assert.equal(text.match(/^ {2}Cache-Control: public, max-age=\d+/gm).length, paths.length);
 });
 test('pages, sitemaps, robots, ads.txt and licence routes are never matched', () => {
