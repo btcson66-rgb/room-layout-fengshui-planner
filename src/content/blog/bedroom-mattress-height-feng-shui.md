@@ -18,7 +18,7 @@ keywords:
   - 床架床墊高度
   - 床面高度
   - 上下床動線
-relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedTools: ["/zh/bed-height-calculator/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
 relatedPosts: ["bed-head-against-wall", "bed-direction-feng-shui", "floor-mattress-feng-shui"]
 howToName: "床墊高度與夜間上下床安全檢查"
 howToTotalTime: "PT30M"
@@ -60,7 +60,7 @@ howToSteps:
 | 加高到 40 公分床架 | 40 + 35 + 3 | 78 公分 | 明顯過高，腳懸空 |
 | 降到 15 公分床架 | 15 + 35 + 3 | 53 公分 | 落在範圍內 |
 
-若其中一人坐床緣量得膝窩高度是 47 公分，目標床面是 49～52 公分，15 公分床架（53 公分）略高，可再考慮 12 公分的床腳。這裡只示範算法：先寫下所有層數，再與自己的膝窩高度比，不用等買了才發現床面高了 10 公分。同時要重量床頭櫃：櫃面約與床墊上緣同高或低 5 公分以內，換新床墊後床頭櫃可能要換。這個房間沒有必要畫平面圖來決定床高，高度是垂直的問題；配置工具只在床架外框或走道變寬變窄時才有用。
+若其中一人坐床緣量得膝窩高度是 47 公分，目標床面是 49～52 公分，15 公分床架（53 公分）略高，可再考慮 12 公分的床腳。這裡只示範算法：先寫下所有層數，再與自己的膝窩高度比（[床架高度計算器](/zh/bed-height-calculator/)可以直接代入），不用等買了才發現床面高了 10 公分。同時要重量床頭櫃：櫃面約與床墊上緣同高或低 5 公分以內，換新床墊後床頭櫃可能要換。這個房間沒有必要畫平面圖來決定床高，高度是垂直的問題；配置工具只在床架外框或走道變寬變窄時才有用。
 
 ## 床邊要跟著床高一起改
 

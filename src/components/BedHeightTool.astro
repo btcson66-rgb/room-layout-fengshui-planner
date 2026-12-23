@@ -1,0 +1,81 @@
+---
+import '../styles/calc-tool.css';
+import { analyzeBedHeight, BED_DEFAULT, describeBedHeight, renderBedHeightSvg, UNDER_OPTIONS } from '../scripts/bedHeight';
+
+const initial = analyzeBedHeight(BED_DEFAULT);
+const fields = [
+  ['knee', '膝窩離地（穿拖鞋坐著量）', BED_DEFAULT.knee],
+  ['frame', '床架承托面離地', BED_DEFAULT.frame],
+  ['mattress', '床墊厚度', BED_DEFAULT.mattress],
+  ['bedding', '薄墊、保潔墊、床包', BED_DEFAULT.bedding],
+  ['clearance', '床底淨高（到最低橫桿）', BED_DEFAULT.clearance],
+] as const;
+---
+
+<section class="card calc-tool" aria-labelledby="bed-tool-heading" data-bed-tool>
+  <h2 id="bed-tool-heading">填五個數字，算出你的床要多高</h2>
+  <div class="calc-layout">
+    <form class="calc-form" novalidate>
+      <fieldset>
+        <legend>尺寸（公分）</legend>
+        <div class="calc-fields">
+          {fields.map(([name, label, value]) => <label>{label}<input name={name} type="number" inputmode="decimal" step="any" min="0" value={value} required /></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>床底想放什麼</legend>
+        <div class="calc-choices">
+          {UNDER_OPTIONS.map((option, index) => <label><input type="radio" name="under" value={index} checked={index === 1} /><span>{option.label}</span></label>)}
+        </div>
+        <div class="calc-fields" style="margin-top:.75rem"><label data-under-height>它的高度（量最高點）<input name="underHeight" type="number" inputmode="decimal" step="any" min="1" value={UNDER_OPTIONS[1].height} /></label></div>
+      </fieldset>
+      <p class="calc-error" data-error role="alert" hidden></p>
+    </form>
+    <div>
+      <div class="calc-drawing" data-drawing set:html={renderBedHeightSvg(initial)} />
+      <p class="muted calc-note">從床尾看過去。綠色橫帶是坐床緣時的目標高度，人的小腿長度照你填的膝窩高度畫。</p>
+      <div class="calc-result" data-result aria-live="polite"><ul>{describeBedHeight(initial).map((line) => <li><strong>{line.title}：</strong>{line.text}</li>)}</ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { analyzeBedHeight, describeBedHeight, renderBedHeightSvg, UNDER_OPTIONS, validateBedHeight, type BedHeightInput } from '../scripts/bedHeight';
+  import { numberOf, onSettledInput, showLines } from '../scripts/calcTool';
+
+  const tool = document.querySelector<HTMLElement>('[data-bed-tool]');
+  const form = tool?.querySelector('form');
+  if (tool && form) {
+    const find = (name: string) => tool.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [error, drawing, result, heightField] = ['error', 'drawing', 'result', 'under-height'].map(find);
+    const heightInput = heightField.querySelector('input')!;
+    const chosen = () => UNDER_OPTIONS[Number(new FormData(form).get('under'))];
+
+    const update = () => {
+      const option = chosen();
+      heightField.hidden = option.height === 0;
+      const input: BedHeightInput = {
+        frame: numberOf(form, 'frame'), mattress: numberOf(form, 'mattress'), bedding: numberOf(form, 'bedding'),
+        clearance: numberOf(form, 'clearance'), knee: numberOf(form, 'knee'),
+        under: option.height ? { label: option.label, height: numberOf(form, 'underHeight') } : null,
+      };
+      const message = validateBedHeight(input);
+      error.textContent = message;
+      error.hidden = !message;
+      drawing.hidden = result.hidden = Boolean(message);
+      if (message) return;
+      const analysis = analyzeBedHeight(input);
+      drawing.innerHTML = renderBedHeightSvg(analysis);
+      showLines(result, describeBedHeight(analysis));
+    };
+
+    // 換物品時帶入它的常見高度，再由使用者改成實際數字。
+    form.addEventListener('change', (event) => {
+      if ((event.target as HTMLInputElement).name !== 'under') return;
+      if (chosen().height) heightInput.value = String(chosen().height);
+      update();
+    });
+    onSettledInput(form, update);
+    update();
+  }
+</script>

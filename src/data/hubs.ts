@@ -71,6 +71,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/flying-star-floor-plan/', title: '2027 九宮方位圖產生器', note: '把財位、文昌位照比例畫進你家平面圖' },
       { href: '/zh/lunar-new-year-cleaning-planner/', title: '2027 過年日期與大掃除排程', note: '送神到除夕，填幾間房就排好每天掃哪裡' },
       { href: '/zh/doorway-sightline-check/', title: '開門見什麼：移位與屏風尺寸計算', note: '衣櫃角、餐桌、床或爐台對門，算要移幾公分' },
+      { href: '/zh/wall-hanging-height-calculator/', title: '掛鐘、掛畫、電視、鏡子高度計算器', note: '算出中心、上下緣和釘子離地幾公分' },
       { href: '/zh/feng-shui-bedroom-checker/', title: '臥室風水格局檢查', note: '床、門、窗、鏡子與樑一次檢查' },
       { href: '/zh/bed-door-fix-selector/', title: '床對門化解方案選擇器', note: '依可行性排序化解做法並附最小尺寸' },
       { href: '/zh/beam-layout-fix-check/', title: '樑下配置化解檢查器' },
@@ -109,6 +110,7 @@ export const hubContent: Record<string, HubContent> = {
     ],
     tools: [
       { href: '/zh/bed-desk-wardrobe-layout/', title: '床桌衣櫃配置工具' },
+      { href: '/zh/bed-height-calculator/', title: '床架高度計算器', note: '床架、床墊和膝窩高度一起算，附床底淨高' },
       { href: '/zh/room-furniture-size-advisor/', title: '房間傢俱尺寸建議器', note: '依房間長寬建議床、書桌與衣櫃尺寸' },
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具' },
       { href: '/zh/feng-shui-bedroom-checker/', title: '臥室風水格局檢查' },
@@ -287,6 +289,7 @@ export const hubContent: Record<string, HubContent> = {
     ],
     tools: [
       { href: '/zh/living-room-furniture-layout/', title: '客廳家具配置' },
+      { href: '/zh/wall-hanging-height-calculator/', title: '掛鐘、掛畫、電視、鏡子高度計算器', note: '算出中心、上下緣和釘子離地幾公分' },
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具' },
       { href: '/zh/furniture-fit-checker/', title: '家具尺寸適配檢查' },
     ],
@@ -395,6 +398,7 @@ export const hubContent: Record<string, HubContent> = {
     ],
     tools: [
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具', note: '輸入玄關長寬，畫出門扇弧線、鞋櫃與穿鞋椅' },
+      { href: '/zh/wall-hanging-height-calculator/', title: '掛鐘、掛畫、電視、鏡子高度計算器', note: '算出中心、上下緣和釘子離地幾公分' },
       { href: '/zh/furniture-fit-checker/', title: '家具尺寸適配檢查', note: '確認鞋櫃、穿鞋椅放不放得下' },
       { href: '/zh/moving-furniture-size-check/', title: '搬家家具尺寸檢查', note: '大件家具進門前先量門寬與轉角' },
       { href: '/zh/small-room-storage-planner/', title: '小房間收納規劃器' },

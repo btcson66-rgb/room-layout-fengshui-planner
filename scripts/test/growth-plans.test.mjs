@@ -19,7 +19,8 @@ test('catalogue ids and letters are unique and every plan has its files', () => 
     assert.ok(fs.existsSync(plan.runbook ?? path.join(PLAN_ROOT, plan.id, 'plan.json')), plan.id);
     for (const id of plan.requires ?? []) assert.ok(catalogue.some((other) => other.id === id), `${plan.id} requires ${id}`);
   }
-  for (const release of releases) assert.ok(catalogue.some((plan) => plan.id === release.id), release.id);
+  // kind: 'tools' 是直接寫在程式碼裡的新工具，不走備用方案。
+  for (const release of releases) assert.ok(release.kind === 'tools' || catalogue.some((plan) => plan.id === release.id), release.id);
 });
 
 // 之後有人改到方案要用的段落時，CI 會在這裡失敗，不會等到要上線那天才發現。

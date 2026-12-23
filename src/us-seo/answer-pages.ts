@@ -303,6 +303,8 @@ function seriesLinks(current: number): AnswerPageData['related'] {
     .map((item) => ({ href: item.href, title: item.title, note: `${item.sq} sq ft is ${sqftM2(item.sq)} m², ${item.sq > current ? `${item.sq - current} sq ft larger` : `${current - item.sq} sq ft smaller`}.` }));
   return [
     ...nearby,
+    // The 350 sq ft page is mid-measurement and stays unchanged for now.
+    ...(current === 350 ? [] : [{ href: '/en/square-feet-visualizer/', title: 'Square feet visualizer', note: 'Type any other area and see it drawn to scale with furniture.' }]),
     { href: '/en/layout-guides/300-sq-ft-studio-layout/', title: '300 sq ft studio layouts: three zoning strategies', note: 'Compares three full zoning layouts. The size pages in this series answer how big the area is and what fits.' },
     { href: '/en/studio-apartment-layout/', title: 'Studio apartment layout planner', note: 'Zone sleep, work and dining in your own measured studio.' },
     { href: '/en/room-size-layout-templates/', title: 'Room sizer and layout templates', note: 'Pick a room area and get a calculated template.' },

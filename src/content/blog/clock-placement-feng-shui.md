@@ -18,7 +18,7 @@ keywords:
   - 掛鐘 高度
   - 時鐘對床尾
   - 房間時鐘風水
-relatedTools: ["/zh/room-layout-planner/", "/zh/feng-shui-bedroom-checker/"]
+relatedTools: ["/zh/wall-hanging-height-calculator/", "/zh/room-layout-planner/", "/zh/feng-shui-bedroom-checker/"]
 relatedPosts: ["living-room-wall-clock-feng-shui", "bedroom-bedside-clock-feng-shui", "sleep-quality-bedroom-layout", "bed-facing-door-feng-shui"]
 plans:
   - id: clock-bedroom-walls

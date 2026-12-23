@@ -1,0 +1,154 @@
+---
+import Layout from '../../components/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import WallHeightTool from '../../components/WallHeightTool.astro';
+import { siteUrl } from '../../data/site';
+import { analyzeWall, TV_MAX_ANGLE, tvSize, WALL_DEFAULTS } from '../../scripts/wallHeight';
+
+const title = '掛鐘、掛畫、電視、鏡子要掛多高？釘子高度計算器';
+const description = '選掛鐘、掛畫、電視或全身鏡，填尺寸和天花板高度，算出中心、上緣、下緣和釘子離地幾公分，並畫出依比例的牆面圖。沙發上方也能算。';
+const canonical = '/zh/wall-hanging-height-calculator/';
+const { clock, picture, tv, mirror } = WALL_DEFAULTS;
+const quick = [
+  { name: '掛鐘', rule: '中心離地 160 到 180 公分', why: '站著平視、坐著微微抬頭都看得到', watch: '上緣不超過 200 公分，下緣離沙發椅背至少 50 公分' },
+  { name: '掛畫（牆面空白）', rule: '中心離地 145 到 160 公分', why: '以站著的視線為準', watch: '主要坐著看，可以再低 10 到 15 公分' },
+  { name: '掛畫（家具上方）', rule: '下緣離家具 15 到 30 公分', why: '畫和家具看起來是一組', watch: '總寬抓家具寬的三分之二到四分之三' },
+  { name: '電視', rule: '螢幕中心接近坐著的眼睛高度', why: '沙發上多在 100 到 120 公分', watch: `往上不超過 ${TV_MAX_ANGLE} 度` },
+  { name: '全身鏡', rule: '上緣到眼睛和頭頂中間，下緣不高過眼睛高度的一半', why: '平面鏡成像的位置', watch: '鏡面至少要身高的一半長' },
+];
+const clocks = [30, 35, 40, 45].map((width) => analyzeWall({ ...clock, width, ceiling: 240, below: 'seat', belowHeight: 85 }));
+const screens = [43, 55, 65, 75];
+const distances = [200, 250, 300, 350];
+const tallest = (distance: number) => Math.floor(tv.eye + distance * Math.tan((TV_MAX_ANGLE * Math.PI) / 180));
+const people = [[150, 150], [160, 160], [170, 170], [180, 180], [180, 155]].map(([high, low]) => ({ high, low, need: analyzeWall({ ...mirror, tallest: high, shortest: low, height: 160 }).mirrorNeed! }));
+const art = analyzeWall(picture);
+const faq = [
+  { q: '客廳掛鐘高度多少比較好？', a: '鐘面中心離地 160 到 180 公分，先從 170 公分試。鐘面上緣不要超過 200 公分，天花板只有 230 公分時，中心降到 160 公分左右。' },
+  { q: '釘子要釘在算出來的中心高度嗎？', a: '不是。掛勾通常在物件背面靠上的地方。釘子高度＝物件上緣高度－掛點到上緣的距離。掛繩要先拉緊再量，因為掛上去後繩子會往上繃。' },
+  { q: '沙發上方的畫要掛多高？', a: '畫的下緣離沙發椅背 15 到 30 公分。椅背 85 公分、畫高 60 公分時，畫的中心在 130 到 145 公分，比掛在空白牆面時低。' },
+  { q: '電視掛牆高度怎麼算？', a: '先坐在沙發上量眼睛離地高度，螢幕中心從這個高度開始。需要往上掛時，把觀看距離乘 0.27，就是大約可以再往上的公分數，對應抬頭 15 度。' },
+  { q: '全身鏡要離地多高？', a: '下緣不要高過眼睛高度的一半。眼睛高 160 公分，下緣就在 80 公分以內，上緣至少 165 公分。家裡有人比較矮，下緣要照最矮的人算。' },
+  { q: '掛鐘可以掛在沙發或床的正上方嗎？', a: '不建議。鐘、玻璃框掉下來會直接打到人。換到側牆比較安心，民俗上的「鐘壓頭」也是同一個位置。' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: '牆面掛飾高度計算器', applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any', url: `${siteUrl}${canonical}`, description, inLanguage: 'zh-TW', isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '客廳配置', item: `${siteUrl}/zh/category/living-room/` },
+      { '@type': 'ListItem', position: 3, name: '掛飾高度計算器', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: '/zh/blog/living-room-wall-clock-feng-shui/', title: '客廳掛鐘位置圖：四面牆怎麼選' },
+  { href: '/zh/blog/clock-placement-feng-shui/', title: '全室與臥室時鐘擺放位置' },
+  { href: '/zh/blog/entryway-mirror-feng-shui/', title: '玄關鏡子放哪裡、要多長' },
+  { href: '/zh/blog/living-room-tv-viewing-distance-feng-shui/', title: '客廳電視觀看距離' },
+  { href: '/zh/bed-height-calculator/', title: '床架高度計算器' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="zh" jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>掛鐘、掛畫、電視、鏡子要掛多高？</h1>
+        <p class="lead"><strong>掛鐘中心離地 160 到 180 公分；空白牆的掛畫 145 到 160 公分；電視中心對齊坐著的眼睛高度；全身鏡下緣不高過眼睛高度的一半。</strong></p>
+        <p>這些數字說的是物件中心或邊緣，不是釘子。真正要在牆上做記號時，還得扣掉掛勾到上緣的距離。選一種物件，填尺寸，下面會算出釘子離地幾公分，也把沙發、櫃子和天花板一起畫進牆面圖。</p>
+      </header>
+
+      <WallHeightTool />
+
+      <section class="card calc-tool" aria-labelledby="quick-heading">
+        <h2 id="quick-heading">五種情況的高度速查</h2>
+        <div class="calc-table" tabindex="0" role="region" aria-label="掛鐘、掛畫、電視與全身鏡的高度速查">
+          <table>
+            <thead><tr><th scope="col">要掛什麼</th><th scope="col">高度</th><th scope="col">理由</th><th scope="col">一起檢查</th></tr></thead>
+            <tbody>{quick.map((row) => <tr><th scope="row">{row.name}</th><td>{row.rule}</td><td>{row.why}</td><td>{row.watch}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="clock-heading">
+        <h2 id="clock-heading">掛鐘：天花板 240 公分的上下緣</h2>
+        <p>假設沙發椅背高 85 公分，鐘面中心照工具建議。鐘越大，下緣離椅背越近。</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="不同直徑掛鐘的中心與上下緣高度">
+          <table>
+            <thead><tr><th scope="col">鐘面直徑</th><th scope="col">中心離地</th><th scope="col">下緣</th><th scope="col">上緣</th><th scope="col">下緣離椅背</th></tr></thead>
+            <tbody>{clocks.map((row) => <tr><th scope="row">{row.width} 公分</th><td>{row.center} 公分</td><td>{row.bottom} 公分</td><td>{row.top} 公分</td><td>{row.bottom - 85} 公分</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>鐘掛在電視旁邊時，外緣離電視至少 30 公分，秒針才不會一直出現在餘光裡。掛在玄關側牆，先把門全開，確認門片掃不到。四面牆怎麼選，看<a href="/zh/blog/living-room-wall-clock-feng-shui/">客廳掛鐘位置圖</a>。</p>
+      </section>
+
+      <section class="card" aria-labelledby="picture-heading">
+        <h2 id="picture-heading">掛畫：空白牆看視線，家具上方看間距</h2>
+        <p>空白牆面的掛畫，畫廊常用中心離地 57 吋，也就是 145 公分左右。台灣居家文章多寫 150 到 160 公分。工具預設 150 公分，兩邊都在範圍內。</p>
+        <p>畫掛在沙發或櫃子上方時，改看下緣。沙發椅背 {picture.belowHeight} 公分、畫高 {picture.height} 公分，中心在 {art.range[0]} 到 {art.range[1]} 公分，比空白牆低。硬照 150 公分掛，畫和沙發之間會空出 {150 - picture.height / 2 - picture.belowHeight} 公分。</p>
+        <ul>
+          <li><strong>多幅並排：</strong>把整組當成一幅大畫，先算整組的中心，再分配每一幅。畫和畫之間留 5 到 8 公分。</li>
+          <li><strong>先貼紙：</strong>用報紙剪出同樣大小貼上牆，坐下、站起各看一次，再釘。</li>
+          <li><strong>床頭上方：</strong>選輕的布畫或無框畫，不用玻璃面。</li>
+        </ul>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="tv-heading">
+        <h2 id="tv-heading">電視：最高可以掛到哪裡？</h2>
+        <p>坐在沙發上，眼睛多在離地 100 到 120 公分。螢幕中心接近這個高度最舒服。下面有櫃子非得往上掛時，用抬頭 {TV_MAX_ANGLE} 度當上限。<a href="https://www.thx.com/room-size/">THX 的居家建議</a>也是視線在螢幕中心上下 15 度以內。下表以眼睛高 {tv.eye} 公分計算。</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="不同觀看距離的電視中心高度上限">
+          <table>
+            <thead><tr><th scope="col">眼睛到螢幕</th>{distances.map((distance) => <th scope="col">{distance} 公分</th>)}</tr></thead>
+            <tbody>
+              <tr><th scope="row">螢幕中心上限</th>{distances.map((distance) => <td>{tallest(distance)} 公分</td>)}</tr>
+              {screens.map((inches) => <tr><th scope="row">{inches} 吋的下緣上限</th>{distances.map((distance) => <td>{Math.floor(tallest(distance) - tvSize(inches).height / 2)} 公分</td>)}</tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>這是上限，不是建議值。支架孔位和螢幕中心通常差幾公分，鑽孔前要照支架說明書換算。輕隔間牆能不能承重，請交給安裝人員判斷。</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="mirror-heading">
+        <h2 id="mirror-heading">全身鏡：要多長、離地多高？</h2>
+        <p>平面鏡只要身高的一半，就照得到全身，跟你站多遠無關。難的是位置：上緣要照顧最高的人，下緣要照顧最矮的人。下表以眼睛比頭頂低 10 公分計算。</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="不同身高需要的全身鏡上下緣與長度">
+          <table>
+            <thead><tr><th scope="col">使用的人</th><th scope="col">上緣至少</th><th scope="col">下緣最高</th><th scope="col">鏡面最短</th></tr></thead>
+            <tbody>{people.map((row) => <tr><th scope="row">{row.high === row.low ? `${row.high} 公分` : `${row.high} 和 ${row.low} 公分共用`}</th><td>{row.need.top} 公分</td><td>{row.need.bottom} 公分</td><td>{row.need.top - row.need.bottom} 公分</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>實際多留 10 到 15 公分比較好用。穿鞋、戴帽子和站姿都會改變高度。鏡子正對大門的民俗說法和替代位置，看<a href="/zh/blog/entryway-mirror-feng-shui/">玄關鏡子放哪裡</a>。</p>
+      </section>
+
+      <section class="card" aria-labelledby="mark-heading">
+        <h2 id="mark-heading">在牆上做記號的順序</h2>
+        <ol>
+          <li><strong>量掛點。</strong>把掛繩往上拉緊，量掛點到物件上緣的距離，填進工具。</li>
+          <li><strong>從地面量。</strong>不要從天花板往下量，老房子的天花板常常不平。</li>
+          <li><strong>貼紙膠帶。</strong>標出上緣和下緣，退到沙發上坐著看一次。</li>
+          <li><strong>確認牆裡有什麼。</strong>插座、開關正上方和正下方常有電線，不要在那條線上鑽孔。租屋先問房東。</li>
+          <li><strong>掛好後輕拉。</strong>往下、往外各拉一次，確認不會鬆。重物、玻璃和床頭上方的物件，請用兩個掛點。</li>
+        </ol>
+      </section>
+
+      <section class="card" aria-labelledby="limit-heading">
+        <h2 id="limit-heading">計算方式與限制</h2>
+        <p>掛鐘的範圍和站內文章相同；掛畫取畫廊與居家文章的常見做法；電視用眼睛到螢幕中心的仰角；鏡子用平面鏡成像的幾何關係。這些都是規劃參考，不是法規。工具不判斷牆面承重，也沒有算傾斜支架、斜天花板和樑。</p>
+        <p>「開門見鐘」「鐘壓頭」「鏡子對門」是民俗說法，只作文化參考，不保證任何運勢結果，請見<a href="/disclaimer/">免責聲明</a>。</p>
+      </section>
+
+      <Faq lang="zh" items={faq} />
+      <RelatedLinks lang="zh" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .card ol, .card > ul { display: grid; gap: var(--space-3); padding-left: 1.3rem; }
+</style>

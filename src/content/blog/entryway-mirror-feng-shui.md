@@ -16,7 +16,7 @@ keywords:
   - 鏡子 對門 化解
   - 玄關 全身鏡
   - 穿衣鏡 位置
-relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedTools: ["/zh/wall-hanging-height-calculator/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["mirror-facing-bed-bedroom"]
 howToName: "玄關全身鏡位置、長度與開門空間檢查"
 howToTotalTime: "PT20M"
@@ -73,7 +73,7 @@ plans:
 
 平面鏡成像有一個幾何事實：鏡長只需要身高的一半，就能照到全身，和你站多遠無關。所以 170 公分的人，大約 85 公分的鏡長就夠。位置則要對：鏡子上緣至少在眼睛與頭頂的中點（比眼睛高約 5 公分），鏡子下緣不能高於眼睛離地高度的一半。以眼高 160 公分為例，鏡子下緣離地 80 公分以內、上緣至少 165 公分，鏡長就是 165 − 80 = 85 公分。
 
-實務上多留 10 到 15 公分的誤差（經驗值），不同身高的家人才都照得到。鏡前站位則是為了不貼著鏡子、看起來舒服，不是成像需要。
+實務上多留 10 到 15 公分的誤差（經驗值），不同身高的家人才都照得到。兩個人共用時，可用[鏡子高度計算器](/zh/wall-hanging-height-calculator/)算上下緣。鏡前站位則是為了不貼著鏡子、看起來舒服，不是成像需要。
 
 ## 鏡子已經正對門、拆不掉時
 

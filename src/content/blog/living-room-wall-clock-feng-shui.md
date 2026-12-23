@@ -16,7 +16,7 @@ keywords:
   - 客廳掛鐘牆面固定
   - 掛鐘滴答聲
   - 客廳時鐘觀看角度
-relatedTools: ["/zh/flying-star-floor-plan/", "/zh/living-room-furniture-layout/#植物與窗邊", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
+relatedTools: ["/zh/wall-hanging-height-calculator/", "/zh/flying-star-floor-plan/", "/zh/living-room-furniture-layout/#植物與窗邊", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/", "/zh/living-room-furniture-layout/"]
 relatedPosts: ["living-room-family-calendar-feng-shui"]
 howToName: "客廳掛鐘位置、固定與觀看舒適度檢查"
 howToTotalTime: "PT25M"
@@ -56,7 +56,7 @@ plans:
 
 ![客廳掛鐘高度立面圖：鐘面中心離地 160 到 180 公分，掛在沙發側牆，不掛在沙發正上方](/images/living-room-clock-height-elevation.svg)
 
-高度以「鐘面中心」量，不是掛釘位置。站著平視、坐著微仰都讀得到；鐘面上緣超過 200 公分就要仰頭，等於裝飾品。下表假設沙發椅背高 85 公分、天花板淨高 240 公分、鐘面中心離地 170 公分，這是規劃用的算式，不是法規值，請代入自家實測：
+高度以「鐘面中心」量，不是掛釘位置。站著平視、坐著微仰都讀得到；鐘面上緣超過 200 公分就要仰頭，等於裝飾品。下表假設沙發椅背高 85 公分、天花板淨高 240 公分、鐘面中心離地 170 公分，這是規劃用的算式，不是法規值，請代入自家實測，或用[掛鐘高度計算器](/zh/wall-hanging-height-calculator/)直接算釘子高度：
 
 | 鐘面直徑 | 鐘面下緣離地 | 鐘面上緣離地 | 下緣距椅背上緣（85 公分） | 上緣距天花板（240 公分） |
 |---|---|---|---|---|
