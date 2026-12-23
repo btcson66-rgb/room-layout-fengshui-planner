@@ -2,7 +2,7 @@ import { modelView } from './modelView';
 import '../styles/studio.css';
 import { roomExample } from './roomExamples';
 import { quickTools } from './quickTools';
-import { doorRotation, runFengShuiChecks, runStructuralChecks } from './checks';
+import { doorHinge, doorRotation, runFengShuiChecks, runStructuralChecks } from './checks';
 import { buildPdfBlob, exportPdf, exportPng, svgToPngBlob } from './export';
 import { footprint, keepInside } from './footprint';
 import { defaultDesign, isEdited, makeItem, templateDesigns } from './templates';
@@ -164,13 +164,19 @@ function drawFurniture(parent: SVGGElement, item: FurnitureItem, room: Design['r
   });
 
   if (item.type === 'door') {
+    const base = item.y + item.h;
+    const hingeLeft = doorHinge(item, rotation, room) === 'left';
+    const hinge = hingeLeft ? item.x : item.x + item.w;
+    const latch = hingeLeft ? item.x + item.w : item.x;
     group.append(svgEl('path', {
-      d: `M ${item.x} ${item.y + item.h} A ${item.w} ${item.w} 0 0 1 ${item.x + item.w} ${item.y + item.w + item.h}`,
+      d: `M ${latch} ${base} A ${item.w} ${item.w} 0 0 ${hingeLeft ? 1 : 0} ${hinge} ${base + item.w}`,
       fill: 'none',
       stroke: '#b86b3d',
-      'stroke-width': 3,
+      'stroke-width': 2,
+      'stroke-dasharray': '7 5',
     }));
-    group.append(svgEl('line', { x1: item.x, y1: item.y + item.h, x2: item.x + item.w, y2: item.y + item.h, stroke: '#7b4a2d', 'stroke-width': 5 }));
+    group.append(svgEl('line', { x1: item.x, y1: base, x2: item.x + item.w, y2: base, stroke: '#7b4a2d', 'stroke-width': 3 }));
+    group.append(svgEl('line', { x1: hinge, y1: base, x2: hinge, y2: base + item.w, stroke: '#7b4a2d', 'stroke-width': 5 }));
   } else if (item.type === 'window') {
     group.append(svgEl('line', { x1: item.x, y1: item.y, x2: item.x + item.w, y2: item.y, stroke: '#1d5168', 'stroke-width': 4 }));
     group.append(svgEl('line', { x1: item.x, y1: item.y + item.h, x2: item.x + item.w, y2: item.y + item.h, stroke: '#1d5168', 'stroke-width': 4 }));
@@ -253,7 +259,7 @@ function appendRoomOutline(group: SVGGElement, design: Design): void {
   const gap = Math.max(50, door.w);
   const onBottom = !turned && (Math.abs(door.y + door.h - design.room.h) <= 16 || Math.abs(door.y + door.w - design.room.h) <= 16);
   // In the bottom-left corner the swing tells which of the two walls holds the door.
-  const onLeft = box.x <= 8 && !(onBottom && (door.keepSwing || doorRotation(door, design.room) === 180));
+  const onLeft = box.x <= 8 && !(onBottom && doorRotation(door, design.room) === 180);
   const onRight = Math.abs(box.x + box.w - design.room.w) <= 16 || (!turned && Math.abs(door.x + door.h - design.room.w) <= 16);
   const onTop = !turned && door.y <= 8;
 

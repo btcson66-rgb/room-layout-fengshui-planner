@@ -58,7 +58,7 @@ export function initLayoutVaultPreview(formHost: HTMLElement, resultHost: HTMLEl
         return;
       }
       const reasons = top.whyItMatches.slice(0, 2).map((item) => `<li>${esc(item)}</li>`).join('');
-      const tradeoff = esc(top.tradeoffs[0] ?? top.layout.tradeOff ?? 'Check the actual furniture and fixed elements before buying.');
+      const tradeoff = esc((locale === 'zh' ? top.layout.zh?.tradeOff : undefined) ?? top.layout.tradeOff ?? top.tradeoffs[0] ?? 'Check the actual furniture and fixed elements before buying.');
       resultHost.innerHTML = `<div class="preview-match"><div class="preview-plan">${renderLayoutSvg(top.layout, { locale, mode: 'simple' })}</div><div class="preview-meta"><span class="preview-badge">${t.strong} · ${Math.round(top.score)}%</span><h3>${esc(top.layout.archetype ?? top.layout.id)}</h3><p>${esc(layoutTextSummary(top.layout, locale))}</p><h4>${t.why}</h4><ul>${reasons || `<li>${locale === 'en' ? 'Fits the sample room dimensions and required furniture.' : '符合範例房間尺寸與必要家具。'}</li>`}</ul><h4>${t.tradeoff}</h4><p>${tradeoff}</p><a class="preview-upgrade" href="${salesHref}" data-preview-upgrade>${t.more}</a></div></div>`;
       trackProductEvent('product_cta_view', 'preview_upgrade', locale, { product_id: PRODUCT_ID });
       resultHost.querySelector('[data-preview-upgrade]')?.addEventListener('click', () => trackProductEvent('product_cta_click', 'preview_upgrade', locale, { product_id: PRODUCT_ID }));

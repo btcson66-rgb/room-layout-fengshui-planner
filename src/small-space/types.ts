@@ -62,6 +62,8 @@ export interface LayoutRecord {
   layoutDistinctiveness?: number;
   /** Authored strategy family used for diverse result selection. */
   strategyKey?: string;
+  /** Chinese name and notes for the same plan. */
+  zh?: { archetype: string; bestFor: string; tradeOff: string };
 }
 
 export interface LayoutValidationIssue {

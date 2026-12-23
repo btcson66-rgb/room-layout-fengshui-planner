@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { closestGap, doorRotation, overlappingPair, runFengShuiChecks, runStructuralChecks } from '../../src/planner/checks.ts';
+import { closestGap, doorHinge, doorRotation, overlappingPair, runFengShuiChecks, runStructuralChecks } from '../../src/planner/checks.ts';
 import { footprint, keepInside } from '../../src/planner/footprint.ts';
 import { createQuickHandoff, handoffToPlannerDesign } from '../../src/planner/quick-handoff.ts';
 import { roomExample, rooms } from '../../src/planner/roomExamples.ts';
@@ -14,7 +14,7 @@ import { deskDoorErrorText } from '../../src/scripts/deskDoorFix.ts';
 import { rankStorageBeds } from '../../src/scripts/storageBedSelector.ts';
 import { calculateFurnitureFit, cmToFeetInches, feetInchesToCm } from '../../src/us-seo/calculators.ts';
 
-const strings = { warnings: { bounds: 'b', door: 'd', aisle: 'a', overlap: 'o', gap: 'g', doorOutward: 'x' }, fengShui: {} };
+const strings = { warnings: { bounds: 'b', door: 'd', aisle: 'a', overlap: 'o', gap: 'g' }, fengShui: {} };
 const labels = { bed: '床', door: '門', window: '窗', sofa: '沙發', desk: '桌', wardrobe: '櫃', diningTable: '餐桌', mirror: '鏡', custom: '家具' };
 const item = (type, x, y, w, h, rotation = 0) => ({ id: `${type}-${x}-${y}`, type, x, y, w, h, rotation });
 const room = (items, w = 300, h = 360) => ({ room: { w, h, unit: 'cm' }, items });
@@ -30,9 +30,10 @@ test('the matcher preview shows a sample for its default form, and for desk plus
   assert.ok(matchPreview(samples, { ...preview, pieces: ['desk', 'wardrobe'] }).length > 0);
 });
 test('every change suggested after a miss really leads to a sample', () => {
-  const small = { ...preview, length: 10, pieces: ['desk', 'wardrobe'] };
+  const small = { ...preview, width: 9, bedId: 'us-queen', pieces: ['desk', 'wardrobe'] };
   assert.equal(matchPreview(samples, small).length, 0);
   assert.deepEqual(previewChanges(samples, small).drop, ['desk']);
+  assert.ok(matchPreview(samples, { ...small, width: 10, length: 10 }).length > 0, 'a 10 ft square has a sample with desk and wardrobe');
   const king = { ...preview, bedId: 'us-king' };
   assert.equal(matchPreview(samples, king).length, 0);
   assert.equal(previewChanges(samples, king).bed.id, 'us-queen');
@@ -66,7 +67,7 @@ test('bottom-wall doors sent from another tool are checked inside the room', () 
   }));
   assert.ok(ids(design).includes('door'));
 });
-test('every Layout Vault door lands on its wall and keeps the swing it was drawn with', () => {
+test('every Layout Vault plan opens in the planner with its door on the wall, opening inward and clear', () => {
   for (const layout of approvedLayouts) {
     const design = vaultDesign(createPlannerHandoff(layout, 'zh'));
     const door = design.items.find((entry) => entry.type === 'door');
@@ -74,11 +75,16 @@ test('every Layout Vault door lands on its wall and keeps the swing it was drawn
     assert.ok(Math.abs(box.x) < 0.2 || Math.abs(box.y + box.h - design.room.h) < 0.2, layout.id);
     assert.equal(doorRotation(door, design.room), door.rotation, layout.id);
     assert.ok(!ids(design).includes('door'), layout.id);
-    assert.ok(ids(design).includes('door-outward'), layout.id);
-    door.rotation = (door.rotation + 180) % 360;
-    assert.ok(!ids(design).includes('door-outward'), `${layout.id}: a door turned inward is checked like any other`);
+    for (const id of ['bounds', 'overlap', 'aisle']) assert.ok(!ids(design).includes(id), `${layout.id}: ${id}`);
     assert.ok(design.items.every((entry) => !/[a-z]/.test(entry.label)), layout.id);
   }
+});
+test('a door is hinged at the end nearer the side wall', () => {
+  const size = { w: 300, h: 360 };
+  assert.equal(doorHinge(item('door', 5, 348, 85, 12, 180), 180, size), 'right');
+  assert.equal(doorHinge(item('door', 210, 348, 85, 12, 180), 180, size), 'left');
+  assert.equal(doorHinge(item('door', 5, 0, 85, 12), 0, size), 'left');
+  assert.equal(doorHinge(item('door', 210, 0, 85, 12), 0, size), 'right');
 });
 test('left-wall doors in the built-in rooms keep their downward swing', () => {
   for (const design of [defaultDesign(labels), ...Object.values(templateDesigns(labels)), ...rooms.map(([key]) => roomExample(key))]) {
@@ -123,7 +129,14 @@ test('overlapping and very close furniture is reported, shared edges are not an 
   assert.equal(overlappingPair(room([bed, item('desk', 150, 0, 120, 60)])), undefined);
   assert.ok(ids(room([bed, item('desk', 180, 0, 120, 60)])).includes('gap'));
   assert.deepEqual(ids(room([bed, item('desk', 210, 0, 90, 60)])), []);
+  assert.ok(!ids(room([bed, item('desk', 150, 0, 60, 60)])).includes('gap'), 'pieces pushed together are not a tight gap');
   assert.equal(overlappingPair(room([bed, item('mirror', 20, 20, 50, 8)])), undefined);
+});
+test('the walkway note follows a walk from the door, not a straight strip', () => {
+  const door = item('door', 0, 348, 85, 12, 180);
+  const around = [item('bed', 0, 0, 150, 200), item('desk', 180, 0, 120, 60), item('wardrobe', 120, 300, 180, 60), item('custom', 230, 60, 70, 240)];
+  assert.ok(!ids(room([door, ...around])).includes('aisle'), 'an open middle is not a narrow walkway');
+  assert.ok(ids(room([door, item('bed', 0, 0, 150, 200), item('desk', 180, 0, 120, 60), item('custom', 0, 215, 260, 40), item('wardrobe', 180, 255, 120, 105)])).includes('aisle'), 'a blocked room is');
 });
 test('the check list and the closest-gap summary agree on the default room', () => {
   const design = defaultDesign(labels);

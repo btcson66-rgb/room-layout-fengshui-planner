@@ -7,6 +7,10 @@ const WALL_TOLERANCE_CM = 18;
 export const TIGHT_GAP_CM = 45;
 // Shared edges and inch conversions leave tiny overlaps that nobody would see on the plan.
 const OVERLAP_TOLERANCE_CM = 1;
+// Turning a piece about its centre can round it 0.05 cm past the wall.
+const BOUNDS_TOLERANCE_CM = 0.1;
+/** Closer than this, two pieces were pushed together on purpose; nobody plans to walk between them. */
+const PUSHED_TOGETHER_CM = 5;
 
 interface Box {
   left: number;
@@ -35,7 +39,7 @@ function overlaps(a: Box, b: Box): boolean {
  * outside the room.
  */
 export function doorRotation(door: FurnitureItem, room: Pick<Room, 'w' | 'h'>): number {
-  return door.keepSwing || opensInside(door, room) ? door.rotation : (door.rotation + 180) % 360;
+  return opensInside(door, room) ? door.rotation : (door.rotation + 180) % 360;
 }
 
 function opensInside(door: FurnitureItem, room: Pick<Room, 'w' | 'h'>): boolean {
@@ -44,6 +48,18 @@ function opensInside(door: FurnitureItem, room: Pick<Room, 'w' | 'h'>): boolean 
   const x = door.x + door.w / 2 - Math.sin(angle) * reach;
   const y = door.y + door.h / 2 + Math.cos(angle) * reach;
   return x >= 0 && y >= 0 && x <= room.w && y <= room.h;
+}
+
+/** The hinge sits at the end nearer the side wall, so the open door stands along that wall. */
+export function doorHinge(door: FurnitureItem, rotation: number, room: Pick<Room, 'w' | 'h'>): 'left' | 'right' {
+  const angle = (rotation * Math.PI) / 180;
+  const toSideWall = (end: number): number => {
+    const x = door.x + door.w / 2 + Math.cos(angle) * end;
+    const y = door.y + door.h / 2 + Math.sin(angle) * end;
+    // The nearest wall is the one that holds the door; the next one is the side wall.
+    return [x, y, room.w - x, room.h - y].map(Math.abs).sort((a, b) => a - b)[1];
+  };
+  return toSideWall(door.w / 2) < toSideWall(-door.w / 2) - 0.5 ? 'right' : 'left';
 }
 
 function doorClearance(door: FurnitureItem, room: Room): Box {
@@ -87,11 +103,45 @@ export function closestGap(design: Design) {
       const dx = Math.max(a.x - b.x - b.w, b.x - a.x - a.w);
       const dy = Math.max(a.y - b.y - b.h, b.y - a.y - a.h);
       if (dx >= 0 && dy >= 0) continue;
+      if (Math.max(dx, dy) > -OVERLAP_TOLERANCE_CM && Math.max(dx, dy) <= PUSHED_TOGETHER_CM) continue;
       const distance = Math.max(0, dx, dy);
       if (!nearest || distance < nearest.distance) nearest = { distance, a, b };
     }
   });
   return nearest;
+}
+
+/** Can someone 60 cm wide walk from the door to each main piece? Walks a 5 cm grid. */
+function mainPiecesReachable(design: Design, door: FurnitureItem): boolean {
+  const STEP = 5;
+  const NEXT_TO_CM = 15;
+  const { w, h } = design.room;
+  const cols = Math.floor((w - WALKWAY_THRESHOLD_CM) / STEP) + 1;
+  const rows = Math.floor((h - WALKWAY_THRESHOLD_CM) / STEP) + 1;
+  if (cols < 1 || rows < 1) return false;
+  const body = (col: number, row: number): Box => ({
+    left: col * STEP, right: col * STEP + WALKWAY_THRESHOLD_CM, top: row * STEP, bottom: row * STEP + WALKWAY_THRESHOLD_CM,
+  });
+  const blocks = design.items.filter((item) => !isPassable(item)).map(boxFor);
+  const seen = new Set<number>();
+  const visit = (col: number, row: number): void => {
+    if (col < 0 || row < 0 || col >= cols || row >= rows || seen.has(row * cols + col)) return;
+    if (!blocks.some((block) => overlaps(body(col, row), block))) seen.add(row * cols + col);
+  };
+  const start = doorClearance(door, design.room);
+  for (let row = 0; row < rows; row += 1) for (let col = 0; col < cols; col += 1) if (overlaps(body(col, row), start)) visit(col, row);
+  // A Set also walks the entries added while it is being read.
+  for (const index of seen) {
+    const col = index % cols;
+    const row = (index - col) / cols;
+    visit(col + 1, row); visit(col - 1, row); visit(col, row + 1); visit(col, row - 1);
+  }
+  const reached = [...seen].map((index) => body(index % cols, Math.floor(index / cols)));
+  return design.items.filter((item) => ['bed', 'desk', 'wardrobe', 'sofa'].includes(item.type)).every((item) => {
+    const box = boxFor(item);
+    const near = { left: box.left - NEXT_TO_CM, right: box.right + NEXT_TO_CM, top: box.top - NEXT_TO_CM, bottom: box.bottom + NEXT_TO_CM };
+    return reached.some((spot) => overlaps(spot, near));
+  });
 }
 
 function sortedGaps(items: FurnitureItem[], roomSize: number, axis: 'x' | 'y'): number[] {
@@ -114,7 +164,7 @@ export function runStructuralChecks(design: Design, strings: PlannerStrings): Pl
   const warnings: PlannerWarning[] = [];
   const bounds = design.items.filter((item) => {
     const box = boxFor(item);
-    return box.left < 0 || box.top < 0 || box.right > design.room.w || box.bottom > design.room.h;
+    return box.left < -BOUNDS_TOLERANCE_CM || box.top < -BOUNDS_TOLERANCE_CM || box.right > design.room.w + BOUNDS_TOLERANCE_CM || box.bottom > design.room.h + BOUNDS_TOLERANCE_CM;
   });
   if (bounds.length > 0) {
     warnings.push({ id: 'bounds', severity: 'warn', message: strings.warnings.bounds });
@@ -133,15 +183,15 @@ export function runStructuralChecks(design: Design, strings: PlannerStrings): Pl
     const blocked = design.items.some((item) => item.id !== door.id && item.type !== 'window' && overlaps(zone, boxFor(item)));
     if (blocked) {
       warnings.push({ id: 'door', severity: 'warn', message: strings.warnings.door });
-    } else if (door.keepSwing && !opensInside(door, design.room)) {
-      warnings.push({ id: 'door-outward', severity: 'info', message: strings.warnings.doorOutward });
     }
   }
 
   const xGaps = sortedGaps(design.items, design.room.w, 'x');
   const yGaps = sortedGaps(design.items, design.room.h, 'y');
   const bestGap = Math.max(...xGaps, ...yGaps);
-  if (bestGap < WALKWAY_THRESHOLD_CM || (door && warnings.some((warning) => warning.id === 'door'))) {
+  // Furniture on every wall leaves no straight strip across the room, yet the middle can still be wide open.
+  const narrow = bestGap < WALKWAY_THRESHOLD_CM && !(door && mainPiecesReachable(design, door));
+  if (narrow || (door && warnings.some((warning) => warning.id === 'door'))) {
     warnings.push({ id: 'aisle', severity: 'info', message: strings.warnings.aisle });
   }
 
