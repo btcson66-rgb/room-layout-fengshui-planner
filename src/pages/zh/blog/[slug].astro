@@ -1,4 +1,5 @@
 ---
+import { SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, siteAuthorSchema } from '../../../lib/articleSchema';
 import { getCollection, render } from 'astro:content';
 import guides from '../../../data/roomGuides.json';
 import EntrySightline from '../../../components/EntrySightline.astro';
@@ -7,7 +8,6 @@ import Layout from '../../../components/Layout.astro';
 import AdSlot from '../../../components/AdSlot.astro';
 import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
-import AffiliateRecs from '../../../components/AffiliateRecs.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import PlannerCta from '../../../components/PlannerCta.astro';
 import { hubContent } from '../../../data/hubs';
@@ -33,13 +33,6 @@ const guide = Object.hasOwn(guides, post.id) ? guides[post.id as keyof typeof gu
 const doorGuide = post.id === 'bed-facing-door-feng-shui';
 const image = guide ? '/room-guides/' + post.id + '.webp' : undefined;
 const reviewReady = !post.data.noindex && isReviewReadyBlogSlug(post.id);
-const authorName = 'Btcson Project 編輯團隊';
-const authorPath = '/about/#btcson-project-team';
-const articleAuthor = {
-  '@type': 'Organization',
-  name: authorName,
-  url: `${siteUrl}${authorPath}`,
-};
 const blogPosts = await getCollection('blog');
 const blogTitleBySlug = new Map(
   blogPosts.filter((entry) => !entry.data.noindex && isReviewReadyBlogSlug(entry.id)).map((entry) => [entry.id, entry.data.title]),
@@ -160,7 +153,7 @@ const jsonLd: Record<string, unknown>[] = [
     description: post.data.description,
     datePublished: post.data.date.toISOString(),
     dateModified: post.data.updated.toISOString(),
-    author: articleAuthor,
+    author: siteAuthorSchema,
     inLanguage: 'zh-TW',
     mainEntityOfPage: `${siteUrl}${canonical}`,
   },
@@ -197,7 +190,7 @@ if (faqMatches.length > 0) {
         <p class="lead">{post.data.description}</p>
         {guide && image && <RoomGuide guide={guide} image={image} />}
         <p class="byline">
-          作者：<a href={authorPath}>{authorName}</a> ·
+          作者：{SITE_AUTHOR_NAME}（<a rel="author" href={SITE_AUTHOR_PATH}>數字怎麼核對</a>） ·
           發布時間：<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> ·
           更新時間：<time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time>
         </p>
@@ -224,8 +217,6 @@ if (faqMatches.length > 0) {
       </div>
 
       <PlannerCta preset={plannerPreset} text={plannerCtaText} />
-
-      {reviewReady && <AffiliateRecs category={post.data.category} tags={post.data.tags} slug={post.id} />}
 
       {reviewReady && <AdSlot id="zh-blog-bottom" placement="zh-blog-bottom" />}
 

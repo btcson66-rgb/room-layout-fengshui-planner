@@ -1,7 +1,6 @@
 ---
 import { en } from '../i18n/en';
 import { zh } from '../i18n/zh';
-import { AFFILIATE_ENABLED } from '../config/affiliate';
 
 interface Props {
   lang?: 'zh' | 'en';
@@ -11,7 +10,6 @@ const { lang = 'zh' } = Astro.props;
 const t = lang === 'en' ? en : zh;
 const plannerHref = lang === 'en' ? '/en/room-layout-planner/' : '/zh/room-layout-planner/';
 const fitCheckerHref = lang === 'en' ? '/en/furniture-fit-checker/' : '/zh/furniture-fit-checker/';
-const showSupportLink = AFFILIATE_ENABLED && import.meta.env.PUBLIC_AFFILIATE_SUPPORT_LINK_ENABLED === 'true';
 const showAnalyticsSettings = Boolean(import.meta.env.PUBLIC_GA_ID?.trim());
 const trustHref = (page: string) => lang === 'en' ? `/en/${page}/` : `/${page}/`;
 ---
@@ -29,7 +27,6 @@ const trustHref = (page: string) => lang === 'en' ? `/en/${page}/` : `/${page}/`
         <li><a href={plannerHref}>{t.nav.planner}</a></li>
         <li><a href={fitCheckerHref}>{t.nav.fitChecker}</a></li>
         {lang === 'zh' && <li><a href="/zh/blog/">部落格</a></li>}
-        {lang === 'zh' && showSupportLink && <li><a href="/support/">支持我們</a></li>}
       </ul>
     </div>
     <div class="footer-column">

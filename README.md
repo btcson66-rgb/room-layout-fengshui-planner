@@ -73,8 +73,6 @@ Copy `.env.example` to `.env` if needed.
 
 ```bash
 PUBLIC_GA_ID=
-PUBLIC_AFFILIATE_GA_ID=G-Q78WN8NZ0R
-PUBLIC_AFFILIATE_ENABLED=true
 PUBLIC_ADSENSE_CLIENT=
 PUBLIC_MOVING_OS_CHECKOUT_URL=
 BREVO_API_KEY=
@@ -85,9 +83,7 @@ BREVO_FUNNYTOOLS_LIST_ID=
 
 `PUBLIC_MOVING_OS_CHECKOUT_URL` is the single configurable Payhip/Gumroad destination for the Moving & New Home OS sales pages. Leave it empty during product review; no checkout link or payment integration is rendered. The interactive edition remains browser-only and stores its versioned project data under `roomfeng:moving-os:v1`. Purchasers can export and restore JSON backups.
 
-If `PUBLIC_GA_ID` is set at build time, the shared head component preserves that GA4 destination. The affiliate event destination is `PUBLIC_AFFILIATE_GA_ID` (the four-site contract is `G-Q78WN8NZ0R`) and is configured with `send_page_view: false`; see `docs/affiliate-ga4-tracking.md` for the event contract. The affiliate destination still provides the single shared loader when the existing ID is empty.
-
-`PUBLIC_AFFILIATE_ENABLED` controls the optional public Shopee support catalogue and contextual article cards. It is enabled by default when unset; set it explicitly to `false` to hide those cards. The free planner and editorial content remain available either way.
+If `PUBLIC_GA_ID` is set at build time, the shared head component preserves that GA4 destination.
 
 ## Moving OS commercial access
 
@@ -125,9 +121,8 @@ Change this value only if the production domain changes, because canonical URLs,
 2. Set build command to `npm run build`.
 3. Set output directory to `dist`.
 4. Add `PUBLIC_GA_ID` only if the existing RoomFeng GA4 destination should be enabled.
-5. Add `PUBLIC_AFFILIATE_GA_ID=G-Q78WN8NZ0R` for the Btcson Affiliate Network event destination.
-6. Add `PUBLIC_ADSENSE_CLIENT=ca-pub-9117672212804270` when submitting the site to Google AdSense.
-7. Add `BREVO_API_KEY`, `BREVO_ROOMFENG_LIST_ID`, `BREVO_WORTHCALC_LIST_ID`, and `BREVO_FUNNYTOOLS_LIST_ID` to enable the shared newsletter hub.
+5. Add `PUBLIC_ADSENSE_CLIENT=ca-pub-9117672212804270` when submitting the site to Google AdSense.
+6. Add `BREVO_API_KEY`, `BREVO_ROOMFENG_LIST_ID`, `BREVO_WORTHCALC_LIST_ID`, and `BREVO_FUNNYTOOLS_LIST_ID` to enable the shared newsletter hub.
 
 ### Vercel
 
@@ -135,8 +130,7 @@ Change this value only if the production domain changes, because canonical URLs,
 2. Use the Astro framework preset or set build command to `npm run build`.
 3. Set output directory to `dist`.
 4. Add `PUBLIC_GA_ID` only if the existing RoomFeng GA4 destination should be enabled.
-5. Add `PUBLIC_AFFILIATE_GA_ID=G-Q78WN8NZ0R` for the Btcson Affiliate Network event destination.
-6. Add `PUBLIC_ADSENSE_CLIENT=ca-pub-9117672212804270` when submitting the site to Google AdSense.
+5. Add `PUBLIC_ADSENSE_CLIENT=ca-pub-9117672212804270` when submitting the site to Google AdSense.
 
 ### GitHub Pages
 

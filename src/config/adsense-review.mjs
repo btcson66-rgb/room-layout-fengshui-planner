@@ -1,6 +1,5 @@
 // Keep these URLs available for existing links while excluding them from search and ads.
 export const adsenseReviewNoindexPaths = Object.freeze([
-  '/support/',
   '/en/contractor-margin-guard/',
   '/en/small-space-layout-vault/',
   '/en/moving-new-home-os/',

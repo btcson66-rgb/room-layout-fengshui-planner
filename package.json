@@ -10,7 +10,6 @@
     "check": "astro check",
     "lint": "astro check",
     "assets:brand": "node scripts/generate-brand-assets.mjs",
-    "assets:affiliate": "node scripts/generate-affiliate-assets.mjs",
     "assets:products": "node scripts/generate-product-assets.mjs",
     "audit:content": "node scripts/content-quality-audit.mjs",
     "audit:headings": "node scripts/semantic-heading-audit.mjs",
@@ -39,10 +38,8 @@
     "product-002:phase2-qa": "node --experimental-strip-types scripts/product-002-phase2-qa.mjs",
     "product-002:qa": "node scripts/product-002-layout-qa.mjs",
     "qa:moving-os-browsers": "node --experimental-strip-types tests/moving-os-cross-browser.cjs",
-    "amazon:refresh": "node scripts/amazon-content-lifecycle.mjs --refresh",
-    "amazon:preflight": "node scripts/amazon-content-lifecycle.mjs --check",
     "deploy:www-redirect": "wrangler deploy --config infra/www-redirect-worker/wrangler.jsonc",
-    "preflight": "node --test scripts/test/gsc-sitemap-outcome.test.mjs && npm run amazon:preflight && npm run check && npm run build && npm run audit:content && npm run audit:headings && npm run test:scripts && npm run test:www-redirect && npm run test:moving-os"
+    "preflight": "node --test scripts/test/gsc-sitemap-outcome.test.mjs && npm run check && npm run build && npm run audit:content && npm run audit:headings && npm run test:scripts && npm run test:www-redirect && npm run test:moving-os"
   },
   "keywords": [],
   "author": "",

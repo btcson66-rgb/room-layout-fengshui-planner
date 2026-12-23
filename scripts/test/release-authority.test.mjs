@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { deriveGrowthAuthority, GROWTH_AUTHORITY, GROWTH_BASELINE, ROOMFENG_RELEASE_AUTHORITY } from '../release-authority.mjs';
+import { deriveGrowthAuthority, GROWTH_AUTHORITY, GROWTH_BASELINE, RETIRED_NOINDEX_PAGES, ROOMFENG_RELEASE_AUTHORITY } from '../release-authority.mjs';
 import { CONTENT_CLEANUP_TRANSITION } from '../content-cleanup-transition.mjs';
 import { adsenseReviewNoindexPaths } from '../../src/config/adsense-review.mjs';
 
 test('current release authority records the demand consolidation and preserves prior transitions', () => {
   assert.deepEqual(ROOMFENG_RELEASE_AUTHORITY, {
     contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-    buildPages: GROWTH_BASELINE.buildPages + GROWTH_AUTHORITY.addedRoutes.length,
+    buildPages: GROWTH_BASELINE.buildPages + GROWTH_AUTHORITY.addedRoutes.length - RETIRED_NOINDEX_PAGES.length,
     sitemapUrls: GROWTH_BASELINE.sitemapUrls + GROWTH_AUTHORITY.addedRoutes.length,
     lunarYear2027: {
       previousBuildPages: 189,
@@ -37,7 +37,7 @@ test('current release authority records the demand consolidation and preserves p
     adsenseReviewWeek1: {
       previousSitemapUrls: 178,
       addedRoutes: [],
-      removedRoutes: adsenseReviewNoindexPaths,
+      removedRoutes: [...RETIRED_NOINDEX_PAGES, ...adsenseReviewNoindexPaths],
     },
     usAnswerPages002: {
       previousBuildPages: 525,
@@ -124,7 +124,7 @@ test('AdSense Week 1 keeps held documents and preserves the remaining search sur
   assert.equal(urls.length, sitemapUrls);
   const robotsNoindex = /<meta\b[^>]*name="robots"[^>]*content="[^"]*\bnoindex\b/i;
 
-  for (const route of adsenseReviewWeek1.removedRoutes) {
+  for (const route of adsenseReviewNoindexPaths) {
     const html = markup(route);
     assert.match(html, robotsNoindex, route);
     assert.ok(html.includes(`rel="canonical" href="${site}${route}"`), route);

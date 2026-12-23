@@ -1,5 +1,5 @@
 ---
-import { TEAM_AUTHOR_NAME, TEAM_AUTHOR_NAME_EN, TEAM_AUTHOR_PATH } from '../lib/articleSchema';
+import { SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, SITE_AUTHOR_PATH_EN } from '../lib/articleSchema';
 
 interface Props {
   lang: 'zh' | 'en';
@@ -14,13 +14,13 @@ const fmt = (iso: string) =>
 
 {lang === 'zh' ? (
   <p class="byline article-byline">
-    作者：<a rel="author" href={TEAM_AUTHOR_PATH}>{TEAM_AUTHOR_NAME}</a> ·
+    作者：{SITE_AUTHOR_NAME}（<a rel="author" href={SITE_AUTHOR_PATH}>數字怎麼核對</a>） ·
     發布時間：<time datetime={datePublished}>{fmt(datePublished)}</time> ·
     更新時間：<time datetime={dateModified}>{fmt(dateModified)}</time>
   </p>
 ) : (
   <p class="byline article-byline">
-    By <a rel="author" href={TEAM_AUTHOR_PATH}>{TEAM_AUTHOR_NAME_EN}</a> ·
+    By {SITE_AUTHOR_NAME} (<a rel="author" href={SITE_AUTHOR_PATH_EN}>how we check numbers</a>) ·
     Published <time datetime={datePublished}>{fmt(datePublished)}</time> ·
     Updated <time datetime={dateModified}>{fmt(dateModified)}</time>
   </p>

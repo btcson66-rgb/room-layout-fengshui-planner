@@ -1,6 +1,5 @@
 ---
 import Layout from '../../components/Layout.astro';
-import AffiliateRecs from '../../components/AffiliateRecs.astro';
 import Faq from '../../components/Faq.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
 import { fengShuiRules } from '../../data/fengShuiRules';
@@ -223,8 +222,6 @@ const faq = [
           {relatedArticles.map((a) => <li><a href={a.href}>{a.title}</a></li>)}
         </ul>
       </section>
-
-      <AffiliateRecs productIds={['nordic-bedroom-rug', 'washable-cushion', 'hopma-monitor-riser']} />
       <RelatedLinks lang="zh" links={[...toolLinks, { href: '/zh/feng-shui-bedroom-checker/#常見臥室風水說法對應到哪些可檢查的問題', title: '臥室風水檢查清單文章' }]} />
     </div>
   </section>

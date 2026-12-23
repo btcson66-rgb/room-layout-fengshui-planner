@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { computePlan, countArticles, isArticleRoute, paginationRoutes, planBlockers, PLAN_ROOT, readCatalogue, readReleases } from './lib/growth-plans.mjs';
-import { ROOMFENG_RELEASE_AUTHORITY } from './release-authority.mjs';
+import { GROWTH_AUTHORITY } from './release-authority.mjs';
 import { redirects } from '../src/data/redirects.mjs';
 
 const args = process.argv.slice(2);
@@ -34,7 +34,7 @@ const redirected = new Set(redirects.map((redirect) => redirect.from));
 for (const route of addedRoutes) if (redirected.has(route)) problems.push(`${route} 目前是轉址來源，會和新頁面衝突；先處理 redirects 或調整每頁篇數`);
 if (!checkOnly && execFileSync('git', ['status', '--porcelain', '--untracked-files=no'], { encoding: 'utf8' }).trim()) problems.push('工作目錄有未提交的修改，先提交再套用');
 
-const { buildPages, sitemapUrls } = ROOMFENG_RELEASE_AUTHORITY;
+const { buildPages, sitemapUrls } = GROWTH_AUTHORITY;
 if (!args.includes('--offline')) {
   // 上一個方案還沒部署完就疊下一個，部署後的檢查會對不上。
   const response = await fetch('https://roomfeng.win/sitemap-0.xml', { signal: AbortSignal.timeout(30_000) });

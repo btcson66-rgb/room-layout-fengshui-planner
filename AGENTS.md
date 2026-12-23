@@ -215,21 +215,13 @@ loads the matching example layout; it never overwrites an existing draft unless 
 URL asks for a preset. The internal-link contract enforced by the audit is:
 **1 hub link + 2–5 related articles + at least 1 tool link per article.**
 
-## 9d. Affiliate: one flag, one source of truth
+## 9d. No affiliate marketing
 
-`src/config/affiliate.ts` owns `AFFILIATE_ENABLED`, the disclosure text, and the
-editorial policy line shown on `/` and `/about/`. No page may hardcode whether
-affiliate is on or off — that is how the site ended up saying "商品與聯盟推薦在
-AdSense 重新審查期間預設關閉" on the home page while every article rendered Shopee
-and Coupang cards. Set `PUBLIC_AFFILIATE_ENABLED=false` to turn the whole surface
-off, copy included.
-
-GA4 affiliate tracking (`affiliate_module_view`, `affiliate_item_view`,
-`affiliate_click`, `affiliate_refresh` and their `site_name` / `placement` /
-`surface_type` / `affiliate_network` / `product_id` / `product_category` /
-`batch_id` parameters) lives in `src/lib/affiliateAnalytics.ts` and hangs off the
-`data-affiliate-*` attributes in `AffiliateRecs.astro`. Never rename or drop those
-attributes; `content-quality-audit.mjs` checks each one survives a refactor.
+The owner removed affiliate marketing from RoomFeng on 2026-12-23. Do not add affiliate
+links, product cards, affiliate disclosures or an affiliate analytics destination.
+`content-quality-audit.mjs` fails the build when any page contains one
+(`no-affiliate-content`). RoomFeng's own digital products and Google AdSense are not
+affiliate marketing and stay.
 
 ## 9e. Which failures may turn the deploy red
 
@@ -289,7 +281,7 @@ This gap is how 2040 empty 250px ad placeholder boxes (2 per article page across
 1020 pages) shipped unnoticed on 2026-09-02.
 
 Gate 3 now also covers redirects, hub schema, the planner CTA, the internal-link
-contract, FAQ-schema/page consistency, affiliate copy/behaviour consistency, and
+contract, FAQ-schema/page consistency, the no-affiliate rule, and
 the Merchant listings contract for `Product` structured data — see the checks at
 the end of `scripts/content-quality-audit.mjs`.
 

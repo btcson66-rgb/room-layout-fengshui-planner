@@ -1,5 +1,4 @@
 ---
-import { AFFILIATE_GA_ID } from '../lib/affiliateAnalytics';
 
 interface Props {
   title: string;
@@ -25,12 +24,8 @@ const imageUrl = new URL(ogImage ?? '/og-image.png', site).toString();
 const logoUrl = new URL('/apple-touch-icon.png', site).toString();
 const siteOrigin = site.toString().replace(/\/$/, '');
 const gaId = import.meta.env.PUBLIC_GA_ID?.trim();
-// The shared loader must use the site's verified GA4 stream.  The affiliate
-// destination is event-level only (see affiliateAnalytics.ts); configuring it
-// here makes gtag.js attempt a second loader request, and an unavailable
-// affiliate stream can be returned as HTML and blocked by ORB.  Production
-// supplies PUBLIC_GA_ID (G-9SCRT8E036); when it is absent we keep analytics
-// disabled rather than inventing a loader destination.
+// The loader uses the site's verified GA4 stream (production: G-9SCRT8E036).
+// When PUBLIC_GA_ID is absent, analytics stays disabled.
 const loaderGaId = gaId;
 const googleTagConfigs = [
   gaId ? `gtag('config', '${gaId}');` : '',
@@ -40,7 +35,7 @@ const analyticsScript = [
   "window.gtag = window.gtag || function(){ if (arguments[0] === 'event' && window.__roomfengAnalyticsEnabled !== true) return; window.dataLayer.push(arguments); };",
   `(() => {
   const consentKey = 'btcson_consent_v1';
-  const measurementIds = ${JSON.stringify([gaId, AFFILIATE_GA_ID].filter(Boolean))};
+  const measurementIds = ${JSON.stringify([gaId].filter(Boolean))};
   const restrictedRegions = ['AT', 'BE', 'BG', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GF', 'GP', 'GR', 'HR', 'HU', 'IE', 'IS', 'IT', 'LI', 'LT', 'LU', 'LV', 'MF', 'MQ', 'MT', 'NL', 'NO', 'PL', 'PT', 'RE', 'RO', 'SE', 'SI', 'SK', 'YT'];
   let zone = '';
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}

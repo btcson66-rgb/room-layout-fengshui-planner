@@ -13,7 +13,7 @@ const faq = [
 const jsonLd = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: `https://roomfeng.win${canonical}`, inLanguage: 'en' };
 ---
 
-<Layout title={title} description={description} canonical={canonical} lang="en" alternates={{ zh: '/changelog/', en: canonical }} jsonLd={jsonLd} showAffiliateRecs={false}>
+<Layout title={title} description={description} canonical={canonical} lang="en" alternates={{ zh: '/changelog/', en: canonical }} jsonLd={jsonLd}>
   <section class="section"><div class="container page-grid">
     <article class="card">
       <h1>RoomFeng updates</h1>

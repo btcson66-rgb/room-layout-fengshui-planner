@@ -124,6 +124,5 @@ test('P2 activation UI and consent-aware Google tag loader are wired', () => {
   assert.match(head, /choice === 'accepted'/);
   assert.match(head, /__RF_PRODUCT_002_ANALYTICS_ENABLED__/);
   assert.match(head, /gtag\('config', '\$\{gaId\}'\)/);
-  assert.doesNotMatch(head, /gtag\('config', '\$\{affiliateGaId\}'/);
   assert.doesNotMatch(head, /<script is:inline async src=\{`https:\/\/www\.googletagmanager\.com/);
 });

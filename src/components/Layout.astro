@@ -3,7 +3,6 @@ import { studioImage } from '../data/studioImage';
 import BaseHead from './BaseHead.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
-import AffiliateRecs from './AffiliateRecs.astro';
 import { adsenseReviewNoindexPaths } from '../config/adsense-review.mjs';
 import '../styles/global.css';
 import '../styles/atelier.css';
@@ -22,22 +21,11 @@ interface Props {
   };
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   noindex?: boolean;
-  pageType?: 'tool' | 'calculator' | 'planner' | 'article' | 'guide' | 'hub';
-  showAffiliateRecs?: boolean;
   adsenseDeferred?: boolean;
 }
 
-const { title, description, canonical, lang = 'zh', ogImage, ogType, alternates, jsonLd, pageType, showAffiliateRecs = true, adsenseDeferred = false } = Astro.props;
+const { title, description, canonical, lang = 'zh', ogImage, ogType, alternates, jsonLd, adsenseDeferred = false } = Astro.props;
 const noindex = Astro.props.noindex || adsenseReviewNoindexPaths.includes(canonical);
-const jsonLdItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
-const jsonLdTypes = jsonLdItems.map((item) => String(item['@type'] ?? ''));
-const titleLower = title.toLowerCase();
-const inferredPageType = pageType
-  ?? (jsonLdTypes.includes('WebSite') ? 'hub'
-    : jsonLdTypes.includes('WebApplication')
-      ? titleLower.includes('sizer') || titleLower.includes('calculator') ? 'calculator'
-        : titleLower.includes('planner') ? 'planner' : 'tool'
-      : jsonLdTypes.includes('Article') ? 'guide' : 'article');
 ---
 
 <!doctype html>
@@ -55,7 +43,6 @@ const inferredPageType = pageType
     <Header lang={lang} />
     <main id="main-content" tabindex="-1">
       <slot />
-      {lang === 'en' && !noindex && showAffiliateRecs && <AffiliateRecs amazon lang="en" slug={canonical} maxItems={3} pageType={inferredPageType} />}
     </main>
     <Footer lang={lang} />
   </body>

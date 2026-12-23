@@ -5219,51 +5219,14 @@ for (const [href, sources] of brokenLinkSources) {
 }
 check('internal-links-resolve', brokenLinkSources.size === 0, brokenLinkSources.size);
 
+// 2026-12-23：老闆決定 RoomFeng 不做聯盟行銷。任何頁面都不得再出現聯盟連結、商品區塊或揭露文案。
+const affiliateMarkers = /data-affiliate-|support-products|roomfeng-20|amzn\.to|amazon\.com|shopee\.tw|s\.shopee|coupang|Btcson Affiliate|G-Q78WN8NZ0R|Amazon Associate|聯盟行銷連結（/i;
 const affiliateFiles = [];
 for (const file of htmlFiles) {
   const html = await fs.readFile(file, 'utf8');
-  if (/data-affiliate-product-link|Shopee Affiliate|shopee\.tw/i.test(html)) affiliateFiles.push({ file, html });
+  if (affiliateMarkers.test(html)) affiliateFiles.push(path.relative(distRoot, file));
 }
-const supportFile = affiliateFiles.find(({ file }) => file.endsWith(`${path.sep}support${path.sep}index.html`));
-check('affiliate-output-support-page', Boolean(supportFile), affiliateFiles.map(({ file }) => path.relative(distRoot, file)).join(', '));
-// 2026-11-10：AdSense 第四次駁回後，商品區塊只能出現在 /support/（見 src/config/affiliate.ts
-// 的 AFFILIATE_INCONTENT_ENABLED）。除非明確以 PUBLIC_AFFILIATE_INCONTENT_ENABLED=true 建置，
-// 其他任何頁面（文章、工具、指南、落地頁）都不得出現蝦皮／酷澎商品連結或商品圖。
-const incontentAffiliateBuild = process.env.PUBLIC_AFFILIATE_INCONTENT_ENABLED === 'true';
-const affiliateOutsideSupport = affiliateFiles
-  .filter(({ file }) => !file.endsWith(`${path.sep}support${path.sep}index.html`))
-  .map(({ file }) => path.relative(distRoot, file));
-check(
-  'affiliate-only-on-support-page',
-  incontentAffiliateBuild || affiliateOutsideSupport.length === 0,
-  `${affiliateOutsideSupport.length} page(s) outside /support/ render affiliate links, e.g. ${affiliateOutsideSupport.slice(0, 3).join(', ')}`,
-);
-const articlesWithProductImages = [];
-for (const slug of reviewReadyBlogSlugs) {
-  const html = await fs.readFile(path.join(distRoot, 'zh', 'blog', slug, 'index.html'), 'utf8');
-  if (/support-products|data-affiliate-recs/.test(html)) articlesWithProductImages.push(slug);
-}
-check(
-  'affiliate-no-product-block-on-articles',
-  incontentAffiliateBuild || articlesWithProductImages.length === 0,
-  `${articlesWithProductImages.length} article(s) render the product block, e.g. ${articlesWithProductImages.slice(0, 3).join(', ')}`,
-);
-if (supportFile) {
-  const cardCount = (supportFile.html.match(/data-affiliate-product-link\s+data-affiliate-product-id/g) ?? []).length;
-  // The support page now shows a rotating batch (like FunnyTools) instead of dumping the
-  // whole wall of cards: a small visible batch, with the complete shared catalogue
-  // (164 Shopee + 30 Coupang = 194 active records) embedded in the rotation pool so every
-  // product stays reachable via the「換一批商品」button. Guard both: the batch is small,
-  // and the pool still carries all 194 so nothing became unreachable.
-  check('affiliate-support-visible-batch', cardCount >= 2 && cardCount <= 3, cardCount);
-  const poolMatch = supportFile.html.match(/data-affiliate-products[^>]*>(\[.*?\])<\/script>/s);
-  let poolCount = 0;
-  try { poolCount = poolMatch ? JSON.parse(poolMatch[1]).length : 0; } catch { poolCount = 0; }
-  check('affiliate-support-catalog-count', poolCount === 194, poolCount);
-  check('affiliate-support-can-rotate', /data-affiliate-next/.test(supportFile.html), '換一批 button present');
-  check('affiliate-support-links-safe', /rel="sponsored nofollow noopener"/.test(supportFile.html), 'sponsored/nofollow/noopener');
-  check('affiliate-support-images-lazy', /loading="lazy"/.test(supportFile.html), 'lazy image loading');
-}
+check('no-affiliate-content', affiliateFiles.length === 0, `${affiliateFiles.length} page(s), e.g. ${affiliateFiles.slice(0, 5).join(', ')}`);
 
 // --- 合併與轉址 ---------------------------------------------------------
 // 合併重複主題只有在「舊網址真的 301 到新頁」時才會轉移權重。這裡把三件
@@ -5353,16 +5316,11 @@ for (const slug of reviewReadyBlogSlugs) {
 check('internal-link-contract', linkContractFailures.length === 0, linkContractFailures.slice(0, 8));
 
 // --- 文章頁重量 ---------------------------------------------------------
-// affiliate 輪替池是 inline JSON，會直接算進 HTML 文件大小，也就是 LCP 之前
-// 必須先下載的位元組。整份 194 筆目錄曾經佔掉每篇文章 182 KB 中的 146 KB。
-// /support/ 是目錄頁，例外；其他頁面的池子必須維持有上限。
+// HTML 會在 LCP 之前下載，所以文章頁的文件大小要有上限。
 const heavyArticlePages = [];
 for (const slug of reviewReadyBlogSlugs) {
   const html = await fs.readFile(path.join(distRoot, 'zh', 'blog', slug, 'index.html'), 'utf8');
-  const poolMatch = html.match(/data-affiliate-products[^>]*>(\[.*?\])<\/script>/s);
-  let poolCount = 0;
-  try { poolCount = poolMatch ? JSON.parse(poolMatch[1]).length : 0; } catch { poolCount = 0; }
-  if (poolCount > 24 || html.length > 120 * 1024) heavyArticlePages.push(`${slug}: pool=${poolCount} bytes=${html.length}`);
+  if (html.length > 120 * 1024) heavyArticlePages.push(`${slug}: bytes=${html.length}`);
 }
 check('article-page-weight', heavyArticlePages.length === 0, heavyArticlePages.slice(0, 5));
 
@@ -5423,51 +5381,6 @@ for (const slug of reviewReadyBlogSlugs) {
   if (!/"@type":"FAQPage"/.test(html)) faqMissingSchema.push(slug);
 }
 check('visible-faq-emits-faq-schema', faqMissingSchema.length === 0, faqMissingSchema.slice(0, 5));
-
-// --- affiliate 一致性 ---------------------------------------------------
-// 首頁曾經寫「商品與聯盟推薦在 AdSense 重新審查期間預設關閉」，同時文章頁
-// 實際顯示蝦皮／酷澎商品卡。文案與實際行為必須由 src/config/affiliate.ts
-// 這個單一開關決定，任何頁面都不得再自行 hardcode 狀態。
-const homeHtml = await fs.readFile(path.join(distRoot, 'index.html'), 'utf8');
-const homeSaysDisabled = /商品與聯盟推薦目前全站關閉/.test(homeHtml);
-const homeSaysSupportOnly = /文章與工具頁不放商品推薦/.test(homeHtml);
-const someArticleShowsAffiliate = affiliateFiles.some(({ file }) => file.includes(`${path.sep}zh${path.sep}blog${path.sep}`));
-const someContentPageShowsAffiliate = affiliateOutsideSupport.length > 0;
-check(
-  'affiliate-copy-matches-behaviour',
-  !(homeSaysDisabled && affiliateFiles.length > 0)
-    && !(homeSaysSupportOnly && someContentPageShowsAffiliate)
-    && !(!homeSaysDisabled && !homeSaysSupportOnly && !someContentPageShowsAffiliate),
-  `home says disabled=${homeSaysDisabled}, support-only=${homeSaysSupportOnly}; affiliate pages=${affiliateFiles.length}, content pages with affiliate=${someContentPageShowsAffiliate}, articles=${someArticleShowsAffiliate}`,
-);
-check(
-  'affiliate-no-hardcoded-review-copy',
-  !/審查期間預設關閉/.test(homeHtml),
-  'the home page must derive its affiliate line from AFFILIATE_POLICY_LINE',
-);
-
-// --- GA4 affiliate tracking 未被破壞 ------------------------------------
-// 重構 affiliate component 時最容易無聲弄丟的就是這些 data-* 掛勾。
-// 商品區塊現在只在 /support/ 輸出，所以用 /support/ 當取樣頁（內容頁開啟時優先用文章頁）。
-const trackingSample = affiliateFiles.find(({ file }) => file.includes(`${path.sep}zh${path.sep}blog${path.sep}`)) ?? supportFile;
-if (trackingSample) {
-  const sample = trackingSample;
-  for (const attribute of [
-    'data-affiliate-recs',
-    'data-affiliate-placement',
-    'data-affiliate-surface',
-    'data-affiliate-batch',
-    'data-affiliate-module-sentinel',
-    'data-affiliate-card',
-    'data-affiliate-product-link',
-    'data-affiliate-product-id',
-    'data-affiliate-product-category',
-    'data-affiliate-network',
-    'data-affiliate-position',
-  ]) {
-    check(`affiliate-tracking-hook:${attribute}`, sample.html.includes(attribute), 'GA4 affiliate tracking hook must survive refactors');
-  }
-}
 
 // 商家資訊（Merchant listings）結構化資料閘門。
 // Search Console 在 2026-09-18 開出重大問題：付費產品頁的 Product 節點缺少
