@@ -35,12 +35,15 @@ function overlaps(a: Box, b: Box): boolean {
  * outside the room.
  */
 export function doorRotation(door: FurnitureItem, room: Pick<Room, 'w' | 'h'>): number {
+  return door.keepSwing || opensInside(door, room) ? door.rotation : (door.rotation + 180) % 360;
+}
+
+function opensInside(door: FurnitureItem, room: Pick<Room, 'w' | 'h'>): boolean {
   const angle = (door.rotation * Math.PI) / 180;
   const reach = (door.h + door.w) / 2;
   const x = door.x + door.w / 2 - Math.sin(angle) * reach;
   const y = door.y + door.h / 2 + Math.cos(angle) * reach;
-  const inside = x >= 0 && y >= 0 && x <= room.w && y <= room.h;
-  return inside ? door.rotation : (door.rotation + 180) % 360;
+  return x >= 0 && y >= 0 && x <= room.w && y <= room.h;
 }
 
 function doorClearance(door: FurnitureItem, room: Room): Box {
@@ -130,6 +133,8 @@ export function runStructuralChecks(design: Design, strings: PlannerStrings): Pl
     const blocked = design.items.some((item) => item.id !== door.id && item.type !== 'window' && overlaps(zone, boxFor(item)));
     if (blocked) {
       warnings.push({ id: 'door', severity: 'warn', message: strings.warnings.door });
+    } else if (door.keepSwing && !opensInside(door, design.room)) {
+      warnings.push({ id: 'door-outward', severity: 'info', message: strings.warnings.doorOutward });
     }
   }
 

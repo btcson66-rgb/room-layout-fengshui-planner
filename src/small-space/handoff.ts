@@ -62,6 +62,8 @@ export function handoffToPlannerDesign(handoff: LayoutVaultHandoff): Design {
     h: Math.max(1, cm(item.depthMm)),
     rotation: item.rotationDeg,
     label: item.label,
+    // The layouts are drawn and checked with this swing, so the planner must not turn it round.
+    ...(item.type === 'door' ? { keepSwing: true } : {}),
   }));
   return {
     room: { w: cm(handoff.room.widthMm), h: cm(handoff.room.lengthMm), unit: 'cm' },

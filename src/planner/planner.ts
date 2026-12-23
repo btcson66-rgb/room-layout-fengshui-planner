@@ -253,7 +253,7 @@ function appendRoomOutline(group: SVGGElement, design: Design): void {
   const gap = Math.max(50, door.w);
   const onBottom = !turned && (Math.abs(door.y + door.h - design.room.h) <= 16 || Math.abs(door.y + door.w - design.room.h) <= 16);
   // In the bottom-left corner the swing tells which of the two walls holds the door.
-  const onLeft = box.x <= 8 && !(onBottom && doorRotation(door, design.room) === 180);
+  const onLeft = box.x <= 8 && !(onBottom && (door.keepSwing || doorRotation(door, design.room) === 180));
   const onRight = Math.abs(box.x + box.w - design.room.w) <= 16 || (!turned && Math.abs(door.x + door.h - design.room.w) <= 16);
   const onTop = !turned && door.y <= 8;
 

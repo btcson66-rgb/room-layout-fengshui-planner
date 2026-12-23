@@ -14,7 +14,7 @@ import { deskDoorErrorText } from '../../src/scripts/deskDoorFix.ts';
 import { rankStorageBeds } from '../../src/scripts/storageBedSelector.ts';
 import { calculateFurnitureFit, cmToFeetInches, feetInchesToCm } from '../../src/us-seo/calculators.ts';
 
-const strings = { warnings: { bounds: 'b', door: 'd', aisle: 'a', overlap: 'o', gap: 'g' }, fengShui: {} };
+const strings = { warnings: { bounds: 'b', door: 'd', aisle: 'a', overlap: 'o', gap: 'g', doorOutward: 'x' }, fengShui: {} };
 const labels = { bed: '床', door: '門', window: '窗', sofa: '沙發', desk: '桌', wardrobe: '櫃', diningTable: '餐桌', mirror: '鏡', custom: '家具' };
 const item = (type, x, y, w, h, rotation = 0) => ({ id: `${type}-${x}-${y}`, type, x, y, w, h, rotation });
 const room = (items, w = 300, h = 360) => ({ room: { w, h, unit: 'cm' }, items });
@@ -66,13 +66,17 @@ test('bottom-wall doors sent from another tool are checked inside the room', () 
   }));
   assert.ok(ids(design).includes('door'));
 });
-test('every Layout Vault door lands on its wall and opens into the planner room', () => {
+test('every Layout Vault door lands on its wall and keeps the swing it was drawn with', () => {
   for (const layout of approvedLayouts) {
     const design = vaultDesign(createPlannerHandoff(layout, 'zh'));
     const door = design.items.find((entry) => entry.type === 'door');
     const box = footprint(door);
     assert.ok(Math.abs(box.x) < 0.2 || Math.abs(box.y + box.h - design.room.h) < 0.2, layout.id);
-    assert.equal(doorRotation(door, design.room), door.rotation === 90 ? 270 : 180, layout.id);
+    assert.equal(doorRotation(door, design.room), door.rotation, layout.id);
+    assert.ok(!ids(design).includes('door'), layout.id);
+    assert.ok(ids(design).includes('door-outward'), layout.id);
+    door.rotation = (door.rotation + 180) % 360;
+    assert.ok(!ids(design).includes('door-outward'), `${layout.id}: a door turned inward is checked like any other`);
     assert.ok(design.items.every((entry) => !/[a-z]/.test(entry.label)), layout.id);
   }
 });

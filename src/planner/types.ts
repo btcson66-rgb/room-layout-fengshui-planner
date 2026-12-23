@@ -26,6 +26,8 @@ export interface FurnitureItem {
   h: number;
   rotation: number;
   label?: string;
+  /** A door from a finished plan keeps the side it was drawn opening to, even out of the room. */
+  keepSwing?: boolean;
 }
 
 export interface Design {
@@ -144,6 +146,7 @@ export interface PlannerStrings {
     aisle: string;
     overlap: string;
     gap: string;
+    doorOutward: string;
   };
   fengShui: {
     sectionTitle: string;
