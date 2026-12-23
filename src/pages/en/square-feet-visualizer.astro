@@ -1,0 +1,124 @@
+---
+import Layout from '../../components/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import SquareFeetTool from '../../components/SquareFeetTool.astro';
+import { siteUrl } from '../../data/site';
+import { CM_PER_FT, feetInches, PARKING_SQFT, placedIn, planRoom, sidesFor } from '../../scripts/squareFeet';
+
+const title = 'Square Feet Visualizer: See Any Room Size Drawn to Scale';
+const description = 'Type any square footage and see it as a room drawn to scale, with a bed, sofa, desk and dresser inside. Change the shape and compare two sizes side by side.';
+const canonical = '/en/square-feet-visualizer/';
+const PLANNER = '/en/room-layout-planner/';
+
+const rows = [50, 100, 150, 200, 250, 300, 400, 500, 600, 750, 1000, 1500, 2000].map((area) => {
+  const { width, length } = sidesFor(area, 4 / 3);
+  return { area, width, length, square: Math.sqrt(area), metric: (area * (CM_PER_FT / 100) ** 2).toFixed(1), stalls: (area / PARKING_SQFT).toFixed(1) };
+});
+const rooms = [
+  { w: 8, l: 10, href: '/en/8x10-bedroom-layout/' }, { w: 9, l: 10, href: '/en/9x10-bedroom-layout/' },
+  { w: 10, l: 10, href: '/en/queen-bed-in-10x10-room/' }, { w: 10, l: 12, href: '/en/king-bed-in-10x12-room/' },
+  { w: 11, l: 12, href: '/en/11x12-bedroom-layout/' }, { w: 12, l: 12, href: '/en/12x12-bedroom-layout/' },
+  { w: 15, l: 20, href: '/en/how-big-is-300-square-feet/' }, { w: 14, l: 25, href: '/en/350-sq-ft-studio-apartment-layout/' },
+  { w: 16, l: 25, href: '/en/400-sq-ft-studio-apartment-layout/' }, { w: 15, l: 30, href: '/en/450-sq-ft-studio-apartment-layout/' },
+  { w: 20, l: 25, href: '/en/500-sq-ft-studio-apartment-layout/' },
+].map((room) => {
+  const layout = planRoom(room.w, room.l);
+  return { ...room, placed: placedIn(layout), path: layout.walkway ? Math.floor(layout.walkway.cm / 2.54 + 1e-6) : null };
+});
+const shapes = [[15, 20], [12, 25], [10, 30]].map(([w, l]) => ({ w, l, walls: 2 * (w + l) }));
+const faq = [
+  { q: 'What does 500 square feet look like?', a: 'As a square it is about 22 ft 4 in on each side. As a slightly long rectangle it is about 19 ft 4 in × 25 ft 10 in. That is roughly three 9 × 18 ft parking spaces. An apartment of that size loses some of the area to a bathroom, kitchen and closets.' },
+  { q: 'How do I picture 100 square feet?', a: 'Think of a 10 × 10 ft bedroom. A queen mattress covers 33 of those square feet, so about two thirds of the floor is left for a path, a dresser and the door swing.' },
+  { q: 'Is 1,000 square feet twice as big as 500?', a: 'It has twice the floor area, but each side is only about 1.41 times as long. That is why a home with double the square footage rarely feels twice as wide.' },
+  { q: 'How do I work out the square footage of my room?', a: 'Multiply the length by the width in feet. A room that is 11 ft 6 in × 13 ft is 11.5 × 13 = 149.5 square feet. For an L-shaped room, split it into two rectangles and add them.' },
+  { q: 'Does an apartment listing count walls and closets?', a: 'Often it does, and the method varies by building and by city. Ask what the number includes, then measure the rooms you will actually furnish.' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Square Feet Visualizer', applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any', url: `${siteUrl}${canonical}`, description, inLanguage: 'en-US', isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/en/` },
+      { '@type': 'ListItem', position: 2, name: 'Square feet visualizer', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: PLANNER, title: 'Free room layout planner' },
+  { href: '/en/how-big-is-300-square-feet/', title: 'How big is 300 square feet?' },
+  { href: '/en/furniture-fit-calculator/', title: 'Furniture fit calculator' },
+  { href: '/en/room-size-layout-templates/', title: 'Room sizer and layout templates' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="en" jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>Square feet visualizer</h1>
+        <p class="lead"><strong>Pick a square footage and see the room from above, drawn to scale with real furniture sizes.</strong></p>
+        <p>A number like 400 sq ft is hard to picture. A queen bed next to a sofa is not. Choose a size below, change the shape, or type the sides of your own room. The drawing places a bed, dresser, desk and sofa only where a 30-inch path still reaches them.</p>
+      </header>
+
+      <SquareFeetTool />
+
+      <section class="card calc-tool" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">Square footage chart: what each size looks like</h2>
+        <p>The 4:3 column uses a slightly long rectangle, a common shape for a single room. Homes above about 550 square feet are normally divided by walls.</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="Square footage with example sides, metric area and parking spaces">
+          <table>
+            <thead><tr><th scope="col">Square feet</th><th scope="col">As a square</th><th scope="col">As a 4:3 room</th><th scope="col">Square meters</th><th scope="col">9 × 18 ft parking spaces</th></tr></thead>
+            <tbody>{rows.map((row) => <tr><th scope="row">{row.area.toLocaleString('en-US')}</th><td>{feetInches(row.square)} each side</td><td>{feetInches(row.width)} × {feetInches(row.length)}</td><td>{row.metric}</td><td>{row.stalls}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>A 9 × 18 ft parking stall is 162 square feet. It is a common U.S. size, though each city sets its own, and it makes a quick check you can walk around in person.</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="rooms-heading">
+        <h2 id="rooms-heading">Common room sizes and what fits in the drawing</h2>
+        <p>Each row uses the same furniture and the same 30-inch path as the tool. The dimension link opens a page with more layouts for that size.</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="Common room sizes with the furniture placed in the drawing">
+          <table>
+            <thead><tr><th scope="col">Room</th><th scope="col">Square feet</th><th scope="col">Furniture placed</th><th scope="col">Path beside the bed</th></tr></thead>
+            <tbody>{rooms.map((room) => <tr><th scope="row"><a href={room.href}>{room.w} × {room.l} ft</a></th><td>{room.w * room.l}</td><td>{room.placed.join(', ')}</td><td>{room.path === null ? 'No bed' : `${room.path} in`}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>This is one arrangement per room, not the only one. Turning the bed, using a smaller dresser or moving the door changes the result.</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="shape-heading">
+        <h2 id="shape-heading">Same square footage, different room</h2>
+        <p>All three rooms below are 300 square feet. The narrow one has more wall to push furniture against, but less width to walk past it.</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="Three 300 square foot rooms with different shapes">
+          <table>
+            <thead><tr><th scope="col">Sides</th><th scope="col">Total wall length</th><th scope="col">Width left beside a 38 in deep sofa</th></tr></thead>
+            <tbody>{shapes.map((shape) => <tr><th scope="row">{shape.w} × {shape.l} ft</th><td>{shape.walls} ft</td><td>{feetInches(shape.w - 38 / 12)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>Ask for the sides, not just the area, when you compare listings. Then enter them in the tool and see which one works with your sofa.</p>
+      </section>
+
+      <section class="card" aria-labelledby="limits-heading">
+        <h2 id="limits-heading">What the drawing leaves out</h2>
+        <ul>
+          <li><strong>Kitchens, bathrooms, closets and inside walls.</strong> The drawing is one open rectangle with one door.</li>
+          <li><strong>Windows, outlets, radiators and columns.</strong> They decide where furniture can really go.</li>
+          <li><strong>Your furniture.</strong> Sizes are common examples. Bed frames are usually larger than the mattress.</li>
+        </ul>
+        <p>The 30-inch path is a planning target, not a building code. When you have real measurements, open the <a href={PLANNER}>free room layout planner</a> to add doors and windows and drag each piece into place.</p>
+      </section>
+
+      <Faq lang="en" items={faq} />
+      <RelatedLinks lang="en" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .card > ul { display: grid; gap: var(--space-3); padding-left: 1.3rem; }
+</style>

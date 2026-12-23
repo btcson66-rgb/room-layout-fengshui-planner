@@ -16,7 +16,7 @@ keywords:
   - 電視螢幕高度
   - 電視櫃散熱防傾倒
   - 沙發電視動線
-relatedTools: ["/zh/living-room-furniture-layout/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
+relatedTools: ["/zh/wall-hanging-height-calculator/", "/zh/living-room-furniture-layout/", "/zh/furniture-fit-checker/", "/zh/blog/room-circulation-width-guide/"]
 relatedPosts: ["sofa-back-door-window-feng-shui"]
 howToName: "客廳電視觀看距離、穩定與動線檢查"
 howToTotalTime: "PT30M"
@@ -87,7 +87,7 @@ plans:
 ### 電視壁掛
 
 1. **先確認牆。** 牆體要能承重，支架要和電視尺寸、重量相符，不確定就請專業人員評估。
-2. **再決定高度。** 從坐著時的視線往回推，太高會讓人一直抬頭看。
+2. **再決定高度。** 從坐著時的視線往回推，太高會讓人一直抬頭看。[電視掛牆高度](/zh/wall-hanging-height-calculator/)可以用觀看距離直接算。
 3. **留空間。** 線材的路線和散熱的空間要留好，之後才方便維修。
 
 地震後檢查一次支架和螺絲。原本的電視櫃如果還留著，櫃子本身和上面的設備一樣要固定。

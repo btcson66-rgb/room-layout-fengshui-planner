@@ -16,7 +16,7 @@ keywords:
   - 落地床墊潮濕
   - 床墊不放床架
   - 床架風水
-relatedTools: ["/zh/room-layout-planner/", "/zh/feng-shui-bedroom-checker/", "/zh/furniture-fit-checker/"]
+relatedTools: ["/zh/bed-height-calculator/", "/zh/room-layout-planner/", "/zh/feng-shui-bedroom-checker/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["under-bed-storage-feng-shui", "bed-head-against-wall", "humid-bedroom-layout"]
 howToName: "床墊落地的通風、離牆與走道檢查"
 howToTotalTime: "PT30M"

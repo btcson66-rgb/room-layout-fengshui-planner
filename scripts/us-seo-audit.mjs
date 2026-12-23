@@ -30,6 +30,7 @@ const records = [
   ['awkward living room layout', '/en/awkward-living-room-layout/', 'new'],
   ['living room layout with fireplace and TV', '/en/living-room-layout-with-fireplace-and-tv/', 'new'],
   ['couch fit through door calculator', '/en/couch-fit-through-door-calculator/', 'new'],
+  ['square feet visualizer', '/en/square-feet-visualizer/', 'new'],
   ['furniture fit calculator', '/en/furniture-fit-calculator/', 'new'],
   ['bed room fit calculator', '/en/bed-room-fit-calculator/', 'new'],
   ['queen bed in 10x10 room', '/en/queen-bed-in-10x10-room/', 'new'],
@@ -137,6 +138,6 @@ for (const [path, html] of targetHtml) {
   }
 }
 
-assert.equal(records.length, 20 + expectedAnswerPages002, 'record list must cover the original 20 intents plus the registered answer pages');
+assert.equal(records.length, 21 + expectedAnswerPages002, 'record list must cover the original 20 intents, the square feet visualizer and the registered answer pages');
 for (const route of ROOMFENG_RELEASE_AUTHORITY.usAnswerPages002.addedRoutes) assert.ok(targetPaths.includes(route), `${route}: registered route is missing from the audit records`);
 console.log(`[us-seo-audit] PASS: ${records.length} intents, ${expectedNewUrls} US SEO URLs + ${expectedAnswerPages002} answer pages + ${expectedCommercialRoutes} commercial route, ${expectedSitemapUrls} sitemap URLs, noindex/canonical/title/H1/internal-link checks passed.`);

@@ -42,5 +42,18 @@
       "/zh/blog/moving-before-lunar-new-year/"
     ],
     "removedRoutes": []
+  },
+  {
+    "id": "tools-w52",
+    "kind": "tools",
+    "appliedOn": "2026-12-23",
+    "previousBuildPages": 200,
+    "previousSitemapUrls": 170,
+    "addedRoutes": [
+      "/zh/bed-height-calculator/",
+      "/zh/wall-hanging-height-calculator/",
+      "/en/square-feet-visualizer/"
+    ],
+    "removedRoutes": []
   }
 ]

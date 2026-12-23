@@ -15,7 +15,7 @@ keywords:
   - 床頭櫃要不要成對
   - 床頭燈電線整理
   - 小臥室床邊收納
-relatedTools: ["/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedTools: ["/zh/bed-height-calculator/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["wardrobe-placement-bedroom", "bedroom-ceiling-light-feng-shui", "bedroom-foot-of-bed-feng-shui"]
 howToName: "床頭櫃與夜間起身安全檢查"
 howToTotalTime: "PT30M"

@@ -1,0 +1,129 @@
+---
+import Layout from '../../components/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import BedHeightTool from '../../components/BedHeightTool.astro';
+import { siteUrl } from '../../data/site';
+import { analyzeBedHeight, BED_DEFAULT, UNDER_OPTIONS } from '../../scripts/bedHeight';
+
+const title = '床架高度計算器：床架＋床墊要多高才好坐？';
+const description = '填膝窩高度、床架、床墊和寢具厚度，算出床面離地幾公分、床架該換多高，以及床頭櫃、床頭板高度，還有掃地機器人和收納箱進不進得去床底。';
+const canonical = '/zh/bed-height-calculator/';
+const knees = [40, 43, 45, 47, 50];
+const mattresses = [15, 20, 25, 30, 35];
+const at = (change: Partial<typeof BED_DEFAULT>) => analyzeBedHeight({ ...BED_DEFAULT, under: null, ...change });
+const frameText = (knee: number, mattress: number) => {
+  const range = at({ knee, mattress }).frameFor;
+  return range ? `${range[0]}–${range[1]}` : '床墊太厚';
+};
+// 橫桿以 5 公分計：承托面＝床底淨高＋橫桿。
+const RAIL = 5;
+const underRows = UNDER_OPTIONS.filter((option) => option.height).map((option) => {
+  const clearance = option.height + 1;
+  const frame = clearance + RAIL;
+  return { ...option, clearance, frame, thin: at({ frame, clearance, mattress: 15 }).surface, thick: at({ frame, clearance, mattress: 25 }).surface };
+});
+const example = analyzeBedHeight(BED_DEFAULT);
+const faq = [
+  { q: '床架高度一般是多少？', a: '沒有一個數字適合所有人，要從床面往回推。膝窩高度 45 公分的人，床面抓 47 到 50 公分；扣掉 25 公分床墊和 3 公分寢具，床架承托面是 19 到 22 公分。' },
+  { q: '床架高度要量哪裡？', a: '量床墊真正坐著的那一面，也就是床板或排骨條的上緣，不是床框外緣。有些床框會把床墊包住幾公分，量到外緣會多算。' },
+  { q: '掃地機器人要多高的床底才進得去？', a: '量機身最高點，通常是頂部的雷達凸起，再加 1 公分。機身 10 公分，床底最低的橫桿就要離地 11 公分以上。床中央的支撐腳也要一起量。' },
+  { q: '床墊 30 公分，床架要買多高？', a: '膝窩高度 45 公分的人，承托面要 14 到 17 公分。30 公分床墊配 30 公分床架，加上寢具是 63 公分，多數人坐床緣時腳跟會離地。' },
+  { q: '夫妻身高差很多，床要照誰的高度？', a: '先照起身比較吃力的那一位。另一位坐起來偏高或偏低幾公分，通常影響比較小。兩人各量一次膝窩高度，分別填進工具比較。' },
+  { q: '床架高度有風水的吉利數字嗎？', a: '民俗上有人用文公尺挑尺寸，也有人忌諱床太低。這些是文化習慣，沒有證據顯示會影響運勢。先讓床好坐、好起身，再決定要不要參考。' },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: '床架高度計算器', applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any', url: `${siteUrl}${canonical}`, description, inLanguage: 'zh-TW', isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '臥室配置', item: `${siteUrl}/zh/category/bedroom/` },
+      { '@type': 'ListItem', position: 3, name: '床架高度計算器', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: '/zh/blog/bedroom-mattress-height-feng-shui/', title: '床架高度風水：太高、太低怎麼判斷' },
+  { href: '/zh/blog/bedside-table-feng-shui/', title: '床頭櫃擺放與夜間拿取' },
+  { href: '/zh/storage-bed-selector/', title: '收納床選擇器' },
+  { href: '/zh/wall-hanging-height-calculator/', title: '掛鐘、掛畫、電視、鏡子高度計算器' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="zh" jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>床架高度計算器：床架加床墊，要多高才好坐？</h1>
+        <p class="lead"><strong>床面高度＝床架承托面＋床墊＋寢具。坐在床緣時，床面比膝窩高 2 到 5 公分，腳踩得到地，也比較好起身。</strong></p>
+        <p>膝窩離地 45 公分的人，床面抓 47 到 50 公分。床墊 25 公分、寢具 3 公分時，床架只要 19 到 22 公分。買床架常見的失誤是只看床架，忘了床墊會再疊上去。填你家的數字，下面會一起算床頭櫃、床頭板和床底放得下什麼。</p>
+      </header>
+
+      <BedHeightTool />
+
+      <section class="card calc-tool" aria-labelledby="frame-heading">
+        <h2 id="frame-heading">床架高度對照表：先看膝窩，再看床墊</h2>
+        <p>表裡是床架承托面離地的公分數，寢具以 {BED_DEFAULT.bedding} 公分計。</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="不同膝窩高度與床墊厚度適合的床架高度">
+          <table>
+            <thead><tr><th scope="col">膝窩離地</th>{mattresses.map((mattress) => <th scope="col">床墊 {mattress} 公分</th>)}</tr></thead>
+            <tbody>{knees.map((knee) => <tr><th scope="row">{knee} 公分</th>{mattresses.map((mattress) => <td>{frameText(knee, mattress)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <p>膝窩高度這樣量：穿平常在房間穿的拖鞋，坐在硬椅上，大腿放平、腳掌踩滿，從地面量到膝蓋後方的凹處。軟床墊坐下去會陷幾公分，已經有床墊的話，坐在床緣再確認一次。</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="under-heading">
+        <h2 id="under-heading">床底要放東西，床面會變多高？</h2>
+        <p>床底淨高看最低的橫桿。下表把物品高度加 1 公分餘裕，橫桿以 {RAIL} 公分計，再加寢具 {BED_DEFAULT.bedding} 公分。物品高度是範例，買之前請量自己的。</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="床底物品需要的淨高與床面高度">
+          <table>
+            <thead><tr><th scope="col">床底放什麼</th><th scope="col">範例高度</th><th scope="col">最低橫桿離地</th><th scope="col">床架承托面</th><th scope="col">配 15 公分床墊</th><th scope="col">配 25 公分床墊</th></tr></thead>
+            <tbody>{underRows.map((row) => <tr><th scope="row">{row.label}</th><td>{row.height} 公分</td><td>{row.clearance} 公分</td><td>{row.frame} 公分</td><td>床面 {row.thin} 公分</td><td>床面 {row.thick} 公分</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>行李箱平放在床底，配厚床墊後床面會到 {underRows.at(-1)!.thick} 公分，多數大人坐下時腳是懸空的。想收大箱子又想好坐，選薄床墊、改放扁箱，或把箱子收到衣櫃上層。要用整面床底收納，可以先看<a href="/zh/storage-bed-selector/">收納床選擇器</a>。</p>
+      </section>
+
+      <section class="card" aria-labelledby="example-heading">
+        <h2 id="example-heading">實例：30 公分床架配 25 公分床墊</h2>
+        <p>膝窩 {BED_DEFAULT.knee} 公分的人，用 {BED_DEFAULT.frame} 公分床架、{BED_DEFAULT.mattress} 公分床墊、{BED_DEFAULT.bedding} 公分寢具：</p>
+        <ol>
+          <li><strong>床面：</strong>{BED_DEFAULT.frame} ＋ {BED_DEFAULT.mattress} ＋ {BED_DEFAULT.bedding} ＝ {example.surface} 公分，比目標上限 {example.target[1]} 公分高 {example.surface - example.target[1]} 公分。</li>
+          <li><strong>換床架：</strong>床墊不換，承托面要降到 {example.frameFor!.join(' 到 ')} 公分。</li>
+          <li><strong>換床墊：</strong>床架不換，床墊要薄到 {example.mattressFor!.join(' 到 ')} 公分。睡感會跟著變，先試躺再決定。</li>
+          <li><strong>床頭櫃：</strong>配現在的床面，櫃面在 {example.nightstand.join(' 到 ')} 公分之間最好拿東西。床降低後，床頭櫃也要重算。</li>
+        </ol>
+        <p>58 公分不代表不能睡。坐在床緣，腳跟踩得滿、起身不用往前滑，就不必為了表上的數字換床。</p>
+      </section>
+
+      <section class="card" aria-labelledby="who-heading">
+        <h2 id="who-heading">長輩、小孩和兩個人睡，看的地方不同</h2>
+        <ul>
+          <li><strong>長輩或術後：</strong>國民健康署的<a href="https://mohw.gov.tw/cp-16-51615-1.html">居家防跌建議</a>提到，床不宜過高或過低，要能容易上下床。數字算完，請本人實際坐下、站起三次。需要輔具或有暈眩、無力，請先問醫師或物理治療師。</li>
+          <li><strong>小孩：</strong>除了好不好坐，還要看掉下來的高度。會翻身掉床的年紀，床面低一點比符合膝窩高度重要。</li>
+          <li><strong>兩個人：</strong>先照顧起身比較吃力的那一位。床架可以加墊高腳時，四隻腳要一樣高，並確認承重。</li>
+        </ul>
+        <p>床墊直接放地上也能算，把床架填 0。床底不通風，濕氣容易留在床墊下面，做法請看<a href="/zh/blog/floor-mattress-feng-shui/">床墊放地上怎麼處理</a>。</p>
+      </section>
+
+      <section class="card" aria-labelledby="limit-heading">
+        <h2 id="limit-heading">計算方式與限制</h2>
+        <p>「膝窩加 2 到 5 公分」是方便起身的規劃範圍，不是法規或醫療標準。床頭櫃以床面上下 5 公分估算，床頭板以枕頭 10 公分、再高過枕頭 30 公分估算。工具沒有算床墊被壓下去的深度、人的腿力，也不判斷床架承重。</p>
+        <p>床高的<a href="/zh/blog/bedroom-mattress-height-feng-shui/">民俗說法與夜間動線</a>另有整理，只作文化參考，不保證運勢或健康結果，請見<a href="/disclaimer/">免責聲明</a>。</p>
+      </section>
+
+      <Faq lang="zh" items={faq} />
+      <RelatedLinks lang="zh" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .card ol, .card > ul { display: grid; gap: var(--space-3); padding-left: 1.3rem; }
+</style>

@@ -1,0 +1,105 @@
+---
+import '../styles/calc-tool.css';
+import { describeComparison, describeRoom, planRoom, renderComparison, renderRoom, SHAPES, sidesFor } from '../scripts/squareFeet';
+
+const AREA = 300;
+const COMPARE = 500;
+const { width, length } = sidesFor(AREA, 4 / 3);
+const layout = planRoom(width, length);
+const quick = [100, 150, 200, 250, 300, 400, 500, 750, 1000];
+---
+
+<section class="card calc-tool" aria-labelledby="sqft-tool-heading" data-sqft-tool>
+  <h2 id="sqft-tool-heading">Draw any square footage to scale</h2>
+  <div class="calc-layout">
+    <form class="calc-form" novalidate>
+      <fieldset>
+        <legend>Square feet</legend>
+        <div class="calc-choices">{quick.map((area) => <button type="button" data-area={area} aria-pressed={area === AREA ? 'true' : 'false'}>{area.toLocaleString('en-US')}</button>)}</div>
+        <div class="calc-fields" style="margin-top:.75rem">
+          <label>Area (sq ft)<input name="area" type="number" inputmode="decimal" step="any" min="30" value={AREA} /></label>
+          <label>Room shape<select name="shape">{SHAPES.map((shape) => <option value={shape.key} selected={shape.key === '4:3'}>{shape.label}</option>)}<option value="custom">Use my sides</option></select></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Or enter the sides (feet)</legend>
+        <div class="calc-fields">
+          <label>Width<input name="width" type="number" inputmode="decimal" step="any" min="3" value={Number(width.toFixed(2))} /></label>
+          <label>Length<input name="length" type="number" inputmode="decimal" step="any" min="3" value={Number(length.toFixed(2))} /></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Compare with another size</legend>
+        <div class="calc-fields"><label>Second area (sq ft)<input name="compare" type="number" inputmode="decimal" step="any" min="30" value={COMPARE} /></label></div>
+        <div class="calc-drawing" data-comparison style="max-width:19rem;margin-top:.75rem" set:html={renderComparison(AREA, COMPARE, 4 / 3)} />
+        <p class="calc-note" data-comparison-text aria-live="polite">{describeComparison(AREA, COMPARE)}</p>
+      </fieldset>
+      <p class="calc-error" data-error role="alert" hidden></p>
+    </form>
+    <div>
+      <div class="calc-drawing" data-drawing set:html={renderRoom(layout)} />
+      <p class="muted calc-note">Grid squares are 2 × 2 ft. Queen 60 × 80 in, twin 38 × 75 in, dresser 60 × 20 in, desk 48 × 24 in, sofa 84 × 38 in, door 32 in.</p>
+      <div class="calc-result" data-result aria-live="polite"><ul>{describeRoom(width, length, layout).map((line) => <li><strong>{line.title}: </strong>{line.text}</li>)}</ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { describeComparison, describeRoom, MAX_SQFT, MIN_SQFT, planRoom, renderComparison, renderRoom, SHAPES, sidesFor, validateSides } from '../scripts/squareFeet';
+  import { numberOf, onSettledInput, showLines } from '../scripts/calcTool';
+
+  const tool = document.querySelector<HTMLElement>('[data-sqft-tool]');
+  const form = tool?.querySelector('form');
+  if (tool && form) {
+    const find = (name: string) => tool.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [error, drawing, result, comparison, comparisonText] = ['error', 'drawing', 'result', 'comparison', 'comparison-text'].map(find);
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const buttons = form.querySelectorAll<HTMLButtonElement>('[data-area]');
+    const inRange = (area: number) => area >= MIN_SQFT && area <= MAX_SQFT;
+
+    /** Keep area, shape and sides in step with whichever box was edited. */
+    const sync = (name: string) => {
+      if (name === 'width' || name === 'length') {
+        const area = numberOf(form, 'width') * numberOf(form, 'length');
+        field('shape').value = 'custom';
+        if (Number.isFinite(area)) field('area').value = String(Number(area.toFixed(1)));
+        return;
+      }
+      if (name !== 'area' && name !== 'shape') return;
+      const [w, l] = [numberOf(form, 'width'), numberOf(form, 'length')];
+      const ratio = SHAPES.find((shape) => shape.key === field('shape').value)?.ratio ?? l / w;
+      const area = numberOf(form, 'area');
+      if (!inRange(area) || !(ratio > 0) || !Number.isFinite(ratio)) return;
+      const sides = sidesFor(area, ratio);
+      field('width').value = String(Number(sides.width.toFixed(2)));
+      field('length').value = String(Number(sides.length.toFixed(2)));
+    };
+
+    const update = () => {
+      const [area, w, l, other] = ['area', 'width', 'length', 'compare'].map((name) => numberOf(form, name));
+      const message = !inRange(area) ? `Enter an area between ${MIN_SQFT} and ${MAX_SQFT.toLocaleString('en-US')} square feet.` : validateSides(w, l);
+      error.textContent = message;
+      error.hidden = !message;
+      drawing.hidden = result.hidden = Boolean(message);
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(!message && Math.abs(Number(button.dataset.area) - area) < 0.05)));
+      const comparable = !message && inRange(other);
+      comparison.hidden = !comparable;
+      comparisonText.textContent = comparable ? describeComparison(area, other) : `Enter a second area between ${MIN_SQFT} and ${MAX_SQFT.toLocaleString('en-US')} square feet.`;
+      if (message) return;
+      const plan = planRoom(w, l);
+      drawing.innerHTML = renderRoom(plan);
+      showLines(result, describeRoom(w, l, plan, area), ': ');
+      if (comparable) comparison.innerHTML = renderComparison(area, other, Math.max(w, l) / Math.min(w, l));
+    };
+
+    form.addEventListener('input', (event) => sync((event.target as HTMLInputElement).name));
+    onSettledInput(form, update);
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      field('area').value = button.dataset.area!;
+      if (field('shape').value === 'custom') field('shape').value = '4:3';
+      sync('area');
+      update();
+    }));
+    update();
+  }
+</script>

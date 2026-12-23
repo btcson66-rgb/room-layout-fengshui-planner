@@ -1,0 +1,103 @@
+---
+import '../styles/calc-tool.css';
+import { analyzeWall, describeWall, KIND_LABEL, renderWallSvg, WALL_DEFAULTS, type WallKind } from '../scripts/wallHeight';
+
+const kinds = Object.keys(KIND_LABEL) as WallKind[];
+const start = WALL_DEFAULTS.clock;
+const initial = analyzeWall(start);
+/** 欄位只在對應的物件出現：c 掛鐘、p 掛畫、t 電視、m 鏡子。 */
+const fields = [
+  ['width', '直徑', start.width, 'c'],
+  ['pictureWidth', '寬度', WALL_DEFAULTS.picture.width, 'pm'],
+  ['height', '高度', WALL_DEFAULTS.picture.height, 'pm'],
+  ['inches', '電視幾吋', start.inches, 't'],
+  ['hook', '掛點離上緣', start.hook, 'cpm'],
+  ['eye', '看電視時眼睛離地', start.eye, 't'],
+  ['distance', '眼睛到螢幕', start.distance, 't'],
+  ['tallest', '最高的人身高', start.tallest, 'm'],
+  ['shortest', '最矮的人身高', start.shortest, 'm'],
+  ['ceiling', '天花板高度', start.ceiling, 'cptm'],
+] as const;
+---
+
+<section class="card calc-tool" aria-labelledby="wall-tool-heading" data-wall-tool>
+  <h2 id="wall-tool-heading">選要掛的東西，算出釘子高度</h2>
+  <div class="calc-layout">
+    <form class="calc-form" novalidate>
+      <fieldset>
+        <legend>要掛什麼</legend>
+        <div class="calc-choices">
+          {kinds.map((kind, index) => <label><input type="radio" name="kind" value={kind} checked={index === 0} /><span>{KIND_LABEL[kind]}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>尺寸（公分）</legend>
+        <div class="calc-fields">
+          {fields.map(([name, label, value, use]) => <label data-use={use} hidden={!use.includes('c')}>{label}<input name={name} type="number" inputmode="decimal" step="any" min="0" value={value} /></label>)}
+        </div>
+      </fieldset>
+      <fieldset data-use="cpt">
+        <legend>正下方有什麼</legend>
+        <div class="calc-fields">
+          <label>家具<select name="below"><option value="none" selected>沒有東西</option><option value="seat">沙發或床</option><option value="cabinet">櫃子或桌子</option></select></label>
+          <label data-below hidden>它的最高點離地<input name="belowHeight" type="number" inputmode="decimal" step="any" value={start.belowHeight} /></label>
+          <label data-below hidden>它的寬度<input name="belowWidth" type="number" inputmode="decimal" step="any" value={start.belowWidth} /></label>
+        </div>
+      </fieldset>
+      <p class="calc-error" data-error role="alert" hidden></p>
+    </form>
+    <div>
+      <div class="calc-drawing" data-drawing set:html={renderWallSvg(initial)} />
+      <p class="muted calc-note">依比例繪製，紅點是釘子位置。人形是比例參考，掛鐘和掛畫以 165 公分畫。</p>
+      <div class="calc-result" data-result aria-live="polite"><ul>{describeWall(initial).map((line) => <li><strong>{line.title}：</strong>{line.text}</li>)}</ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { analyzeWall, describeWall, renderWallSvg, validateWall, WALL_DEFAULTS, type Below, type WallInput, type WallKind } from '../scripts/wallHeight';
+  import { numberOf, onSettledInput, showLines } from '../scripts/calcTool';
+
+  const tool = document.querySelector<HTMLElement>('[data-wall-tool]');
+  const form = tool?.querySelector('form');
+  if (tool && form) {
+    const find = (name: string) => tool.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [error, drawing, result] = ['error', 'drawing', 'result'].map(find);
+    const kindOf = () => new FormData(form).get('kind') as WallKind;
+    const set = (name: string, value: number | string) => { (form.elements.namedItem(name) as HTMLInputElement).value = String(value); };
+
+    const update = () => {
+      const kind = kindOf();
+      const letter = { clock: 'c', picture: 'p', tv: 't', mirror: 'm' }[kind];
+      form.querySelectorAll<HTMLElement>('[data-use]').forEach((field) => { field.hidden = !field.dataset.use!.includes(letter); });
+      const below = (form.elements.namedItem('below') as HTMLSelectElement).value as Below;
+      form.querySelectorAll<HTMLElement>('[data-below]').forEach((field) => { field.hidden = below === 'none'; });
+      const read = (name: string) => numberOf(form, name);
+      const input: WallInput = {
+        kind, below, ceiling: read('ceiling'), width: read(kind === 'clock' ? 'width' : 'pictureWidth'), height: read('height'),
+        inches: read('inches'), hook: read('hook'), belowHeight: read('belowHeight'), belowWidth: read('belowWidth'),
+        eye: read('eye'), distance: read('distance'), tallest: read('tallest'), shortest: read('shortest'),
+      };
+      const message = validateWall(input);
+      error.textContent = message;
+      error.hidden = !message;
+      drawing.hidden = result.hidden = Boolean(message);
+      if (message) return;
+      const analysis = analyzeWall(input);
+      drawing.innerHTML = renderWallSvg(analysis);
+      showLines(result, describeWall(analysis));
+    };
+
+    // 換物件時帶入那一種的常見尺寸；天花板高度是同一間房，保留使用者填的。
+    form.addEventListener('change', (event) => {
+      if ((event.target as HTMLInputElement).name !== 'kind') return;
+      const preset = WALL_DEFAULTS[kindOf()];
+      if (preset.kind === 'clock') set('width', preset.width);
+      else set('pictureWidth', preset.width);
+      for (const name of ['height', 'inches', 'hook', 'below', 'belowHeight', 'belowWidth'] as const) set(name, preset[name]);
+      update();
+    });
+    onSettledInput(form, update);
+    update();
+  }
+</script>
