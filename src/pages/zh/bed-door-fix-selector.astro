@@ -117,6 +117,10 @@ const relatedLinks = [
     </div>
   </section>
 
+  <script>
+    import { markStaleOnEdit } from '../../scripts/staleResult';
+    markStaleOnEdit(document.querySelector('[data-fix-form]'), document.querySelector('[data-fix-result]'));
+  </script>
   <script is:inline>
     const form = document.querySelector('[data-fix-form]');
     const result = document.querySelector('[data-fix-result]');
