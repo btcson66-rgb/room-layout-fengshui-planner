@@ -111,6 +111,7 @@ export const hubContent: Record<string, HubContent> = {
     tools: [
       { href: '/zh/bed-desk-wardrobe-layout/', title: '床桌衣櫃配置工具' },
       { href: '/zh/bed-height-calculator/', title: '床架高度計算器', note: '床架、床墊和膝窩高度一起算，附床底淨高' },
+      { href: '/zh/dehumidifier-size-calculator/', title: '除濕機坪數計算機', note: '幾坪要買幾公升，附電費試算' },
       { href: '/zh/room-furniture-size-advisor/', title: '房間傢俱尺寸建議器', note: '依房間長寬建議床、書桌與衣櫃尺寸' },
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具' },
       { href: '/zh/feng-shui-bedroom-checker/', title: '臥室風水格局檢查' },
@@ -182,6 +183,8 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/guest-floor-bedding-guide/', title: '客人打地鋪要多大', note: '單人墊尺寸、間距與客廳睡 4 人平面圖' },
     ],
     tools: [
+      { href: '/zh/public-area-ratio-calculator/', title: '公設比計算機', note: '權狀坪數換算室內坪數，附扣車位單價' },
+      { href: '/zh/dehumidifier-size-calculator/', title: '除濕機坪數計算機', note: '幾坪要買幾公升，附電費試算' },
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具', note: '拖曳家具、檢查動線、匯出 PNG/PDF' },
       { href: '/zh/furniture-fit-checker/', title: '家具尺寸適配檢查' },
       { href: '/zh/room-size-layout-templates/', title: '坪數房間配置範本庫' },
@@ -248,6 +251,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/bed-size-room-guide/#租屋買床搬得進拆得出', title: '租屋買床要注意什麼' },
     ],
     tools: [
+      { href: '/zh/public-area-ratio-calculator/', title: '公設比計算機', note: '新家權狀坪數換算室內坪數' },
       { href: '/zh/lunar-moving-date-picker/', title: '2027 入厝搬家吉日查詢', note: '排除家人生肖、只看假日，附安床日與準備倒數' },
       { href: '/zh/moving-furniture-size-check/', title: '搬家家具尺寸檢查' },
       { href: '/zh/furniture-fit-checker/', title: '家具尺寸適配檢查' },

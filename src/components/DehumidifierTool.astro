@@ -1,0 +1,77 @@
+---
+import '../styles/calc-tool.css';
+import { analyzeDehumidifier, DEHUMIDIFIER_DEFAULT, describeDehumidifier, renderDehumidifierSvg } from '../scripts/dehumidifier';
+
+const initial = analyzeDehumidifier(DEHUMIDIFIER_DEFAULT);
+const quick = [3, 5, 8, 10, 15, 20, 30];
+---
+
+<section class="card calc-tool" aria-labelledby="dehumidifier-tool-heading" data-dehumidifier-tool>
+  <h2 id="dehumidifier-tool-heading">填坪數，算要買幾公升</h2>
+  <div class="calc-layout">
+    <form class="calc-form" novalidate>
+      <fieldset>
+        <legend>空間（室內坪數）</legend>
+        <div class="calc-choices">{quick.map((ping) => <button type="button" data-ping={ping} aria-pressed={ping === DEHUMIDIFIER_DEFAULT.ping ? 'true' : 'false'}>{ping} 坪</button>)}</div>
+        <div class="calc-fields" style="margin-top:.75rem">
+          <label>坪數<input name="ping" type="number" inputmode="decimal" step="any" min="1" value={DEHUMIDIFIER_DEFAULT.ping} /></label>
+        </div>
+        <div class="calc-choices" style="margin-top:.75rem">
+          <label><input type="checkbox" name="damp" /><span>常開窗、一樓或地下室</span></label>
+          <label><input type="checkbox" name="laundry" /><span>每天在室內晾一桶衣服</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>看中的機器，或家裡那台</legend>
+        <div class="calc-fields">
+          <label>除濕能力（公升／天）<input name="rated" type="number" inputmode="decimal" step="any" min="1" value={DEHUMIDIFIER_DEFAULT.rated} /></label>
+          <label>測試條件<select name="label"><option value="standard">27°C、60%（銘牌）</option><option value="humid">30°C、80%</option></select></label>
+          <label>能源因數值（公升／度）<input name="factor" type="number" inputmode="decimal" step="any" min="0.5" value={DEHUMIDIFIER_DEFAULT.factor} /></label>
+          <label>水箱（公升）<input name="tank" type="number" inputmode="decimal" step="any" min="0.5" value={DEHUMIDIFIER_DEFAULT.tank} /></label>
+          <label>每度電價（元）<input name="tariff" type="number" inputmode="decimal" step="any" min="0" value={DEHUMIDIFIER_DEFAULT.tariff} /></label>
+        </div>
+      </fieldset>
+      <p class="calc-error" data-error role="alert" hidden></p>
+    </form>
+    <div>
+      <div class="calc-drawing" data-drawing set:html={renderDehumidifierSvg(DEHUMIDIFIER_DEFAULT, initial)} />
+      <p class="muted calc-note">能源因數值、水箱和電價是範例，請換成你的機器標示和電費單上的數字。</p>
+      <div class="calc-result" data-result aria-live="polite"><ul>{describeDehumidifier(DEHUMIDIFIER_DEFAULT, initial).map((line) => <li><strong>{line.title}：</strong>{line.text}</li>)}</ul></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { analyzeDehumidifier, describeDehumidifier, renderDehumidifierSvg, validateDehumidifier, type DehumidifierInput } from '../scripts/dehumidifier';
+  import { numberOf, onSettledInput, showLines } from '../scripts/calcTool';
+
+  const tool = document.querySelector<HTMLElement>('[data-dehumidifier-tool]');
+  const form = tool?.querySelector('form');
+  if (tool && form) {
+    const find = (name: string) => tool.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [error, drawing, result] = ['error', 'drawing', 'result'].map(find);
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const buttons = form.querySelectorAll<HTMLButtonElement>('[data-ping]');
+
+    const update = () => {
+      const input: DehumidifierInput = {
+        ping: numberOf(form, 'ping'), damp: field('damp').checked, laundry: field('laundry').checked,
+        rated: numberOf(form, 'rated'), label: field('label').value === 'humid' ? 'humid' : 'standard',
+        factor: numberOf(form, 'factor'), tank: numberOf(form, 'tank'), tariff: numberOf(form, 'tariff'),
+      };
+      const message = validateDehumidifier(input);
+      error.textContent = message;
+      error.hidden = !message;
+      drawing.hidden = result.hidden = Boolean(message);
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.ping) === input.ping)));
+      if (message) return;
+      const analysis = analyzeDehumidifier(input);
+      drawing.innerHTML = renderDehumidifierSvg(input, analysis);
+      showLines(result, describeDehumidifier(input, analysis));
+    };
+
+    buttons.forEach((button) => button.addEventListener('click', () => { field('ping').value = button.dataset.ping!; update(); }));
+    onSettledInput(form, update);
+    update();
+  }
+</script>

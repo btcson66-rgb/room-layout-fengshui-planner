@@ -2,7 +2,7 @@
 title: "房間很潮濕怎麼辦？分辨滲水與結露，再決定除濕機和家具位置"
 description: "房間反潮、牆角發霉、衣櫃有霉味，原因不一定相同。本文教你分辨滲水、結露與通風不足三種成因，並提供家具離牆距離、床下收納與除濕設備擺放的實際作法。"
 date: "2026-06-28"
-updated: "2026-12-21"
+updated: "2026-12-23"
 category: "bedroom"
 tags:
   - 潮濕房間
@@ -14,7 +14,7 @@ keywords:
   - 房間發霉
   - 除濕機位置
   - 衣櫃防潮
-relatedTools: ["/zh/category/bedroom/", "/zh/category/room-planning/", "/zh/room-layout-planner/", "/zh/small-room-storage-planner/", "/zh/rental-room-layout/"]
+relatedTools: ["/zh/dehumidifier-size-calculator/", "/zh/category/bedroom/", "/zh/category/room-planning/", "/zh/room-layout-planner/", "/zh/small-room-storage-planner/", "/zh/rental-room-layout/"]
 relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage"]
 ---
 
@@ -169,7 +169,7 @@ relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage"]
 
 ### 除濕機要開多久？
 
-依房間條件、季節與設備規格而異，沒有單一數值。較實際的作法是用濕度計觀察，並依產品說明設定目標濕度，而不是憑感覺長時間運轉。
+依房間條件、季節與設備規格而異，沒有單一數值。較實際的作法是用濕度計觀察，並依產品說明設定目標濕度，而不是憑感覺長時間運轉。想先有個底，可以用[除濕機坪數計算機](/zh/dehumidifier-size-calculator/)估一天要除幾公升、大約開幾小時。
 
 ### 朝北房間一定比較潮濕嗎？
 

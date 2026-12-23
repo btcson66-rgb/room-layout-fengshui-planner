@@ -15,7 +15,7 @@ keywords:
   - 坪數 計算
   - 房間 幾坪
   - 坪數換算表
-relatedTools: ["/zh/rental-room-layout/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
+relatedTools: ["/zh/public-area-ratio-calculator/", "/zh/rental-room-layout/", "/zh/room-layout-planner/", "/zh/furniture-fit-checker/"]
 relatedPosts: ["tiny-room-layout-under-5-ping", "bed-size-room-guide"]
 plans:
   - id: ping-4-bedroom
@@ -217,7 +217,7 @@ plans:
 
 購屋與部分租屋廣告用「權狀坪數」，內含公設（電梯、走廊、大廳）。台灣新大樓公設比常見 30–35%：**權狀 30 坪 × 公設比 33% → 室內實際約 20 坪**，再扣陽台與牆體，實際可用更少。判讀規則：
 - 廣告坪數先問「權狀還是室內」；租屋看「室內實際」才有意義。
-- 快速估算：權狀坪 ×（1 − 公設比）≈ 室內坪。
+- 快速估算：權狀坪 ×（1 − 公設比）≈ 室內坪。有車位或手上有權狀時，用[公設比計算機](/zh/public-area-ratio-calculator/)先扣車位再算。
 - 老公寓登記的公設比通常比新大樓低很多（實際以權狀為準），同樣權狀 30 坪住起來大一圈——這是老公寓「坪數很划算」說法的由來。
 
 ## 幾坪才夠住？三種情境的參考線

@@ -47,6 +47,7 @@
 - [Will my couch fit through the door? Calculator](https://roomfeng.win/en/couch-fit-through-door-calculator/)
 - [Bed and room fit calculator](https://roomfeng.win/en/bed-room-fit-calculator/)
 - [Square feet visualizer](https://roomfeng.win/en/square-feet-visualizer/)
+- [Rug size calculator](https://roomfeng.win/en/rug-size-calculator/): smallest standard rug for a sofa, bed or dining table that still leaves 12 inches of bare floor at the walls
 - [Furniture fit checker](https://roomfeng.win/en/furniture-fit-checker/)
 - [Moving furniture size check](https://roomfeng.win/en/moving-furniture-size-check/)
 - [Free room layout planner](https://roomfeng.win/en/room-layout-planner/)
@@ -62,6 +63,8 @@
 - [開門視線與屏風尺寸計算](https://roomfeng.win/zh/doorway-sightline-check/)
 - [床架高度計算器](https://roomfeng.win/zh/bed-height-calculator/)：床面＝床架承托面＋床墊＋寢具，目標是膝窩高度加 2 到 5 公分
 - [掛鐘、掛畫、電視、鏡子高度計算器](https://roomfeng.win/zh/wall-hanging-height-calculator/)：算中心、上下緣和釘子離地高度
+- [公設比計算機](https://roomfeng.win/zh/public-area-ratio-calculator/)：公設比＝共有部分（扣車位）÷（主建物＋附屬建物＋共有部分扣車位）
+- [除濕機坪數計算機](https://roomfeng.win/zh/dehumidifier-size-calculator/)：坪數 × 3.3 × 0.24 ＝ 每天要除的公升數（27°C、60%）
 - [搬家家具尺寸檢查](https://roomfeng.win/zh/moving-furniture-size-check/)
 - [小房間配置指南](https://roomfeng.win/zh/small-bedroom-layout/)
 - [床桌衣櫃配置](https://roomfeng.win/zh/bed-desk-wardrobe-layout/)
