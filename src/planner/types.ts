@@ -57,6 +57,7 @@ export interface PlannerStrings {
   rotationSliderLabel?: string;
   area: string;
   checksTitle: string;
+  severity: Record<Severity, string>;
   noWarnings: string;
   saveStatus: string;
   confirmClear: string;
@@ -141,6 +142,8 @@ export interface PlannerStrings {
     bounds: string;
     door: string;
     aisle: string;
+    overlap: string;
+    gap: string;
   };
   fengShui: {
     sectionTitle: string;

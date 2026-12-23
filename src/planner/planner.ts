@@ -2,18 +2,20 @@ import { modelView } from './modelView';
 import '../styles/studio.css';
 import { roomExample } from './roomExamples';
 import { quickTools } from './quickTools';
-import { runFengShuiChecks, runStructuralChecks } from './checks';
+import { doorRotation, runFengShuiChecks, runStructuralChecks } from './checks';
 import { buildPdfBlob, exportPdf, exportPng, svgToPngBlob } from './export';
-import { defaultDesign, makeItem, templateDesigns } from './templates';
+import { footprint, keepInside } from './footprint';
+import { defaultDesign, isEdited, makeItem, templateDesigns } from './templates';
 import type { Design, FurnitureItem, FurnitureType, PlannerOptions, PlannerStrings, Unit } from './types';
-import { formatArea, formatLength, fromCm, toCm } from './units';
-import { readPlannerHandoff } from '../small-space/handoff';
-import { readQuickPlannerHandoff } from './quick-handoff';
+import { formatArea, formatLength, inputValue, ROOM_LIMIT_CM, roomSideCm, toCm } from './units';
+import { HANDOFF_STORAGE_KEY, readPlannerHandoff } from '../small-space/handoff';
+import { QUICK_HANDOFF_QUERY, QUICK_HANDOFF_STORAGE_KEY, readQuickPlannerHandoff } from './quick-handoff';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const DEFAULT_STORAGE_KEY = 'room-layout-planner:draft';
 const MIN_ITEM_SIZE = 10;
 const PAD = 24;
+const MOVE_STEP_CM = 5;
 const FURNITURE_TYPES: FurnitureType[] = ['bed', 'desk', 'wardrobe', 'sofa', 'diningTable', 'door', 'window', 'mirror'];
 
 interface PlannerState {
@@ -75,22 +77,35 @@ function presetFromLocation(strings: PlannerStrings): Design | null {
   return match ? cloneDesign(match) : null;
 }
 
-function loadDesign(storageKey: string, strings: PlannerStrings): Design {
-  const handoff = readPlannerHandoff();
-  if (handoff) return cloneDesign(handoff);
-  const quickHandoff = readQuickPlannerHandoff(strings);
-  if (quickHandoff) return cloneDesign(quickHandoff);
-  const preset = presetFromLocation(strings);
-  if (preset) return preset;
+function storedDesign(storageKey: string): Design | null {
   try {
-    const stored = localStorage.getItem(storageKey);
-    if (!stored) return defaultDesign(strings.furniture);
-    const parsed: unknown = JSON.parse(stored);
-    if (isDesign(parsed)) return parsed;
+    const parsed: unknown = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+    return isDesign(parsed) ? parsed : null;
   } catch {
     // Storage may be unavailable in a restricted browser.
+    return null;
   }
-  return defaultDesign(strings.furniture);
+}
+
+/**
+ * A room sent over from another tool opens beside the visitor's own draft, like a preset example.
+ * The payload is used once; a reload then shows the visitor's edited (or cleared) copy.
+ */
+function openHandoff(storageKey: string, strings: PlannerStrings): { design: Design; fresh: boolean } | null {
+  const params = new URLSearchParams(location.search);
+  const source = params.get('rf_handoff') === '1' ? HANDOFF_STORAGE_KEY
+    : params.get(QUICK_HANDOFF_QUERY) === '1' ? QUICK_HANDOFF_STORAGE_KEY : null;
+  if (!source) return null;
+  const sent = readPlannerHandoff() ?? readQuickPlannerHandoff(strings);
+  if (!sent) {
+    const design = storedDesign(storageKey);
+    return design && { design, fresh: false };
+  }
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(sent));
+    sessionStorage.removeItem(source);
+  } catch { /* Without storage the payload stays available for a reload. */ }
+  return { design: sent, fresh: true };
 }
 
 function svgEl<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number> = {}): SVGElementTagNameMap[K] {
@@ -135,7 +150,8 @@ function createLabeledInput(label: string, input: HTMLInputElement | HTMLSelectE
   return wrapper;
 }
 
-function drawFurniture(parent: SVGGElement, item: FurnitureItem, strings: PlannerStrings, selected: boolean): void {
+function drawFurniture(parent: SVGGElement, item: FurnitureItem, room: Design['room'], strings: PlannerStrings, selected: boolean): void {
+  const rotation = item.type === 'door' ? doorRotation(item, room) : item.rotation;
   const label = item.label ?? strings.furniture[item.type];
   const group = svgEl('g', {
     class: `planner-item ${selected ? 'is-selected' : ''}`,
@@ -144,7 +160,7 @@ function drawFurniture(parent: SVGGElement, item: FurnitureItem, strings: Planne
     'aria-label': `${label}${selected ? strings.accessibility.selectedSuffix : ''}`,
     'aria-pressed': selected ? 'true' : 'false',
     'data-id': item.id,
-    transform: `rotate(${item.rotation} ${item.x + item.w / 2} ${item.y + item.h / 2})`,
+    transform: `rotate(${rotation} ${item.x + item.w / 2} ${item.y + item.h / 2})`,
   });
 
   if (item.type === 'door') {
@@ -178,7 +194,11 @@ function drawFurniture(parent: SVGGElement, item: FurnitureItem, strings: Planne
     }
   }
 
-  const text = svgEl('text', { x: item.x + item.w / 2, y: item.y + Math.max(22, item.h / 2), 'text-anchor': 'middle', 'font-size': 13, 'pointer-events': 'none' });
+  const textX = item.x + item.w / 2;
+  const textY = item.y + Math.max(22, item.h / 2);
+  const text = svgEl('text', { x: textX, y: textY, 'text-anchor': 'middle', 'font-size': 13, 'pointer-events': 'none' });
+  // Keep the name readable when the item faces the other way.
+  if (Math.abs(rotation % 360) > 90 && Math.abs(rotation % 360) < 270) text.setAttribute('transform', `rotate(180 ${textX} ${textY - 5})`);
   text.textContent = label;
   group.append(text);
 
@@ -227,14 +247,18 @@ function appendRoomOutline(group: SVGGElement, design: Design): void {
     return;
   }
 
+  const box = footprint(door);
+  // A door turned by 90° lies along a side wall, so measure the opening on its turned outline.
+  const turned = box.h > box.w;
   const gap = Math.max(50, door.w);
-  const onLeft = door.x <= 8;
-  const onRight = Math.abs(door.x + door.h - design.room.w) <= 16 || Math.abs(door.x + door.w - design.room.w) <= 16;
-  const onTop = door.y <= 8;
-  const onBottom = Math.abs(door.y + door.h - design.room.h) <= 16 || Math.abs(door.y + door.w - design.room.h) <= 16;
+  const onBottom = !turned && (Math.abs(door.y + door.h - design.room.h) <= 16 || Math.abs(door.y + door.w - design.room.h) <= 16);
+  // In the bottom-left corner the swing tells which of the two walls holds the door.
+  const onLeft = box.x <= 8 && !(onBottom && doorRotation(door, design.room) === 180);
+  const onRight = Math.abs(box.x + box.w - design.room.w) <= 16 || (!turned && Math.abs(door.x + door.h - design.room.w) <= 16);
+  const onTop = !turned && door.y <= 8;
 
   if (onLeft) {
-    const start = Math.max(0, Math.min(design.room.h, door.y));
+    const start = Math.max(0, Math.min(design.room.h, box.y));
     const end = Math.max(0, Math.min(design.room.h, start + gap));
     addLine(0, 0, design.room.w, 0);
     addLine(design.room.w, 0, design.room.w, design.room.h);
@@ -256,7 +280,7 @@ function appendRoomOutline(group: SVGGElement, design: Design): void {
   }
 
   if (onRight) {
-    const start = Math.max(0, Math.min(design.room.h, door.y));
+    const start = Math.max(0, Math.min(design.room.h, box.y));
     const end = Math.max(0, Math.min(design.room.h, start + gap));
     addLine(0, 0, design.room.w, 0);
     addLine(0, design.room.h, 0, 0);
@@ -287,11 +311,11 @@ function renderSvg(svg: SVGSVGElement, state: PlannerState, strings: PlannerStri
   renderGrid(svg, room);
   const roomGroup = svgEl('g', { transform: `translate(${PAD} ${PAD})` });
   appendRoomOutline(roomGroup, state.design);
-  items.forEach((item) => drawFurniture(roomGroup, item, strings, item.id === state.selectedId));
+  items.forEach((item) => drawFurniture(roomGroup, item, room, strings, item.id === state.selectedId));
   svg.append(roomGroup);
 }
 
-function renderWarnings(container: HTMLElement, title: string, warnings: ReturnType<typeof runStructuralChecks>, empty: string, disclaimer?: string): void {
+function renderWarnings(container: HTMLElement, title: string, warnings: ReturnType<typeof runStructuralChecks>, empty: string, severity: PlannerStrings['severity'], disclaimer?: string): void {
   container.replaceChildren();
   const heading = document.createElement('h3');
   heading.textContent = title;
@@ -309,7 +333,7 @@ function renderWarnings(container: HTMLElement, title: string, warnings: ReturnT
     const item = document.createElement('li');
     const badge = document.createElement('span');
     badge.className = `warning-badge ${warning.severity === 'info' ? 'info' : ''}`;
-    badge.textContent = warning.severity;
+    badge.textContent = severity[warning.severity];
     const message = document.createElement('span');
     message.textContent = warning.message;
     item.append(badge, message);
@@ -365,11 +389,16 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
   const strings = options.strings;
   const baseKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
   const params = new URLSearchParams(location.search);
-  const key = params.get('preset');
-  const exampleMode = key && /\/(zh|en)\/room-layout-planner\//.test(location.pathname) && presetFromLocation(strings);
+  const handoff = openHandoff(baseKey + ':example:handoff', strings);
+  const preset = handoff ? null : presetFromLocation(strings);
+  const key = handoff ? 'handoff' : params.get('preset');
+  const exampleMode = handoff || (preset && /\/(zh|en)\/room-layout-planner\//.test(location.pathname));
   const storageKey = exampleMode ? baseKey + ':example:' + key : baseKey;
+  const opened = handoff?.design ?? preset;
+  // Designs that can be replaced without asking: nothing in them was drawn by the visitor.
+  const untouched = [defaultDesign(strings.furniture), ...Object.values(templateDesigns(strings.furniture)), ...(opened && handoff?.fresh !== false ? [cloneDesign(opened)] : [])];
   const state: PlannerState = {
-    design: loadDesign(storageKey, strings),
+    design: opened ?? storedDesign(storageKey) ?? defaultDesign(strings.furniture),
     selectedId: null,
     dragging: null,
     resizing: null,
@@ -491,6 +520,10 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
   };
 
   const english=location.pathname.startsWith('/en/');
+  const exportFailed = (): void => {
+    const status = controls.querySelector<HTMLElement>('.planner-save-status');
+    if (status) status.textContent = english ? 'Export failed. Check the room size and try again.' : '匯出失敗，請核對房間尺寸後再試一次。';
+  };
   if (exampleMode) {
     const resume = document.createElement('button');
     resume.className = 'button secondary';
@@ -518,7 +551,7 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     link.addEventListener('click', () => saveNow());
   });
   const updateTools = options.fengShui && location.pathname.startsWith('/zh/room-layout-planner/')
-    ? quickTools(svg, strings, state, () => rerender(), anchor => void exportPng(svg, anchor, state.design, strings))
+    ? quickTools(svg, strings, state, () => rerender(), anchor => void exportPng(svg, anchor, state.design, strings).catch(exportFailed))
     : undefined;
   const updateModel = /\/(zh|en)\/room-layout-planner\//.test(location.pathname)
     ? modelView(svg, state, () => rerender(), english, strings.furniture, design => {
@@ -540,18 +573,25 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     updateTools?.();
     updateModel?.();
     const structuralWarnings = runStructuralChecks(state.design, strings);
-    renderWarnings(structural, strings.checksTitle, structuralWarnings, strings.noWarnings);
-    renderWarnings(drawerChecks, strings.checksTitle, structuralWarnings, strings.noWarnings);
+    renderWarnings(structural, strings.checksTitle, structuralWarnings, strings.noWarnings, strings.severity);
+    renderWarnings(drawerChecks, strings.checksTitle, structuralWarnings, strings.noWarnings, strings.severity);
     if (options.fengShui) {
-      renderWarnings(feng, strings.fengShui.sectionTitle, runFengShuiChecks(state.design, strings), strings.fengShui.noWarnings, strings.disclaimerLink);
+      renderWarnings(feng, strings.fengShui.sectionTitle, runFengShuiChecks(state.design, strings), strings.fengShui.noWarnings, strings.severity, strings.disclaimerLink);
     } else {
       feng.replaceChildren();
     }
     scheduleSave();
   };
 
-  const updateRoomDimension = (field: 'w' | 'h', value: number): void => {
-    state.design.room[field] = Math.max(100, toCm(value, state.design.room.unit));
+  const updateRoomDimension = (field: 'w' | 'h', input: HTMLInputElement, note: HTMLElement): void => {
+    const { room } = state.design;
+    const typed = Number(input.value);
+    room[field] = roomSideCm(typed, room.unit, room[field]);
+    input.value = String(inputValue(room[field], room.unit));
+    const limits = `${inputValue(ROOM_LIMIT_CM.min, room.unit)}–${inputValue(ROOM_LIMIT_CM.max, room.unit)} ${strings.units[room.unit]}`;
+    note.textContent = Math.abs(toCm(typed, room.unit) - room[field]) < 1 ? '' : english
+      ? `Each side of the room can be ${limits}. Now using ${input.value} ${strings.units[room.unit]}.`
+      : `房間每一邊可輸入 ${limits}，目前採用 ${input.value} ${strings.units[room.unit]}。`;
     rerender();
   };
 
@@ -583,8 +623,8 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
 
     const roomGrid = document.createElement('div');
     roomGrid.className = 'planner-control-grid';
-    const lengthInput = createNumberInput(fromCm(state.design.room.h, state.design.room.unit), state.design.room.unit === 'cm' ? 1 : 0.1);
-    const widthInput = createNumberInput(fromCm(state.design.room.w, state.design.room.unit), state.design.room.unit === 'cm' ? 1 : 0.1);
+    const lengthInput = createNumberInput(inputValue(state.design.room.h, state.design.room.unit), state.design.room.unit === 'cm' ? 1 : 0.1);
+    const widthInput = createNumberInput(inputValue(state.design.room.w, state.design.room.unit), state.design.room.unit === 'cm' ? 1 : 0.1);
     const unitSelect = document.createElement('select');
     (['cm', 'm', 'ft'] as Unit[]).forEach((unit) => {
       const option = document.createElement('option');
@@ -593,15 +633,18 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
       option.selected = unit === state.design.room.unit;
       unitSelect.append(option);
     });
-    lengthInput.addEventListener('change', () => updateRoomDimension('h', Number(lengthInput.value)));
-    widthInput.addEventListener('change', () => updateRoomDimension('w', Number(widthInput.value)));
+    const sizeNote = document.createElement('p');
+    sizeNote.className = 'planner-muted';
+    sizeNote.setAttribute('role', 'status');
+    lengthInput.addEventListener('change', () => updateRoomDimension('h', lengthInput, sizeNote));
+    widthInput.addEventListener('change', () => updateRoomDimension('w', widthInput, sizeNote));
     unitSelect.addEventListener('change', () => {
       state.design.room.unit = unitSelect.value as Unit;
       renderControls();
       rerender();
     });
     roomGrid.append(createLabeledInput(strings.roomLength, lengthInput), createLabeledInput(strings.roomWidth, widthInput), createLabeledInput(strings.unit, unitSelect));
-    roomPanel.append(roomGrid);
+    roomPanel.append(roomGrid, sizeNote);
 
     const palette = document.createElement('div');
     palette.className = 'planner-button-row';
@@ -626,16 +669,17 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     customNameInput.type = 'text';
     customNameInput.placeholder = strings.customItem.namePlaceholder;
     customNameInput.className = 'planner-custom-name';
-    const customWInput = createNumberInput(80, 1);
-    const customHInput = createNumberInput(60, 1);
+    const customStep = state.design.room.unit === 'cm' ? 1 : 0.1;
+    const customWInput = createNumberInput(inputValue(80, state.design.room.unit, 1), customStep);
+    const customHInput = createNumberInput(inputValue(60, state.design.room.unit, 1), customStep);
     const customAddBtn = document.createElement('button');
     customAddBtn.type = 'button';
     customAddBtn.className = 'button secondary planner-small-button';
     customAddBtn.textContent = strings.customItem.addButton;
     customAddBtn.addEventListener('click', () => {
       const name = customNameInput.value.trim() || strings.customItem.namePlaceholder;
-      const w = Math.max(MIN_ITEM_SIZE, toCm(Number(customWInput.value) || 80, state.design.room.unit));
-      const h = Math.max(MIN_ITEM_SIZE, toCm(Number(customHInput.value) || 60, state.design.room.unit));
+      const w = Math.max(MIN_ITEM_SIZE, toCm(Number(customWInput.value), state.design.room.unit) || 80);
+      const h = Math.max(MIN_ITEM_SIZE, toCm(Number(customHInput.value), state.design.room.unit) || 60);
       const item = makeItem('custom', name, 40, 40);
       item.w = w;
       item.h = h;
@@ -660,6 +704,7 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
       button.className = 'button secondary planner-small-button';
       button.textContent = strings.templates[key as keyof PlannerStrings['templates']];
       button.addEventListener('click', () => {
+        if (isEdited(state.design, untouched) && !confirm(english ? 'Replace the room you are editing with this template?' : '要用這個範例取代目前編輯中的房間嗎？')) return;
         state.design = cloneDesign(presetMap[key]);
         state.selectedId = null;
         renderControls();
@@ -680,12 +725,12 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     pngButton.type = 'button';
     pngButton.className = 'button secondary planner-small-button';
     pngButton.textContent = strings.actions.exportPng;
-    pngButton.addEventListener('click', () => void exportPng(svg, actions, state.design, strings));
+    pngButton.addEventListener('click', () => void exportPng(svg, actions, state.design, strings).catch(exportFailed));
     const pdfButton = document.createElement('button');
     pdfButton.type = 'button';
     pdfButton.className = 'button secondary planner-small-button';
     pdfButton.textContent = strings.actions.exportPdf;
-    pdfButton.addEventListener('click', () => void exportPdf(svg, state.design, strings, actions));
+    pdfButton.addEventListener('click', () => void exportPdf(svg, state.design, strings, actions).catch(exportFailed));
     const clearButton = document.createElement('button');
     clearButton.type = 'button';
     clearButton.className = 'button secondary planner-small-button';
@@ -750,8 +795,8 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
 
     const grid = document.createElement('div');
     grid.className = 'planner-control-grid';
-    const width = createNumberInput(fromCm(item.w, state.design.room.unit), state.design.room.unit === 'cm' ? 1 : 0.1);
-    const height = createNumberInput(fromCm(item.h, state.design.room.unit), state.design.room.unit === 'cm' ? 1 : 0.1);
+    const width = createNumberInput(inputValue(item.w, state.design.room.unit), state.design.room.unit === 'cm' ? 1 : 0.1);
+    const height = createNumberInput(inputValue(item.h, state.design.room.unit), state.design.room.unit === 'cm' ? 1 : 0.1);
     const rotation = createNumberInput(item.rotation, 1);
     const slider = document.createElement('input');
     slider.type = 'range';
@@ -802,20 +847,11 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
       rerender();
     });
     actions.append(rotateButton, deleteButton);
-    selectionPanel.append(grid, actions);
+    const keys = document.createElement('p');
+    keys.className = 'planner-muted';
+    keys.textContent = english ? 'Arrow keys move the item in the plan 5 cm (about 2 in) at a time.' : '在平面圖上按方向鍵，每次移動 5 公分。';
+    selectionPanel.append(grid, actions, keys);
   }
-
-  svg.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const target = (event.target as Element).closest<SVGGElement>('.planner-item');
-    const id = target?.dataset.id;
-    if (!id) return;
-    event.preventDefault();
-    state.selectedId = id;
-    state.dragging = null;
-    state.resizing = null;
-    rerender();
-  });
 
   svg.addEventListener('pointerdown', (event) => {
     const target = event.target as Element;
@@ -828,7 +864,8 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
       const point = localPoint(svg, event);
       const centerX = item.x + item.w / 2;
       const centerY = item.y + item.h / 2;
-      const pointerLocal = rotatePoint(point.x, point.y, centerX, centerY, -item.rotation);
+      const rotation = item.type === 'door' ? doorRotation(item, state.design.room) : item.rotation;
+      const pointerLocal = rotatePoint(point.x, point.y, centerX, centerY, -rotation);
       state.selectedId = item.id;
       state.dragging = null;
       state.resizing = {
@@ -837,7 +874,7 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
         startH: item.h,
         centerX,
         centerY,
-        rotation: item.rotation,
+        rotation,
         pointerLocalX: pointerLocal.x,
         pointerLocalY: pointerLocal.y,
       };
@@ -899,27 +936,38 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     state.dragging = null;
     state.resizing = null;
     if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
-    if (hadInteraction) saveNow();
+    if (!hadInteraction) return;
+    saveNow();
+    itemNode(state.selectedId)?.focus({ preventScroll: true });
   };
 
   svg.addEventListener('pointerup', finishPointerInteraction);
   svg.addEventListener('pointercancel', finishPointerInteraction);
 
+  // Redrawing replaces the focused element, so find it again by furniture id.
+  function itemNode(id: string | null): SVGGElement | undefined {
+    return Array.from(svg?.querySelectorAll<SVGGElement>('.planner-item') ?? []).find((candidate) => candidate.dataset.id === id);
+  }
+
   svg.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const target = event.target as Element;
-    const group = target.closest<SVGGElement>('.planner-item');
-    const id = group?.dataset.id;
-    if (!group || !id) return;
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (!step && event.key !== 'Enter' && event.key !== ' ') return;
+    const id = (event.target as Element).closest<SVGGElement>('.planner-item')?.dataset.id;
+    const item = state.design.items.find((candidate) => candidate.id === id);
+    if (!id || !item) return;
     event.preventDefault();
-    if (state.selectedId === id) return;
+    if (!step && state.selectedId === id) return;
     state.selectedId = id;
+    state.dragging = null;
+    state.resizing = null;
+    if (step) {
+      item.x += step[0] * MOVE_STEP_CM;
+      item.y += step[1] * MOVE_STEP_CM;
+      keepInside(item, state.design.room);
+    }
     rerender();
-    window.requestAnimationFrame(() => {
-      const selected = Array.from(svg.querySelectorAll<SVGGElement>('.planner-item'))
-        .find((candidate) => candidate.dataset.id === id);
-      selected?.focus();
-    });
+    const selected = itemNode(id);
+    selected?.focus();
   });
 
   renderControls();

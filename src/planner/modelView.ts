@@ -1,6 +1,6 @@
 import { savedRooms } from './savedRooms';
 import type { Design, PlannerStrings } from './types';
-import { closestGap } from './quickTools';
+import { closestGap } from './checks';
 
 type Model = ReturnType<typeof import('./roomModel').createModel>;
 export function modelView(

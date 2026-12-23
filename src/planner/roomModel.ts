@@ -2,6 +2,7 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import type { Design, FurnitureItem } from './types';
 import { footprint } from './footprint';
+import { doorRotation } from './checks';
 
 type State = { design: Design; selectedId: string | null };
 
@@ -361,7 +362,8 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
       }
       const { root } = objects.get(it.id)!;
       root.position.set(it.x + it.w / 2, 0, it.y + it.h / 2);
-      root.rotation.y = (-it.rotation * Math.PI) / 180;
+      const rotation = it.type === 'door' ? doorRotation(it, state.design.room) : it.rotation;
+      root.rotation.y = (-rotation * Math.PI) / 180;
       root.getObjectByName('selection')!.visible = state.selectedId === it.id;
     }
     paint();

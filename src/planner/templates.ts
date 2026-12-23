@@ -85,3 +85,13 @@ export function templateDesigns(labels: Record<FurnitureType, string>): Record<s
     },
   };
 }
+
+/** The parts of a design a visitor would lose; ids and labels are left out. */
+function layoutKey(design: Design): string {
+  return JSON.stringify([design.room.w, design.room.h, design.items.map((i) => [i.type, i.x, i.y, i.w, i.h, i.rotation])]);
+}
+
+export function isEdited(design: Design, untouched: Design[]): boolean {
+  const key = layoutKey(design);
+  return !untouched.some((candidate) => layoutKey(candidate) === key);
+}

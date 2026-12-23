@@ -23,6 +23,7 @@ export interface GateRequest {
 interface GateLabels {
   title: string;
   desc: string;
+  emailLabel: string;
   emailPlaceholder: string;
   submit: string;
   sending: string;
@@ -37,6 +38,7 @@ const labelsByLang: Record<'zh' | 'en', GateLabels> = {
   zh: {
     title: '把檔案寄到你的信箱',
     desc: '輸入 email，我們會把匯出的檔案寄給你，之後有新工具與風水指南也會通知你。',
+    emailLabel: '你的 email',
     emailPlaceholder: 'email@example.com',
     submit: '寄給我',
     sending: '處理中…',
@@ -49,6 +51,7 @@ const labelsByLang: Record<'zh' | 'en', GateLabels> = {
   en: {
     title: 'Send the file to your inbox',
     desc: 'Enter your email and we will send you the exported file, plus updates when new tools and guides launch.',
+    emailLabel: 'Your email',
     emailPlaceholder: 'email@example.com',
     submit: 'Email it to me',
     sending: 'Working…',
@@ -217,6 +220,7 @@ function renderPanel(request: GateRequest, labels: GateLabels, lang: string, mou
   emailInput.type = 'email';
   emailInput.required = true;
   emailInput.placeholder = labels.emailPlaceholder;
+  emailInput.setAttribute('aria-label', labels.emailLabel);
   emailInput.autocomplete = 'email';
   emailInput.value = prefill;
 

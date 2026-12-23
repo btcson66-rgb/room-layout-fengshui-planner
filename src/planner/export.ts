@@ -61,7 +61,7 @@ export interface ExportMetadata {
 }
 
 export function buildExportMetadata(design: Design, strings: PlannerStrings, date = new Date()): ExportMetadata {
-  const checks = runStructuralChecks(design, strings).map((warning) => `${warning.severity}: ${warning.message}`);
+  const checks = runStructuralChecks(design, strings).map((warning) => `${strings.severity[warning.severity]}: ${warning.message}`);
   return {
     title: strings.exportReport.title,
     exportedAt: new Intl.DateTimeFormat(strings.dateLocale ?? strings.locale ?? 'en-US', { dateStyle: 'medium' }).format(date),

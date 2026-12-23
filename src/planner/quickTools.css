@@ -67,3 +67,7 @@
 .rf-measure label:last-child {
   grid-column: 1/-1;
 }
+.rf-quick details p a {
+  display: inline-block;
+  line-height: 44px;
+}

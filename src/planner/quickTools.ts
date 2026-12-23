@@ -1,24 +1,8 @@
-import type { Design, FurnitureItem, PlannerStrings } from './types';
-import { runFengShuiChecks, runStructuralChecks } from './checks';
+import type { Design, PlannerStrings } from './types';
+import { closestGap, runFengShuiChecks, runStructuralChecks, TIGHT_GAP_CM } from './checks';
 import './quickTools.css';
 
-import { footprint } from './footprint';
-
-// Only compare facing edges with a shared projection. A gap is not a pathfinding result.
-export function closestGap(design: Design) {
-  const blocks = design.items.filter((i) => !['window', 'door', 'mirror'].includes(i.type)).map(footprint);
-  let nearest: { distance: number; a: FurnitureItem; b: FurnitureItem } | undefined;
-  blocks.forEach((a, i) => {
-    for (const b of blocks.slice(i + 1)) {
-      const dx = Math.max(a.x - b.x - b.w, b.x - a.x - a.w);
-      const dy = Math.max(a.y - b.y - b.h, b.y - a.y - a.h);
-      if (dx >= 0 && dy >= 0) continue;
-      const distance = Math.max(0, dx, dy);
-      if (!nearest || distance < nearest.distance) nearest = { distance, a, b };
-    }
-  });
-  return nearest;
-}
+import { keepInside } from './footprint';
 
 export function quickTools(
   svg: SVGSVGElement,
@@ -118,9 +102,7 @@ export function quickTools(
     if (action === 'right') item.x += 5;
     if (action === 'up') item.y -= 5;
     if (action === 'down') item.y += 5;
-    const box = footprint(item);
-    item.x += Math.max(0, Math.min(state.design.room.w - box.w, box.x)) - box.x;
-    item.y += Math.max(0, Math.min(state.design.room.h - box.h, box.y)) - box.y;
+    keepInside(item, state.design.room);
     refresh();
   });
   return () => {
@@ -129,10 +111,11 @@ export function quickTools(
     const alerts = runStructuralChecks(state.design, strings);
     const blocked = alerts.some((a) => a.id === 'door');
     const outside = alerts.some((a) => a.id === 'bounds');
+    const overlap = alerts.some((a) => a.id === 'overlap');
     const door = state.design.items.some((i) => i.type === 'door');
     const notes = runFengShuiChecks(state.design, strings);
     const status =
-      outside || blocked || (gap && gap.distance < 45)
+      outside || blocked || overlap || (gap && gap.distance < TIGHT_GAP_CM)
         ? '需調整'
         : !gap || gap.distance < 60
           ? '待確認'
@@ -141,6 +124,7 @@ export function quickTools(
       ? strings.furniture[gap.a.type] + ' ↔ ' + strings.furniture[gap.b.type] + ' ' + Math.floor(gap.distance) + ' cm'
       : '尚無相對家具';
     const parts = [status, gapText, door ? (blocked ? '移開門口家具' : '門口未見遮擋') : '未放門'];
+    if (overlap) parts.push('家具重疊');
     if (outside) parts.push('家具超出邊界');
     if (notes.some((a) => a.id === 'fs-bed-door')) parts.push('核對床與門');
     if (notes.some((a) => a.id === 'fs-mirror-bed')) parts.push('核對鏡面反射');
