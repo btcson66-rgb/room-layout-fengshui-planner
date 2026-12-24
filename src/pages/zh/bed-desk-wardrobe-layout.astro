@@ -1,4 +1,5 @@
 ---
+import { siteAuthorSchema } from '../../lib/articleSchema';
 import Layout from '../../components/Layout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Faq from '../../components/Faq.astro';
@@ -16,7 +17,7 @@ const jsonLd = [
     headline: '床桌衣櫃配置：排列順序、規劃距離與房型算例',
     description,
     inLanguage: 'zh-TW',
-    author: { '@type': 'Organization', name: 'RoomFeng' },
+    author: siteAuthorSchema,
     mainEntityOfPage: `${siteUrl}${canonical}`,
   },
   {

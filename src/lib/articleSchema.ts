@@ -1,12 +1,24 @@
 import { siteUrl } from '../data/site';
 
-/** Byline shared by every public page. The site is the author; it links to how the numbers are checked. */
-export const SITE_AUTHOR_NAME = 'RoomFeng';
-export const SITE_AUTHOR_PATH = '/about/#how-we-check';
-export const SITE_AUTHOR_PATH_EN = '/en/about/#how-we-check';
+/**
+ * Byline shared by every public page: the person who runs the site, linked to the About page.
+ * Do not add education, job titles or experience here unless the owner supplies them.
+ */
+export const SITE_AUTHOR_NAME = '賴佑齊';
+export const SITE_AUTHOR_PATH = '/about/#author';
+export const SITE_AUTHOR_PATH_EN = '/en/about/#author';
+export const HOW_WE_CHECK_PATH = '/about/#how-we-check';
+export const HOW_WE_CHECK_PATH_EN = '/en/about/#how-we-check';
+
+export const sitePublisherSchema = {
+  '@type': 'Organization',
+  name: 'RoomFeng',
+  url: `${siteUrl}/`,
+};
 
 export const siteAuthorSchema = {
-  '@type': 'Organization',
+  '@type': 'Person',
+  '@id': `${siteUrl}/about/#author`,
   name: SITE_AUTHOR_NAME,
   url: `${siteUrl}/about/`,
 };
@@ -32,7 +44,7 @@ export function techArticleSchema(input: TechArticleInput): Record<string, unkno
     datePublished: input.datePublished,
     dateModified: input.dateModified,
     author: siteAuthorSchema,
-    publisher: { '@type': 'Organization', name: 'RoomFeng', url: `${siteUrl}/` },
+    publisher: sitePublisherSchema,
     inLanguage: input.lang === 'zh' ? 'zh-TW' : 'en-US',
     mainEntityOfPage: `${siteUrl}${input.path}`,
   };

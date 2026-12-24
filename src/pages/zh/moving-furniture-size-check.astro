@@ -1,4 +1,5 @@
 ---
+import { siteAuthorSchema } from '../../lib/articleSchema';
 import Layout from '../../components/Layout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Faq from '../../components/Faq.astro';
@@ -17,7 +18,7 @@ const jsonLd = [
     headline: '搬家家具尺寸檢查：門寬、走廊轉角與電梯怎麼量',
     description,
     inLanguage: 'zh-TW',
-    author: { '@type': 'Organization', name: 'RoomFeng' },
+    author: siteAuthorSchema,
     mainEntityOfPage: `${siteUrl}${canonical}`,
   },
   {
