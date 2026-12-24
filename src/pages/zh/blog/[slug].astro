@@ -1,5 +1,5 @@
 ---
-import { SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, siteAuthorSchema } from '../../../lib/articleSchema';
+import { HOW_WE_CHECK_PATH, SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, siteAuthorSchema, sitePublisherSchema } from '../../../lib/articleSchema';
 import { getCollection, render } from 'astro:content';
 import guides from '../../../data/roomGuides.json';
 import EntrySightline from '../../../components/EntrySightline.astro';
@@ -158,6 +158,7 @@ const jsonLd: Record<string, unknown>[] = [
     datePublished: post.data.date.toISOString(),
     dateModified: post.data.updated.toISOString(),
     author: siteAuthorSchema,
+    publisher: sitePublisherSchema,
     inLanguage: 'zh-TW',
     mainEntityOfPage: `${siteUrl}${canonical}`,
   },
@@ -194,7 +195,7 @@ if (faqMatches.length > 0) {
         <p class="lead">{post.data.description}</p>
         {guide && image && <RoomGuide guide={guide} image={image} />}
         <p class="byline">
-          作者：{SITE_AUTHOR_NAME}（<a rel="author" href={SITE_AUTHOR_PATH}>數字怎麼核對</a>） ·
+          作者：<a rel="author" href={SITE_AUTHOR_PATH}>{SITE_AUTHOR_NAME}</a>（<a href={HOW_WE_CHECK_PATH}>數字怎麼核對</a>） ·
           發布時間：<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> ·
           更新時間：<time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time>
         </p>

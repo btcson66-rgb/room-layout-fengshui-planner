@@ -1,4 +1,5 @@
 ---
+import { SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, SITE_AUTHOR_PATH_EN } from '../lib/articleSchema';
 import { en } from '../i18n/en';
 import { zh } from '../i18n/zh';
 
@@ -46,7 +47,7 @@ const trustHref = (page: string) => lang === 'en' ? `/en/${page}/` : `/${page}/`
       )}
     </div>
     <p class="footer-site-stats" data-site-stats="roomfeng.win" data-lang={lang} hidden data-nosnippet></p>
-    <div class="footer-bottom"><p>&copy; 2026 RoomFeng. A Btcson Project.</p><p>{lang === 'en' ? 'Real dimensions before you buy or move.' : '先確認尺寸，再買、再搬。'}</p></div>
+    <div class="footer-bottom"><p>&copy; 2026 RoomFeng. A Btcson Project. {lang === 'en' ? 'Run by ' : '經營者：'}<a href={lang === 'en' ? SITE_AUTHOR_PATH_EN : SITE_AUTHOR_PATH}><span lang="zh-Hant">{SITE_AUTHOR_NAME}</span></a></p><p>{lang === 'en' ? 'Real dimensions before you buy or move.' : '先確認尺寸，再買、再搬。'}</p></div>
   </div>
 </footer>
 

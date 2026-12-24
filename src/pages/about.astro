@@ -2,6 +2,7 @@
 import Layout from '../components/Layout.astro';
 import Faq from '../components/Faq.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
+import { SITE_AUTHOR_NAME, siteAuthorSchema } from '../lib/articleSchema';
 
 const title = '關於 RoomFeng｜房間家具格局規劃網站';
 const description = '了解本網站如何協助租屋、搬家與購買家具前的尺寸檢查，並以民俗文化與空間舒適度角度提供風水格局參考。';
@@ -10,19 +11,20 @@ const faq = [
   { q: '風水內容代表保證結果嗎？', a: '不代表。風水相關文字只作民俗文化與空間舒適度參考，不保證財富、健康、人際、感情、運氣或任何結果。' },
   { q: '網站會上傳我的房間資料嗎？', a: '不會。房間規劃工具的草稿預設存在使用者瀏覽器 localStorage，不會上傳到本網站伺服器。' },
 ];
-const teamProfile = {
+const siteProfile = {
   '@type': 'Organization',
-  name: 'Btcson Project',
-  url: 'https://roomfeng.win/about/',
-  description: 'Btcson Project 獨立維護 RoomFeng，製作房間配置工具、家具尺寸檢查與民俗風水文化參考內容。',
+  name: 'RoomFeng',
+  url: 'https://roomfeng.win/',
+  email: 'contact@roomfeng.win',
+  founder: siteAuthorSchema,
 };
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebPage',
+  '@type': 'AboutPage',
   name: title,
   description,
   url: 'https://roomfeng.win/about/',
-  mainEntity: teamProfile,
+  mainEntity: siteProfile,
 };
 ---
 
@@ -33,8 +35,10 @@ const jsonLd = {
         <h1>關於 RoomFeng</h1>
         <p class="lead">RoomFeng 幫你在租屋、搬家或下單買家具前，先用自己的尺寸排一次房間。</p>
         <p>在 <a href="/zh/room-layout-planner/">房間格局規劃工具</a> 輸入室內淨長與淨寬，再放進床、書桌、衣櫃和門窗。工具會按比例畫出配置，讓你先查看家具是否超出邊界、門片打開會不會碰到家具，以及主要走道剩多少空間。草稿存在你自己的瀏覽器。</p>
+        <h2 id="author">誰在做這個網站</h2>
+        <p>RoomFeng 由<strong>{SITE_AUTHOR_NAME}</strong>（Btcson Project）獨立經營，全站的指南、工具與更正都由本人負責。發現數字不對，或範例和你家的情況差很多，都可以直接寫信到 <!--email_off--><a href="mailto:contact@roomfeng.win">contact@roomfeng.win</a><!--/email_off-->。</p>
         <h2 id="how-we-check">數字怎麼核對</h2>
-        <p>RoomFeng 由 Btcson Project 獨立維護。我們不靠頭銜說服你：指南會寫出量哪裡、怎麼算，你拿一把捲尺就能照著驗算。</p>
+        <p>我們不靠頭銜說服你：指南會寫出量哪裡、怎麼算，你拿一把捲尺就能照著驗算。</p>
         <ul>
           <li><strong>先量再下結論。</strong>先列出要量的位置，再用一組寫明的假設尺寸試排，逐項看門片、抽屜、椅子和走道剩多少空間。範例房間是示意，不是某個住家的實測。</li>
           <li><strong>圖照公分數畫。</strong>文章裡的平面示意圖直接由尺寸資料產生。家具超出房間、互相重疊，或圖和內文的尺寸對不上，檢查程式就會擋下來。</li>
@@ -48,7 +52,7 @@ const jsonLd = {
         <h2>網站的收入</h2>
         <p>本站沒有聯盟行銷連結，也不放代賣商品。網站可能顯示 Google 廣告，另外販售自己製作的數位商品；兩者都不影響文章與工具的結論。</p>
         <h2>English summary</h2>
-        <p>RoomFeng is maintained independently by Btcson Project for renters, movers, and furniture buyers. Try the <a href="/en/room-layout-planner/">room planner</a> with your own measurements or read <a href="/en/about/">how we check our numbers</a>.</p>
+        <p>RoomFeng is run independently by <span lang="zh-Hant">{SITE_AUTHOR_NAME}</span> (Btcson Project) for renters, movers, and furniture buyers. Try the <a href="/en/room-layout-planner/">room planner</a> with your own measurements or read <a href="/en/about/">how we check our numbers</a>.</p>
       </article>
       <div class="cta-band">
         <p>可直接使用房間格局規劃工具，或查看網站政策與民俗文化參考限制。</p>
