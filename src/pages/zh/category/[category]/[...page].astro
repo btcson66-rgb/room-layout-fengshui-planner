@@ -154,7 +154,7 @@ if (isHubPage && hub.faq.length > 0) {
 
       <section class="card" aria-labelledby="category-posts">
         <h2 id="category-posts">{page.currentPage === 1 ? '全部文章' : `全部文章（第 ${page.currentPage} 頁）`}</h2>
-        {page.total === 0 && <p>這個分類目前沒有完成內容品質重寫的公開文章。請先使用上方工具；舊稿會在補足實測流程、案例與限制後再重新評估。</p>}
+        {page.total === 0 && <p>這個分類目前沒有文章，可以先用<a href="/zh/room-layout-planner/">房間家具配置工具</a>，或看<a href="/zh/blog/">全部文章</a>。</p>}
         <div class="post-list">
           {page.data.map((post) => (
             <article>

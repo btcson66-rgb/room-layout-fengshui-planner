@@ -1,4 +1,4 @@
-import { legacyCoverageRedirects } from '../../src/data/legacyCoverageRedirects.mjs';
+import { legacyCoverageRedirects, RETIRED_TOPIC_NOTE } from '../../src/data/legacyCoverageRedirects.mjs';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -161,7 +161,7 @@ test('Markdown 連結改寫外掛只改寫轉址來源，連回自己時拆掉�
   assert.doesNotMatch(html, /old-a|old-b/);
   assert.equal(selfPathForFile(fileURL), '/zh/blog/self/');
 });
-test('retired article routes have a matching section on a retained guide', async () => {
+test('retired article routes lead to a retained guide, with a matching section unless its topic was retired', async () => {
   const articles = legacyCoverageRedirects.filter(({ from }) =>
     /^[/]zh[/]blog[/][a-z0-9-]+[/]$/.test(from) && !/[/][0-9]+[/]$/.test(from)
     && ![
@@ -171,13 +171,19 @@ test('retired article routes have a matching section on a retained guide', async
     ].includes(from));
   assert.equal(articles.length, 341);
   const headings = new Map();
+  let retiredTopics = 0;
   for (const { to, note } of articles) {
     const slug = to.split('/')[3];
     assert.ok(reviewReadyBlogSlugs.has(slug), to);
+    if (note === RETIRED_TOPIC_NOTE) {
+      retiredTopics += 1;
+      continue;
+    }
     if (!headings.has(slug)) {
       const md = await readFile(join(blogRoot, slug + '.md'), 'utf8');
       headings.set(slug, new Set(md.split(/\r?\n/)));
     }
     assert.ok(headings.get(slug).has('## ' + note), to + ' ' + note);
   }
+  assert.equal(retiredTopics, 275);
 });

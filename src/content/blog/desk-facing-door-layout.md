@@ -169,4 +169,4 @@ plans:
 
 ## 參考資料
 
-- 美國國家消防協會：居家逃生計畫：用於房門、窗戶和出口路徑保持可用的檢查。
+- [美國國家消防協會：居家逃生計畫](https://content.nfpa.org/-/media/project/storefront/catalog/files/safety-tip-sheets/easy-to-read/etrescapeplanenglish.pdf)：用於房門、窗戶和出口路徑保持可用的檢查。

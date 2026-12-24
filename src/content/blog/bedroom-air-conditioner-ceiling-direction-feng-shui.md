@@ -2,7 +2,7 @@
 title: "冷氣裝在床頭上方怎麼辦？出風角度與床位移動距離"
 description: "冷氣在床頭上方不一定要移床：用出風高度差除以下傾角算出冷風落點，再用紙條確認。附出風角度與落點距離表，以及導風板、移床與濾網站位的做法。"
 date: "2026-09-03"
-updated: "2026-12-04"
+updated: "2026-12-24"
 category: "feng-shui"
 structure: "answer-first"
 tags: [臥室風水, 冷氣位置, 床頭, 出風角度]
@@ -59,7 +59,7 @@ howToSteps:
 4. **把床水平移開**：用上面的算法，落點在枕頭，才把床沿牆橫移，讓頭離開風路；移之前確認新床頭不對門、不在窗下，也不要擋住門窗與走道。
 5. **枕頭換到床的另一端**：最後手段，等於讓冷氣變成在床尾，換之前一樣確認新床頭的位置。
 
-不要在冷氣前面掛布或放高櫃擋風：會擋住回風，讓機器效率變差，也讓清潔更難。回風與衣櫃的距離另見 [冷氣回風與衣櫃的留空](/zh/blog/bedroom-air-conditioner-wardrobe-clearance-feng-shui/#先看說明書的周圍空間再看櫃頂放了什麼)，冷氣與床的整體配置見 [臥室冷氣配置](/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/#冷氣在床側或床尾)。
+不要在冷氣前面掛布或放高櫃擋風：會擋住回風，讓機器效率變差，也讓清潔更難。回風與衣櫃的距離另見 [冷氣回風與衣櫃的留空](/zh/blog/bedroom-air-conditioner-wardrobe-clearance-feng-shui/#先看說明書的周圍空間再看櫃頂放了什麼)，冷氣裝在床側或床尾的差別見下方 [冷氣在床側或床尾](#冷氣在床側或床尾)。
 
 ## 濾網與維修站位：床頭上方最容易被忽略
 
@@ -166,12 +166,9 @@ howToSteps:
 
 [US EPA：Care for Your Air](https://www.epa.gov/indoor-air-quality-iaq/care-your-air-guide-indoor-air-quality)：空調濾網依說明清潔或更換、室內濕度 30% 到 50%。本文是民俗文化與空間配置整理；出風高度 220 公分與枕頭高度 70 公分是示範假設，落點算法是簡化的幾何，不取代冷氣原廠說明、電氣安全或專業維修判斷。
 
-- 美國環保署：Improving Indoor Air Quality：污染源控制、通風、空氣清淨與過濾三個策略，污染源控制通常最有效。
-- CPSC：Window Covering Cords：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。
-- 美國環保署：What Can I Do to Improve Indoor Air Quality in My Home?：控制濕度、保持在 60% 以下（理想 30% 到 50%）。
-- OSHA：Computer Workstations—Monitors：眩光、螢幕位置與觀看距離背景。
-- 本文供空間配置與民俗文化參考，不取代職業安全、視光、設備或電氣專業建議。
-- 本文不提供冷氣排水施工方法或坡度數值，請以設備說明和合格技術人員判斷為準。
-- 本文供空間配置與民俗文化參考，不取代電氣、設備或醫療建議。
-- 本文供民俗文化與房間配置參考，不取代設備手冊、電氣安全或維修人員判斷。
+- [美國環保署：Improving Indoor Air Quality](https://www.epa.gov/indoor-air-quality-iaq/improving-indoor-air-quality)：污染源控制、通風、空氣清淨與過濾三個策略，污染源控制通常最有效。
+- [CPSC：Window Covering Cords](https://www.cpsc.gov/gocordless)：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。
+- [美國環保署：What Can I Do to Improve Indoor Air Quality in My Home?](https://www.epa.gov/indoor-air-quality-iaq/what-can-i-do-improve-indoor-air-quality-my-home)：控制濕度、保持在 60% 以下（理想 30% 到 50%）。
+- [OSHA：Computer Workstations—Monitors](https://www.osha.gov/etools/computer-workstations/components/monitors)：眩光、螢幕位置與觀看距離背景。
+- 本文不提供冷氣排水的施工方法或坡度數值，請以設備說明書和合格技術人員的判斷為準。
 
