@@ -2,7 +2,7 @@
 title: "小房間收納怎麼分區？先盤點 30 件常用物品再買收納盒"
 description: "不要先買收納盒。先列出每天會拿的 30 件物品，分成五個存放區，再依剩餘空間決定盒子尺寸。"
 date: "2026-06-28"
-updated: "2026-12-22"
+updated: "2026-12-24"
 category: "room-planning"
 tags:
   - 小房間收納
@@ -235,18 +235,6 @@ relatedPosts: ["furniture-measurement-checklist", "room-circulation-width-guide"
 
 租屋格局還沒確定時，可先用 [租屋房間配置工具](/zh/rental-room-layout/) 比較可逆方案，例如獨立推車、既有家具內部分隔與不破壞牆面的整理方式；任何壁面固定仍須遵守租約與產品說明。
 
-## 寵物睡墊、圍籠與蚊帳的界線
-
-先在地上標出寵物籠門打開和睡墊抽出的範圍，別讓人下床時踩進這一區。蚊帳垂邊收在床沿內，試走到房門，檢查會不會勾住籠門。若使用電蚊香，先核對產品標示的空間、通風與寵物限制，避開寢具和寵物活動區。
-
-## 遊戲圍欄、玩具與寵物碗分開放
-
-以圍欄完全展開的尺寸畫線，留下開門和大人蹲下的空間。把桌遊小件跟寵物玩具分盒，遠離幼兒和寵物能碰到的位置。飲水碗下面放可抽洗的托盤，與玩具箱、電源和主要通道分開。收起圍欄後要有不會傾倒的固定位置。
-
-## 客廳兼工作區，收起來後還剩多少路？
-
-先量縫紉機送布方向和模型火車桌四周需要的操作深度，再替手作推車畫停放格，輪子鎖好後試走一圈。吉他和琴架避開門後與踢腳動線。若考慮放 3D 印表機，要先確認設備要求的獨立通風與隔離條件，無法達成時就別把共用客廳當列印區。
-
 ## 常見問題
 
 ### 小房間收納怎麼做最有效？
@@ -281,12 +269,11 @@ relatedPosts: ["furniture-measurement-checklist", "room-circulation-width-guide"
 
 家具防傾倒原則參考美國消費品安全委員會 Anchor It! 公開資料，查閱日期為 2026-07-15。家具荷重、牆體、固定件、租約與當地安全要求各不相同，請依產品說明與現場條件處理。本文提供空間盤點與測試方法，不取代施工、消防或兒童安全專業意見。
 
-- 衛生福利部：居家環境檢核表：防滑鞋底、容易上下床、從床上開關燈、地毯踏墊不捲邊、電線收好。
-- 國立臺灣工藝研究發展中心：金工飾品的保養秘籍（國家工藝檢測修護知識網）：汗水與溫泉水、沾濕擦乾、細纖維布、分別收納、乾燥劑、中性清潔劑。
-- 高雄市政府財政局動產質借所：鑽石辨識及珠寶首飾保養：溫水與溫和肥皂、忌牙膏與漂白水、分開收納、檢查鑲嵌。珠寶的保養請依材質與店家建議。
-- 內政部：地震頻傳，居家應注意家具防震安全！：高櫃用 L 型五金或伸縮撐桿固定、重物放下層、動線通暢。
-- NFPA：Plan Your Home Fire Escape：每個房間兩條出路、門窗不被擋住。
-- CPSC：CPSC Approves New Federal Safety Standard for Dressers and Other Clothing Storage Units（新聞稿）：衣物收納家具傾倒風險、穩定度測試條件（多個抽屜打開、攀爬）。美國標準。
-- NFPA：Plan Your Home Fire Escape（PDF）：每個房間兩個出口、門窗不被擋住。
-- 宜家臺灣：臥室衣物收納系統挑選指南：先量空間、用膠帶標出輪廓模擬、衣櫃前走道至少 60 公分、小臥室優先推拉門。它談衣櫃，沒有談鞋櫃。
+- [衛生福利部：居家環境檢核表](https://www.mohw.gov.tw/dl-22891-451eccb9-6e3f-4faa-9cb3-4c9cd88f36fa.html)：防滑鞋底、容易上下床、從床上開關燈、地毯踏墊不捲邊、電線收好。
+- [國立臺灣工藝研究發展中心：金工飾品的保養秘籍](https://cci.ntcri.gov.tw/Learn/Detail/127)（國家工藝檢測修護知識網）：汗水與溫泉水、沾濕擦乾、細纖維布、分別收納、乾燥劑、中性清潔劑。
+- [高雄市政府財政局動產質借所：鑽石辨識及珠寶首飾保養](https://mps.kcg.gov.tw/cp.aspx?n=46D069D48AFF9D81)：溫水與溫和肥皂、忌牙膏與漂白水、分開收納、檢查鑲嵌。珠寶的保養請依材質與店家建議。
+- [內政部：地震頻傳，居家應注意家具防震安全！](https://www.moi.gov.tw/News_Content.aspx?Create=1&n=2&s=328537)：高櫃用 L 型五金或伸縮撐桿固定、重物放下層、動線通暢。
+- [NFPA：Plan Your Home Fire Escape](https://content.nfpa.org/-/media/project/storefront/catalog/files/safety-tip-sheets/easy-to-read/etrescapeplanenglish.pdf)：每個房間兩條出路、門窗不被擋住。
+- [CPSC：CPSC Approves New Federal Safety Standard for Dressers and Other Clothing Storage Units](https://www.cpsc.gov/Newsroom/News-Releases/2023/CPSC-Approves-New-Federal-Safety-Standard-for-Dressers-and-Other-Clothing-Storage-Units-Rule-Aims-to-Reduce-Injuries-and-Deaths-Associated-with-Tip-Overs)（新聞稿）：衣物收納家具傾倒風險、穩定度測試條件（多個抽屜打開、攀爬）。美國標準。
+- [宜家臺灣：臥室衣物收納系統挑選指南](https://www.ikea.com.tw/zh/rooms/bedroom/how-to/step-by-step-find-your-perfect-clothes-storage-system)：先量空間、用膠帶標出輪廓模擬、衣櫃前走道至少 60 公分、小臥室優先推拉門。它談衣櫃，沒有談鞋櫃。
 

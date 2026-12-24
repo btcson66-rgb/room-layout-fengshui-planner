@@ -159,4 +159,4 @@ relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage", "humid-bed
 
 ## 參考資料
 
-- NFPA：Plan Your Home Fire Escape：每個房間兩條出路、門窗不被擋住。文中的 40 公分站位、55 公分拉出距離與 6 公分餘量，是示意例的假設，不是標準。
+- [NFPA：Plan Your Home Fire Escape](https://content.nfpa.org/-/media/project/storefront/catalog/files/safety-tip-sheets/easy-to-read/etrescapeplanenglish.pdf)：每個房間兩條出路、門窗不被擋住。文中的 40 公分站位、55 公分拉出距離與 6 公分餘量，是示意例的假設，不是標準。

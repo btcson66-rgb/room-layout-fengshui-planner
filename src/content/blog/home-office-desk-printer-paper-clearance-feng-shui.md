@@ -2,7 +2,7 @@
 title: "書桌印表機放哪裡不擋動線？出紙空間、線材與取紙站位"
 description: 書桌印表機放桌旁貼牆的窄層架最省事：出紙托盤要算進外框，取紙站位留 60 公分深、離房門掃過範圍外。附 240 × 300 公分工作區平面圖。
 date: 2026-09-01
-updated: "2026-12-03"
+updated: "2026-12-24"
 category: room-planning
 structure: answer-first
 tags: [居家辦公風水, 印表機位置, 書桌動線, 紙張收納]
@@ -92,7 +92,7 @@ OSHA 的工作站資料提醒常用物品要放在容易拿到的地方、桌下
 
 ## 相關工具與參考資料
 
-文章中提到的設備尺寸只是測試數字，不是品牌規格。若桌面文件也造成視線問題，可參考 [書桌文件架視距](/zh/blog/home-office-monitor-feng-shui/)；若桌後線材受壓，參考 [螢幕離牆與線材空間](/zh/blog/home-office-monitor-feng-shui/#書桌太淺螢幕貼牆)。
+文章中提到的設備尺寸只是測試數字，不是品牌規格。若桌面文件也造成視線問題，可參考 [螢幕高度與視距](/zh/blog/home-office-monitor-feng-shui/)；若桌後線材受壓，參考 [螢幕離牆與線材空間](/zh/blog/home-office-monitor-feng-shui/#書桌太淺螢幕貼牆)。
 
 - [OSHA：Computer Workstations](https://www.osha.gov/etools/computer-workstations/)
 - [OSHA：Computer Workstations—Desks](https://www.osha.gov/etools/computer-workstations/components/desks)
@@ -102,5 +102,5 @@ OSHA 的工作站資料提醒常用物品要放在容易拿到的地方、桌下
 
 ## 參考資料
 
-- OSHA：Computer Workstations — Purchasing Guide：桌面深度要讓螢幕離眼睛至少 20 英吋。它沒有談印表機。
-- OSHA：Computer Workstations — Workstation Environment：電腦周邊設備（例如雷射印表機）可能釋放污染物，要放在通風良好處。文中印表機、鍵盤與矮櫃尺寸是示意例的假設，不是標準。本文僅作空間安排與民俗參考，不保證任何運勢，也不取代產品說明與專業意見。
+- [OSHA：Computer Workstations — Purchasing Guide](https://www.osha.gov/etools/computer-workstations/checklists/purchasing-guide)：桌面深度要讓螢幕離眼睛至少 20 英吋。它沒有談印表機。
+- [OSHA：Computer Workstations — Workstation Environment](https://www.osha.gov/etools/computer-workstations/workstation-environment)：電腦周邊設備（例如雷射印表機）可能釋放污染物，要放在通風良好處。文中印表機、鍵盤與矮櫃尺寸是示意例的假設，不是標準。本文僅作空間安排與民俗參考，不保證任何運勢，也不取代產品說明與專業意見。

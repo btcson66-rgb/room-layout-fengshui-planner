@@ -28,7 +28,10 @@ export function isLiveMeasurementUrl(value) {
     return /\/collect$/.test(pathname);
   }
   // Google Ads / signals hits: www.google.com/ads/ga-audiences, /pagead/…; www.google.com.tw too.
-  if (/(?:^|\.)google\.[a-z.]+$/.test(hostname)) return /^\/(?:ads|pagead)\//.test(pathname);
+  // gtag.js also sends the same GA4 hit to www.google.com/g/collect (and /ccm/collect for
+  // consent mode) when google-analytics.com cannot be reached, which is exactly what this
+  // gate causes. Until 2026-12-24 that second copy still reached the live property.
+  if (/(?:^|\.)google\.[a-z.]+$/.test(hostname)) return /^\/(?:(?:ads|pagead)\/|(?:g|j|ccm|rmkt)\/collect)/.test(pathname);
   // Ad requests, ad frames, impression and click beacons.
   if (rootMatches(hostname, 'doubleclick.net')) return true;
   if (rootMatches(hostname, 'adtrafficquality.google')) return true;
@@ -63,6 +66,10 @@ export const LIGHTHOUSE_BLOCKED_URL_PATTERNS = Object.freeze([
   '*googlesyndication.com/getconfig/*',
   '*.google.com/ads/*',
   '*.google.com/pagead/*',
+  '*.google.*/g/collect*',
+  '*.google.*/j/collect*',
+  '*.google.*/ccm/collect*',
+  '*.google.*/rmkt/collect*',
 ]);
 
 /**

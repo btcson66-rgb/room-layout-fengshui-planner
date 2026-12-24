@@ -184,8 +184,8 @@ plans:
 
 ## 參考資料
 
-- 經濟部標準檢驗局花蓮分局：如何安全選購及使用家庭常見小電器：避免潮濕環境、勿超載、定期檢查電線插頭機體。
-- CPSC：Anchor It!：依說明固定家具與電視、防傾倒五金、移走引誘攀爬的物品。
-- 內政部：地震頻傳，居家應注意家具防震安全！（建築研究所）：高櫃以 L 型五金、伸縮撐桿固定。
-- U.S. Fire Administration：Home Fire Escape Plans：每個房間找出兩個出口、確認門窗沒被擋住。
-- CPSC：Window Covering Cords：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。
+- [經濟部標準檢驗局花蓮分局：如何安全選購及使用家庭常見小電器](https://www.bsmi.gov.tw/wSite/ct?ctNode=7945&mp=1&xItem=127376)：避免潮濕環境、勿超載、定期檢查電線插頭機體。
+- [CPSC：Anchor It!](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/AnchorItgov)：依說明固定家具與電視、防傾倒五金、移走引誘攀爬的物品。
+- [內政部：地震頻傳，居家應注意家具防震安全！](https://www.moi.gov.tw/News_Content.aspx?Create=1&n=2&s=328537)（建築研究所）：高櫃以 L 型五金、伸縮撐桿固定。
+- [U.S. Fire Administration：Home Fire Escape Plans](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/index.html)：每個房間找出兩個出口、確認門窗沒被擋住。
+- [CPSC：Window Covering Cords](https://www.cpsc.gov/gocordless)：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。

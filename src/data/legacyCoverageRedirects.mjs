@@ -1,4 +1,6 @@
 // 僅收錄已退役且有對應內容的網址。保留確切分頁，避免攔截新文章。
+// 這些短文多半講清潔、換耗材，主題和目標指南不同，內文不再代為收錄；轉址保留，讀者仍會到同一空間的指南。
+export const RETIRED_TOPIC_NOTE = '短文已下架，轉到同一空間的配置指南';
 const groups = [
   { to: '/zh/blog/living-room-wall-clock-feng-shui/', note: '歷史搜尋網址對應現有同主題文章', from: ['/zh/blog/living-room-clock-feng-shui/'] },
   { to: '/zh/blog/balcony-air-conditioner-outdoor-unit-feng-shui/', note: '歷史搜尋網址對應現有同主題文章', from: ['/zh/blog/balgaard-air-conditioner-outdoor-unit-feng-shui/'] },
@@ -42,7 +44,7 @@ const groups = [
   },
   {
     to: '/zh/blog/balcony-layout-guide/',
-    note: '陽台地磚、地漏與花盆排水',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/balcony-clothesline-pulley-maintenance-feng-shui/',
       '/zh/blog/balcony-electric-bug-zapper-cleaning-feng-shui/',
@@ -56,7 +58,7 @@ const groups = [
   },
   {
     to: '/zh/blog/bathroom-hair-dryer-feng-shui/',
-    note: '刮鬍刀、吹風機與免治座的清潔位置',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/bathroom-bidet-deodorizing-filter-cleaning-feng-shui/',
       '/zh/blog/bathroom-bidet-remote-control-cleaning-feng-shui/',
@@ -72,7 +74,7 @@ const groups = [
   },
   {
     to: '/zh/blog/bathroom-shower-doorway-clearance-feng-shui/',
-    note: '淋浴門軌、排水蓋和蓮蓬頭清理順序',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/bathroom-bath-overflow-cover-cleaning-feng-shui/',
       '/zh/blog/bathroom-hand-shower-head-cleaning-feng-shui/',
@@ -99,7 +101,7 @@ const groups = [
   },
   {
     to: '/zh/blog/bathroom-toilet-ventilation-feng-shui/',
-    note: '鏡面結露和洗手台積水怎麼分辨？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/bathroom-mirror-condensation-feng-shui/',
       '/zh/blog/bathroom-mirror-feng-shui/',
@@ -115,7 +117,7 @@ const groups = [
   },
   {
     to: '/zh/blog/bathroom-toilet-ventilation-feng-shui/',
-    note: '馬桶水箱、座圈與供水管的檢查順序',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/bathroom-toilet-bowl-trapway-cleaning-feng-shui/',
       '/zh/blog/bathroom-toilet-bowl-waterline-cleaning-feng-shui/',
@@ -134,7 +136,7 @@ const groups = [
   },
   {
     to: '/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/',
-    note: '百葉窗拉繩、窗框密封條和結露',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/bedroom-window-blind-cord-cleaning-feng-shui/',
       '/zh/blog/bedroom-window-condensation-cleaning-feng-shui/',
@@ -145,7 +147,7 @@ const groups = [
   },
   {
     to: '/zh/blog/bedroom-mattress-height-feng-shui/',
-    note: '床墊翻轉和寢具換洗需要多少地方？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/bedroom-bed-pad-drying-feng-shui/',
       '/zh/blog/bedroom-bed-sheet-cleaning-feng-shui/',
@@ -163,7 +165,7 @@ const groups = [
   },
   {
     to: '/zh/blog/bedside-table-feng-shui/',
-    note: '床頭燈、小風扇與抽屜的清潔順序',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/bedroom-bedside-drawer-handle-cleaning-feng-shui/',
       '/zh/blog/bedroom-bedside-fan-dust-cleaning-feng-shui/',
@@ -181,7 +183,7 @@ const groups = [
   },
   {
     to: '/zh/blog/dining-room-table-chair-clearance-feng-shui/',
-    note: '餐椅腳、桌板接縫與餐墊怎麼整理？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/dining-room-chair-armrest-cleaning-feng-shui/',
       '/zh/blog/dining-room-chair-back-cleaning-feng-shui/',
@@ -201,7 +203,7 @@ const groups = [
   },
   {
     to: '/zh/blog/entryway-robot-vacuum-feng-shui/',
-    note: '吸塵器濾網的拆取空間',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/entryway-vacuum-cleaner-filter-cleaning-feng-shui/',
     ],
@@ -220,7 +222,7 @@ const groups = [
   },
   {
     to: '/zh/blog/entryway-screen-feng-shui/',
-    note: '玄關門框、門檻與門鈴怎麼維護？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/entryway-door-bottom-dust-cleaning-feng-shui/',
       '/zh/blog/entryway-door-closer-cleaning-feng-shui/',
@@ -245,7 +247,7 @@ const groups = [
   },
   {
     to: '/zh/blog/entryway-shoe-cabinet-feng-shui/',
-    note: '鞋櫃層板、雨傘盤與落塵區',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/entryway-hand-sanitizer-storage-feng-shui/',
       '/zh/blog/entryway-shoe-cabinet-door-panel-cleaning-feng-shui/',
@@ -265,7 +267,7 @@ const groups = [
   },
   {
     to: '/zh/blog/humid-bedroom-layout/',
-    note: '除濕機在客廳移動時怎麼保護地板？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/living-room-dehumidifier-cord-feng-shui/',
       '/zh/blog/living-room-dehumidifier-drainage-feng-shui/',
@@ -278,7 +280,7 @@ const groups = [
   },
   {
     to: '/zh/blog/kitchen-countertop-zoning-feng-shui/',
-    note: '咖啡機與微波爐的拆洗空間',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/kitchen-coffee-grinder-cleaning-feng-shui/',
       '/zh/blog/kitchen-coffee-machine-brew-head-cleaning-feng-shui/',
@@ -294,7 +296,7 @@ const groups = [
   },
   {
     to: '/zh/blog/kitchen-countertop-zoning-feng-shui/',
-    note: '小家電清完要放在哪裡？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/kitchen-air-fryer-basket-cleaning-feng-shui/',
       '/zh/blog/kitchen-blender-blade-cleaning-feng-shui/',
@@ -315,7 +317,7 @@ const groups = [
   },
   {
     to: '/zh/blog/kitchen-fridge-feng-shui/',
-    note: '冰箱內層、製冰盒與飲水口怎麼清理？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/kitchen-freezer-drawer-cleaning-feng-shui/',
       '/zh/blog/kitchen-refrigerator-crisper-drawer-cleaning-feng-shui/',
@@ -343,7 +345,7 @@ const groups = [
   },
   {
     to: '/zh/blog/kitchen-sink-feng-shui/',
-    note: '水槽濾網與龍頭底座的清潔順序',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/kitchen-sink-drain-strainer-cleaning-feng-shui/',
       '/zh/blog/kitchen-sink-faucet-base-cleaning-feng-shui/',
@@ -363,7 +365,7 @@ const groups = [
   },
   {
     to: '/zh/blog/kitchen-upper-cabinet-feng-shui/',
-    note: '調味罐、乾貨櫃和抽屜怎麼分區清理？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/kitchen-bread-box-cleaning-feng-shui/',
       '/zh/blog/kitchen-cabinet-door-cleaning-feng-shui/',
@@ -421,7 +423,7 @@ const groups = [
   },
   {
     to: '/zh/blog/living-room-coffee-table-feng-shui/',
-    note: '茶几玻璃、邊櫃和展示物的整理順序',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/living-room-bookshelf-bottom-cleaning-feng-shui/',
       '/zh/blog/living-room-candle-storage-feng-shui/',
@@ -477,7 +479,7 @@ const groups = [
   },
   {
     to: '/zh/blog/small-room-storage-zones/',
-    note: '客廳兼工作區，收起來後還剩多少路？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/living-room-3d-printer-feng-shui/',
       '/zh/blog/living-room-craft-cart-feng-shui/',
@@ -488,7 +490,7 @@ const groups = [
   },
   {
     to: '/zh/blog/small-room-storage-zones/',
-    note: '寵物睡墊、圍籠與蚊帳的界線',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/bedroom-electric-mosquito-repellent-cleaning-feng-shui/',
       '/zh/blog/bedroom-electric-mosquito-repellent-feng-shui/',
@@ -499,7 +501,7 @@ const groups = [
   },
   {
     to: '/zh/blog/small-room-storage-zones/',
-    note: '遊戲圍欄、玩具與寵物碗分開放',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/living-room-board-game-storage-feng-shui/',
       '/zh/blog/living-room-pet-feeding-area-feng-shui/',
@@ -511,7 +513,7 @@ const groups = [
   },
   {
     to: '/zh/blog/sofa-back-door-window-feng-shui/',
-    note: '沙發坐墊、地毯與腳凳怎麼留清理位置？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/living-room-cushion-cover-cleaning-feng-shui/',
       '/zh/blog/living-room-cushion-storage-feng-shui/',
@@ -530,7 +532,7 @@ const groups = [
   },
   {
     to: '/zh/blog/stove-facing-door-feng-shui/',
-    note: '爐具與抽油煙機要從哪一側清？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/kitchen-cooktop-control-panel-cleaning-feng-shui/',
       '/zh/blog/kitchen-gas-stove-burner-cap-cleaning-feng-shui/',
@@ -564,7 +566,7 @@ const groups = [
   },
   {
     to: '/zh/blog/wardrobe-placement-bedroom/',
-    note: '衣櫃、斗櫃與抽屜滑軌怎麼留清潔空間？',
+    note: RETIRED_TOPIC_NOTE,
     from: [
       '/zh/blog/bedroom-closet-door-bottom-seal-cleaning-feng-shui/',
       '/zh/blog/bedroom-closet-door-track-dust-cleaning-feng-shui/',
