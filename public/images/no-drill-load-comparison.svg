@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-labelledby="title desc" font-family="sans-serif">
+  <title id="title">不鑽孔的四種承重方式各能掛幾件大衣</title>
+  <desc id="desc">以每件 2 公斤的大衣計算，承重取自文中連結的產品標示：大型無痕掛鉤 2.2 公斤掛 1 件；門後掛鉤一個鉤 4 公斤掛 2 件；伸縮桿拉到 280 公分時 8 公斤掛 4 件，拉到 190 公分時 15 公斤掛 7 件，只拉到 110 公分時 45 公斤掛 22 件；落地衣架 20 公斤掛 10 件。</desc>
+  <rect width="640" height="800" rx="20" fill="#f7f4eb"/>
+  <rect x="22" y="22" width="596" height="38" rx="8" fill="#b54a46" fill-opacity=".14"/>
+  <text x="36" y="50" font-size="26" font-weight="700" text-anchor="start" fill="#913835">黏在牆上</text>
+  <text x="36" y="94" font-size="26" font-weight="600" text-anchor="start" fill="#26352e">大型無痕掛鉤</text>
+  <text x="604" y="94" font-size="28" font-weight="700" text-anchor="end" fill="#913835">2.2 公斤</text>
+  <path d="M 47 112 v -6" stroke="#b54a46" stroke-width="2.5" fill="none"/><path d="M 47 112 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b54a46"/><path d="M 47 121 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <rect x="22" y="160" width="596" height="38" rx="8" fill="#b54a46" fill-opacity=".14"/>
+  <text x="36" y="188" font-size="26" font-weight="700" text-anchor="start" fill="#913835">掛在門上</text>
+  <text x="36" y="232" font-size="26" font-weight="600" text-anchor="start" fill="#26352e">門後掛鉤，一個鉤</text>
+  <text x="604" y="232" font-size="28" font-weight="700" text-anchor="end" fill="#913835">4 公斤</text>
+  <path d="M 47 250 v -6" stroke="#b54a46" stroke-width="2.5" fill="none"/><path d="M 47 250 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b54a46"/><path d="M 47 259 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 73 250 v -6" stroke="#b54a46" stroke-width="2.5" fill="none"/><path d="M 73 250 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b54a46"/><path d="M 73 259 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <rect x="22" y="298" width="596" height="38" rx="8" fill="#b98324" fill-opacity=".14"/>
+  <text x="36" y="326" font-size="26" font-weight="700" text-anchor="start" fill="#7d560f">撐在兩面牆之間</text>
+  <text x="36" y="370" font-size="26" font-weight="600" text-anchor="start" fill="#26352e">伸縮桿拉到 280 公分</text>
+  <text x="604" y="370" font-size="28" font-weight="700" text-anchor="end" fill="#7d560f">8 公斤</text>
+  <path d="M 47 388 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 47 388 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 47 397 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 73 388 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 73 388 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 73 397 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 99 388 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 99 388 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 99 397 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 125 388 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 125 388 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 125 397 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <text x="36" y="462" font-size="26" font-weight="600" text-anchor="start" fill="#26352e">伸縮桿拉到 190 公分</text>
+  <text x="604" y="462" font-size="28" font-weight="700" text-anchor="end" fill="#7d560f">15 公斤</text>
+  <path d="M 47 480 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 47 480 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 47 489 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 73 480 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 73 480 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 73 489 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 99 480 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 99 480 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 99 489 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 125 480 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 125 480 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 125 489 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 151 480 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 151 480 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 151 489 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 177 480 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 177 480 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 177 489 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 203 480 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 203 480 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 203 489 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <text x="36" y="554" font-size="26" font-weight="600" text-anchor="start" fill="#26352e">伸縮桿只拉到 110 公分</text>
+  <text x="604" y="554" font-size="28" font-weight="700" text-anchor="end" fill="#7d560f">45 公斤</text>
+  <path d="M 47 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 47 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 47 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 73 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 73 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 73 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 99 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 99 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 99 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 125 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 125 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 125 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 151 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 151 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 151 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 177 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 177 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 177 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 203 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 203 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 203 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 229 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 229 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 229 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 255 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 255 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 255 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 281 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 281 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 281 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 307 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 307 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 307 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 333 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 333 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 333 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 359 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 359 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 359 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 385 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 385 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 385 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 411 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 411 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 411 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 437 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 437 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 437 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 463 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 463 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 463 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 489 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 489 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 489 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 515 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 515 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 515 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 541 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 541 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 541 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 567 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 567 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 567 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 593 572 v -6" stroke="#b98324" stroke-width="2.5" fill="none"/><path d="M 593 572 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#b98324"/><path d="M 593 581 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <rect x="22" y="620" width="596" height="38" rx="8" fill="#2f7d57" fill-opacity=".14"/>
+  <text x="36" y="648" font-size="26" font-weight="700" text-anchor="start" fill="#245b42">站在地上</text>
+  <text x="36" y="692" font-size="26" font-weight="600" text-anchor="start" fill="#26352e">落地衣架</text>
+  <text x="604" y="692" font-size="28" font-weight="700" text-anchor="end" fill="#245b42">20 公斤</text>
+  <path d="M 47 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 47 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 47 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 73 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 73 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 73 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 99 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 99 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 99 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 125 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 125 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 125 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 151 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 151 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 151 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 177 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 177 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 177 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 203 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 203 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 203 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 229 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 229 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 229 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 255 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 255 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 255 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <path d="M 281 710 v -6" stroke="#2f7d57" stroke-width="2.5" fill="none"/><path d="M 281 710 l 9 7 l 1.5 25 h -21 l 1.5 -25 Z" fill="#2f7d57"/><path d="M 281 719 v 23" stroke="#f7f4eb" stroke-width="2" fill="none"/>
+  <text x="320" y="780" font-size="26" font-weight="600" text-anchor="middle" fill="#4a5c52">一個圖示代表一件 2 公斤的大衣</text>
+</svg>
