@@ -24,3 +24,14 @@
 - 一次最多 3 個新頁面。
 - 改到方案引用的段落時，`growth-plans.test.mjs` 會失敗；同一個 PR 內把方案一起改好。
 - 方案不得改動廣告碼、`ads.txt`、`robots.txt`、canonical、hreflang 與 noindex。
+
+## 實拍照片
+
+照片放在 repo 外面的資料夾，檔名是場景編號加字母，例如 `01-a.jpg`；數字填在同一個資料夾的 `數字.csv`。場景清單在 `src/data/fieldPhotoScenes.mjs`。
+
+1. `node scripts/import-field-photos.mjs <資料夾> --check`：檢查檔名、尺寸與數字。
+2. 逐張看過照片：捲尺讀數要和 `數字.csv` 一致，而且看不到臉、門牌、姓名、電話、證件或鑰匙。
+3. `node scripts/import-field-photos.mjs <資料夾>`：縮圖、移除拍攝地點、寫入 `src/data/fieldPhotos.json`，並更新文章日期。
+4. 建置與檢查同上，再開 PR。
+
+只能放真的在現場拍的照片。AI 生成、圖庫或別人的照片都不能用「實拍量測」標示。原始照片不要放進這個 repo。
