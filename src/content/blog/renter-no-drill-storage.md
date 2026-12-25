@@ -65,7 +65,7 @@ relatedPosts: ["under-bed-storage-feng-shui", "wardrobe-placement-bedroom"]
 | 110 到 190 公分 | 45 公斤 | 15 公斤 |
 | 170 到 280 公分 | 30 公斤 | 8 公斤 |
 
-數字來自平安伸銅的 [110 到 190 公分](https://ec.heianshindo.co.jp/products/heian-rtw-110)和 [170 到 280 公分](https://ec.heianshindo.co.jp/products/heian-rtw-170)兩款商品頁。它們是旋緊式的，專門拿來掛東西。
+數字來自平安伸銅的 [110 到 190 公分](https://ec.heianshindo.co.jp/products/heian-rtw-110)和 [170 到 280 公分](https://ec.heianshindo.co.jp/products/heian-rtw-170)兩款商品頁。它們是用力頂緊牆面的強力款，和掛浴簾的輕型彈簧桿不同。
 
 所以先量兩面牆之間的距離，再選桿子。選接近最短長度的那一款，不要買一支長的拉到底。以 180 公分寬的凹槽來說，第三款已經快到最長，第四款才剛拉開一點。
 
@@ -73,7 +73,7 @@ relatedPosts: ["under-bed-storage-feng-shui", "wardrobe-placement-bedroom"]
 
 牆也要夠硬。同一個商品頁寫，要裝在水泥牆、柱子，或裡面有足夠支撐的牆。石膏板、三夾板這種弱的牆，要對準裡面的骨架，或先墊木板。斜面、彎曲和凹凸的牆不能裝。敲起來空空的隔間牆，就不要掛整排衣服。
 
-裝好後先用手往下拉一次。之後打掃時順手推一下，鬆了就重新旋緊。
+裝好後先用手往下拉一次。之後打掃時順手推一下，鬆了就照說明書重裝一次。
 
 ## 掛在門上：先量門的厚度
 
@@ -110,7 +110,7 @@ relatedPosts: ["under-bed-storage-feng-shui", "wardrobe-placement-bedroom"]
 
 | 東西 | 交給誰 | 原因 |
 |---|---|---|
-| 整排冬衣 | 落地衣架，或短的旋緊式伸縮桿 | 10 件就有 20 公斤 |
+| 整排冬衣 | 落地衣架，或短的強力伸縮桿 | 10 件就有 20 公斤 |
 | 書、講義、工具 | 矮櫃的下層 | 一層就可能超過 14 公斤 |
 | 每天穿的外套、包包 | 門後掛鉤 | 一個鉤 4 公斤，好拿 |
 | 鑰匙、毛巾、證件套 | 黏的掛勾 | 都在 2 公斤以內 |
