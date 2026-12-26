@@ -1,1 +1,40 @@
-[]
+[
+  {
+    "scene": "21",
+    "slug": "beam-over-desk-bed-layout",
+    "title": "沒封天花板時看到的樑",
+    "caption": "沒有天花板遮住，樑有多寬、壓在哪裡，一眼就看得到。封了天花板以後，要量的是完工面到地面的高度。",
+    "measuredOn": "2026-12-26",
+    "readings": [],
+    "photos": [
+      {
+        "src": "/field-photos/beam-over-desk-bed-layout-a.webp",
+        "width": 1125,
+        "height": 800,
+        "alt": "拆除中的房間，一條水泥樑橫過窗戶前方的天花板"
+      },
+      {
+        "src": "/field-photos/beam-over-desk-bed-layout-b.webp",
+        "width": 1200,
+        "height": 853,
+        "alt": "毛胚屋室內，天花板下有縱橫交錯的樑和兩根柱子"
+      }
+    ]
+  },
+  {
+    "scene": "22",
+    "slug": "bedroom-bed-window-sill-clearance-feng-shui",
+    "title": "還沒安裝的鋁窗",
+    "caption": "兩扇的推拉窗，窗扇一前一後，打開時最多一半通風。床靠著窗，先看手碰不碰得到常開的那一片。",
+    "measuredOn": "2026-12-26",
+    "readings": [],
+    "photos": [
+      {
+        "src": "/field-photos/bedroom-bed-window-sill-clearance-feng-shui-a.webp",
+        "width": 1125,
+        "height": 800,
+        "alt": "靠牆放著、還沒裝上的白框鋁門窗扇"
+      }
+    ]
+  }
+]

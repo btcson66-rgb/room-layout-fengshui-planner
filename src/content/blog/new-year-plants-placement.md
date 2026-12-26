@@ -2,7 +2,7 @@
 title: "過年植物擺哪裡？發財樹、金桔、開運竹的位置與貓狗安全表"
 description: "金桔要放最亮的窗邊，發財樹放明亮但曬不到直射光的地方，開運竹用水養、定期換水。附 7 種年節植物的光線、位置、搬運尺寸，以及對貓狗是否有毒的對照。"
 date: "2026-12-22"
-updated: "2026-12-22"
+updated: "2026-12-26"
 category: "living-room"
 structure: "answer-first"
 tags:
@@ -64,6 +64,14 @@ plans:
 | 聖誕紅 | 明亮 | 窗邊 | 會刺激口腔和腸胃 | 會刺激口腔和腸胃 |
 
 寵物安全查自美國防止虐待動物協會（ASPCA）的植物資料：[金桔（四季桔）](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calamondin-orange)、[發財樹](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/money-tree)、[開運竹所屬的龍血樹屬](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/dracaena)、[水仙](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/narcissus)、[百合](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/lily)、[蝴蝶蘭](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/phalaenopsis-orchid)、[聖誕紅](https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/poinsettia)。「無毒」不代表可以吃，啃多了一樣會吐。
+
+收到盆栽、不知道是哪一種，先對這三張：
+
+<div class="photo-row">
+  <figure><img src="/images/calamondin-pot.webp" alt="盆栽四季橘，深綠色小葉，枝上結滿橘色小圓果" width="600" height="720" loading="lazy" decoding="async" /><figcaption><strong>金桔（四季桔）：橘色小圓果。對貓狗有毒。</strong><small>攝影：<a href="https://commons.wikimedia.org/wiki/File:Citrus_x_microcarpa_-_Hong_Kong_Park_Conservatory_-_IMG_9814.JPG">Daderot，公有領域</a></small></figcaption></figure>
+  <figure><img src="/images/lucky-bamboo-vase.webp" alt="幾支開運竹插在裝水的方形玻璃瓶，莖有一節一節的環，頂端長綠葉" width="600" height="720" loading="lazy" decoding="async" /><figcaption><strong>開運竹：莖有節，常插在水裡。對貓狗有毒。</strong><small>攝影：<a href="https://commons.wikimedia.org/wiki/File:Many_Dracaena_sanderiana.jpg">Bernard Ladenthin，CC0</a></small></figcaption></figure>
+  <figure><img src="/images/phalaenopsis-pot.webp" alt="盆栽蝴蝶蘭，寬厚的葉子貼近盆面，兩支長花梗開粉紫色小花" width="600" height="720" loading="lazy" decoding="async" /><figcaption><strong>蝴蝶蘭：葉子寬厚，花開在長梗上。對貓狗無毒。</strong><small>攝影：<a href="https://commons.wikimedia.org/wiki/File:Phalaenopsis_equestris_in_pot.JPG">RobertoMM，公有領域</a></small></figcaption></figure>
+</div>
 
 家裡有小孩也要留意：水仙全株有毒，球莖和葉子容易被誤認成蒜頭、蒜苗，不要放在廚房或和蔬菜擺在一起。小孩誤食任何觀賞植物，帶著植物或照片馬上就醫。
 

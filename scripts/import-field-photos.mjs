@@ -46,12 +46,14 @@ export function matchScenes(names, readings) {
     else if (/^hei/i.test(type)) problems.push(`${name} 是 iPhone 的 HEIC 格式，請先轉成 JPG`);
     else photos.set(id, [...(photos.get(id) ?? []), { name, letter: letter.toLowerCase() }]);
   }
-  for (const id of photos.keys()) if (!readings.has(id)) problems.push(`${id} 有照片，沒有填數字`);
+  const needsReadings = (id) => byId.get(id).readings.length > 0;
+  for (const id of photos.keys()) if (needsReadings(id) && !readings.has(id)) problems.push(`${id} 有照片，沒有填數字`);
   for (const id of readings.keys()) if (!photos.has(id)) problems.push(`${id} 有數字，沒有照片`);
-  return { ready: [...photos].filter(([id]) => readings.has(id)).map(([id, files]) => ({ scene: byId.get(id), files, readings: readings.get(id) })), problems };
+  return { ready: [...photos].filter(([id]) => readings.has(id) || !needsReadings(id)).map(([id, files]) => ({ scene: byId.get(id), files, readings: readings.get(id) ?? [] })), problems };
 }
 
-export const altText = (scene, readings) => `${scene.title}實拍，捲尺量到${readings.map(({ key, cm }) => `${key} ${cm} 公分`).join('、')}`;
+/** 工地場景的 alt 可以是一句話，或照檔名字母分開寫。 */
+export const altText = (scene, readings, letter = 'a') => scene.alt?.[letter] ?? scene.alt ?? `${scene.title}實拍，捲尺量到${readings.map(({ key, cm }) => `${key} ${cm} 公分`).join('、')}`;
 
 export async function importPhotos({ inbox, root = process.cwd(), date, check = false }) {
   const { readings, problems } = parseReadings(fs.readFileSync(path.join(inbox, READINGS_FILE), 'utf8'));
@@ -66,9 +68,9 @@ export async function importPhotos({ inbox, root = process.cwd(), date, check = 
       if (info.width < MIN_WIDTH) { problems.push(`${name} 只有 ${info.width} 像素寬，至少要 ${MIN_WIDTH}`); continue; }
       const file = `${scene.slug}-${letter}.webp`;
       images.push({ file, data });
-      photos.push({ src: `/field-photos/${file}`, width: info.width, height: info.height, alt: altText(scene, values) });
+      photos.push({ src: `/field-photos/${file}`, width: info.width, height: info.height, alt: altText(scene, values, letter) });
     }
-    if (photos.length) entries.push({ scene: scene.id, slug: scene.slug, title: scene.title, measuredOn: date, readings: values, photos });
+    if (photos.length) entries.push({ scene: scene.id, slug: scene.slug, title: scene.title, ...(scene.caption && { caption: scene.caption }), measuredOn: date, readings: values, photos });
   }
   const dataPath = path.join(root, DATA_FILE);
   const kept = JSON.parse(fs.readFileSync(dataPath, 'utf8')).filter((old) => !entries.some((entry) => entry.scene === old.scene));

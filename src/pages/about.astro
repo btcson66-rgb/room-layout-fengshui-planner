@@ -6,7 +6,7 @@ import fieldPhotos from '../data/fieldPhotos.json';
 import { type FieldPhotoEntry } from '../components/FieldPhotos.astro';
 import { SITE_AUTHOR_NAME, siteAuthorSchema } from '../lib/articleSchema';
 
-const measured = fieldPhotos as unknown as FieldPhotoEntry[];
+const measured = (fieldPhotos as unknown as FieldPhotoEntry[]).filter((entry) => entry.readings.length > 0);
 
 const title = '關於 RoomFeng｜房間家具格局規劃網站';
 const description = '了解本網站如何協助租屋、搬家與購買家具前的尺寸檢查，並以民俗文化與空間舒適度角度提供風水格局參考。';
@@ -41,11 +41,14 @@ const jsonLd = {
         <p>在 <a href="/zh/room-layout-planner/">房間格局規劃工具</a> 輸入室內淨長與淨寬，再放進床、書桌、衣櫃和門窗。工具會按比例畫出配置，讓你先查看家具是否超出邊界、門片打開會不會碰到家具，以及主要走道剩多少空間。草稿存在你自己的瀏覽器。</p>
         <h2 id="author">誰在做這個網站</h2>
         <p>RoomFeng 由<strong>{SITE_AUTHOR_NAME}</strong>（Btcson Project）獨立經營，全站的指南、工具與更正都由本人負責。發現數字不對，或範例和你家的情況差很多，都可以直接寫信到 <!--email_off--><a href="mailto:contact@roomfeng.win">contact@roomfeng.win</a><!--/email_off-->。</p>
+        <p>{SITE_AUTHOR_NAME}平常做房屋設計和統包，也親自在工地施作、安排各工班的進場順序。</p>
+        <figure class="author-photo"><img src="/images/author-site-aluminium-frame.webp" alt="工作桌旁包著保護膜的白色鋁框" width="888" height="720" loading="lazy" decoding="async" /><figcaption>組裝中的鋁框，保護膜還沒撕。{SITE_AUTHOR_NAME}拍攝。</figcaption></figure>
         <h2 id="how-we-check">數字怎麼核對</h2>
         <p>我們不靠頭銜說服你：指南會寫出量哪裡、怎麼算，你拿一把捲尺就能照著驗算。</p>
         <ul>
           <li><strong>先量再下結論。</strong>先列出要量的位置，再用一組寫明的假設尺寸試排，逐項看門片、抽屜、椅子和走道剩多少空間。範例房間是示意，不是某個住家的實測。</li>
           {measured.length > 0 && <li><strong>實拍另外標示。</strong>寫著「實拍量測」的照片來自實際住家，旁邊列出捲尺讀數：{measured.map((entry, index) => <>{index > 0 && '、'}<a href={`/zh/blog/${entry.slug}/`}>{entry.title}</a></>)}。</li>}
+          <li><strong>別人拍的照片會署名。</strong>照片下方寫出攝影者和授權，不會標成我們的實拍。</li>
           <li><strong>圖照公分數畫。</strong>文章裡的平面示意圖直接由尺寸資料產生。家具超出房間、互相重疊，或圖和內文的尺寸對不上，檢查程式就會擋下來。</li>
           <li><strong>日期對照官方資料。</strong>2027 年的放假日依行政院核定的辦公日曆表；吉日與沖煞屬於民俗，各家農民曆會有差異，我們在頁面上直接說明。</li>
           <li><strong>習俗和尺寸分開寫。</strong>床、鏡子與門的風水說法只當民俗參考，不和量得出來的走道、開門空間混在一起，也不保證任何結果。詳見<a href="/disclaimer/">免責聲明</a>。</li>
