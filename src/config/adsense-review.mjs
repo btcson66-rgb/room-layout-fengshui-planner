@@ -19,3 +19,23 @@ export const adsenseReviewNoindexPaths = Object.freeze([
   '/en/long-narrow-living-room-layout/',
   '/en/living-room-layout-with-fireplace-and-tv/',
 ]);
+
+// Google 的「無發布商內容畫面上的 Google 廣告」政策：導覽、聯絡、法律與網站說明這類
+// 畫面不放廣告。這些頁面照常索引，也保留 google-adsense-account 驗證 meta，
+// 只是不載入 adsbygoogle.js。
+const adFreeTrustPages = ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'changelog'];
+export const adsenseAdFreePaths = Object.freeze([
+  ...adFreeTrustPages.flatMap((page) => [`/${page}/`, `/zh/${page}/`, `/en/${page}/`]),
+  '/zh/blog/',
+  '/404/',
+]);
+const adFreePatterns = [
+  /^\/zh\/blog\/\d+\/$/, // 文章列表分頁
+  /^\/zh\/category\/[^/]+\/(?:\d+\/)?$/, // 分類列表與其分頁
+];
+
+/** @param {string} pathname */
+export function isAdsenseAdFreePath(pathname) {
+  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return adsenseAdFreePaths.includes(path) || adFreePatterns.some((pattern) => pattern.test(path));
+}
