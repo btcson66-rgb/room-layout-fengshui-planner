@@ -31,7 +31,9 @@ const entries = (data as unknown as FieldPhotoEntry[]).filter((entry) => entry.s
 <style>
   h2{margin-top:0}
   .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-3)}
+  .shots a{max-width:560px}
   .shots img{display:block;width:100%;height:auto;border-radius:var(--radius-sm)}
+  .shots+p{margin-top:var(--space-3)}
   dl{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);margin:var(--space-3) 0}
   dt{color:var(--color-muted);font-size:var(--text-sm)}
   dd{margin:0;font-weight:700}

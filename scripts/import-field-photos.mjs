@@ -52,7 +52,8 @@ export function matchScenes(names, readings) {
   return { ready: [...photos].filter(([id]) => readings.has(id) || !needsReadings(id)).map(([id, files]) => ({ scene: byId.get(id), files, readings: readings.get(id) ?? [] })), problems };
 }
 
-export const altText = (scene, readings) => scene.alt ?? `${scene.title}實拍，捲尺量到${readings.map(({ key, cm }) => `${key} ${cm} 公分`).join('、')}`;
+/** 工地場景的 alt 可以是一句話，或照檔名字母分開寫。 */
+export const altText = (scene, readings, letter = 'a') => scene.alt?.[letter] ?? scene.alt ?? `${scene.title}實拍，捲尺量到${readings.map(({ key, cm }) => `${key} ${cm} 公分`).join('、')}`;
 
 export async function importPhotos({ inbox, root = process.cwd(), date, check = false }) {
   const { readings, problems } = parseReadings(fs.readFileSync(path.join(inbox, READINGS_FILE), 'utf8'));
@@ -67,7 +68,7 @@ export async function importPhotos({ inbox, root = process.cwd(), date, check = 
       if (info.width < MIN_WIDTH) { problems.push(`${name} 只有 ${info.width} 像素寬，至少要 ${MIN_WIDTH}`); continue; }
       const file = `${scene.slug}-${letter}.webp`;
       images.push({ file, data });
-      photos.push({ src: `/field-photos/${file}`, width: info.width, height: info.height, alt: altText(scene, values) });
+      photos.push({ src: `/field-photos/${file}`, width: info.width, height: info.height, alt: altText(scene, values, letter) });
     }
     if (photos.length) entries.push({ scene: scene.id, slug: scene.slug, title: scene.title, ...(scene.caption && { caption: scene.caption }), measuredOn: date, readings: values, photos });
   }

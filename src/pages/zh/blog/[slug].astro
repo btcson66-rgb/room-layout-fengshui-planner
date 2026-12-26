@@ -206,7 +206,6 @@ if (faqMatches.length > 0) {
         <p class="tag-list">{post.data.tags.map((tag: string) => <span>{tag}</span>)}</p>
       </header>
 
-      <FieldPhotos slug={post.id} />
       {doorGuide && <EntrySightline lang="zh" />}
       {reviewReady && <AdSlot id="zh-blog-top" placement="zh-blog-top" />}
 
@@ -224,6 +223,7 @@ if (faqMatches.length > 0) {
         )}
       </div>
 
+      <FieldPhotos slug={post.id} />
       {articlePlans.length > 0 && <PlannerCta preset={plannerPreset} text={plannerCtaText} />}
 
       {reviewReady && <AdSlot id="zh-blog-bottom" placement="zh-blog-bottom" />}

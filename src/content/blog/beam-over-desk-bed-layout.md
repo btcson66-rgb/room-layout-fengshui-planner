@@ -3,7 +3,7 @@ noindex: false
 title: "書桌在樑下但人不在樑下要移嗎？座位與樑線剖面圖"
 description: "若只有桌角在樑下，坐下後頭部已避開樑的投影，可以先保留原位。沿樑兩側標線，連桌帶椅試移 30 cm，再確認椅背能後退。"
 date: "2026-06-28"
-updated: "2026-12-24"
+updated: "2026-12-26"
 category: "feng-shui"
 structure: "answer-first"
 tags:

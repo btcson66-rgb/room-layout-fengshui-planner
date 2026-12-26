@@ -2,7 +2,7 @@
 title: "床靠窗台要留多少空間？開窗、清潔與窗簾的尺寸判斷"
 description: 床靠窗台可以，但床頭離窗台至少留 10 公分、窗把手要在床外伸手可及的位置。附 300 × 360 公分臥室平面圖，以及窗台床的民俗說法與可做的調整。
 date: 2026-09-01
-updated: "2026-12-24"
+updated: "2026-12-26"
 category: room-planning
 structure: "answer-first"
 tags: [臥室風水, 床靠窗台, 開窗動線, 窗邊清潔]
