@@ -10,13 +10,13 @@
   "replacements": [
     {
       "file": "src/data/contentQuality.mjs",
-      "find": "  'furniture-measurement-checklist',\n",
-      "replace": "  'furniture-measurement-checklist',\n  'moving-in-ritual-checklist',\n  'replace-mattress-lucky-day',\n"
+      "find": "  'moving-furniture-checklist',\n",
+      "replace": "  'moving-furniture-checklist',\n  'moving-in-ritual-checklist',\n  'replace-mattress-lucky-day',\n"
     },
     {
       "file": "src/data/hubs.ts",
-      "find": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n",
-      "replace": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n      { href: '/zh/blog/moving-in-ritual-checklist/', title: '入厝儀式怎麼辦', note: '簡易流程、租屋版與當天時間表' },\n"
+      "find": "      { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼', note: '本體、紙箱、路線、使用空間四組數字' },\n",
+      "replace": "      { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼', note: '本體、紙箱、路線、使用空間四組數字' },\n      { href: '/zh/blog/moving-in-ritual-checklist/', title: '入厝儀式怎麼辦', note: '簡易流程、租屋版與當天時間表' },\n"
     },
     {
       "file": "src/data/hubs.ts",

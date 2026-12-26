@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" role="img" aria-labelledby="title desc" font-family="sans-serif">
+  <title id="title">房門打開後，家具真正過得去的寬度</title>
+  <desc id="desc">由上往下看，門片打開 90 度，單位公分。門框內側 80，扣掉門片厚度 4 剩 76，再扣掉門把凸出的 7 剩 69。</desc>
+  <rect width="640" height="470" rx="20" fill="#f7f4eb"/>
+  <rect x="24" y="330" width="96" height="50" fill="#33443b"/><rect x="520" y="330" width="96" height="50" fill="#33443b"/>
+  <text x="72" y="364" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">牆</text>
+  <text x="568" y="364" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">牆</text>
+  <rect x="500" y="70" width="20" height="260" fill="#cfb893" stroke="#33443b" stroke-width="3"/>
+  <path d="M500 110H471v46" fill="none" stroke="#33443b" stroke-width="12" stroke-linejoin="round"/>
+  <text x="538" y="130" font-size="26" font-weight="700" text-anchor="start" fill="#26352e">門片</text>
+  <text x="538" y="162" font-size="26" font-weight="700" text-anchor="start" fill="#26352e">厚 4</text>
+  <text x="451" y="120" font-size="26" font-weight="700" text-anchor="end" fill="#26352e">門把凸出 7</text>
+  <path d="M120 200V330M500 330V430M465 156V250" stroke="#b9b29f" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M120 232H465M120 222v20M465 222v20" stroke="#913835" stroke-width="3" fill="none"/>
+  <text x="292.5" y="218" font-size="28" font-weight="700" text-anchor="middle" fill="#913835">到門把 69</text>
+  <path d="M120 302H500M120 292v20M500 292v20" stroke="#245b42" stroke-width="3" fill="none"/>
+  <text x="310" y="288" font-size="28" font-weight="700" text-anchor="middle" fill="#245b42">到門片 76</text>
+  <path d="M120 430H520M120 420v20M520 420v20" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="320" y="416" font-size="28" font-weight="700" text-anchor="middle" fill="#8a6410">門框內側 80</text>
+</svg>

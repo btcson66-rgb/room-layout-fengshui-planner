@@ -12,6 +12,8 @@
 
 ## 快速回答（附來源頁）
 
+- 房間走道要留多寬？主要走道 60 公分起，平開門衣櫃前 100，書桌椅要站起來 75，後面還有人走 135：https://roomfeng.win/zh/blog/room-circulation-width-guide/
+- 文公尺 90 公分是紅字嗎？魯班尺落在「財」，是紅字；80.5 到 91.1 公分整段都是紅字：https://roomfeng.win/zh/luban-ruler/
 - 床對門怎麼辦？先分清床頭對門或床尾對門，兩者的視線、動線與化解尺寸不同：https://roomfeng.win/zh/blog/bed-facing-door-feng-shui/
 - 書桌背對門怎麼辦？先做 3 天分心紀錄，再比較背對門、正對門與側對門三種座向，並確認椅子後方與門口動線的緩衝：https://roomfeng.win/zh/blog/desk-facing-door-layout/
 - 床頭一定要靠牆嗎？重點是穩固支撐，不是牆本身；不靠牆時可用床頭板、矮櫃或隔屏：https://roomfeng.win/zh/blog/bed-head-against-wall/
@@ -56,6 +58,7 @@
 
 - [房間家具配置工具](https://roomfeng.win/zh/room-layout-planner/)
 - [家具尺寸適配檢查](https://roomfeng.win/zh/furniture-fit-checker/)
+- [文公尺查詢](https://roomfeng.win/zh/luban-ruler/)：輸入公分、台寸或英吋，查魯班尺（一輪 42.9 公分）與丁蘭尺（一輪 38.8 公分）的大字、小字與紅黑，並列出附近的紅字範圍。
 - [臥室風水格局檢查](https://roomfeng.win/zh/feng-shui-bedroom-checker/)
 - [九宮方位圖產生器](https://roomfeng.win/zh/flying-star-floor-plan/)
 - [2027 入厝搬家吉日查詢](https://roomfeng.win/zh/lunar-moving-date-picker/)
@@ -92,8 +95,7 @@
 - [鏡子對床怎麼辦？臥室鏡子擺放、遮擋與租屋改善指南](https://roomfeng.win/zh/blog/mirror-facing-bed-bedroom/)
 - [臥室風水檢查清單：床、門、窗、鏡子與書桌一次看](https://roomfeng.win/zh/feng-shui-bedroom-checker/)
 - [床尺寸怎麼選？單人床、雙人床與房間尺寸對照指南](https://roomfeng.win/zh/blog/bed-size-room-guide/)
-- [家具尺寸量測清單：買家具前先確認長寬高、門口與動線](https://roomfeng.win/zh/blog/furniture-measurement-checklist/)
-- [搬家前畫房間平面圖：先確認家具放不放得下](https://roomfeng.win/zh/blog/moving-furniture-checklist/)
+- [搬家、買家具前要量什麼？本體、紙箱、路線、使用空間四組數字](https://roomfeng.win/zh/blog/moving-furniture-checklist/)
 - [長型房間怎麼擺？床、書桌與衣櫃的動線配置](https://roomfeng.win/zh/blog/long-narrow-bedroom-layout/)
 - [租屋房間配置規劃：不施工也能改善床位、收納與動線](https://roomfeng.win/zh/rental-room-layout/)
 - [套房分區佈置：睡眠、工作、用餐與收納怎麼分](https://roomfeng.win/zh/studio-apartment-layout/)

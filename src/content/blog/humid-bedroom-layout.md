@@ -18,8 +18,6 @@ relatedTools: ["/zh/dehumidifier-size-calculator/", "/zh/category/bedroom/", "/z
 relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage"]
 ---
 
-<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
-
 # 潮濕房間怎麼配置：先分辨滲水與結露，再決定除濕與家具位置
 
 「房間很潮濕」其實包含三種成因不同的狀況，處理方式也完全不同。搞錯方向的典型後果是：買了除濕機、換了收納箱，牆角的霉斑照樣每年回來，因為真正的問題在牆體裡。

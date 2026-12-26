@@ -4,14 +4,13 @@
     "/zh/blog/house-viewing-checklist/"
   ],
   "touch": [
-    "src/content/blog/furniture-measurement-checklist.md",
     "src/content/blog/moving-furniture-checklist.md"
   ],
   "replacements": [
     {
       "file": "src/data/contentQuality.mjs",
-      "find": "  'furniture-measurement-checklist',\n",
-      "replace": "  'furniture-measurement-checklist',\n  'furniture-standard-dimensions',\n  'house-viewing-checklist',\n"
+      "find": "  'moving-furniture-checklist',\n",
+      "replace": "  'moving-furniture-checklist',\n  'furniture-standard-dimensions',\n  'house-viewing-checklist',\n"
     },
     {
       "file": "src/data/hubs.ts",
@@ -20,8 +19,8 @@
     },
     {
       "file": "src/data/hubs.ts",
-      "find": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n",
-      "replace": "      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },\n      { href: '/zh/blog/house-viewing-checklist/', title: '看房 20 分鐘檢查表', note: '先量門和牆，再看漏水與熱水器' },\n"
+      "find": "      { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼', note: '本體、紙箱、路線、使用空間四組數字' },\n",
+      "replace": "      { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼', note: '本體、紙箱、路線、使用空間四組數字' },\n      { href: '/zh/blog/house-viewing-checklist/', title: '看房 20 分鐘檢查表', note: '先量門和牆，再看漏水與熱水器' },\n"
     },
     {
       "file": "public/llms.txt",
@@ -29,9 +28,9 @@
       "replace": "- 常見家具尺寸：三人沙發長 180–240 cm、四人餐桌長 130–150 cm、書桌高 72–75 cm、吊衣櫃深 55–60 cm：https://roomfeng.win/zh/blog/furniture-standard-dimensions/\n- 看房檢查表：20 分鐘先量大門、電梯和最長的牆，再查漏水與熱水器位置：https://roomfeng.win/zh/blog/house-viewing-checklist/\n- 2027 年入厝搬家與安床吉日（民俗參考）"
     },
     {
-      "file": "src/content/blog/furniture-measurement-checklist.md",
-      "find": "買家具前不要只問「房間夠不夠大」。",
-      "replace": "買家具前不要只問「房間夠不夠大」。還不清楚一般家具多大，先查[家具尺寸表](/zh/blog/furniture-standard-dimensions/)。"
+      "file": "src/content/blog/moving-furniture-checklist.md",
+      "find": "二手家具請賣家量最寬、最深、最高的地方，再拍一張可以拆的部位。",
+      "replace": "二手家具請賣家量最寬、最深、最高的地方，再拍一張可以拆的部位。還不清楚一般家具多大，先查[家具尺寸表](/zh/blog/furniture-standard-dimensions/)。"
     },
     {
       "file": "src/content/blog/moving-furniture-checklist.md",

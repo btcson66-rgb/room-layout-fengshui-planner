@@ -1,6 +1,7 @@
 ---
 import { siteAuthorSchema } from '../../lib/articleSchema';
 import Layout from '../../components/Layout.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Faq from '../../components/Faq.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -49,6 +50,7 @@ const relatedLinks = [
       <article class="card">
         <h1>客廳家具佈局規劃</h1>
         <p class="lead">客廳的尺寸問題多半圍繞三個距離：沙發到電視、沙發到茶几、家具之間的走道。先把這三個數字定下來，再決定沙發要多大、茶几要多寬，比看照片挑家具可靠。</p>
+        <ArticleByline lang="zh" datePublished="2026-06-28" dateModified="2026-12-24" />
 
         <h2>沙發到電視：用螢幕尺寸推算距離</h2>
         <p>常見的觀看距離參考，是讓螢幕寬度佔水平視野約 30 到 40 度：40 度比較有包覆感，30 度比較輕鬆。16:9 螢幕的寬度約是對角線的 0.872 倍，觀看距離 d =（螢幕寬 ÷ 2）÷ tan（視角 ÷ 2），換算下來約是對角線的 1.2 倍（40 度）到 1.63 倍（30 度）。<a href="/zh/blog/living-room-tv-viewing-distance-feng-shui/">電視距離那篇文章</a>用的 1.5 到 2.5 倍是較寬鬆的估法，坐得比較遠。</p>

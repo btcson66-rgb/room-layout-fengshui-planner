@@ -15,8 +15,8 @@ const routes = [
   '/en/bed-desk-wardrobe-layout/', '/en/moving-new-home-os/',
   '/about/', '/privacy/', '/terms/', '/contact/', '/disclaimer/', '/changelog/',
   '/en/about/', '/en/privacy/', '/en/terms/', '/en/contact/', '/en/disclaimer/', '/en/changelog/',
-  '/zh/blog/door-window-room-layout/',
-  '/zh/blog/room-layout-faq/', '/zh/blog/room-layout-mistakes/',
+  '/zh/blog/room-circulation-width-guide/',
+  '/zh/blog/moving-furniture-checklist/', '/zh/luban-ruler/',
   '/zh/bed-desk-wardrobe-layout/',
 ];
 const screenshotRoutes = new Set(['/en/about/', '/en/layout-guides/10x10-bedroom-layout/', '/contact/']);

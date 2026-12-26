@@ -17,7 +17,7 @@ keywords:
   - 搬家紙箱要幾個
   - 宿舍搬家清單
 relatedTools: ["/zh/lunar-moving-date-picker/", "/zh/moving-furniture-size-check/", "/zh/room-layout-planner/"]
-relatedPosts: ["moving-furniture-checklist", "furniture-measurement-checklist", "small-room-storage-zones"]
+relatedPosts: ["moving-furniture-checklist", "small-room-storage-zones"]
 howToName: "搬家打包順序"
 howToTotalTime: "P30D"
 howToSteps:

@@ -15,8 +15,8 @@
 ## 檔案
 
 - `plans.json`：方案清單。`notBefore`／`notAfter` 是可以套用的日期，`requires` 是前置方案，`runbook` 代表只有操作手冊。
-- `<id>/plan.json`：`replacements`（原文必須剛好出現一次，或用 `linePrefix` 換整行）、`touch`（更新文章日期）、`addedRoutes`。
-- `<id>/files/`：新檔案，路徑和 repo 相同。`{{DATE}}` 會換成套用日期。
+- `<id>/plan.json`：`replacements`（原文必須剛好出現一次，或用 `linePrefix` 換整行）、`touch`（更新文章或工具頁的日期）、`addedRoutes`。
+- `<id>/files/`：新檔案，路徑和 repo 相同。`{{DATE}}` 會換成套用日期；圖片原樣複製。
 - `releases.json`：已套用的紀錄。頁數與 sitemap 的預期值由它算出，不要手改。
 
 ## 規則

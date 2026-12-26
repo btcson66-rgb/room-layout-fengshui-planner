@@ -256,7 +256,7 @@ plans:
 6. **固定式家具的外框尺寸**（系統櫃、衣櫃）。
 
 把這六項輸入 [房間家具配置工具](/zh/room-layout-planner/)，得到的結果會比任何坪數推算準確。
-量測清單的完整版見 [家具量測清單](/zh/blog/furniture-measurement-checklist/)。
+買家具還要多量紙箱和搬運路線，見[買家具前要量什麼](/zh/blog/moving-furniture-checklist/)。
 
 ## 常見問題
 

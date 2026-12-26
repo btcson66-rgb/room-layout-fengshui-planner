@@ -33,6 +33,13 @@ for (const entry of waiting) {
     for (const route of addedRoutes) {
       assert.ok(!sources.has(route), `${route} is a redirect source`);
       const slug = route.split('/').at(-2);
+      if (!isArticleRoute(route)) {
+        // 工具頁：頁面檔在、其他檔案有連過來就好；內容由方案自己帶的測試檢查。
+        const page = `src/pages${route.slice(0, -1)}.astro`;
+        assert.ok(writes.get(page)?.includes(`'${route}'`), `${page} is missing its canonical path`);
+        for (const hub of ['src/data/hubs.ts', 'src/pages/index.astro', 'public/llms.txt']) assert.ok(writes.get(hub)?.includes(route), `${hub} does not list ${route}`);
+        continue;
+      }
       const text = writes.get(`src/content/blog/${slug}.md`);
       const length = text.split(/^---\s*$/m).slice(2).join('').replace(/\s/g, '').length;
       assert.ok(length >= 1800, `${slug}: ${length} characters`);
@@ -92,6 +99,21 @@ test('computePlan rejects ambiguous anchors, existing targets and undeclared pag
   assert.deepEqual(good.problems, []);
   assert.equal(good.writes.get('a.txt'), '$& 2027-01-01 two two');
   assert.equal(good.writes.get('src/content/blog/new.md'), '2027-01-01');
+});
+
+test('a tool-page plan keeps images byte for byte and moves the byline date', (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'growth-plan-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const write = (file, data) => { fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true }); fs.writeFileSync(path.join(root, file), data); };
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0xff, 0x00]);
+  write('src/pages/zh/old.astro', '<ArticleByline lang="zh" datePublished="2026-06-28" dateModified="2026-12-24" />');
+  write('growth-plans/p/files/public/a.png', png);
+  write('growth-plans/p/files/src/pages/zh/new-tool.astro', "'{{DATE}}'");
+  write('growth-plans/p/plan.json', JSON.stringify({ addedRoutes: ['/zh/new-tool/'], touch: ['src/pages/zh/old.astro'] }));
+  const { problems, writes } = computePlan('p', { root, date: '2027-01-01' });
+  assert.deepEqual(problems, []);
+  assert.deepEqual(writes.get('public/a.png'), png);
+  assert.equal(writes.get('src/pages/zh/old.astro'), '<ArticleByline lang="zh" datePublished="2026-06-28" dateModified="2027-01-01" />');
 });
 
 test('brokenBold finds bold text that Markdown would print as asterisks', () => {

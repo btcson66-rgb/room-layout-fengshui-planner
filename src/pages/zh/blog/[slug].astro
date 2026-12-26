@@ -8,7 +8,6 @@ import FieldPhotos, { type FieldPhotoEntry } from '../../../components/FieldPhot
 import RoomGuide from '../../../components/RoomGuide.astro';
 import Layout from '../../../components/Layout.astro';
 import AdSlot from '../../../components/AdSlot.astro';
-import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import RelatedLinks from '../../../components/RelatedLinks.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import PlannerCta from '../../../components/PlannerCta.astro';
@@ -41,6 +40,7 @@ const blogTitleBySlug = new Map(
   blogPosts.filter((entry) => !entry.data.noindex && isReviewReadyBlogSlug(entry.id)).map((entry) => [entry.id, entry.data.title]),
 );
 const TOOL_TITLES: Record<string, string> = {
+  '/zh/luban-ruler/': '文公尺查詢：看紅字還是黑字',
   '/zh/room-layout-planner/': '房間家具配置工具',
   '/zh/furniture-fit-checker/': '家具尺寸檢查',
   '/zh/small-bedroom-layout/': '小房間佈局規劃',
@@ -103,7 +103,8 @@ if (relatedPostLinks.length < 3) {
     .slice(0, 3 - relatedPostLinks.length);
   for (const { entry } of fillers) relatedPostLinks.push({ href: `/zh/blog/${entry.id}/`, title: entry.data.title });
 }
-// 每篇文章都要有一個具體的工具入口。preset 用分類對應到最接近的房型範例，
+// 有平面圖的文章才放大張的 Room Planner 入口：那些尺寸搬進工具就能用。
+// 其他文章的工具入口在「延伸閱讀」的 relatedTools，不重複放。preset 用分類對應到最接近的房型範例，
 // CTA 文案則依 tag/標題裡真正出現的家具決定，避免千篇一律的「開啟工具」。
 const plannerPreset = hubContent[post.data.category]?.plannerPreset ?? 'studio';
 const ctaSubjects = [
@@ -218,16 +219,14 @@ if (faqMatches.length > 0) {
       <div class="card article-body">
         {post.id === 'tiny-room-layout-under-5-ping' && <WardrobeClearance />}
         <ArticleBody titleInHeader plans={articlePlans} slug={post.id}><Content /></ArticleBody>
-        {(post.data.category === 'feng-shui' || body.includes('風水')) && (
+        {(post.data.category === 'feng-shui' || body.includes('風水')) && !body.includes('](/disclaimer/)') && (
           <p class="disclaimer-note">風水說法是民俗參考，不保證健康、財運或任何結果，詳見 <a href="/disclaimer/">免責聲明</a>。</p>
         )}
       </div>
 
-      <PlannerCta preset={plannerPreset} text={plannerCtaText} />
+      {articlePlans.length > 0 && <PlannerCta preset={plannerPreset} text={plannerCtaText} />}
 
       {reviewReady && <AdSlot id="zh-blog-bottom" placement="zh-blog-bottom" />}
-
-      {reviewReady && <NewsletterSignup placement="article" />}
 
       <RelatedLinks lang="zh" links={relatedLinks} />
     </div>
@@ -286,7 +285,8 @@ if (faqMatches.length > 0) {
 
   .article-body :global(th),
   .article-body :global(td) {
-    min-width: 8rem;
+    /* 6.9rem：三欄的表在 375 寬的手機上剛好不用橫向捲動。 */
+    min-width: 6.9rem;
     border: 1px solid var(--color-border);
     padding: var(--space-2);
     text-align: left;

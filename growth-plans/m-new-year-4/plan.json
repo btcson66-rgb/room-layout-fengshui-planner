@@ -12,8 +12,8 @@
   "replacements": [
     {
       "file": "src/data/contentQuality.mjs",
-      "find": "  'furniture-measurement-checklist',\n",
-      "replace": "  'furniture-measurement-checklist',\n  'new-year-bedding-change-guide',\n  'treasure-bowl-placement-guide',\n  'new-year-home-decoration-guide',\n"
+      "find": "  'moving-furniture-checklist',\n",
+      "replace": "  'moving-furniture-checklist',\n  'new-year-bedding-change-guide',\n  'treasure-bowl-placement-guide',\n  'new-year-home-decoration-guide',\n"
     },
     {
       "file": "src/data/hubs.ts",

@@ -1,0 +1,117 @@
+---
+import '../styles/calc-tool.css';
+import { PLAN_SYMBOLS, SYMBOL_CATEGORIES, searchTerms, sizeLines, symbolSvg } from '../scripts/planSymbols';
+
+const groups = SYMBOL_CATEGORIES.map((category) => ({ ...category, symbols: PLAN_SYMBOLS.filter((symbol) => symbol.category === category.id) }));
+---
+
+<section class="card calc-tool symbol-finder" id="symbols" aria-labelledby="symbols-heading">
+  <h2 id="symbols-heading">平面圖符號表</h2>
+  <p>尺寸的單位都是公分，是常見的範圍，不是規定。沒有寫尺寸的，各家差很多，看圖上標的數字。圖示只用來認形狀，彼此的大小沒有照比例。</p>
+  <form class="symbol-search" role="search" id="symbol-search" hidden>
+    <label for="symbol-query">找符號，打名稱或圖上的字</label>
+    <input id="symbol-query" type="search" autocomplete="off" placeholder="例如：冰箱、門的方向、REF" />
+    <div class="calc-choices" role="group" aria-label="只看一種符號">
+      <button type="button" data-category="all" aria-pressed="true">全部</button>
+      {SYMBOL_CATEGORIES.map((category) => <button type="button" data-category={category.id} aria-pressed="false">{category.label}</button>)}
+    </div>
+    <p id="symbol-count" role="status">共 {PLAN_SYMBOLS.length} 個符號</p>
+    <button type="button" class="symbol-reset" id="symbol-reset" hidden>清除搜尋，看全部</button>
+  </form>
+
+  {groups.map((group) => (
+    <div class="symbol-group" data-group>
+      <h3>{group.label}</h3>
+      <ul>
+        {group.symbols.map((symbol) => (
+          <li id={`symbol-${symbol.id}`} data-category={symbol.category} data-terms={searchTerms(symbol).join('|')}>
+            <div class="symbol-art" set:html={symbolSvg(symbol)} />
+            <div class="symbol-text">
+              <h4>{symbol.name}</h4>
+              <p>{symbol.tells}</p>
+              {symbol.sizes && (
+                <p class="symbol-size">
+                  <strong>尺寸</strong>
+                  {sizeLines(symbol).map((line) => <span>{line.replaceAll(' ', '\u00a0')}</span>)}
+                  {symbol.sizeNote}
+                </p>
+              )}
+              <p><strong>到現場</strong>{symbol.check}</p>
+              {symbol.sources && <p class="symbol-source">參考：{symbol.sources.map((source, index) => <>{index > 0 && '、'}<a href={source.href}>{source.label}</a></>)}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<script>
+  import { matchesSymbol } from '../scripts/symbolFilter';
+
+  const form = document.querySelector<HTMLFormElement>('#symbol-search');
+  const query = document.querySelector<HTMLInputElement>('#symbol-query');
+  const count = document.querySelector<HTMLElement>('#symbol-count');
+  const reset = document.querySelector<HTMLButtonElement>('#symbol-reset');
+  if (form && query && count && reset) {
+    const cards = [...document.querySelectorAll<HTMLElement>('.symbol-finder li[data-terms]')];
+    const groups = [...document.querySelectorAll<HTMLElement>('.symbol-finder [data-group]')];
+    const buttons = [...form.querySelectorAll<HTMLButtonElement>('button[data-category]')];
+    let category = 'all';
+    const update = () => {
+      let shown = 0;
+      for (const card of cards) {
+        card.hidden = !matchesSymbol({ category: card.dataset.category ?? '', terms: (card.dataset.terms ?? '').split('|') }, query.value, category);
+        if (!card.hidden) shown += 1;
+      }
+      for (const group of groups) group.hidden = !group.querySelector('li:not([hidden])');
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.category === category));
+      const all = shown === cards.length;
+      count.textContent = all ? `共 ${shown} 個符號` : shown ? `找到 ${shown} 個符號` : `找不到「${query.value.trim()}」。換短一點的詞，例如「門」或「插座」。${category === 'all' ? '' : '也可能在別的分類裡。'}`;
+      reset.hidden = shown > 0;
+    };
+    form.hidden = false;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    // 注音還沒選字之前不要篩，不然畫面會一直跳。
+    query.addEventListener('input', (event) => { if (!(event as InputEvent).isComposing) update(); });
+    query.addEventListener('compositionend', update);
+    for (const button of buttons) button.addEventListener('click', () => { category = button.dataset.category ?? 'all'; update(); });
+    reset.addEventListener('click', () => { query.value = ''; category = 'all'; update(); query.focus(); });
+    // 瀏覽器按上一頁回來時，欄位裡可能還留著字。
+    if (query.value) update();
+  }
+</script>
+
+<style>
+  .symbol-search { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
+  .symbol-search label { font-weight: 700; }
+  .symbol-search input {
+    width: 100%; max-width: 30rem; min-height: 2.75rem; padding: 0.55rem 0.75rem; font: inherit; font-size: 1rem; color: inherit;
+    border: 1px solid var(--color-muted); border-radius: var(--radius-sm); background: var(--color-surface);
+  }
+  .symbol-search p { margin: 0; font-weight: 700; }
+  .symbol-reset {
+    justify-self: start; min-height: 44px; padding: 0 var(--space-4); font: inherit; color: inherit; cursor: pointer;
+    border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface);
+  }
+  .symbol-group h3 { margin: var(--space-5) 0 var(--space-3); }
+  .symbol-group ul { display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+  .symbol-group li {
+    display: flow-root; min-width: 0; padding: var(--space-4);
+    border: 1px solid var(--color-border); border-radius: var(--radius-sm); scroll-margin-top: 6rem;
+  }
+  .symbol-group li:target { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+  .symbol-art { float: right; width: 7.5rem; margin: 0 0 var(--space-2) var(--space-3); }
+  .symbol-art :global(svg) { display: block; width: 100%; height: auto; }
+  .symbol-text h4 { margin: 0 0 var(--space-1); font-size: 1.125rem; }
+  .symbol-text p { margin: 0 0 var(--space-2); }
+  .symbol-text p strong { margin-right: 0.5em; color: var(--color-primary); }
+  .symbol-size span { margin-right: 0.75em; }
+  .symbol-source { font-size: var(--text-sm); color: var(--color-muted); }
+  .symbol-text p:last-child { margin-bottom: 0; }
+  @media (min-width: 600px) {
+    .symbol-group li { display: grid; gap: var(--space-4); grid-template-columns: 9rem minmax(0, 1fr); align-content: start; }
+    .symbol-art { float: none; width: auto; margin: 0; }
+  }
+  @media (min-width: 1000px) { .symbol-group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

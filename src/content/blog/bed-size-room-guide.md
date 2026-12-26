@@ -72,7 +72,7 @@ relatedPosts: ["room-circulation-width-guide", "bed-size-room-bed-frame-mattress
 
 舉例來說，152 × 188 公分的床墊，左右各加 5、床頭加 10、床尾加 2，床架就是 162 × 200 公分。同樣的加法，3.5 尺床是 116 × 200，6 尺床是 192 × 200。後面都用這三個數字算。
 
-用[家具尺寸適配檢查](/zh/furniture-fit-checker/)時，也請填床架外框。
+用[家具尺寸適配檢查](/zh/furniture-fit-checker/)時，也請填床架外框。床墊的寬是固定規格，想對文公尺的人通常量床架，把床架的長和寬填進[文公尺查詢](/zh/luban-ruler/)。
 
 ## 走道先扣掉，再看床能用多少
 
