@@ -355,3 +355,19 @@ body .site-header {
     scroll-padding-bottom: 78px;
   }
 }
+
+/* 文章裡並排的照片，圖說含攝影者與授權 */
+body .article-body .photo-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+}
+body .article-body .photo-row figure { margin: 0; }
+body .article-body .photo-row img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+body .article-body .photo-row figcaption { margin-top: .4rem; font-size: var(--text-sm); }
+body .article-body .photo-row small { display: block; color: var(--color-muted); }
+@media (max-width: 560px) {
+  body .article-body .photo-row figure { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-3); align-items: center; }
+  body .article-body .photo-row figcaption { margin-top: 0; }
+}

@@ -6,7 +6,7 @@ import fieldPhotos from '../data/fieldPhotos.json';
 import { type FieldPhotoEntry } from '../components/FieldPhotos.astro';
 import { SITE_AUTHOR_NAME, siteAuthorSchema } from '../lib/articleSchema';
 
-const measured = fieldPhotos as unknown as FieldPhotoEntry[];
+const measured = (fieldPhotos as unknown as FieldPhotoEntry[]).filter((entry) => entry.readings.length > 0);
 
 const title = '關於 RoomFeng｜房間家具格局規劃網站';
 const description = '了解本網站如何協助租屋、搬家與購買家具前的尺寸檢查，並以民俗文化與空間舒適度角度提供風水格局參考。';
@@ -46,6 +46,7 @@ const jsonLd = {
         <ul>
           <li><strong>先量再下結論。</strong>先列出要量的位置，再用一組寫明的假設尺寸試排，逐項看門片、抽屜、椅子和走道剩多少空間。範例房間是示意，不是某個住家的實測。</li>
           {measured.length > 0 && <li><strong>實拍另外標示。</strong>寫著「實拍量測」的照片來自實際住家，旁邊列出捲尺讀數：{measured.map((entry, index) => <>{index > 0 && '、'}<a href={`/zh/blog/${entry.slug}/`}>{entry.title}</a></>)}。</li>}
+          <li><strong>別人拍的照片會署名。</strong>照片下方寫出攝影者和授權，不會標成我們的實拍。</li>
           <li><strong>圖照公分數畫。</strong>文章裡的平面示意圖直接由尺寸資料產生。家具超出房間、互相重疊，或圖和內文的尺寸對不上，檢查程式就會擋下來。</li>
           <li><strong>日期對照官方資料。</strong>2027 年的放假日依行政院核定的辦公日曆表；吉日與沖煞屬於民俗，各家農民曆會有差異，我們在頁面上直接說明。</li>
           <li><strong>習俗和尺寸分開寫。</strong>床、鏡子與門的風水說法只當民俗參考，不和量得出來的走道、開門空間混在一起，也不保證任何結果。詳見<a href="/disclaimer/">免責聲明</a>。</li>

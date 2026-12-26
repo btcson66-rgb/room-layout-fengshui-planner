@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import { FIELD_PHOTO_SCENES, FIELD_PHOTO_TARGET_PAGES } from '../../src/data/fieldPhotoScenes.mjs';
+import { BEDROOM_SCENE_IDS, FIELD_PHOTO_SCENES, FIELD_PHOTO_TARGET_PAGES } from '../../src/data/fieldPhotoScenes.mjs';
 import { DATA_FILE, importPhotos, matchScenes, parseReadings, READINGS_FILE, template } from '../import-field-photos.mjs';
 
 test('every scene points at an existing article and the target is reachable', () => {
@@ -13,9 +13,21 @@ test('every scene points at an existing article and the target is reachable', ()
   for (const scene of FIELD_PHOTO_SCENES) assert.ok(fs.existsSync(`src/content/blog/${scene.slug}.md`), scene.slug);
 });
 
+test('one bedroom is enough to reach the target', () => {
+  const pages = new Set(FIELD_PHOTO_SCENES.filter((scene) => BEDROOM_SCENE_IDS.includes(scene.id) && scene.readings.length).map((scene) => scene.slug));
+  assert.ok(pages.size >= FIELD_PHOTO_TARGET_PAGES);
+});
+
+test('site photos need a caption instead of readings', () => {
+  const { ready, problems } = matchScenes(['21-a.jpg'], new Map());
+  assert.deepEqual(problems, []);
+  assert.deepEqual(ready[0].readings, []);
+  for (const scene of FIELD_PHOTO_SCENES) assert.equal(scene.readings.length === 0, Boolean(scene.caption && scene.alt), scene.id);
+});
+
 test('published photo entries have files, readings and descriptions', () => {
   for (const entry of JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'))) {
-    assert.ok(entry.readings.length && entry.photos.length, entry.scene);
+    assert.ok((entry.readings.length || entry.caption) && entry.photos.length, entry.scene);
     for (const photo of entry.photos) assert.ok(photo.alt && fs.existsSync(`public${photo.src}`), photo.src);
   }
 });
