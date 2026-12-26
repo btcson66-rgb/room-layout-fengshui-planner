@@ -1,0 +1,21 @@
+// 實拍量測的場景。拍照清單、匯入檢查與頁面顯示都讀這一份。
+// range 是合理範圍（公分），用來擋下打錯的數字，不是建議尺寸。
+const scene = (id, slug, title, shoot, ...readings) => Object.freeze({ id, slug, title, shoot, readings: readings.map(([key, min, max]) => ({ key, min, max })) });
+
+export const FIELD_PHOTO_SCENES = Object.freeze([
+  scene('01', 'clock-placement-feng-shui', '臥室時鐘', '站在床邊，拍時鐘所在的整面牆，床要入鏡一角。捲尺從地面拉到鐘面中心。', ['鐘面中心離地', 80, 260], ['床邊到時鐘', 20, 600]),
+  scene('02', 'living-room-wall-clock-feng-shui', '客廳掛鐘', '坐在沙發上拍掛鐘，旁邊的家具要入鏡。捲尺從地面拉到鐘面中心。', ['鐘面中心離地', 80, 300], ['沙發座位到時鐘', 80, 900]),
+  scene('03', 'living-room-family-calendar-feng-shui', '牆上的月曆', '拍掛月曆的牆和旁邊的走道。姓名、電話、學校、看診時間先遮住。', ['月曆中心離地', 80, 220], ['月曆前方可站的深度', 30, 600]),
+  scene('04', 'wardrobe-facing-bed-feng-shui', '衣櫃與床的走道', '把衣櫃門開到最大，拍門板和床邊。捲尺橫放在走道上。', ['床邊到衣櫃', 20, 400], ['衣櫃單片門板寬', 20, 140]),
+  scene('05', 'entryway-doormat-feng-shui', '大門與地墊', '蹲低拍門縫，捲尺直立在旁邊；再站著拍一張玄關。門牌和門鎖不要入鏡。', ['門下緣離地', 0.1, 8], ['地墊厚度', 0.1, 6]),
+  scene('06', 'bed-facing-door-feng-shui', '從房門看床', '站在門外、眼睛高度，拍門框和床。捲尺從門框拉到床最近的一角。', ['門框內寬', 55, 160], ['門框到床最近的一角', 10, 700]),
+  scene('07', 'bedroom-mattress-height-feng-shui', '床面高度', '從側面拍床，捲尺從地面拉到床墊上緣；再拍一張床底。', ['床面離地', 8, 110], ['床底淨高', 0, 70]),
+  scene('08', 'bedroom-bed-head-wall-power-outlet-feng-shui', '床頭插座', '拍床頭、插座與充電線平常的樣子。捲尺從地面拉到插座中心。', ['插座中心離地', 5, 160], ['床頭離牆', 0, 80]),
+  scene('09', 'kitchen-fridge-feng-shui', '冰箱旁的空隙', '正面拍冰箱和左右兩側，捲尺橫放在空隙。冰箱上的紙條先拿掉。', ['冰箱側面空隙', 0, 200], ['冰箱到爐具', 0, 800]),
+  scene('10', 'sofa-back-door-window-feng-shui', '沙發背後', '從側面拍沙發背和後面的牆或窗，捲尺橫放在中間。', ['沙發背到牆或窗', 0, 500], ['沙發背高', 40, 130]),
+  scene('11', 'dining-table-facing-door-feng-shui', '餐椅拉開後', '把餐椅拉到平常站起來的位置，拍椅背後面的走道。捲尺橫放在走道上。', ['桌邊到拉開的椅背', 30, 160], ['椅背後面剩下的走道', 0, 400]),
+  scene('12', 'ping-size-conversion-guide', '一間房的長和寬', '站在房間角落，拍到兩面牆。捲尺沿著牆腳拉開。', ['房間淨長', 120, 1200], ['房間淨寬', 100, 1200]),
+]);
+
+/** 送審前至少要有幾頁有實拍。公司自己定的門檻，Google 沒有公布數字。 */
+export const FIELD_PHOTO_TARGET_PAGES = 8;

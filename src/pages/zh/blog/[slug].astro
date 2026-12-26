@@ -3,6 +3,8 @@ import { HOW_WE_CHECK_PATH, SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, siteAuthorSchema
 import { getCollection, render } from 'astro:content';
 import guides from '../../../data/roomGuides.json';
 import EntrySightline from '../../../components/EntrySightline.astro';
+import fieldPhotos from '../../../data/fieldPhotos.json';
+import FieldPhotos, { type FieldPhotoEntry } from '../../../components/FieldPhotos.astro';
 import RoomGuide from '../../../components/RoomGuide.astro';
 import Layout from '../../../components/Layout.astro';
 import AdSlot from '../../../components/AdSlot.astro';
@@ -31,7 +33,8 @@ const canonical = `/zh/blog/${post.id}/`;
 const category = categoryMeta[post.data.category];
 const guide = Object.hasOwn(guides, post.id) ? guides[post.id as keyof typeof guides] : undefined;
 const doorGuide = post.id === 'bed-facing-door-feng-shui';
-const image = guide ? '/room-guides/' + post.id + '.webp' : undefined;
+const fieldPhoto = (fieldPhotos as unknown as FieldPhotoEntry[]).find((entry) => entry.slug === post.id)?.photos[0].src;
+const image = guide ? '/room-guides/' + post.id + '.webp' : fieldPhoto;
 const reviewReady = !post.data.noindex && isReviewReadyBlogSlug(post.id);
 const blogPosts = await getCollection('blog');
 const blogTitleBySlug = new Map(
@@ -202,6 +205,7 @@ if (faqMatches.length > 0) {
         <p class="tag-list">{post.data.tags.map((tag: string) => <span>{tag}</span>)}</p>
       </header>
 
+      <FieldPhotos slug={post.id} />
       {doorGuide && <EntrySightline lang="zh" />}
       {reviewReady && <AdSlot id="zh-blog-top" placement="zh-blog-top" />}
 
