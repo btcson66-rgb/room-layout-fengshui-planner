@@ -16,7 +16,7 @@ keywords:
   - 房間整理
   - 收納分區
 relatedTools: ["/zh/small-room-storage-planner/", "/zh/small-bedroom-layout/", "/zh/rental-room-layout/", "/zh/room-layout-planner/"]
-relatedPosts: ["furniture-measurement-checklist", "room-circulation-width-guide", "student-room-layout-guide", "tiny-room-layout-under-5-ping"]
+relatedPosts: ["moving-furniture-checklist", "room-circulation-width-guide", "student-room-layout-guide", "tiny-room-layout-under-5-ping"]
 ---
 
 # 小房間收納分區：先盤點 30 件物品，再規劃五個存放區
@@ -50,7 +50,7 @@ relatedPosts: ["furniture-measurement-checklist", "room-circulation-width-guide"
 - **多久使用一次**：每天、每週、每月以下；
 - **體積與重量**：能否單手拿取，是否怕壓、怕潮或需要上鎖。
 
-盤點的目的不是一次處理全屋物品，而是先讓最常出現的混亂有去處。30 件完成後，才追加換季衣物、備用寢具、行李箱與紀念品。若家具尺寸還沒量好，可先用 [家具量測清單](/zh/blog/furniture-measurement-checklist/) 記錄櫃內淨寬、淨深、層板高度與床底可用高度；外部尺寸不等於內部容量。
+盤點的目的不是一次處理全屋物品，而是先讓最常出現的混亂有去處。30 件完成後，才追加換季衣物、備用寢具、行李箱與紀念品。若家具尺寸還沒量好，先照[買家具前要量什麼](/zh/blog/moving-furniture-checklist/)量外框，再記錄櫃內淨寬、淨深、層板高度與床底可用高度；外部尺寸不等於內部容量。
 
 ## 五個存放區，各自只解決一種使用情境
 

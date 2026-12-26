@@ -10,5 +10,9 @@
       "linePrefix": "const title = ",
       "replace": "const title = '2027 入厝吉日一覽表｜每月搬家好日子、週末假日與安床日';"
     }
+  ],
+  "touch": [
+    "src/pages/zh/lunar-moving-date-picker.astro",
+    "src/pages/zh/lunar-new-year-cleaning-planner.astro"
   ]
 }

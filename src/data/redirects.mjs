@@ -1537,17 +1537,17 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/door-facing-door-feng-shui/",
-    "to": "/zh/blog/door-window-room-layout/",
+    "to": "/zh/blog/room-circulation-width-guide/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
     "from": "/zh/blog/door-facing-window-room-layout/",
-    "to": "/zh/blog/door-window-room-layout/",
+    "to": "/zh/blog/room-circulation-width-guide/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
     "from": "/zh/blog/door-first-sight-rules/",
-    "to": "/zh/blog/door-window-room-layout/",
+    "to": "/zh/blog/room-circulation-width-guide/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -2852,22 +2852,22 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/room-layout-for-newlyweds/",
-    "to": "/zh/blog/room-layout-mistakes/",
+    "to": "/zh/blog/room-circulation-width-guide/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
     "from": "/zh/blog/room-layout-for-parents-baby/",
-    "to": "/zh/blog/room-layout-faq/",
+    "to": "/zh/blog/room-circulation-width-guide/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
     "from": "/zh/blog/room-layout-for-small-business-studio/",
-    "to": "/zh/blog/room-layout-faq/",
+    "to": "/zh/blog/room-circulation-width-guide/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
     "from": "/zh/blog/room-layout-for-students-dorm/",
-    "to": "/zh/blog/room-layout-mistakes/",
+    "to": "/zh/blog/room-circulation-width-guide/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -3887,7 +3887,7 @@ export const redirects = [
   },
   {
     "from": "/zh/blog/bedroom-layout-before-buying-furniture/",
-    "to": "/zh/blog/furniture-measurement-checklist/",
+    "to": "/zh/blog/moving-furniture-checklist/",
     "note": "2026-12-03 內容精簡：依工作包 apply_redirects.py 套用並展平既有規則"
   },
   {
@@ -4634,6 +4634,41 @@ export const redirects = [
     "from": "/support/",
     "to": "/about/",
     "note": "2026-12-23 移除聯盟行銷：商品頁刪除，轉到關於本站"
+  },
+  {
+    "from": "/zh/blog/room-layout-faq/",
+    "to": "/zh/blog/room-circulation-width-guide/",
+    "note": "2026-12-26 重疊頁合併：走道尺寸併成一篇"
+  },
+  {
+    "from": "/zh/blog/room-layout-mistakes/",
+    "to": "/zh/blog/room-circulation-width-guide/",
+    "note": "2026-12-26 重疊頁合併：走道尺寸併成一篇"
+  },
+  {
+    "from": "/zh/blog/door-window-room-layout/",
+    "to": "/zh/blog/room-circulation-width-guide/",
+    "note": "2026-12-26 重疊頁合併：門窗位置併入走道尺寸"
+  },
+  {
+    "from": "/zh/blog/furniture-measurement-checklist/",
+    "to": "/zh/blog/moving-furniture-checklist/",
+    "note": "2026-12-26 重疊頁合併：量測清單併成一篇"
+  },
+  {
+    "from": "/zh/about/",
+    "to": "/about/",
+    "note": "2026-12-26 中文信任頁在根目錄"
+  },
+  {
+    "from": "/zh/contact/",
+    "to": "/contact/",
+    "note": "2026-12-26 中文信任頁在根目錄"
+  },
+  {
+    "from": "/zh/privacy/",
+    "to": "/privacy/",
+    "note": "2026-12-26 中文信任頁在根目錄"
   },
   ...legacyCoverageRedirects,
 ];

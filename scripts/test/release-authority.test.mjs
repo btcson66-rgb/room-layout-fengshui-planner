@@ -8,8 +8,8 @@ import { adsenseReviewNoindexPaths } from '../../src/config/adsense-review.mjs';
 test('current release authority records the demand consolidation and preserves prior transitions', () => {
   assert.deepEqual(ROOMFENG_RELEASE_AUTHORITY, {
     contentCleanup001: CONTENT_CLEANUP_TRANSITION,
-    buildPages: GROWTH_BASELINE.buildPages + GROWTH_AUTHORITY.addedRoutes.length - RETIRED_NOINDEX_PAGES.length,
-    sitemapUrls: GROWTH_BASELINE.sitemapUrls + GROWTH_AUTHORITY.addedRoutes.length,
+    buildPages: GROWTH_BASELINE.buildPages + GROWTH_AUTHORITY.addedRoutes.length - GROWTH_AUTHORITY.removedRoutes.length - RETIRED_NOINDEX_PAGES.length,
+    sitemapUrls: GROWTH_BASELINE.sitemapUrls + GROWTH_AUTHORITY.addedRoutes.length - GROWTH_AUTHORITY.removedRoutes.length,
     lunarYear2027: {
       previousBuildPages: 189,
       previousSitemapUrls: 159,
@@ -78,7 +78,7 @@ test('current release authority records the demand consolidation and preserves p
 
 test('growth releases chain page counts from the 2026-12-22 baseline', () => {
   assert.deepEqual(GROWTH_BASELINE, { buildPages: 191, sitemapUrls: 161 });
-  assert.deepEqual(deriveGrowthAuthority([]), { buildPages: 191, sitemapUrls: 161, addedRoutes: [], lastRouteRelease: undefined });
+  assert.deepEqual(deriveGrowthAuthority([]), { buildPages: 191, sitemapUrls: 161, addedRoutes: [], removedRoutes: [], lastRouteRelease: undefined });
   const pages = { id: 'pages', previousBuildPages: 191, previousSitemapUrls: 161, addedRoutes: ['/a/', '/b/'], removedRoutes: [] };
   const copyOnly = { id: 'copy', previousBuildPages: 193, previousSitemapUrls: 163, addedRoutes: [], removedRoutes: [] };
   const current = deriveGrowthAuthority([pages, copyOnly]);

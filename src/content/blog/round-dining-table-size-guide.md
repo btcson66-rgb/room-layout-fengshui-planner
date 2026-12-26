@@ -17,7 +17,7 @@ keywords:
   - 10人圓桌直徑
   - 5尺圓桌坐幾人
 relatedTools: ["/zh/furniture-fit-checker/", "/zh/room-layout-planner/", "/zh/living-room-furniture-layout/"]
-relatedPosts: ["dining-room-table-chair-clearance-feng-shui", "dining-table-facing-door-feng-shui", "furniture-measurement-checklist"]
+relatedPosts: ["dining-room-table-chair-clearance-feng-shui", "dining-table-facing-door-feng-shui", "moving-furniture-checklist"]
 howToName: "確認圓桌放不放得下"
 howToTotalTime: "PT15M"
 howToSteps:

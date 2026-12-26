@@ -1,0 +1,202 @@
+---
+import Layout from '../../components/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import LubanRulerTool from '../../components/LubanRulerTool.astro';
+import { siteUrl } from '../../data/site';
+import { techArticleSchema } from '../../lib/articleSchema';
+import { rangeText, readRuler, redRanges, RULERS, toCm, type Reading } from '../../scripts/lubanRuler';
+
+const title = '文公尺查詢：輸入公分看紅字黑字，附丁蘭尺對照表';
+const description = '輸入公分、台寸或英吋，馬上看到魯班尺和丁蘭尺落在哪個字、是紅字還是黑字，並列出附近和放得下的紅字範圍。附 300 公分內對照表，說明門、桌、床和神桌從哪裡量。';
+const canonical = '/zh/luban-ruler/';
+const datePublished = '2026-12-25';
+const dateModified = '2026-12-25';
+
+const FOLKWAYS = 'https://trfc.tw/folkways/article/ART000057';
+const SINICA = 'https://openmuseum.tw/muse/digi_object/0a890b0ec6b2abe5c1699c3d9903d0b9';
+const ARCHIVES = 'https://www.th.gov.tw/Epaper_Content/237/7482/';
+const MOE_MANDARIN = 'https://pedia.cloud.edu.tw/Entry/Detail?title=%E6%96%87%E5%85%AC%E5%B0%BA';
+const MOE_TAIGI = 'https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E6%96%87%E5%85%89%E5%B0%BA';
+const TOOLMAKER = 'https://thefirstchair.clarence.tw/foot_tool.html';
+const DOORMAKER = 'https://rishen.com.tw/blog/wengong-ruler-door-size/';
+const WINDOWMAKER = 'https://www.ykal.com/knowledge/question/luban-ruler.html';
+const DESIGN = 'https://www.openworld.tv/blog/wen-gong-ruler-guide.html';
+const DOOR_SIZES = 'https://www.openworld.tv/blog/door-frame-size-guide.html';
+const ALTAR_SHOP = 'https://www.tonshine.com.tw/product/267.html';
+const THIRTY_NINE = 'http://tiny9990.blogspot.com/2015/12/blog-post.html';
+const ACCESS_RULE = 'https://www.nlma.gov.tw/uploads/files/e9abb44ff171074d23a7d1d5ee35b4a4.pdf';
+
+/** 兩段兩段排成一列，手機上不用左右滑。 */
+const pairs = <T,>(items: T[]): T[][] => items.flatMap((_, index) => index % 2 ? [] : [items.slice(index, index + 2)]);
+const lubanRows = pairs(redRanges('home', 299).filter((range) => range.start > 0));
+const dinglanRows = pairs(redRanges('tablet', 150));
+const bigs = (text: string) => [...text].join('、');
+const word = ({ big, small }: Reading) => `${big}・${small}`;
+const cycleRows = (id: 'luban' | 'dinglan') => RULERS[id].cells.map((cell, index, { length }) => {
+  const step = RULERS[id].cycle / length;
+  return { ...cell, from: (index * step).toFixed(1), to: ((index + 1) * step).toFixed(1) };
+});
+const altarSizes = ([['2 尺 2', 22], ['2 尺 9', 29], ['3 尺 5 寸 8', 35.8], ['4 尺 2', 42], ['4 尺 3 寸 8', 43.8], ['5 尺 1', 51], ['5 尺 8', 58], ['6 尺 3', 63], ['7 尺', 70]] as const)
+  .map(([name, cun]) => { const cm = toCm(cun, 'cun'); return { name, cm: cm.toFixed(1), upper: word(readRuler(RULERS.luban, cm)), lower: word(readRuler(RULERS.dinglan, cm)) }; });
+const standardSizes = ([
+  [90, '房門外框的寬'], [210, '房門外框的高'], [80, '房門門片的寬'], [200, '房門門片的高'],
+  [91, '單人床墊的寬'], [105, '單人加大床墊的寬'], [152, '雙人床墊的寬'], [182, '雙人加大床墊的寬'], [188, '床墊的長'],
+  [70, '書桌高，偏矮'], [75, '書桌高，偏高'],
+] as const).map(([cm, where]) => ({ cm, where, reading: readRuler(RULERS.luban, cm) }));
+
+const faq = [
+  { q: '只換門片，黑字會變紅字嗎？', a: '不會。多數人量的是門框內側，換門片不會改變門框。要連門框一起換，或在門框內側加料，尺寸才會變。加料會讓門變窄，先確認家具還搬得過去。' },
+  { q: '寬是紅字、高是黑字，算哪一個？', a: '寬和高分開看，沒有平均或抵銷的算法。有人兩個都要紅字，也有人只看寬。家裡有請老師或長輩在意，先問他看哪一個，再決定要不要改。' },
+  { q: '門已經做好了，是黑字，要重做嗎？', a: '不用為了一個字拆門。門開得順、東西搬得過、框沒有歪，就先用。等到真的要換門，再把想要的內側寬高告訴門廠。' },
+];
+const jsonLd = [
+  techArticleSchema({ path: canonical, headline: title, description, datePublished, dateModified, lang: 'zh' }),
+  {
+    '@context': 'https://schema.org', '@type': 'WebApplication', name: '文公尺查詢', applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any', url: `${siteUrl}${canonical}`, description, inLanguage: 'zh-TW', isAccessibleForFree: true,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '居家風水', item: `${siteUrl}/zh/category/feng-shui/` },
+      { '@type': 'ListItem', position: 3, name: '文公尺查詢', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: '/zh/moving-furniture-size-check/', title: '家具搬不搬得進門：先算淨寬' },
+  { href: '/zh/bed-height-calculator/', title: '床架要買多高' },
+  { href: '/zh/blog/offering-table-setup-guide/', title: '拜拜桌子高度、方向與供品位置' },
+  { href: '/zh/blog/bed-size-room-guide/', title: '各種床尺寸需要多大的房間' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="zh" jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>文公尺查詢：輸入公分，看紅字還是黑字</h1>
+        <ArticleByline lang="zh" datePublished={datePublished} dateModified={dateModified} />
+        <p class="lead"><strong>門窗和家具看上排（魯班尺），財、義、官、本是紅字，病、離、劫、害是黑字。祖先牌位看下排（丁蘭尺）。</strong></p>
+        <p>用一般捲尺量好，把數字填進去就能查。紅字、黑字是民間習俗，沒有證據顯示尺寸會影響運氣，請當參考（<a href="/disclaimer/">民俗內容說明</a>）。</p>
+      </header>
+
+      <LubanRulerTool />
+
+      <section class="card calc-tool ruler-tables" aria-labelledby="ranges-heading">
+        <h2 id="ranges-heading">魯班尺紅字對照表：300 公分以內</h2>
+        <p>由左到右、由上到下越來越長。相鄰的兩個紅字合成一段，前一半是第一個字，後一半是第二個字。最前面還有一小段，5.3 公分以內也是「財」。</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="魯班尺 300 公分以內的紅字範圍">
+          <table>
+            <thead><tr><th scope="col">義、官（公分）</th><th scope="col">本、財（公分）</th></tr></thead>
+            <tbody>{lubanRows.map((row) => <tr>{row.map((range) => <td>{rangeText(range)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <h3>丁蘭尺紅字對照表</h3>
+        <p>牌位和神龕用這張，單位是公分。列到 150 公分左右，更長的請用上面的工具查。</p>
+        <div class="calc-table" tabindex="0" role="region" aria-label="丁蘭尺的紅字範圍">
+          <table>
+            <thead><tr><th scope="col">兩個字相連</th><th scope="col">單獨一個字</th></tr></thead>
+            <tbody>{dinglanRows.map((row) => <tr>{row.map((range) => <td><b>{bigs(range.bigs)}</b> {rangeText(range)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        <p>挑尺寸時取中間，不要剛好貼著兩端。捲尺沒拉直、木料裁切差一點，邊上的字就會變。</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="where-heading">
+        <h2 id="where-heading">哪一排量什麼，從哪裡量到哪裡</h2>
+        <p>中研院民族所收藏了一把舊尺，記錄寫著文公尺量土木、建築、門窗、架樑，丁蘭尺量墳墓、神位和公媽桌（<a href={SINICA}>館藏說明</a>）。文公尺、門公尺、魯班尺，現在<a href={ALTAR_SHOP}>幾乎是同一個意思</a>，查的時候看捲尺的上排。</p>
+        <div class="calc-table ruler-tables" tabindex="0" role="region" aria-label="各種東西看哪一排、從哪裡量">
+          <table>
+            <thead><tr><th scope="col">東西</th><th scope="col">哪排</th><th scope="col">量哪裡</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">門、窗</th><td class="row-name">上排</td><td>框的內側，寬和高。上、中、下或左、中、右各量一次，<a href={WINDOWMAKER}>取最小的</a>。</td></tr>
+              <tr><th scope="row">書桌、餐桌</th><td class="row-name">上排</td><td>桌面的<a href={DESIGN}>長和寬</a>。</td></tr>
+              <tr><th scope="row">床</th><td class="row-name">上排</td><td>床架的<a href={DESIGN}>長和寬</a>，不是床墊。</td></tr>
+              <tr><th scope="row">櫃子</th><td class="row-name">上排</td><td>外側的<a href={DESIGN}>寬和高</a>。</td></tr>
+              <tr><th scope="row">神桌</th><td class="row-name">兩排</td><td><a href={ALTAR_SHOP}>寬、深、高</a>三個都量。</td></tr>
+              <tr><th scope="row">祖先牌位</th><td class="row-name">下排</td><td><a href={ALTAR_SHOP}>以高度為主</a>，也有人<a href={DESIGN}>連寬一起看</a>。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>門最容易量錯。</strong>門廠報價的 90 × 210，常常是<a href={DOORMAKER}>含框的外緣</a>，內側一定比較小，拿 90 去查就錯了。也有師傅習慣<a href={DESIGN}>量門片本身</a>。先講好量哪裡，再對字。</p>
+        <p><strong>大門挑哪個字，習俗有分。</strong>國史館臺灣文獻館整理的說法是，住家大門用「財」「本」，寺廟和學校用「義」，<a href={ARCHIVES}>官府用「官」</a>。</p>
+        <p><strong>神像看哪一排沒有統一。</strong>臺南用丁蘭尺，北部有些人用文公尺；<a href={FOLKWAYS}>兩排都是紅字</a>就沒有爭議。</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="altar-heading">
+        <h2 id="altar-heading">神桌常見的寬度，剛好兩排都是紅字</h2>
+        <p>下面是佛具店列出的<a href={ALTAR_SHOP}>常見神桌寬度</a>。換成公分再查，九種都是兩排紅字，買現成的通常不必再挑字。空間不夠做到兩排都紅時，常見的說法是神明看上排、祖先看下排。</p>
+        <div class="calc-table ruler-tables one-line" tabindex="0" role="region" aria-label="神桌常見寬度在兩排的字">
+          <table>
+            <thead><tr><th scope="col">寬度</th><th scope="col">公分</th><th scope="col">上排</th><th scope="col">下排</th></tr></thead>
+            <tbody>{altarSizes.map((row) => <tr><th scope="row">{row.name}</th><td>{row.cm}</td><td>{row.upper}</td><td>{row.lower}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>3 尺 5 寸 8 在下排離「失」只有 1.6 公釐。訂做時請店家用自己的尺再對一次。</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="ignore-heading">
+        <h2 id="ignore-heading">什麼時候可以不理它</h2>
+        <p>門、床墊和家電的尺寸是工廠定的，有的剛好紅字，有的剛好黑字。下表是常見的規格查出來的結果，門的數字來自<a href={DOOR_SIZES}>門框尺寸整理</a>，床墊用<a href="/zh/blog/bed-size-room-guide/">本站的床尺寸表</a>。</p>
+        <div class="calc-table ruler-tables" tabindex="0" role="region" aria-label="常見規格在魯班尺上的字">
+          <table>
+            <thead><tr><th scope="col">公分</th><th scope="col">常見在哪裡</th><th scope="col">上排的字</th></tr></thead>
+            <tbody>{standardSizes.map((row) => <tr><th scope="row">{row.cm}</th><td>{row.where}</td><td>{word(row.reading)}（{row.reading.red ? '紅' : '黑'}）</td></tr>)}</tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>門寬先顧走得過。</strong>內政部的無障礙設計規範，要求無障礙通路的室內門，<a href={ACCESS_RULE}>門框間至少 90 公分</a>，拉門打開後至少 80 公分（205.2.3）。一般住家沒有強制，家裡有輪椅或長輩可以照著做。內側做 90 到 90.7 公分，這條符合，一輪 42.7 和 42.9 公分的尺也都是紅字。工地做不到這麼準，就先顧寬。</li>
+          <li><strong>桌高不要改到紅字。</strong>書桌常見高度是 <a href={DESIGN}>70 到 75 公分</a>，整段都是黑字「劫」。最近的紅字是 69.7 公分以下，或 80.5 公分以上，一個偏矮，一個偏高。坐得舒服比較要緊。</li>
+          <li><strong>床墊看房間放不放得下。</strong>雙人加大寬 182 公分是黑字，但床墊的寬是固定規格。真的在意，<a href={DESIGN}>能調整的是床架</a>。</li>
+          <li><strong>家電照說明書留空間。</strong>櫃子為了紅字縮小，冰箱和洗衣機可能塞不進去，也可能散熱不夠。</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="cycle-heading">
+        <h2 id="cycle-heading">為什麼別的尺查出來不一樣</h2>
+        <p>因為一輪的長度沒有統一。這一頁的上排用 42.9 公分，下排用 38.8 公分，是台灣常見捲尺的<a href={DESIGN}>兩排刻度</a>。其他說法有這些：</p>
+        <ul>
+          <li><strong>上排：</strong>教育部國語辭典寫 <a href={MOE_MANDARIN}>42.76 公分</a>。中研院和文獻館寫<a href={ARCHIVES}>一尺四寸一分</a>，約 42.7 公分。「第一把交椅」網站寫<a href={TOOLMAKER}>一尺四寸一分五釐</a>，約 42.9 公分。教育部台語辭典寫<a href={MOE_TAIGI}>一尺四寸四分</a>，約 43.6 公分。</li>
+          <li><strong>下排：</strong>臺灣宗教與民俗文化平臺寫<a href={FOLKWAYS}>每格一寸二分八</a>，十格是 38.8 公分。有的網站寫 <a href={THIRTY_NINE}>39 公分</a>。中研院那把尺的記錄寫<a href={SINICA}>每格一寸二分</a>，十格只有 36.4 公分；照這個算，上面九種神桌寬度會有四種變成黑字，所以這裡不用它。</li>
+        </ul>
+        <p>一輪只差 0.2 公分，量得越長差越多。42.7 和 42.9 公分的尺，量到 90 公分時差 0.4 公分，量到 210 公分時差大約 1 公分。上面的工具會在字不一樣時提醒。最後以師傅或長輩手上那把尺為準。</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="words-heading">
+        <h2 id="words-heading">每個大字下面的四個小字</h2>
+        <p>大字和小字的順序，依<a href={FOLKWAYS}>臺灣宗教與民俗文化平臺</a>的整理。每把尺用字會有出入，例如中研院那把的「寶庫」寫成<a href={SINICA}>「金童」</a>。公分是第一輪的位置。</p>
+        <div class="ruler-pair ruler-tables">
+          {(['luban', 'dinglan'] as const).map((id) => (
+            <div class="calc-table" tabindex="0" role="region" aria-label={`${RULERS[id].name}的大字與小字`}>
+              <table>
+                <caption>{RULERS[id].name}（{RULERS[id].row}），一輪 {RULERS[id].cycle} 公分</caption>
+                <thead><tr><th scope="col">大字</th><th scope="col">小字</th><th scope="col">公分</th></tr></thead>
+                <tbody>{cycleRows(id).map((cell) => <tr class:list={{ red: cell.red }}><th scope="row">{cell.big}（{cell.red ? '紅' : '黑'}）</th><td>{cell.small.join('、')}</td><td>{cell.from}–{cell.to}</td></tr>)}</tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Faq lang="zh" items={faq} />
+      <RelatedLinks lang="zh" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .card > ul { display: grid; gap: var(--space-3); padding-left: 1.3rem; }
+  .ruler-tables th, .ruler-tables td { min-width: 0; padding: var(--space-2); }
+  .ruler-tables tbody th, .one-line td, .row-name { white-space: nowrap; }
+  .one-line th, .one-line td { padding-inline: 0.35rem; }
+  .ruler-pair { display: grid; gap: var(--space-4); }
+  .ruler-pair caption { margin-bottom: var(--space-2); font-weight: 700; text-align: left; }
+  .ruler-pair td:last-child { white-space: nowrap; }
+  .ruler-pair .red th { color: #a3211a; }
+  @media (min-width: 900px) { .ruler-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+</style>

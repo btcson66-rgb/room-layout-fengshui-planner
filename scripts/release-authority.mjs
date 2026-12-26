@@ -23,7 +23,7 @@ export function deriveGrowthAuthority(releases, baseline = GROWTH_BASELINE) {
     current.sitemapUrls += change;
   }
   const routeReleases = releases.filter((release) => release.addedRoutes.length + release.removedRoutes.length > 0);
-  return { ...current, addedRoutes: releases.flatMap((release) => release.addedRoutes), lastRouteRelease: routeReleases.at(-1) };
+  return { ...current, addedRoutes: releases.flatMap((release) => release.addedRoutes), removedRoutes: releases.flatMap((release) => release.removedRoutes), lastRouteRelease: routeReleases.at(-1) };
 }
 
 export const GROWTH_AUTHORITY = deriveGrowthAuthority(JSON.parse(readFileSync(new URL('../growth-plans/releases.json', import.meta.url), 'utf8')));

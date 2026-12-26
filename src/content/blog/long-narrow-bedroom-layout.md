@@ -18,7 +18,7 @@ keywords:
   - 長型房間床位
   - 窄房間書桌
 relatedTools: ["/zh/room-layout-planner/", "/zh/bed-desk-wardrobe-layout/", "/zh/furniture-fit-checker/"]
-relatedPosts: ["room-circulation-width-guide", "furniture-measurement-checklist", "small-room-storage-zones"]
+relatedPosts: ["room-circulation-width-guide", "moving-furniture-checklist", "small-room-storage-zones"]
 howToName: "狹長房間三條線配置測試"
 howToTotalTime: "PT45M"
 howToSteps:
@@ -33,7 +33,7 @@ plans:
     after: "240 × 420 公分臥室：床、衣櫃與書桌怎麼排"
     roomWidthCm: 240
     roomLengthCm: 420
-    caption: "床頭靠北牆右側，衣櫃在左牆與床對排，兩者之間最窄 75 公分；書桌放在右牆南端，椅子拉出後左側仍有 125 公分通道；南牆窗前沒有家具。"
+    caption: "床頭靠北牆右側，衣櫃在左牆與床對排，兩者之間最窄 75 公分；書桌放在右牆南端，椅子往後退 75 公分，左側仍有 110 公分通道；南牆窗前沒有家具。"
     ariaLabel: "240 乘 420 公分狹長臥室平面圖：北牆左側有 80 公分寬房門向內開，床 105 乘 188 公分貼右牆與北牆，推拉門衣櫃 60 乘 100 公分貼左牆、與床之間最窄 75 公分，書桌 55 乘 100 公分在右牆南端，南牆有 120 公分寬窗"
     furniture:
       - { x: 135, y: 0, width: 105, depth: 188, label: "床", className: bed }
@@ -56,7 +56,7 @@ plans:
 
 房仲或平面圖給的總長寬不能直接拿來排家具。用捲尺量室內完成面，並記下樑、柱、窗台、踢腳板、門框和固定櫃突出的位置。狹長房間常在某一段突然縮窄，家具在最寬處放得下，搬到定位或開門時才卡住。至少量這幾組數字：房間最窄處的淨寬、房門位置與開向、窗的位置與窗台高、床與書桌與衣櫃的外徑，以及抽屜、門片、椅子拉出後的最大範圍。
 
-量完用 [家具量測清單](/zh/blog/furniture-measurement-checklist/) 核對有沒有漏項，再進 [房間配置工具](/zh/room-layout-planner/) 畫圖。
+量完用[買家具前的四組數字](/zh/blog/moving-furniture-checklist/)核對有沒有漏項，再進 [房間配置工具](/zh/room-layout-planner/) 畫圖。
 
 ## 240 × 420 公分臥室：床、衣櫃與書桌怎麼排
 
@@ -66,7 +66,7 @@ plans:
 
 - 衣櫃與床面對面的那一段（衣櫃在 100 到 200 公分處，床在 0 到 188 公分處），走道是 240 − 105 − 60 = 75 公分，這是最窄處。
 - 房門 80 公分寬，弧線掃到離北牆 80 公分處，衣櫃從 100 公分開始，中間還有 20 公分；門與床之間隔 135 − 100 = 35 公分。
-- 書桌 55 公分深，椅子往後拉 60 公分（經驗值），椅背落在離右牆 115 公分處，左側仍有 240 − 115 = 125 公分，椅子不會堵到走道。
+- 書桌 55 公分深，椅子往後退到站得起來要 75 公分，椅背落在離右牆 130 公分處，左側仍有 240 − 130 = 110 公分，椅子不會堵到走道。
 - 窗前，也就是南牆 20 到 140 公分處，沒有放任何家具。
 
 衣櫃若換成雙開門，75 公分的走道在開門時只剩 25 公分，必須側身，也沒辦法同時有人經過。所以這個房型的衣櫃選推拉門，或是把雙開門衣櫃改放到不和床面對面的位置。
@@ -132,4 +132,4 @@ plans:
 
 ## 參考資料與限制
 
-文中的 75、25、125 公分是用示意例的尺寸算出來的，60 公分椅子後退量與下床空間是經驗值，不是法規。本文是一般住宅房間的量測與比較方法，不取代建築、消防、無障礙、施工或家具安裝的專業判斷。延伸閱讀：[內政部消防署逃生通道說明](https://www.nfa.gov.tw/cht/index.php?article_id=11657&code=list&flag=detail&ids=1468)。
+文中的 75、25、110 公分是用示意例的尺寸算出來的，椅子後退 75 公分與下床空間是經驗值，不是法規。本文是一般住宅房間的量測與比較方法，不取代建築、消防、無障礙、施工或家具安裝的專業判斷。延伸閱讀：[內政部消防署逃生通道說明](https://www.nfa.gov.tw/cht/index.php?article_id=11657&code=list&flag=detail&ids=1468)。

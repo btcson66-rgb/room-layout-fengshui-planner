@@ -35,8 +35,8 @@ const childSitemap = () => {
 
 test('US SEO Growth 002 retains its core routes during AdSense review', async () => {
   assert.ok(existsSync(dist), 'dist does not exist; run npm.cmd run build first');
-  assert.equal(ROOMFENG_RELEASE_AUTHORITY.buildPages, 191 + GROWTH_AUTHORITY.addedRoutes.length - RETIRED_NOINDEX_PAGES.length, 'build authority changed unexpectedly');
-  assert.equal(ROOMFENG_RELEASE_AUTHORITY.sitemapUrls, 161 + GROWTH_AUTHORITY.addedRoutes.length, 'Week 1 removed 19 sitemap entries; the 2026-12-15 cleanup removed 3 articles; 2026-12-22 added 5 zh pages');
+  assert.equal(ROOMFENG_RELEASE_AUTHORITY.buildPages, 191 + GROWTH_AUTHORITY.addedRoutes.length - GROWTH_AUTHORITY.removedRoutes.length - RETIRED_NOINDEX_PAGES.length, 'build authority changed unexpectedly');
+  assert.equal(ROOMFENG_RELEASE_AUTHORITY.sitemapUrls, 161 + GROWTH_AUTHORITY.addedRoutes.length - GROWTH_AUTHORITY.removedRoutes.length, 'sitemap count must follow growth-plans/releases.json');
 
   const sitemap = childSitemap();
   const candidateUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);

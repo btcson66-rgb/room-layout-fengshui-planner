@@ -5282,9 +5282,9 @@ for (const [href, sources] of hrefsToRedirectSources) {
 check('no-href-to-redirect-source', hrefsToRedirectSources.size === 0, hrefsToRedirectSources.size);
 
 // --- 工具轉換 -----------------------------------------------------------
-// RoomFeng 的差異化是「讀者可以真的規劃房間」。每一篇公開文章都必須帶著
-// 一個具體的 Room Planner 入口，否則內容跟一般風水部落格沒有分別。
-const articlesWithoutPlannerCta = [];
+// 有平面圖的文章，圖上的尺寸搬進 Room Planner 就能用，所以一定要帶入口；
+// 沒有平面圖的文章放同一塊只是重複版面（2026-12-26 起不放），工具入口由下面的內鏈契約檢查。
+const plannerCtaMismatch = [];
 for (const slug of reviewReadyBlogSlugs) {
   const file = path.join(distRoot, 'zh', 'blog', slug, 'index.html');
   let html = '';
@@ -5294,9 +5294,9 @@ for (const slug of reviewReadyBlogSlugs) {
     check(`planner-cta-output:${slug}`, false, file);
     continue;
   }
-  if (!/data-planner-cta/.test(html)) articlesWithoutPlannerCta.push(slug);
+  if (/data-planner-cta/.test(html) !== /data-plan-id=/.test(html)) plannerCtaMismatch.push(slug);
 }
-check('planner-cta-on-every-article', articlesWithoutPlannerCta.length === 0, articlesWithoutPlannerCta.slice(0, 5));
+check('planner-cta-matches-floor-plan', plannerCtaMismatch.length === 0, plannerCtaMismatch.slice(0, 5));
 
 // --- 內鏈契約 -----------------------------------------------------------
 // 每篇公開文章至少要有：1 個主題 Hub、2–5 篇高度相關文章、1 個工具入口。

@@ -462,7 +462,7 @@ const groups = [
     ],
   },
   {
-    to: '/zh/blog/room-layout-faq/',
+    to: '/zh/blog/room-circulation-width-guide/',
     note: '沿用已改名的房間配置常見問題',
     from: [
       '/zh/blog/room-layout-seo-faq-cluster/',

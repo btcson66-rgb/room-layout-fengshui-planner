@@ -1,0 +1,68 @@
+{
+  "addedRoutes": [
+    "/zh/floor-plan-symbols/"
+  ],
+  "touch": [],
+  "replacements": [
+    {
+      "file": "src/data/hubs.ts",
+      "find": "      { href: '/zh/public-area-ratio-calculator/', title: '公設比計算機', note: '權狀坪數換算室內坪數，附扣車位單價' },\n",
+      "replace": "      { href: '/zh/floor-plan-symbols/', title: '平面圖符號對照表', note: '38 個門窗、牆柱、家具、插座符號，打字就能查，可下載' },\n      { href: '/zh/public-area-ratio-calculator/', title: '公設比計算機', note: '權狀坪數換算室內坪數，附扣車位單價' },\n"
+    },
+    {
+      "file": "src/pages/index.astro",
+      "find": "  { href: '/zh/public-area-ratio-calculator/', title: '權狀 30 坪，室內剩幾坪？',",
+      "replace": "  { href: '/zh/floor-plan-symbols/', title: '平面圖上這個符號是什麼？', text: '打字查門、窗、柱、冰箱、插座的畫法，附公分尺寸和一頁可列印的對照表。' },\n  { href: '/zh/public-area-ratio-calculator/', title: '權狀 30 坪，室內剩幾坪？',"
+    },
+    {
+      "file": "src/pages/zh/blog/[slug].astro",
+      "find": "  '/zh/luban-ruler/': '文公尺查詢：看紅字還是黑字',\n",
+      "replace": "  '/zh/luban-ruler/': '文公尺查詢：看紅字還是黑字',\n  '/zh/floor-plan-symbols/': '平面圖符號對照表',\n"
+    },
+    {
+      "file": "src/pages/changelog.astro",
+      "find": "        <h2>2026 年 12 月：合併重疊文章，統一走道和椅子的數字</h2>\n",
+      "replace": "        <h2>新增平面圖符號對照表</h2>\n        <p><a href=\"/zh/floor-plan-symbols/\">平面圖符號對照表</a>：38 個符號可以打字查，附常見尺寸、示範平面圖、比例換算和一頁免費下載的對照表。</p>\n        <h2>2026 年 12 月：合併重疊文章，統一走道和椅子的數字</h2>\n"
+    },
+    {
+      "file": "public/llms.txt",
+      "find": "- [文公尺查詢](https://roomfeng.win/zh/luban-ruler/)",
+      "replace": "- [平面圖符號對照表](https://roomfeng.win/zh/floor-plan-symbols/)：38 個門窗、牆柱、廚房、衛浴、家具、插座符號與常見公分尺寸；1/50 的圖紙上 1 公釐是 5 公分，1/100 是 10 公分\n- [文公尺查詢](https://roomfeng.win/zh/luban-ruler/)"
+    },
+    {
+      "file": "scripts/test/production-repair-001.test.mjs",
+      "find": ">19 個免費工具<",
+      "replace": ">20 個免費工具<"
+    },
+    {
+      "file": "src/content/blog/moving-furniture-checklist.md",
+      "find": "2. 畫圖時，把門打開的弧線和插座也畫上去。",
+      "replace": "2. 畫圖時，把門打開的弧線和插座也畫上去。畫法見[平面圖符號對照表](/zh/floor-plan-symbols/#symbol-single-door)。"
+    },
+    {
+      "file": "src/content/blog/room-circulation-width-guide.md",
+      "find": "很多房間不是太小，是這三塊沒有先扣。",
+      "replace": "很多房間不是太小，是這三塊沒有先扣。手上的圖看不懂哪條是門、哪條是窗，先查[平面圖符號對照表](/zh/floor-plan-symbols/)。"
+    },
+    {
+      "file": "src/content/blog/bedroom-bed-head-wall-power-outlet-feng-shui.md",
+      "find": "判斷標準只有一個：不搬床，能不能插拔充電。先量三個數字：",
+      "replace": "判斷標準只有一個：不搬床，能不能插拔充電。還沒看屋時，先在平面圖上找插座的[小圓圈符號](/zh/floor-plan-symbols/#symbol-socket)，看它是不是正好在床後面。到了現場量三個數字："
+    },
+    {
+      "file": "src/pages/zh/public-area-ratio-calculator.astro",
+      "find": "const relatedLinks = [\n",
+      "replace": "const relatedLinks = [\n  { href: '/zh/floor-plan-symbols/', title: '平面圖符號對照表' },\n"
+    },
+    {
+      "file": "license-audit.md",
+      "find": "Moving OS floor-plan diagrams, and Open Graph",
+      "replace": "Moving OS floor-plan diagrams, floor-plan symbols, and Open Graph"
+    },
+    {
+      "file": "license-audit.md",
+      "find": "(see `src/planner/`, `src/moving-os/`, the shared components",
+      "replace": "(see `src/planner/`, `src/moving-os/`, `src/scripts/planSymbols.ts`, `src/scripts/samplePlan.ts`, the shared components"
+    }
+  ]
+}

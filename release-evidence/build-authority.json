@@ -1,18 +1,24 @@
 {
-  "generatedAt": "2026-12-15T04:16:32.391Z",
-  "distDir": "/home/claude/room-layout-fengshui-planner/dist",
-  "htmlFiles": 186,
-  "sitemapUrls": 156,
-  "expectedBuildPages": 186,
-  "expectedSitemapUrls": 156,
+  "generatedAt": "2026-12-26T04:09:12.269Z",
+  "distDir": "D:\\Fable-growth-os-worktrees\\roomfeng-structure\\dist",
+  "htmlFiles": 202,
+  "sitemapUrls": 173,
+  "expectedBuildPages": 202,
+  "expectedSitemapUrls": 173,
   "authorityTransition": {
-    "previousBuildPages": 189,
-    "previousSitemapUrls": 159,
-    "addedRoutes": [],
+    "id": "luban-ruler-merge-w52",
+    "kind": "tools",
+    "appliedOn": "2026-12-26",
+    "previousBuildPages": 206,
+    "previousSitemapUrls": 176,
+    "addedRoutes": [
+      "/zh/luban-ruler/"
+    ],
     "removedRoutes": [
-      "/zh/blog/bathroom-washbasin-overflow-hole-cleaning-feng-shui/",
-      "/zh/blog/bedroom-hair-straightener-cleaning-feng-shui/",
-      "/zh/blog/living-room-projector-lens-cleaning-feng-shui/"
+      "/zh/blog/room-layout-faq/",
+      "/zh/blog/room-layout-mistakes/",
+      "/zh/blog/door-window-room-layout/",
+      "/zh/blog/furniture-measurement-checklist/"
     ]
   },
   "pass": true

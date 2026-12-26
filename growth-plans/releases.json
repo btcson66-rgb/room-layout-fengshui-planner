@@ -68,5 +68,21 @@
       "/en/rug-size-calculator/"
     ],
     "removedRoutes": []
+  },
+  {
+    "id": "luban-ruler-merge-w52",
+    "kind": "tools",
+    "appliedOn": "2026-12-26",
+    "previousBuildPages": 206,
+    "previousSitemapUrls": 176,
+    "addedRoutes": [
+      "/zh/luban-ruler/"
+    ],
+    "removedRoutes": [
+      "/zh/blog/room-layout-faq/",
+      "/zh/blog/room-layout-mistakes/",
+      "/zh/blog/door-window-room-layout/",
+      "/zh/blog/furniture-measurement-checklist/"
+    ]
   }
 ]

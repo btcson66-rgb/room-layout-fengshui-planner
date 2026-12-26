@@ -19,8 +19,6 @@ relatedTools: ["/zh/room-layout-planner/", "/zh/small-bedroom-layout/"]
 relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage", "humid-bedroom-layout"]
 ---
 
-<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
-
 # 床底下可以收納嗎？離地高度、通風與防潮容器先做對
 
 小房間裡，床底是最大的一塊「閒置樓地板」——一張標準雙人床（152 × 188 公分）底下約有 0.86 坪的地板面積，不用可惜。但長輩常說床底不能堆東西，「壓運勢」「氣不通」。這篇把民俗說法翻譯成可操作的規則：床底可以收納，**前提做對**。
