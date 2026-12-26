@@ -1,4 +1,5 @@
 ---
+import { siteAuthorSchema } from '../../lib/articleSchema';
 import Layout from '../../components/Layout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Faq from '../../components/Faq.astro';
@@ -19,7 +20,7 @@ const jsonLd = [
     headline: 'Small Bedroom Layout with Bed, Desk and Wardrobe',
     description,
     inLanguage: 'en',
-    author: { '@type': 'Organization', name: 'RoomFeng' },
+    author: siteAuthorSchema,
     mainEntityOfPage: `${siteUrl}${canonical}`,
   },
   {

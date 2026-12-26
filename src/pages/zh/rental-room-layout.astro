@@ -1,5 +1,7 @@
 ---
+import { siteAuthorSchema } from '../../lib/articleSchema';
 import Layout from '../../components/Layout.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Faq from '../../components/Faq.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -17,7 +19,7 @@ const jsonLd = [
     headline: '租屋房間配置：入住拍照、可復原改造與房東衣櫃排法',
     description,
     inLanguage: 'zh-TW',
-    author: { '@type': 'Organization', name: 'RoomFeng' },
+    author: siteAuthorSchema,
     mainEntityOfPage: `${siteUrl}${canonical}`,
   },
   {
@@ -45,7 +47,7 @@ const relatedLinks = [
 const relatedArticles = [
   { href: '/zh/blog/rental-room-feng-shui-fixes/', title: '租屋風水改善' },
   { href: '/zh/blog/mirror-facing-bed-bedroom/', title: '鏡子對床處理' },
-  { href: '/zh/blog/furniture-measurement-checklist/', title: '家具尺寸測量清單' },
+  { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼' },
 ];
 ---
 
@@ -55,6 +57,7 @@ const relatedArticles = [
       <article class="card">
         <h1>租屋房間配置</h1>
         <p class="lead">租屋的限制不只是不能施工，而是退租時牆面、地板、門窗都要回到原狀。排房間之前，先留下入住時的證據，再決定哪些東西能動、哪些改造值得做。</p>
+        <ArticleByline lang="zh" datePublished="2026-06-28" dateModified="2026-12-24" />
 
         <h2>入住當天：先拍照再搬家具</h2>
         <p>家具一搬進來，牆角和地板就被擋住了，所以拍照要排在搬家具之前。拍法建議先拍整面牆或整間房的全景，再拍瑕疵特寫，特寫旁放一把捲尺或一枚硬幣當比例。拍完把照片傳一份給房東，對話紀錄會留下日期，比只存在自己手機裡清楚。</p>

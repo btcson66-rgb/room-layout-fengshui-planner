@@ -17,7 +17,7 @@ keywords:
   - 看房要量什麼
   - 租屋簽約注意
 relatedTools: ["/zh/room-layout-planner/", "/zh/moving-furniture-size-check/", "/zh/doorway-sightline-check/"]
-relatedPosts: ["moving-furniture-checklist", "furniture-measurement-checklist", "rental-room-feng-shui-fixes"]
+relatedPosts: ["moving-furniture-checklist", "rental-room-feng-shui-fixes"]
 howToName: "20 分鐘看房流程"
 howToTotalTime: "PT20M"
 howToSteps:

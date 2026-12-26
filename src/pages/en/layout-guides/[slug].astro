@@ -1,4 +1,5 @@
 ---
+import { siteAuthorSchema } from '../../../lib/articleSchema';
 import Layout from '../../../components/Layout.astro';
 import { approvedLayouts } from '../../../small-space/approved-layouts';
 import { tenFootGuideLayouts } from '../../../small-space/ten-foot-guide-layouts';
@@ -35,7 +36,7 @@ const continueLinks: Record<string, { href: string; title: string }[]> = {
   '300-sq-ft-studio-layout': [{ href: '/en/how-big-is-300-square-feet/', title: 'How big is 300 square feet? Dimensions and sizes' }, { href: '/en/350-sq-ft-studio-apartment-layout/', title: 'Compare a 350 sq ft studio' }, { href: '/en/400-sq-ft-studio-apartment-layout/', title: 'Compare a 400 sq ft studio' }, { href: '/en/studio-apartment-layout/', title: 'Try 350 and 450 sq ft in 3D' }],
 };
 const pageContinueLinks = continueLinks[Astro.params.slug ?? ''] ?? [{ href: '/en/room-layout-planner/', title: 'Free RoomFeng Planner' }, { href: '/en/room-size-layout-templates/', title: 'Room size templates' }];
-const jsonLd = [{ '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.description, inLanguage: 'en', url: `${siteUrl}${canonical}`, author: { '@type': 'Organization', name: 'RoomFeng' } }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/en/` }, { '@type': 'ListItem', position: 2, name: guide.heading, item: `${siteUrl}${canonical}` }] }];
+const jsonLd = [{ '@context': 'https://schema.org', '@type': 'Article', headline: guide.title, description: guide.description, inLanguage: 'en', url: `${siteUrl}${canonical}`, author: siteAuthorSchema }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/en/` }, { '@type': 'ListItem', position: 2, name: guide.heading, item: `${siteUrl}${canonical}` }] }];
 ---
 <Layout title={guide.title} description={guide.description} canonical={canonical} lang="en" alternates={{ en: canonical, zh: ['3x3m-bedroom-layout', '3x3-6m-bedroom-layout'].includes(Astro.params.slug ?? '') ? `/zh/layout-guides/${Astro.params.slug}/` : undefined, xDefault: ['3x3m-bedroom-layout', '3x3-6m-bedroom-layout'].includes(Astro.params.slug ?? '') ? `/zh/layout-guides/${Astro.params.slug}/` : canonical }} jsonLd={jsonLd}>
   <section class="layout-guide"><div class="container">

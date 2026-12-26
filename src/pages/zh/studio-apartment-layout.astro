@@ -1,5 +1,7 @@
 ---
+import { siteAuthorSchema } from '../../lib/articleSchema';
 import Layout from '../../components/Layout.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Faq from '../../components/Faq.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -20,7 +22,7 @@ const jsonLd = [
     headline: '套房格局配置',
     description,
     inLanguage: 'zh-TW',
-    author: { '@type': 'Organization', name: 'RoomFeng' },
+    author: siteAuthorSchema,
     mainEntityOfPage: `${siteUrl}${canonical}`,
   },
   {
@@ -64,6 +66,7 @@ const studioItems = [
         <p class="eyebrow">STUDIO SIZE · ZONING START</p>
         <h1>套房格局配置｜單房空間分出睡眠、工作與用餐區</h1>
         <p class="lead">先用 560 × 500 cm 的可用空間分區，再把 150 × 190 cm 床、工作桌與收納的實際外框帶進 Planner。</p>
+        <ArticleByline lang="zh" datePublished="2026-06-28" dateModified="2026-12-24" />
       </header>
       <section class="measured-landing" aria-labelledby="studio-prototype-heading">
         <header class="measured-landing-header"><div><h2 id="studio-prototype-heading">套房先分區，再把家具放進去</h2></div><p>用一條清楚的入口到床邊動線，把睡眠、工作與用餐先拆開；SVG 使用同一個公分座標系繪製房間、分區與家具，分區完成後再核對你的實際外框。</p></header>

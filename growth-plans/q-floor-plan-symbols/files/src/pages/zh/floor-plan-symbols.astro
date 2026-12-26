@@ -1,0 +1,131 @@
+---
+import Layout from '../../components/Layout.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
+import Faq from '../../components/Faq.astro';
+import PlanSymbolFinder from '../../components/PlanSymbolFinder.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { siteUrl } from '../../data/site';
+import { techArticleSchema } from '../../lib/articleSchema';
+import { PLAN_SYMBOLS } from '../../scripts/planSymbols';
+import { FLAT, PLAN_NOTES, ROOMS, samplePlanSvg } from '../../scripts/samplePlan';
+
+const title = '平面圖符號對照表：門、窗、插座、冰箱怎麼看';
+const description = `平面圖上看不懂的符號，打字就能查。${PLAN_SYMBOLS.length} 個門窗、牆柱、廚房、衛浴、家具和插座符號，附公分尺寸與看屋要檢查的事，另有比例換算、示範平面圖和免費對照表下載。`;
+const canonical = '/zh/floor-plan-symbols/';
+const datePublished = '{{DATE}}';
+const dateModified = '{{DATE}}';
+const CNS = 'https://www.cnsonline.com.tw/?node=detail&generalno=11567&locale=zh_TW';
+const OLD_WIRING_RULE = 'https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=J0030018&lnndate=20210317&lser=001';
+const WIRING_RULE = 'https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0030018&flno=46';
+const SURVEY_RULE = 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060053';
+const chart = '/downloads/roomfeng-floor-plan-symbols';
+const scales = [50, 100, 200].map((scale) => ({ scale, perMm: scale / 10 }));
+const faq = [
+  { q: '圖上找不到圖例怎麼辦？', a: '跟設計師、建設公司或仲介要圖例那一頁。還沒拿到之前，先找門、馬桶和床，這三樣最好認，再用位置推旁邊的東西。猜不出來的圈起來問，牆和插座不要用猜的。' },
+  { q: '平面圖上的虛線都是樑嗎？', a: '不是。先看它在哪裡：從柱子連到柱子的是樑，爐台上方的是抽油煙機，貼著牆的長方形是吊櫃。從開關彎彎地連到燈的，是告訴你哪個開關管哪盞燈。有的圖也用虛線畫之後才搬進來的家具和家電。' },
+  { q: '圖上沒有畫插座，是沒有插座嗎？', a: '不一定。插座通常畫在另一張水電配置圖上，要另外要。買二手屋或租房子多半拿不到，就到現場把每個插座標在平面圖上。' },
+];
+const jsonLd = [
+  techArticleSchema({ path: canonical, headline: title, description, datePublished, dateModified, lang: 'zh' }),
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '房間規劃', item: `${siteUrl}/zh/category/room-planning/` },
+      { '@type': 'ListItem', position: 3, name: '平面圖符號對照表', item: `${siteUrl}${canonical}` },
+    ],
+  },
+];
+const relatedLinks = [
+  { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼' },
+  { href: '/zh/blog/ping-size-conversion-guide/', title: '3 坪到 20 坪多大，放得下什麼' },
+  { href: '/zh/public-area-ratio-calculator/', title: '公設比計算機：室內實際幾坪' },
+  { href: '/zh/blog/room-circulation-width-guide/', title: '門、窗和走道前面要留多寬' },
+];
+---
+
+<Layout title={title} description={description} canonical={canonical} lang="zh" jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container page-grid">
+      <header class="card">
+        <h1>平面圖符號對照表：門、窗、插座、冰箱怎麼看</h1>
+        <ArticleByline lang="zh" datePublished={datePublished} dateModified={dateModified} />
+        <p class="lead"><strong>先認五種線：粗黑線是牆，四分之一圓是門，牆上的平行線是窗，小圓圈接短線到牆上是插座，虛線多半是在頭頂上的東西。</strong></p>
+        <p>其他的在下面打字查。要印出來帶去看屋，可以直接<a href="#download">下載一頁對照表</a>。</p>
+        <p><strong>每家公司的畫法不同，以你那張圖上的圖例為準。</strong>連正式文件都不一樣：開關在<a href={CNS}>國家標準 CNS 11567「建築製圖」</a>是一個實心圓點，在<a href={OLD_WIRING_RULE}>2021 年版的用戶用電設備裝置規則</a>卻是字母 S。國家標準裡也沒有冰箱、床和沙發，那些是各家自己畫的。這一頁的圖是本站照常見畫法重畫的，不是標準的原圖。</p>
+      </header>
+
+      <PlanSymbolFinder />
+
+      <section class="card calc-tool" aria-labelledby="example-heading">
+        <h2 id="example-heading">拿一張圖來讀：九個要注意的地方</h2>
+        <p>這是本站畫的一房一廳，室內寬 {FLAT.w}、深 {FLAT.h} 公分。從下面的入口三角形走進去，照號碼看。</p>
+        <figure class="sample-plan">
+          <Fragment set:html={samplePlanSvg()} />
+          <figcaption>示範用的圖，不是真的房子。編號和陶土色是提醒，一般平面圖上不會有。</figcaption>
+        </figure>
+        <ol class="plan-notes">
+          {PLAN_NOTES.map((note) => <li><strong>{note.title}。</strong>{note.text}</li>)}
+        </ol>
+        <p>插座夠不夠，可以對照<a href={WIRING_RULE}>用戶用電設備裝置規則第 46 條</a>：臥室和客廳的入口門旁 1.8 公尺內要有一個，其他牆面大約每 3.6 公尺一個。老房子蓋的時候不一定照這個規定，少了就要想好延長線或加裝的位置。</p>
+        <p>想看自己的家具放不放得下，把圖上的長寬填進<a href="/zh/room-layout-planner/">房間平面圖工具</a>，直接拖著排。</p>
+      </section>
+
+      <section class="card calc-tool" aria-labelledby="scale-heading">
+        <h2 id="scale-heading">比例 1/50、1/100 怎麼換成公分</h2>
+        <p><strong>1/100 是紙上 1 公分等於實際 100 公分。用尺量出紙上幾公釐，1/50 的圖乘 5，1/100 的圖乘 10，1/200 的圖乘 20，得到的就是實際公分數。</strong>國家標準給平面圖用的比例是 1/50、1/100 和 1/200。</p>
+        <div class="calc-table scale-table" tabindex="0" role="region" aria-label="三種比例的換算">
+          <table>
+            <thead><tr><th scope="col">比例</th><th scope="col">紙上 1 公釐</th><th scope="col">紙上 18 公釐</th></tr></thead>
+            <tbody>{scales.map((row) => <tr><th scope="row">1/{row.scale}</th><td>{row.perMm} 公分</td><td>{row.perMm * 18} 公分</td></tr>)}</tbody>
+          </table>
+        </div>
+
+        <h3>圖一縮放，比例就不能用了</h3>
+        <p>印的時候選了「符合紙張大小」、用手機拍、從網頁截圖，圖都會變大或變小，旁邊寫的 1/100 卻不會跟著改。舉例來說，25 公釐長的牆原本代表 250 公分。圖印成八成大，牆變成 20 公釐，照 1/100 算只有 200 公分，差了 50。</p>
+        <p>手上的圖不是原尺寸，照這個順序找數字：</p>
+        <ol>
+          <li><strong>看圖上寫的數字。</strong>有標尺寸就不用量。</li>
+          <li><strong>看圖上的比例尺線段。</strong>像上面示範圖左下角那條 200 公分的線，圖放大縮小時它也跟著變，所以還能拿來比。</li>
+          <li><strong>用一段已知的長度反推。</strong>圖上標 340 公分的牆，在你手上的紙量到 68 公釐，那一公釐就是 340 ÷ 68 ＝ 5 公分。門口量到 18 公釐，就是 90 公分。</li>
+        </ol>
+        <p>三樣都沒有的圖，只能看東西在哪裡，不能拿來買家具。</p>
+
+        <h3>圖上的數字要怎麼讀</h3>
+        <ul>
+          <li><strong>沒寫單位，多半是公分。</strong>國家標準的寫法是用公分而且不註明單位，所以 340 是 3.4 公尺。看到 3400 這種數字，就是用公釐標的。</li>
+          <li><strong>看尺寸線兩端是圓點還是斜線。</strong>照國家標準，圓點是從牆的中心量到牆的中心，短斜線是從邊量到邊。兩邊的牆都厚 10 公分時，圓點標 350，室內其實只有 340。</li>
+          <li><strong>地政事務所的建物平面圖用公尺。</strong><a href={SURVEY_RULE}>地籍測量實施規則</a>規定邊長以公尺標到公分，範圍量到外牆的外緣，和鄰居共用的牆量到中心。所以它的數字會比你在屋裡量到的長。</li>
+        </ul>
+        <p>示範圖用的是斜線，橫的三段加起來 {ROOMS.living.w} + 10 + {ROOMS.bedroom.w} ＝ {FLAT.w}。拿到圖先這樣加一次，分段的和對不上總長，就是有一段標錯或漏標。</p>
+      </section>
+
+      <section class="card calc-tool" id="download" aria-labelledby="download-heading">
+        <h2 id="download-heading">下載一頁對照表</h2>
+        <p>上面 {PLAN_SYMBOLS.length} 個符號和常見尺寸排成一張直式 A4，不用註冊。要列印用圖片檔，要放大或編輯用向量檔。</p>
+        <p class="chart-links">
+          <a class="button" href={`${chart}.png`} download>下載圖片檔 PNG</a>
+          <a class="button secondary" href={`${chart}.svg`} download>下載向量檔 SVG</a>
+        </p>
+        <a href={`${chart}.png`} class="chart-preview"><img src={`${chart}.svg`} alt="一頁平面圖符號對照表的預覽" width="1240" height="1754" loading="lazy" decoding="async" /></a>
+      </section>
+
+      <Faq lang="zh" items={faq} />
+      <RelatedLinks lang="zh" links={relatedLinks} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .card h2 { margin-top: 0; }
+  .lead { margin-top: var(--space-4); }
+  .sample-plan { max-width: 46rem; margin: 0 auto var(--space-5); }
+  .sample-plan :global(svg) { display: block; width: 100%; height: auto; }
+  .sample-plan figcaption { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-muted); }
+  .card ol, .card ul { display: grid; gap: var(--space-3); padding-left: 1.5rem; }
+  .scale-table th, .scale-table td { min-width: 0; padding-inline: var(--space-2); }
+  .plan-notes li::marker { font-weight: 700; color: var(--color-accent); }
+  .chart-links { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .chart-preview { display: block; max-width: 22rem; border: 1px solid var(--color-border); }
+  .chart-preview img { display: block; width: 100%; height: auto; }
+</style>

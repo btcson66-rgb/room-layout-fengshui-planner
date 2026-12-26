@@ -1,5 +1,7 @@
 ---
+import { siteAuthorSchema } from '../../lib/articleSchema';
 import Layout from '../../components/Layout.astro';
+import ArticleByline from '../../components/ArticleByline.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Faq from '../../components/Faq.astro';
 import RelatedLinks from '../../components/RelatedLinks.astro';
@@ -19,7 +21,7 @@ const jsonLd = [
     headline: '家具尺寸適配檢查',
     description,
     inLanguage: 'zh-TW',
-    author: { '@type': 'Organization', name: 'RoomFeng' },
+    author: siteAuthorSchema,
     mainEntityOfPage: `${siteUrl}${canonical}`,
   },
   {
@@ -44,9 +46,9 @@ const relatedLinks = [
   { href: '/zh/rental-room-layout/', title: '租屋房間配置' },
 ];
 const relatedArticles = [
-  { href: '/zh/blog/furniture-measurement-checklist/', title: '家具尺寸測量清單' },
+  { href: '/zh/blog/room-circulation-width-guide/', title: '房間走道要留多寬' },
   { href: '/zh/blog/bed-size-room-guide/', title: '床的尺寸與房間搭配' },
-  { href: '/zh/blog/moving-furniture-checklist/', title: '搬家家具檢查清單' },
+  { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼' },
 ];
 ---
 
@@ -57,6 +59,7 @@ const relatedArticles = [
         <p class="eyebrow">MEASURE → PLAN → CHECK</p>
         <h1>家具尺寸適配檢查</h1>
         <p class="lead">買家具前先問三件事：房間放得下嗎、保留的淨空夠嗎、再帶進 Planner 後是否仍是同一組尺寸？</p>
+        <ArticleByline lang="zh" datePublished="2026-06-28" dateModified="2026-12-24" />
       </header>
       <FurnitureFitTool />
       <article class="card seo-article">

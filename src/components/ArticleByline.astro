@@ -1,5 +1,5 @@
 ---
-import { SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, SITE_AUTHOR_PATH_EN } from '../lib/articleSchema';
+import { HOW_WE_CHECK_PATH, HOW_WE_CHECK_PATH_EN, SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, SITE_AUTHOR_PATH_EN } from '../lib/articleSchema';
 
 interface Props {
   lang: 'zh' | 'en';
@@ -14,13 +14,13 @@ const fmt = (iso: string) =>
 
 {lang === 'zh' ? (
   <p class="byline article-byline">
-    作者：{SITE_AUTHOR_NAME}（<a rel="author" href={SITE_AUTHOR_PATH}>數字怎麼核對</a>） ·
+    作者：<a rel="author" href={SITE_AUTHOR_PATH}>{SITE_AUTHOR_NAME}</a>（<a href={HOW_WE_CHECK_PATH}>數字怎麼核對</a>） ·
     發布時間：<time datetime={datePublished}>{fmt(datePublished)}</time> ·
     更新時間：<time datetime={dateModified}>{fmt(dateModified)}</time>
   </p>
 ) : (
   <p class="byline article-byline">
-    By {SITE_AUTHOR_NAME} (<a rel="author" href={SITE_AUTHOR_PATH_EN}>how we check numbers</a>) ·
+    By <a rel="author" href={SITE_AUTHOR_PATH_EN}><span lang="zh-Hant">{SITE_AUTHOR_NAME}</span></a> (<a href={HOW_WE_CHECK_PATH_EN}>how we check numbers</a>) ·
     Published <time datetime={datePublished}>{fmt(datePublished)}</time> ·
     Updated <time datetime={dateModified}>{fmt(dateModified)}</time>
   </p>
@@ -30,6 +30,6 @@ const fmt = (iso: string) =>
   .article-byline {
     color: var(--color-muted);
     font-size: var(--text-sm);
-    margin: 0.5rem 0 0;
+    margin: 0.5rem 0 1rem;
   }
 </style>

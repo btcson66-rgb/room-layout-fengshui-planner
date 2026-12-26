@@ -18,7 +18,7 @@ keywords:
   - 5坪以下房間
   - 小坪數房間配置
 relatedTools: ["/zh/small-bedroom-layout/", "/zh/furniture-fit-checker/", "/zh/room-layout-planner/"]
-relatedPosts: ["small-room-storage-zones", "room-circulation-width-guide", "furniture-measurement-checklist"]
+relatedPosts: ["small-room-storage-zones", "room-circulation-width-guide", "moving-furniture-checklist"]
 howToName: "5 坪以下房間功能預算配置流程"
 howToTotalTime: "P2D"
 howToSteps:

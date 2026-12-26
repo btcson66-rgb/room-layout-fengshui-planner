@@ -2,7 +2,7 @@
 title: "臥室怎麼佈置比較好睡？遮光、噪音、溫濕度與床位逐項調整"
 description: "臥室配置能改善的是環境變因：遮光、噪音路徑、通風與溫濕度、床頭位置與螢幕距離。本文區分哪些能靠配置處理、哪些需要就醫，並提供兩週逐項測試法。"
 date: "2026-06-28"
-updated: "2026-12-21"
+updated: "2026-12-24"
 category: "bedroom"
 tags:
   - 睡眠環境
@@ -17,8 +17,6 @@ keywords:
 relatedTools: ["/zh/category/bedroom/", "/zh/small-bedroom-layout/", "/zh/bed-desk-wardrobe-layout/", "/zh/room-layout-planner/"]
 relatedPosts: ["bedroom-ceiling-light-feng-shui", "bed-head-against-wall", "humid-bedroom-layout"]
 ---
-
-<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 臥室怎麼佈置比較好睡？光、聲、溫濕度與床位的可控變因
 
@@ -59,7 +57,7 @@ relatedPosts: ["bedroom-ceiling-light-feng-shui", "bed-head-against-wall", "humi
 - 把床移離共用牆或噪音來源側；
 - 使用背景音遮蔽（風扇、白噪音）改變主觀感受。
 
-詳細作法與限制可參考 [臥室隔音的可行作法](/zh/blog/bed-head-against-wall/)。要有心理準備：低頻噪音（腳步、車輛、低音喇叭）幾乎無法用租屋等級的處理解決。
+床要移離共用牆，床頭怎麼擺見 [床頭靠牆與留縫](/zh/blog/bed-head-against-wall/)。要有心理準備：低頻噪音（腳步、車輛、低音喇叭）幾乎無法用租屋等級的處理解決。
 
 ## 溫濕度與通風
 

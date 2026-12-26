@@ -22,7 +22,7 @@ keywords:
   - 床位風水
   - 床頭靠窗
 relatedTools: ["/zh/bed-desk-wardrobe-layout/", "/zh/room-layout-planner/"]
-relatedPosts: ["room-circulation-width-guide", "furniture-measurement-checklist", "student-room-layout-guide"]
+relatedPosts: ["room-circulation-width-guide", "moving-furniture-checklist", "student-room-layout-guide"]
 plans:
   - id: bed-side-window
     after: "300 × 340 公分臥室：床側靠窗，單人與雙人怎麼放"
@@ -180,12 +180,12 @@ plans:
 
 ## 延伸閱讀
 
-床尾或床側直接對房門時，可用 [床對門化解方案選擇器](/zh/bed-door-fix-selector/) 依床位、房間尺寸與租屋限制排序可行做法；換床架或床頭板前，先記下商品最外長寬與收納開啟範圍，再看 [床尺寸怎麼選](/zh/blog/bed-size-room-guide/)，用 [家具尺寸適配檢查](/zh/furniture-fit-checker/) 核對房門、衣櫃與走道，並參考 [房間走道寬度實測指南](/zh/blog/room-circulation-width-guide/)、[家具尺寸與搬運檢查表](/zh/blog/furniture-measurement-checklist/)、[床桌衣櫃配置](/zh/bed-desk-wardrobe-layout/)。
+床尾或床側直接對房門時，可用 [床對門化解方案選擇器](/zh/bed-door-fix-selector/) 依床位、房間尺寸與租屋限制排序可行做法；換床架或床頭板前，先記下商品最外長寬與收納開啟範圍，再看 [床尺寸怎麼選](/zh/blog/bed-size-room-guide/)，用 [家具尺寸適配檢查](/zh/furniture-fit-checker/) 核對房門、衣櫃與走道，並參考 [房間走道寬度實測指南](/zh/blog/room-circulation-width-guide/)、[買家具前要量什麼](/zh/blog/moving-furniture-checklist/)、[床桌衣櫃配置](/zh/bed-desk-wardrobe-layout/)。
 
 ## 參考資料
 
-- 經濟部標準檢驗局花蓮分局：如何安全選購及使用家庭常見小電器：避免潮濕環境、勿超載、定期檢查電線插頭機體。
-- CPSC：Anchor It!：依說明固定家具與電視、防傾倒五金、移走引誘攀爬的物品。
-- 內政部：地震頻傳，居家應注意家具防震安全！（建築研究所）：高櫃以 L 型五金、伸縮撐桿固定。
-- U.S. Fire Administration：Home Fire Escape Plans：每個房間找出兩個出口、確認門窗沒被擋住。
-- CPSC：Window Covering Cords：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。
+- [經濟部標準檢驗局花蓮分局：如何安全選購及使用家庭常見小電器](https://www.bsmi.gov.tw/wSite/ct?ctNode=7945&mp=1&xItem=127376)：避免潮濕環境、勿超載、定期檢查電線插頭機體。
+- [CPSC：Anchor It!](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/AnchorItgov)：依說明固定家具與電視、防傾倒五金、移走引誘攀爬的物品。
+- [內政部：地震頻傳，居家應注意家具防震安全！](https://www.moi.gov.tw/News_Content.aspx?Create=1&n=2&s=328537)（建築研究所）：高櫃以 L 型五金、伸縮撐桿固定。
+- [U.S. Fire Administration：Home Fire Escape Plans](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/index.html)：每個房間找出兩個出口、確認門窗沒被擋住。
+- [CPSC：Window Covering Cords](https://www.cpsc.gov/gocordless)：窗簾繩的窒息風險、無繩窗飾、把床與家具移離窗簾繩。

@@ -2,7 +2,7 @@
 title: "沙發後面是窗戶怎麼辦？沙發靠窗與背對門 3 種免施工化解"
 description: "沙發靠窗不必封窗：沙發向前移 15–25 公分避開窗扇與窗簾軌道，背走道時沙發後方留 60–75 公分通行寬度。整理沙發背窗與背門 3 種免施工調整，附 240 × 360 公分小客廳平面圖。"
 date: "2026-08-29"
-updated: "2026-12-21"
+updated: "2026-12-24"
 category: "living-room"
 structure: "answer-first"
 tags:
@@ -17,7 +17,7 @@ keywords:
   - 沙發靠牆
   - 客廳風水化解
 relatedTools: ["/zh/room-layout-planner/", "/zh/living-room-furniture-layout/"]
-relatedPosts: ["door-window-room-layout", "room-circulation-width-guide", "room-layout-mistakes"]
+relatedPosts: ["room-circulation-width-guide"]
 howToName: "客廳沙發背門與背窗配置檢查"
 howToTotalTime: "PT45M"
 howToSteps:
@@ -94,10 +94,6 @@ plans:
 3. 用紙膠帶測試靠牆、轉向與低矮緩衝三個版本，每次只改一個變因。
 4. 走完入口到陽台、廚房、廁所與大門的主要路線，確認沒有家具角卡住。
 5. 把紙箱標出沙發後緣與窗簾完全拉開的範圍，生活幾天、每天開窗拉簾都順手，再決定要不要買屏風、矮櫃或換沙發。
-
-## 沙發坐墊、地毯與腳凳怎麼留清理位置？
-
-先看椅套洗標，拉鍊能開不代表布套一定可以水洗。取出活動靠墊，用窄吸頭清扶手、坐墊縫和椅腳周圍。把地墊邊緣攤平，收納腳凳打開一次，確認蓋子不會撞到茶几。替換抱枕和地板坐墊要乾透再收。
 
 ## 常見問題
 

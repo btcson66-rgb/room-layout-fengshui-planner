@@ -17,7 +17,7 @@ keywords:
   - 書桌尺寸
   - 衣櫃尺寸
 relatedTools: ["/zh/furniture-fit-checker/", "/zh/room-layout-planner/", "/zh/room-furniture-size-advisor/"]
-relatedPosts: ["bed-size-room-guide", "room-circulation-width-guide", "furniture-measurement-checklist"]
+relatedPosts: ["bed-size-room-guide", "room-circulation-width-guide", "moving-furniture-checklist"]
 howToName: "用家具尺寸表檢查房間放不放得下"
 howToTotalTime: "PT20M"
 howToSteps:
@@ -122,7 +122,7 @@ plans:
 
 1. **外框含不含凸出物**。把手、床頭板、沙發扶手和電視櫃背後的電線，都可能多出 5 到 10 公分。
 2. **打開之後多大**。沙發床攤平、掀床掀起、伸縮餐桌拉開，用最大的狀態畫圖。
-3. **紙箱多大**。家具放得下，紙箱卻進不了電梯。包裝尺寸和搬運路線一起核對，做法在[買家具前要量什麼](/zh/blog/furniture-measurement-checklist/)。
+3. **紙箱多大**。家具放得下，紙箱卻進不了電梯。包裝尺寸和搬運路線一起核對，做法在[買家具前要量什麼](/zh/blog/moving-furniture-checklist/)。
 
 把這些數字填進[家具尺寸檢查](/zh/furniture-fit-checker/)，會比較快看出哪一件超過。想直接拖拉家具，用[房間配置工具](/zh/room-layout-planner/)。
 

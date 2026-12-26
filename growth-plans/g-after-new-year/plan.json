@@ -80,5 +80,8 @@
       "find": "[2027 過年日期與大掃除排程]",
       "replace": "[過年日期表：2028 除夕、初一與 2027 對照]"
     }
+  ],
+  "touch": [
+    "src/pages/zh/lunar-new-year-cleaning-planner.astro"
   ]
 }

@@ -19,6 +19,9 @@ const blocked = [
   'https://pagead2.googlesyndication.com/getconfig/sodar?sv=200',
   'https://ep1.adtrafficquality.google/getconfig/sodar?sv=200',
   'https://www.google.com/ads/ga-audiences?v=1',
+  'https://www.google.com/g/collect?v=2&tid=G-X',
+  'https://www.google.com.tw/g/collect?v=2&tid=G-X',
+  'https://www.google.com/ccm/collect?en=page_view',
 ];
 const allowed = [
   'https://roomfeng.win/',

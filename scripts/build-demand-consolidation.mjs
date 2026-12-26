@@ -54,7 +54,7 @@ const overrides = {
   'kids-room-layout-safety': { to: '/zh/category/bedroom/', why: '兒童房整體配置，沒有單篇對應' },
   'no-window-bedroom-layout': { to: '/zh/category/bedroom/', why: '無窗臥室整體配置，套房分區不對題' },
   'loft-bed-small-room': { to: '/zh/category/small-room/', why: '與 bunk-bed-small-room-layout 同去小房間 Hub' },
-  'door-facing-door-feng-shui': { to: 'door-window-room-layout', why: '門的相對位置，床對門不對題' },
+  'door-facing-door-feng-shui': { to: 'room-circulation-width-guide', why: '門的相對位置，床對門不對題' },
   'living-room-baby-gate-feng-shui': { to: '/zh/category/living-room/', why: '客廳安全動線，盆栽不對題' },
   'living-room-recycling-station-feng-shui': { to: 'entryway-recycling-station-feng-shui', why: '同為資源回收站' },
   'living-room-curtain-hem-cleaning-feng-shui': { to: 'living-room-window-feng-shui', why: '窗簾屬窗邊，空氣清淨機不對題' },

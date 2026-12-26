@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1026" role="img" aria-labelledby="title desc" font-family="sans-serif">
+  <title id="title">四種家具前面要留多少公分</title>
+  <desc id="desc">由上往下看，照比例繪製，單位公分。深 60 的書桌，椅子後面留 75 可以站起來，再加 60 才有人走得過去，共 135。平開門衣櫃前面留門片 60 加站立 40，共 100。推拉門衣櫃前面兼走道留 60。下床那一側留 60。</desc>
+  <rect width="640" height="1026" rx="20" fill="#f7f4eb"/>
+  <text x="26" y="48" font-size="28" font-weight="700" text-anchor="start" fill="#245b42">書桌椅：站起來 75，後面有人走過 135</text>
+  <rect x="26" y="64" width="588" height="140" fill="#fff"/><path d="M26 64v140" stroke="#33443b" stroke-width="7"/>
+  <rect x="30" y="72" width="168" height="124" rx="4" fill="#ecebe3" stroke="#33443b" stroke-width="3"/>
+  <text x="114" y="144" font-size="26" font-weight="700" text-anchor="middle" fill="#26352e">桌 60</text>
+  <rect x="198" y="64" width="210" height="140" fill="#dce7df"/><rect x="408" y="64" width="168" height="140" fill="#f3e6c8"/>
+  <rect x="259.6" y="94" width="134.4" height="80" rx="14" fill="#fff" stroke="#33443b" stroke-width="3"/>
+  <text x="326.8" y="144" font-size="26" font-weight="700" text-anchor="middle" fill="#26352e">椅子</text>
+  <ellipse cx="492" cy="134" rx="34" ry="62" transform="scale(1)" fill="#a9b8ae"/><circle cx="492" cy="134" r="26" fill="#7f9388"/>
+  <path d="M200 222H406M200 213v18M406 213v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="303" y="253" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">75</text>
+  <path d="M410 222H576M410 213v18M576 213v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="493" y="253" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">60</text>
+  <text x="26" y="296" font-size="28" font-weight="700" text-anchor="start" fill="#245b42">平開門衣櫃：門片 60 加人 40，共 100</text>
+  <rect x="26" y="312" width="588" height="128" fill="#fff"/><path d="M26 312v128" stroke="#33443b" stroke-width="7"/>
+  <rect x="30" y="316" width="168" height="120" rx="4" fill="#ecebe3" stroke="#33443b" stroke-width="3"/>
+  <text x="114" y="386" font-size="26" font-weight="700" text-anchor="middle" fill="#26352e">衣櫃 60</text>
+  <rect x="198" y="312" width="168" height="128" fill="#dce7df"/><rect x="366" y="312" width="112" height="128" fill="#f3e6c8"/>
+  <path d="M198 320h168M198 432h168" stroke="#33443b" stroke-width="7"/>
+  <text x="293.2" y="386" font-size="26" font-weight="700" text-anchor="middle" fill="#26352e">門片</text>
+  <ellipse cx="422" cy="376" rx="34" ry="62" transform="scale(1)" fill="#a9b8ae"/><circle cx="422" cy="376" r="26" fill="#7f9388"/>
+  <path d="M200 458H364M200 449v18M364 449v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="282" y="489" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">60</text>
+  <path d="M368 458H478M368 449v18M478 449v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="423" y="489" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">40</text>
+  <text x="26" y="532" font-size="28" font-weight="700" text-anchor="start" fill="#245b42">推拉門衣櫃：站著拿 40，兼走道 60</text>
+  <rect x="26" y="548" width="588" height="128" fill="#fff"/><path d="M26 548v128" stroke="#33443b" stroke-width="7"/>
+  <rect x="30" y="552" width="168" height="120" rx="4" fill="#ecebe3" stroke="#33443b" stroke-width="3"/>
+  <text x="114" y="622" font-size="26" font-weight="700" text-anchor="middle" fill="#26352e">衣櫃 60</text>
+  <path d="M202 554v64M210 606v64" stroke="#33443b" stroke-width="6"/>
+  <rect x="214" y="548" width="152" height="128" fill="#f3e6c8"/>
+  <ellipse cx="293.2" cy="612" rx="34" ry="62" transform="scale(1)" fill="#a9b8ae"/><circle cx="293.2" cy="612" r="26" fill="#7f9388"/>
+  <path d="M200 694H366M200 685v18M366 685v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="283" y="725" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">60</text>
+  <text x="26" y="768" font-size="28" font-weight="700" text-anchor="start" fill="#245b42">下床那一側：60</text>
+  <rect x="26" y="784" width="588" height="128" fill="#fff"/><path d="M26 784v128" stroke="#33443b" stroke-width="7"/>
+  <rect x="30" y="788" width="280" height="120" rx="10" fill="#dce7df" stroke="#33443b" stroke-width="3"/>
+  <rect x="42" y="798" width="128.8" height="34" rx="10" fill="#fff" stroke="#33443b" stroke-width="2"/>
+  <rect x="175.2" y="798" width="123.2" height="34" rx="10" fill="#fff" stroke="#33443b" stroke-width="2"/>
+  <text x="170" y="882" font-size="26" font-weight="700" text-anchor="middle" fill="#26352e">床</text>
+  <rect x="310" y="784" width="168" height="128" fill="#f3e6c8"/>
+  <ellipse cx="394" cy="848" rx="34" ry="62" transform="scale(1)" fill="#a9b8ae"/><circle cx="394" cy="848" r="26" fill="#7f9388"/>
+  <path d="M312 930H478M312 921v18M478 921v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="395" y="961" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">60</text>
+  <text x="26" y="1002" font-size="24" font-weight="700" text-anchor="start" fill="#54615a">由上往下看，照比例畫。單位：公分</text>
+</svg>

@@ -11,6 +11,7 @@
     {"id": "e-titles-lunar", "letter": "E", "title": "換兩個農曆頁的搜尋標題（不加新頁）", "say": "執行 roomfeng 方案 E", "notAfter": "2027-02-10"},
     {"id": "f-titles-size", "letter": "F", "title": "換 5坪、坪數、水槽對門、玄關鏡的搜尋標題（不加新頁）", "say": "執行 roomfeng 方案 F"},
     {"id": "g-after-new-year", "letter": "G", "title": "過完年切換：過年日期頁改成 2028 年", "say": "執行 roomfeng 方案 G", "notBefore": "2027-02-21", "notAfter": "2027-10-01"},
+    {"id": "q-floor-plan-symbols", "letter": "Q", "title": "平面圖符號對照表：38 個符號打字就查，附可列印的一頁", "say": "執行 roomfeng 方案 Q"},
     {"id": "h-year-2028", "letter": "H", "title": "2028 年度更新：農曆資料、九宮方位、過年排程", "say": "執行 roomfeng 方案 H", "notBefore": "2027-10-01", "runbook": "growth-plans/h-year-2028/README.md"}
   ]
 }

@@ -1,0 +1,138 @@
+---
+import '../styles/calc-tool.css';
+import { analyzeRuler, describeCautions, describeRanges, describeUnits, renderTapeSvg, RULER_DEFAULT } from '../scripts/lubanRuler';
+
+const initial = analyzeRuler(RULER_DEFAULT);
+const cautions = describeCautions(initial);
+const quick = [['門寬', 90], ['門高', 210], ['雙人床寬', 152], ['床長', 188], ['桌高', 75], ['桌寬', 120]] as const;
+const steps = [['少 1 公分', -1], ['少 1 公釐', -0.1], ['多 1 公釐', 0.1], ['多 1 公分', 1]] as const;
+---
+
+<section class="card calc-tool" aria-labelledby="luban-tool-heading" data-luban-tool>
+  <h2 id="luban-tool-heading">填長度，查兩排的字</h2>
+  <form novalidate>
+    <div class="calc-layout ruler-layout">
+      <div class="calc-form">
+        <fieldset>
+          <legend>量到多長</legend>
+          <div class="calc-fields">
+            <label>長度<input name="length" type="number" inputmode="decimal" step="any" min="0" value={RULER_DEFAULT.length} /></label>
+            <label>單位<select name="unit"><option value="cm">公分</option><option value="cun">台寸</option><option value="inch">英吋</option></select></label>
+          </div>
+          <div class="calc-choices ruler-quick">{quick.map(([name, cm]) => <button type="button" data-length={cm} aria-pressed={cm === RULER_DEFAULT.length ? 'true' : 'false'}>{name} {cm}</button>)}</div>
+        </fieldset>
+        <p class="calc-error" data-error role="alert" hidden></p>
+      </div>
+      <div class="ruler-output" data-output>
+        <div class="calc-drawing" data-drawing set:html={renderTapeSvg(initial)} />
+        <div class="calc-choices ruler-steps" role="group" aria-label="微調長度">{steps.map(([name, step]) => <button type="button" data-step={step}>{name}</button>)}</div>
+        <p class="muted calc-note" data-units>{describeUnits(initial.cm)}</p>
+        <div class="ruler-reads" aria-live="polite">
+          {initial.readings.map(({ ruler, big, small, red }) => (
+            <p class="ruler-read" data-read={ruler.id} data-red={String(red)}>
+              <span>{ruler.name}（{ruler.row}）</span>
+              <strong data-big>{big}</strong>
+              <span><b data-small>{small}</b>・<b data-colour>{red ? '紅字' : '黑字'}</b></span>
+            </p>
+          ))}
+        </div>
+        <div class="calc-result ruler-caution" data-cautions aria-live="polite" hidden={cautions.length === 0}><ul>{cautions.map((line) => <li><strong>{line.title}：</strong>{line.text}</li>)}</ul></div>
+      </div>
+      <div class="ruler-find">
+        <h3>找附近的紅字</h3>
+        <div class="calc-form">
+          <fieldset>
+            <legend>要做什麼</legend>
+            <div class="calc-choices">
+              <label><input type="radio" name="use" value="home" checked /><span>門窗、家具（看上排）</span></label>
+              <label><input type="radio" name="use" value="tablet" /><span>祖先牌位（看下排）</span></label>
+              <label><input type="radio" name="use" value="altar" /><span>神桌（兩排都要紅）</span></label>
+            </div>
+          </fieldset>
+          <div class="calc-fields"><label>最大能做到（可不填）<input name="max" type="number" inputmode="decimal" step="any" min="0" placeholder="例如 95，單位同上" /></label></div>
+        </div>
+        <div class="calc-result" data-result aria-live="polite"><ul>{describeRanges(RULER_DEFAULT, initial).map((line) => <li><strong>{line.title}：</strong>{line.text}</li>)}</ul></div>
+      </div>
+    </div>
+  </form>
+</section>
+
+<style>
+  .ruler-find h3 { margin: 0 0 var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--color-border); }
+  .ruler-find .calc-fields { grid-template-columns: minmax(0, 18rem); }
+  .ruler-find .calc-result { margin-top: var(--space-4); }
+  .ruler-quick { margin-top: var(--space-3); }
+  .calc-choices.ruler-quick button { padding-inline: var(--space-3); }
+  .ruler-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
+  .calc-choices.ruler-steps button { justify-content: center; padding-inline: 0; font-size: var(--text-sm); }
+  .ruler-reads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .ruler-read { display: grid; justify-items: center; gap: var(--space-1); margin: 0; padding: var(--space-3) var(--space-2); border: 2px solid #222; border-radius: var(--radius-sm); background: #fffdf6; color: #222; text-align: center; }
+  .ruler-read strong { font-size: 2.6rem; line-height: 1.15; }
+  .ruler-read[data-red='true'] { border-color: #b3261e; background: #b3261e; color: #fff; }
+  .ruler-caution { margin-top: var(--space-3); padding: var(--space-3); border-left: 0.35rem solid #d88b2a; background: var(--color-warning-bg); color: #4d3a14; }
+  @media (min-width: 900px) {
+    .ruler-layout { grid-template-rows: auto 1fr; }
+    .ruler-output { grid-area: 1 / 2 / span 2; }
+  }
+</style>
+
+<script>
+  import { analyzeRuler, CM_PER, describeCautions, describeRanges, describeUnits, renderTapeSvg, RULER_DEFAULT, TAPE_SCALE, toCm, validateRuler, type RulerInput, type Unit, type Use } from '../scripts/lubanRuler';
+  import { numberOf, onSettledInput, showLines } from '../scripts/calcTool';
+
+  const tool = document.querySelector<HTMLElement>('[data-luban-tool]');
+  const form = tool?.querySelector('form');
+  if (tool && form) {
+    const find = (name: string) => tool.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const [error, output, drawing, units, cautions, result] = ['error', 'output', 'drawing', 'units', 'cautions', 'result'].map(find);
+    const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+    const quick = tool.querySelectorAll<HTMLButtonElement>('[data-length]');
+    /** 左右各多畫一段，尺滑動時才不會露出空白。 */
+    const slideReach = 14;
+    let shown = RULER_DEFAULT.length;
+
+    const update = () => {
+      const input: RulerInput = { length: numberOf(form, 'length'), unit: field('unit').value as Unit, use: field('use').value as Use, max: numberOf(form, 'max') };
+      const message = validateRuler(input);
+      error.textContent = message;
+      error.hidden = !message;
+      output.hidden = result.hidden = Boolean(message);
+      quick.forEach((button) => button.setAttribute('aria-pressed', String(input.unit === 'cm' && Number(button.dataset.length) === input.length)));
+      if (message) return;
+
+      const analysis = analyzeRuler(input);
+      drawing.innerHTML = renderTapeSvg(analysis, slideReach + 8);
+      const shift = Math.max(-slideReach, Math.min(slideReach, analysis.cm - shown)) * TAPE_SCALE;
+      if (shift && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        drawing.querySelectorAll('[data-slide]').forEach((part) => part.animate([{ transform: `translateX(${shift}px)` }, { transform: 'none' }], { duration: 500, easing: 'ease-out' }));
+      }
+      shown = analysis.cm;
+
+      units.textContent = describeUnits(analysis.cm);
+      for (const { ruler, big, small, red } of analysis.readings) {
+        const read = tool.querySelector<HTMLElement>(`[data-read="${ruler.id}"]`)!;
+        read.dataset.red = String(red);
+        read.querySelector('[data-big]')!.textContent = big;
+        read.querySelector('[data-small]')!.textContent = small;
+        read.querySelector('[data-colour]')!.textContent = red ? '紅字' : '黑字';
+      }
+      const lines = describeCautions(analysis);
+      cautions.hidden = lines.length === 0;
+      showLines(cautions, lines);
+      showLines(result, describeRanges(input, analysis));
+    };
+
+    quick.forEach((button) => button.addEventListener('click', () => {
+      field('unit').value = 'cm';
+      field('length').value = button.dataset.length!;
+      update();
+    }));
+    tool.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => button.addEventListener('click', () => {
+      const unit = field('unit').value as Unit;
+      field('length').value = String(Number(((toCm(numberOf(form, 'length'), unit) + Number(button.dataset.step)) / CM_PER[unit]).toFixed(3)));
+      update();
+    }));
+    onSettledInput(form, update);
+    update();
+  }
+</script>

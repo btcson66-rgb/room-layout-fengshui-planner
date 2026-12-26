@@ -7,6 +7,8 @@ export const PLAN_ROOT = 'growth-plans';
 /** 單次最多新增 3 頁（公司紅線）。 */
 export const MAX_NEW_PAGES = 3;
 const DATE_TOKEN = '{{DATE}}';
+/** 圖片不能當文字讀寫，原樣複製。 */
+const BINARY = /\.(?:png|jpe?g|webp|avif|pdf|zip)$/i;
 /** 2026-12-22 建立方案機制時的文章數，與 src/data/pagination.ts 的每頁篇數。 */
 export const BASELINE_ARTICLES = 90;
 export const ARTICLES_PER_PAGE = 60;
@@ -52,8 +54,10 @@ export function planBlockers(entry, releases, date) {
 }
 
 const routeOf = (file) => {
-  const match = file.match(/^src\/content\/blog\/(.+)\.md$/);
-  return match ? `/zh/blog/${match[1]}/` : undefined;
+  const article = file.match(/^src\/content\/blog\/(.+)\.md$/);
+  if (article) return `/zh/blog/${article[1]}/`;
+  const page = file.match(/^src\/pages\/(zh|en)\/([^/[\]]+)\.astro$/);
+  return page ? `/${page[1]}/${page[2]}/` : undefined;
 };
 
 /** 算出方案會寫入的檔案。problems 不為空時不得寫入。 */
@@ -72,7 +76,8 @@ export function computePlan(id, { root = process.cwd(), date }) {
   const added = listFiles(source);
   for (const file of added) {
     if (fs.existsSync(path.join(root, file))) problems.push(`目標檔案已存在：${file}`);
-    writes.set(file, toLf(fs.readFileSync(path.join(source, file), 'utf8')).replaceAll(DATE_TOKEN, date));
+    const full = path.join(source, file);
+    writes.set(file, BINARY.test(file) ? fs.readFileSync(full) : toLf(fs.readFileSync(full, 'utf8')).replaceAll(DATE_TOKEN, date));
   }
 
   for (const { file, find, linePrefix, replace } of plan.replacements ?? []) {
@@ -95,8 +100,12 @@ export function computePlan(id, { root = process.cwd(), date }) {
   for (const file of plan.touch ?? []) {
     const text = load(file);
     if (text === undefined) continue;
-    if (!/^updated: "?\d{4}-\d{2}-\d{2}"?$/m.test(text)) { problems.push(`${file} 沒有 updated 日期`); continue; }
-    writes.set(file, text.replace(/^updated: "?\d{4}-\d{2}-\d{2}"?$/m, `updated: "${date}"`));
+    // 文章的日期在 frontmatter，工具頁的在 <ArticleByline dateModified="…">。
+    const [pattern, value] = file.endsWith('.astro')
+      ? [/(<ArticleByline[^>]*dateModified=")\d{4}-\d{2}-\d{2}"/, `$1${date}"`]
+      : [/^updated: "?\d{4}-\d{2}-\d{2}"?$/m, `updated: "${date}"`];
+    if (!pattern.test(text)) { problems.push(`${file} 沒有更新日期`); continue; }
+    writes.set(file, text.replace(pattern, value));
   }
 
   const addedRoutes = plan.addedRoutes ?? [];

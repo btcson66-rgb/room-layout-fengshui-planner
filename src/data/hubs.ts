@@ -56,18 +56,18 @@ export const hubContent: Record<string, HubContent> = {
     featured: [
       { href: '/zh/blog/wealth-corner-study-corner-feng-shui/', title: '財位怎麼找？明財位、流年財位與文昌位', note: '四種位置畫在同一張客廳平面圖，附 2026／2027 對照' },
       { href: '/zh/blog/bed-facing-door-feng-shui/', title: '床頭對門、床尾對門要分開處理', note: '臥室最常見的風水問題，附實牆與開門視線判斷' },
-      { href: '/zh/blog/beam-over-desk-bed-layout/', title: '橫樑壓床完整指南', note: '床型、床邊家具與不能移床時的完整處理順序' },
-      { href: '/zh/blog/beam-over-desk-bed-layout/#樑下書桌椅子往後退和起身才是關鍵', title: '橫樑壓書桌完整指南', note: '椅子、起身空間、螢幕反光與租屋工作區' },
+      { href: '/zh/blog/beam-over-desk-bed-layout/', title: '橫樑壓床、壓書桌怎麼判斷', note: '座位、床頭和樑線的剖面圖，以及不能移動時的做法' },
       { href: '/zh/blog/bed-head-against-wall/', title: '床頭靠牆與床頭靠窗怎麼選', note: '支撐感、溫差與窗邊結露的處理順序' },
-      { href: '/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/#床頭靠窗的處理順序', title: '床頭靠窗好嗎？7 晚檢查與改善順序' },
+      { href: '/zh/blog/bedroom-bed-window-sill-clearance-feng-shui/', title: '床靠窗台要留多少空間' },
       { href: '/zh/blog/altar-cleaning-before-new-year/', title: '2027 清神桌、清囤哪一天', note: '送神與接神日期、香爐與神像清理順序' },
-      { href: '/zh/blog/balcony-layout-guide/#排水孔前', title: '陽台排水孔風水怎麼整理', note: '防颱、積水、雜物與逃生動線' },
+      { href: '/zh/blog/balcony-layout-guide/', title: '陽台怎麼規劃', note: '通道、排水孔、欄杆邊，再放曬衣架和花架' },
       { href: '/zh/blog/dining-table-facing-door-feng-shui/', title: '開門見餐桌怎麼化解', note: '餐桌對大門的調整與走道尺寸' },
       { href: '/zh/blog/laundry-room-feng-shui/', title: '洗衣房風水怎麼規劃', note: '洗衣機排水、通風、收納與晾衣動線' },
       { href: '/zh/blog/offering-table-setup-guide/', title: '拜拜桌子怎麼擺', note: '高度、三排供品與祖先、地基主平面圖' },
       { href: '/zh/blog/new-year-housework-taboos/', title: '過年可以掃地、洗衣服嗎', note: '2027 初一到初五家事對照表' },
     ],
     tools: [
+      { href: '/zh/luban-ruler/', title: '文公尺查詢', note: '輸入公分，看魯班尺和丁蘭尺是紅字還是黑字，並列出放得下的紅字範圍。' },
       { href: '/zh/flying-star-floor-plan/', title: '2027 九宮方位圖產生器', note: '把財位、文昌位照比例畫進你家平面圖' },
       { href: '/zh/lunar-new-year-cleaning-planner/', title: '2027 過年日期與大掃除排程', note: '送神到除夕，填幾間房就排好每天掃哪裡' },
       { href: '/zh/doorway-sightline-check/', title: '開門見什麼：移位與屏風尺寸計算', note: '衣櫃角、餐桌、床或爐台對門，算要移幾公分' },
@@ -100,10 +100,10 @@ export const hubContent: Record<string, HubContent> = {
     ],
     featured: [
       { href: '/zh/blog/bed-size-room-guide/', title: '床尺寸怎麼選', note: '先量走道再挑尺寸，附床墊尺寸對照與外框加值' },
-      { href: '/zh/blog/bedroom-ceiling-light-feng-shui/#臥室照明分三層', title: '臥室照明怎麼配', note: '主燈、床頭燈與夜間動線的三層規劃' },
+      { href: '/zh/blog/bedroom-ceiling-light-feng-shui/', title: '燈壓床怎麼辦', note: '主燈、床頭燈與開關的位置圖' },
       { href: '/zh/blog/humid-bedroom-layout/', title: '潮濕房間怎麼配置' },
       { href: '/zh/blog/sleep-quality-bedroom-layout/', title: '睡眠環境的房間配置', note: '光、聲、溫濕度與床位的可控變因' },
-      { href: '/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/#冷氣在床側或床尾', title: '冷氣對床怎麼調', note: '不用猜距離的風向測試' },
+      { href: '/zh/blog/bedroom-air-conditioner-ceiling-direction-feng-shui/', title: '冷氣裝在床頭上方怎麼辦', note: '出風角度與床位移動距離' },
       { href: '/zh/blog/desk-facing-door-layout/', title: '書桌對門不一定要移' },
       { href: '/zh/layout-guides/3x3m-bedroom-layout/', title: '3 × 3 公尺臥室格局比較', note: '三種已檢查尺寸的配置：置中雙人床、工作優先、中央留白' },
       { href: '/zh/layout-guides/3x3-6m-bedroom-layout/', title: '3 × 3.6 公尺臥室格局比較', note: '雙人床、書桌與衣櫃在 2700 × 3600 mm 的三種取捨' },
@@ -127,7 +127,7 @@ export const hubContent: Record<string, HubContent> = {
 
   'small-room': {
     lead: [
-      '小房間與小套房的規劃重點不是「塞進最多家具」，而是保留能走、能開門、能坐下、能整理的使用距離。同樣 4 坪的房間，有人住得很順、有人天天被家具卡住，差別幾乎都在動線寬度與收納高度這兩件事上。',
+      '同樣 4 坪的房間，有人住得很順、有人天天被家具卡住，差別幾乎都在動線寬度與收納高度這兩件事上。',
       '這個主題把小空間拆成三個決策：第一，哪些家具是真的必要（床、桌、衣物存放）；第二，必要家具之外的需求能不能垂直化（牆面、床下、門後）；第三，剩下的地面留給誰。文章會給實際坪數的案例——5 坪以下、正方形小房、長型套房——而不是抽象的「善用垂直空間」。',
       '租屋族在這個主題會特別注意可恢復性：所有做法都以不鑽孔、不改牆、退租能還原為前提，並且會標示哪些做法需要事先取得房東同意。',
     ],
@@ -141,15 +141,12 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/tiny-room-layout-under-5-ping/', title: '5 坪以下房間怎麼設計', note: '先算淨尺寸，再分配床、桌與收納' },
       { href: '/zh/studio-apartment-layout/#不用施工的五種分區方法', title: '小套房怎麼分區', note: '睡眠、工作、用餐、收納的家具配置方法' },
       { href: '/zh/rental-room-layout/#租屋改善先分三級', title: '租屋房間配置怎麼規劃' },
-      { href: '/zh/blog/tiny-room-layout-under-5-ping/#第一步確認你說的-5-坪是哪一種面積', title: '5 坪房間平面圖怎麼畫' },
       { href: '/zh/blog/renter-no-drill-storage/', title: '租屋不能釘牆怎麼收納' },
-      { href: '/zh/blog/long-narrow-bedroom-layout/#先量最窄處不要只記總長寬', title: '狹長臥室格局比較', note: '2400 × 3600 mm 的單人床、書桌與清楚動線' },
-      { href: '/zh/studio-apartment-layout/#不用施工的五種分區方法', title: '300 平方英尺套房格局比較', note: '睡眠、工作與收納的三種分區策略，附坪數與平方呎換算' },
+      { href: '/zh/blog/long-narrow-bedroom-layout/', title: '長型房間怎麼擺', note: '三條線測試與狹長臥室配置' },
     ],
     tools: [
       { href: '/zh/small-bedroom-layout/', title: '小房間佈局規劃' },
       { href: '/zh/small-room-storage-planner/', title: '小房間收納規劃器', note: '輸入坪數估算剩餘空間與收納方案' },
-      { href: '/zh/studio-apartment-layout/', title: '小套房配置' },
       { href: '/zh/room-size-layout-templates/', title: '坪數房間配置範本庫' },
     ],
     faq: [
@@ -163,14 +160,14 @@ export const hubContent: Record<string, HubContent> = {
 
   'room-planning': {
     lead: [
-      '房間規劃要同時看四件事：平面尺寸、門窗位置、家具外框與日常動線。多數買錯家具的案例，不是量錯房間，而是只量了房間卻沒量家具「使用時」佔的空間——抽屜拉開、椅子後退、櫃門打開、人站著取物，每一項都會往外再吃掉 40 到 60 公分。',
+      '買錯家具，多半不是量錯房間，是沒有量家具「使用時」佔的空間。抽屜拉開、椅子後退、櫃門打開、人站著拿東西，每一項都會往外再吃掉 40 到 75 公分。',
       '這個主題的文章都圍繞同一套方法：先在地面用紙膠帶貼出家具外框與門片掃掠線，再實際走一次日常動作（開門、坐下、起身、換床單、拿衣服、拖地），最後才決定買什麼、放哪裡。這一步能在買家具或搬家前就發現問題，成本遠低於退貨或重搬。',
       '走道寬度是整個主題的核心數字。約 60 公分可作為一般房間的初步規劃起點，較頻繁使用的通道可考慮更寬；真正需要的寬度仍取決於使用者、門片、抽屜、椅子與當地適用規範。',
     ],
     coreQuestions: [
-      { q: '房間走道要留多寬？', a: '用門片、抽屜與椅子的實際尺寸反推，而不是套用單一數字。', href: '/zh/blog/room-circulation-width-guide/', linkText: '房間走道要留多寬' },
+      { q: '房間走道要留多寬？', a: '主要走道 60 公分起，平開門衣櫃前面 100，書桌椅要站起來 75，後面還有人走 135。', href: '/zh/blog/room-circulation-width-guide/', linkText: '房間走道要留多寬' },
       { q: '正方形房間怎麼擺才不浪費？', a: '正方形房容易四邊都放家具導致中央空轉，用三版比較法先選主牆。', href: '/zh/blog/square-bedroom-layout/', linkText: '正方形房間怎麼規劃' },
-      { q: '買家具前要先做什麼？', a: '先畫一張有門窗與插座的房間配置圖，再拿家具外框去比對。', href: '/zh/blog/furniture-measurement-checklist/#第四步把使用空間加回去', linkText: '買家具前先做房間配置圖' },
+      { q: '買家具前要先做什麼？', a: '先畫一張有門窗與插座的房間配置圖，再拿家具外框去比對。', href: '/zh/blog/moving-furniture-checklist/#一件家具記四組數字', linkText: '買家具前要記的四組數字' },
       { q: '長型房間怎麼分段？', a: '把長邊切成睡眠、通行與工作三段，避免全部沿同一面牆排開。', href: '/zh/blog/long-narrow-bedroom-layout/', linkText: '長型房間怎麼擺' },
     ],
     featured: [
@@ -178,7 +175,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/round-dining-table-size-guide/', title: '圓桌尺寸與人數對照', note: '4 到 10 人要幾公分，連椅子要多大' },
       { href: '/zh/blog/square-bedroom-layout/', title: '正方形房間怎麼規劃', note: '床位、衣櫃、書桌三版比較法' },
       { href: '/zh/blog/long-narrow-bedroom-layout/', title: '長型房間怎麼擺' },
-      { href: '/zh/blog/furniture-measurement-checklist/#第四步把使用空間加回去', title: '買家具前先做房間配置圖' },
+      { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼' },
       { href: '/zh/blog/small-room-storage-zones/', title: '小房間收納分區' },
       { href: '/zh/blog/guest-floor-bedding-guide/', title: '客人打地鋪要多大', note: '單人墊尺寸、間距與客廳睡 4 人平面圖' },
     ],
@@ -216,7 +213,7 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/wardrobe-placement-bedroom/', title: '衣櫃擺放位置怎麼選' },
       { href: '/zh/blog/bedroom-wardrobe-door-opening-clearance-feng-shui/#用櫃前走道寬度選門型', title: '衣櫃門怎麼選', note: '開門、推拉、摺疊門的空間需求與適用房型' },
       { href: '/zh/blog/under-bed-storage-feng-shui/', title: '床底下可以收納嗎' },
-      { href: '/zh/blog/small-room-storage-zones/#一年兩次的換季檢查', title: '換季房間整理怎麼做' },
+      { href: '/zh/blog/small-room-storage-zones/', title: '小房間收納怎麼分區', note: '先盤點 30 件常用的東西，再買收納盒' },
     ],
     tools: [
       { href: '/zh/small-room-storage-planner/', title: '小房間收納規劃器' },
@@ -245,8 +242,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '租屋買床要注意什麼？', a: '除了尺寸，還要確認能不能拆裝，以及退租時怎麼搬出去。', href: '/zh/blog/bed-size-room-guide/#租屋買床搬得進拆得出', linkText: '租屋買床要注意什麼' },
     ],
     featured: [
-      { href: '/zh/blog/moving-furniture-checklist/', title: '搬家家具尺寸檢查清單', note: '新家放得下，也要搬得進去、用得順' },
-      { href: '/zh/blog/moving-furniture-checklist/#搬家前一天先畫好平面圖', title: '搬家前先畫房間平面圖' },
+      { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼', note: '本體、紙箱、路線、使用空間四組數字' },
       { href: '/zh/blog/moving-before-lunar-new-year/', title: '過年前搬家好嗎', note: '2027 元旦到除夕的入宅日與 30 天時間表' },
       { href: '/zh/blog/bed-size-room-guide/#租屋買床搬得進拆得出', title: '租屋買床要注意什麼' },
     ],
@@ -283,13 +279,10 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/blog/sofa-bedroom-layout/', title: '房間可以放沙發嗎', note: '臥室、小套房與客廳沙發配置檢查' },
       { href: '/zh/blog/living-room-coffee-table-feng-shui/', title: '客廳茶几怎麼擺', note: '沙發距離、走道、尖角與聚氣參考' },
       { href: '/zh/blog/sofa-back-door-window-feng-shui/', title: '沙發後面是窗戶怎麼辦', note: '沙發靠窗與背對門的免施工調整' },
-      { href: '/zh/blog/living-room-tv-viewing-distance-feng-shui/#電視櫃散熱與防傾倒', title: '客廳電視櫃風水怎麼擺', note: '固定、反光、電線與觀看距離' },
       { href: '/zh/blog/living-room-tv-viewing-distance-feng-shui/', title: '客廳電視風水怎麼放', note: '觀看距離、螢幕高度、散熱與沙發動線' },
-      { href: '/zh/living-room-furniture-layout/#落地燈與電線', title: '客廳落地燈風水怎麼擺', note: '照明方向、沙發視線、電線與夜間動線' },
       { href: '/zh/blog/living-room-air-conditioner-feng-shui/', title: '客廳冷氣位置怎麼選', note: '沙發、出風角度與坪數的對照' },
       { href: '/zh/blog/new-year-eve-lights-guide/', title: '除夕燈要全開嗎', note: '各房間留燈表與一晚電費' },
       { href: '/zh/blog/new-year-plants-placement/', title: '過年植物擺哪裡', note: '金桔、發財樹、開運竹的光線與貓狗安全表' },
-      { href: '/zh/living-room-furniture-layout/#植物與窗邊', title: '客廳窗戶風水怎麼規劃', note: '家具距離、採光、開窗、通風與防墜' },
     ],
     tools: [
       { href: '/zh/living-room-furniture-layout/', title: '客廳家具配置' },
@@ -320,7 +313,6 @@ export const hubContent: Record<string, HubContent> = {
     ],
     featured: [
       { href: '/zh/blog/kitchen-sink-feng-shui/', title: '廚房水槽風水怎麼擺', note: '水火距離、濺水、排水與備餐動線' },
-      { href: '/zh/blog/stove-facing-door-feng-shui/#排油煙機與通風', title: '廚房瓦斯爐風水怎麼放', note: '通風、離火、油煙與煮食動線' },
       { href: '/zh/blog/stove-facing-door-feng-shui/', title: '瓦斯爐對門、水槽對門差在哪', note: '低成本的調整方式與距離判斷' },
       { href: '/zh/blog/kitchen-countertop-zoning-feng-shui/', title: '廚房檯面分區風水怎麼規劃', note: '生熟食、火水位置與清潔動線' },
       { href: '/zh/blog/kitchen-fridge-feng-shui/', title: '冰箱位置怎麼擺', note: '兩台冰箱與爐火距離的判斷' },
@@ -355,13 +347,9 @@ export const hubContent: Record<string, HubContent> = {
       { q: '套房的床對著廁所門怎麼辦？', a: '這是民俗說法；實務上先處理異味、濕氣與夜間視線，可以用不拆牆的門簾、屏風或調整床位。', href: '/zh/blog/toilet-door-facing-bed/', linkText: '套房床對廁所門的不拆牆化解' },
     ],
     featured: [
-      { href: '/zh/blog/bathroom-toilet-ventilation-feng-shui/', title: '浴室廁所通風風水怎麼做', note: '排氣、異味、濕氣與門片動線' },
-      { href: '/zh/blog/bathroom-shower-doorway-clearance-feng-shui/#浴簾', title: '浴室浴簾風水怎麼掛', note: '乾濕分區、防滑、通風與進出動線' },
+      { href: '/zh/blog/bathroom-toilet-ventilation-feng-shui/', title: '浴室廁所通風風水怎麼做', note: '排氣、異味、風扇異音與馬桶蓋' },
+      { href: '/zh/blog/bathroom-shower-doorway-clearance-feng-shui/', title: '浴室淋浴門怎麼留走道', note: '門片、浴簾、止水門檻與防滑墊' },
       { href: '/zh/blog/bathroom-towel-rack-feng-shui/', title: '浴室毛巾架放哪裡', note: '乾濕分流、通風、固定與洗澡後動線' },
-      { href: '/zh/blog/bathroom-shower-doorway-clearance-feng-shui/#防滑墊', title: '浴室防滑墊風水怎麼放', note: '乾濕分區、門檻與清潔檢查' },
-      { href: '/zh/blog/bathroom-toilet-ventilation-feng-shui/#排風扇有異音', title: '浴室通風扇異音風水怎麼看', note: '從灰塵、共鳴到排風管檢查' },
-      { href: '/zh/blog/bathroom-toilet-ventilation-feng-shui/#馬桶蓋要不要蓋', title: '浴室馬桶蓋風水要不要蓋', note: '沖水飛濺、清潔與通風動線' },
-      { href: '/zh/blog/bathroom-shower-doorway-clearance-feng-shui/#止水門檻', title: '淋浴間止水門檻風水怎麼看', note: '防水膠條、坡度與防滑動線' },
     ],
     tools: [
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具', note: '輸入浴室長寬，畫出門片掃掠與設備間距' },
@@ -391,14 +379,12 @@ export const hubContent: Record<string, HubContent> = {
     ],
     featured: [
       { href: '/zh/blog/entryway-shoe-cabinet-feng-shui/', title: '玄關鞋櫃怎麼配置', note: '門片開啟、走道寬與鞋量的三項檢查' },
-      { href: '/zh/blog/entryway-shoe-cabinet-feng-shui/#大門鞋櫃門和長凳的開門範圍', title: '玄關門扇開啟半徑怎麼規劃', note: '大門轉身、鞋櫃與通行空間' },
       { href: '/zh/blog/entryway-mirror-feng-shui/', title: '鏡子對大門怎麼化解', note: '玄關鏡改放側牆、櫃內與三種補救' },
       { href: '/zh/blog/entryway-screen-feng-shui/', title: '玄關屏風風水怎麼做', note: '穿堂視線、採光通風與動線尺寸判斷' },
       { href: '/zh/blog/entryway-doormat-feng-shui/', title: '玄關地墊風水怎麼選', note: '門內門外擺放、門底淨高與尺寸速查' },
       { href: '/zh/blog/spring-couplets-door-guide/', title: '春聯怎麼貼', note: '左右怎麼分、門邊寬度對照與大樓貼法' },
       { href: '/zh/blog/entryway-bench-feng-shui/', title: '玄關穿鞋椅風水怎麼放', note: '坐下起身、門片、鞋櫃與走道一起量' },
       { href: '/zh/blog/entryway-umbrella-stand-feng-shui/', title: '玄關傘架怎麼放', note: '門片迴轉範圍與排水的實際位置' },
-      { href: '/zh/blog/entryway-shoe-cabinet-feng-shui/#資源回收與包裹暫放', title: '玄關包裹暫放風水怎麼規劃', note: '紙箱、隱私、門片與逃生動線' },
     ],
     tools: [
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具', note: '輸入玄關長寬，畫出門扇弧線、鞋櫃與穿鞋椅' },
@@ -422,10 +408,10 @@ export const hubContent: Record<string, HubContent> = {
       '工具本身全部在瀏覽器裡運算，不需要註冊也不會把你的房間資料上傳；草稿存在瀏覽器的 localStorage，換裝置就不會帶著走，重要的配置建議直接匯出成檔案保存。',
     ],
     coreQuestions: [
-      { q: '買家具前要怎麼用工具驗證？', a: '先畫房間與門窗，再把候選家具的外框放進去，實際檢查門片與走道。', href: '/zh/blog/furniture-measurement-checklist/#第四步把使用空間加回去', linkText: '買家具前先做房間配置圖' },
+      { q: '買家具前要怎麼用工具驗證？', a: '先畫房間與門窗，再把候選家具的外框放進去，實際檢查門片與走道。', href: '/zh/blog/moving-furniture-checklist/#一件家具記四組數字', linkText: '買家具前要記的四組數字' },
     ],
     featured: [
-      { href: '/zh/blog/furniture-measurement-checklist/#第四步把使用空間加回去', title: '買家具前先做房間配置圖' },
+      { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼' },
     ],
     tools: [
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具' },
@@ -446,10 +432,10 @@ export const hubContent: Record<string, HubContent> = {
       '每個答案都會連到更完整的指南或可以直接使用的工具，不會只給一句結論就結束。風水相關的問題一律標示為民俗文化參考，並說明背後可以實際檢查的居住條件。',
     ],
     coreQuestions: [
-      { q: '常見問題總整理在哪裡？', a: '尺寸、風水、動線、收納與租屋配置的高頻問題都整理在同一頁。', href: '/zh/blog/room-layout-faq/', linkText: '房間規劃常見問題總整理' },
+      { q: '走道要留多寬？', a: '主要走道 60 公分起，平開門衣櫃前 100，書桌椅後面 75。', href: '/zh/blog/room-circulation-width-guide/', linkText: '每個位置的公分數對照表' },
     ],
     featured: [
-      { href: '/zh/blog/room-layout-faq/', title: '房間規劃常見問題總整理' },
+      { href: '/zh/blog/room-circulation-width-guide/', title: '房間走道要留多寬' },
     ],
     tools: [
       { href: '/zh/room-layout-planner/', title: '房間家具配置工具' },

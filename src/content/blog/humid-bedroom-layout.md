@@ -2,7 +2,7 @@
 title: "房間很潮濕怎麼辦？分辨滲水與結露，再決定除濕機和家具位置"
 description: "房間反潮、牆角發霉、衣櫃有霉味，原因不一定相同。本文教你分辨滲水、結露與通風不足三種成因，並提供家具離牆距離、床下收納與除濕設備擺放的實際作法。"
 date: "2026-06-28"
-updated: "2026-12-23"
+updated: "2026-12-24"
 category: "bedroom"
 tags:
   - 潮濕房間
@@ -17,8 +17,6 @@ keywords:
 relatedTools: ["/zh/dehumidifier-size-calculator/", "/zh/category/bedroom/", "/zh/category/room-planning/", "/zh/room-layout-planner/", "/zh/small-room-storage-planner/", "/zh/rental-room-layout/"]
 relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage"]
 ---
-
-<!-- TODO(人工): 補一張實際房間照片或實測紀錄 -->
 
 # 潮濕房間怎麼配置：先分辨滲水與結露，再決定除濕與家具位置
 
@@ -153,14 +151,6 @@ relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage"]
 
 發現新的霉點時，記錄位置與日期。反覆出現在同一位置，通常代表是滲水或結露而非通風問題，應該找專業人員檢查。
 
-## 除濕機在客廳移動時怎麼保護地板？
-
-先關機，清空水箱再移動。把機器放在平穩硬地面，檢查輪子有沒有卡砂，電線和排水管分開沿牆走。噪音突然變大時先排除水箱沒推到底、機身碰櫃和濾網積灰。依手冊清潔濾網並晾乾，連續排水後查看地板接縫是否有水跡。
-
-## 臥室貓砂盆放哪裡方便清理？
-
-選安靜、通風、貓隨時走得到的牆邊，避開床頭、食水碗、除濕機出風口和門片掃過的地方。在盆前鋪落砂墊，實際蹲下試著把整盆拉出，再關上房門確認貓仍能進出。若夜裡去浴室必須跨過砂墊，就把盆移到走道另一側。每天清除排泄物，別只靠香氛蓋住氣味。
-
 ## 常見問題
 
 ### 房間發霉可以自己清掉嗎？
@@ -185,6 +175,6 @@ relatedPosts: ["small-room-storage-zones", "renter-no-drill-storage"]
 
 ## 參考資料
 
-- 經濟部標準檢驗局：使用除濕機的注意事項：衣物不可覆蓋出風口、避免無人在家或睡覺時使用、濾網定期清洗或更換。文中的 60 公分與 15 公分是用示意例的尺寸算出來的，不是標準。本文不保證睡眠、健康或運勢。
-- US EPA：Care for Your Air: A Guide to Indoor Air Quality：濕度 30% 到 50%、用濕度計、濕度高增加黴菌機會。
-- US EPA：A Brief Guide to Mold, Moisture and Your Home：濕度低於 60%（理想 30% 到 50%）、窗戶凝結水要盡快處理。文中的 65 公分、25 公分與 15 公分是用示意例的尺寸算出來的，不是標準。
+- [經濟部標準檢驗局：使用除濕機的注意事項](https://www.bsmi.gov.tw/wSite/fp?ctNode=8745&mp=1&xItem=99779)：衣物不可覆蓋出風口、避免無人在家或睡覺時使用、濾網定期清洗或更換。文中的 60 公分與 15 公分是用示意例的尺寸算出來的，不是標準。本文不保證睡眠、健康或運勢。
+- [US EPA：Care for Your Air: A Guide to Indoor Air Quality](https://www.epa.gov/indoor-air-quality-iaq/care-your-air-guide-indoor-air-quality)：濕度 30% 到 50%、用濕度計、濕度高增加黴菌機會。
+- [US EPA：A Brief Guide to Mold, Moisture and Your Home](https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home)：濕度低於 60%（理想 30% 到 50%）、窗戶凝結水要盡快處理。文中的 65 公分、25 公分與 15 公分是用示意例的尺寸算出來的，不是標準。
