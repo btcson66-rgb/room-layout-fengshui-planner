@@ -6,6 +6,8 @@ export interface FieldPhotoEntry {
   scene: string;
   slug: string;
   title: string;
+  /** 只有工地照片有：沒有捲尺讀數，改放說明。 */
+  caption?: string;
   measuredOn: string;
   readings: { key: string; cm: number }[];
   photos: { src: string; width: number; height: number; alt: string }[];
@@ -16,12 +18,14 @@ const entries = (data as unknown as FieldPhotoEntry[]).filter((entry) => entry.s
 ---
 {entries.map((entry) => (
   <section class="card field-photos" aria-labelledby={`field-photo-${entry.scene}`}>
-    <h2 id={`field-photo-${entry.scene}`}>實拍量測：{entry.title}</h2>
+    <h2 id={`field-photo-${entry.scene}`}>{entry.caption ? '工地現場' : '實拍量測'}：{entry.title}</h2>
     <div class="shots">
       {entry.photos.map((photo) => <a href={photo.src}><img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" /></a>)}
     </div>
-    <dl>{entry.readings.map((reading) => <div><dt>{reading.key}</dt><dd>{reading.cm} 公分</dd></div>)}</dl>
-    <p>這是一間實際住家的量測，拍攝整理日期 <time datetime={entry.measuredOn}>{entry.measuredOn}</time>。你家的尺寸請用捲尺重量一次。</p>
+    {entry.caption && <p>{entry.caption}</p>}
+    {entry.caption && <p class="source">作者在工地現場拍攝，沒有量尺寸。</p>}
+    {!entry.caption && <dl>{entry.readings.map((reading) => <div><dt>{reading.key}</dt><dd>{reading.cm} 公分</dd></div>)}</dl>}
+    {!entry.caption && <p>這是一間實際住家的量測，拍攝整理日期 <time datetime={entry.measuredOn}>{entry.measuredOn}</time>。你家的尺寸請用捲尺重量一次。</p>}
   </section>
 ))}
 <style>
@@ -31,4 +35,5 @@ const entries = (data as unknown as FieldPhotoEntry[]).filter((entry) => entry.s
   dl{display:flex;flex-wrap:wrap;gap:var(--space-3) var(--space-6);margin:var(--space-3) 0}
   dt{color:var(--color-muted);font-size:var(--text-sm)}
   dd{margin:0;font-weight:700}
+  .source{color:var(--color-muted);font-size:var(--text-sm);margin-bottom:0}
 </style>

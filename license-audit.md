@@ -15,7 +15,17 @@ This audit covers the direct dependencies installed for this project. Licenses w
 
 ## Self-Made Assets
 
-All furniture, door, window, mirror, UI logo/icon, favicon, Apple touch icon, Moving OS floor-plan diagrams, and Open Graph image representations in this project are self-made SVG or CSS shapes (see `src/planner/`, `src/moving-os/`, the shared components, and `scripts/generate-brand-assets.mjs`). No third-party icon set, font, stock photo, or unclear visual asset is used. The site uses commercially available system fonts only.
+All furniture, door, window, mirror, UI logo/icon, favicon, Apple touch icon, Moving OS floor-plan diagrams, and Open Graph image representations in this project are self-made SVG or CSS shapes (see `src/planner/`, `src/moving-os/`, the shared components, and `scripts/generate-brand-assets.mjs`). No third-party icon set, font, or unclear visual asset is used. Third-party photos are listed below. The site uses commercially available system fonts only.
+
+## Third-Party Photos
+
+Checked on Wikimedia Commons on 2026-12-26. Cropped to 600 × 720 and converted to WebP. Neither licence requires credit; the article credits the photographers anyway. These are never labelled as our own field photos.
+
+| File | Photographer | Licence | Source |
+| --- | --- | --- | --- |
+| `public/images/calamondin-pot.webp` | Daderot | Public domain | https://commons.wikimedia.org/wiki/File:Citrus_x_microcarpa_-_Hong_Kong_Park_Conservatory_-_IMG_9814.JPG |
+| `public/images/lucky-bamboo-vase.webp` | Bernard Ladenthin | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Many_Dracaena_sanderiana.jpg |
+| `public/images/phalaenopsis-pot.webp` | RobertoMM | Public domain | https://commons.wikimedia.org/wiki/File:Phalaenopsis_equestris_in_pot.JPG |
 
 ## Imported Editorial Content
 

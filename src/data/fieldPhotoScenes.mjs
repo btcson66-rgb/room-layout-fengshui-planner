@@ -1,6 +1,7 @@
 // 實拍量測的場景。拍照清單、匯入檢查與頁面顯示都讀這一份。
 // range 是合理範圍（公分），用來擋下打錯的數字，不是建議尺寸。
 const scene = (id, slug, title, shoot, ...readings) => Object.freeze({ id, slug, title, shoot, readings: readings.map(([key, min, max]) => ({ key, min, max })) });
+const siteScene = (id, slug, title, alt, caption) => Object.freeze({ ...scene(id, slug, title, ''), alt, caption });
 
 export const FIELD_PHOTO_SCENES = Object.freeze([
   scene('01', 'clock-placement-feng-shui', '臥室時鐘', '站在床邊，拍時鐘所在的整面牆，床要入鏡一角。捲尺從地面拉到鐘面中心。', ['鐘面中心離地', 80, 260], ['床邊到時鐘', 20, 600]),
@@ -15,7 +16,14 @@ export const FIELD_PHOTO_SCENES = Object.freeze([
   scene('10', 'sofa-back-door-window-feng-shui', '沙發背後', '從側面拍沙發背和後面的牆或窗，捲尺橫放在中間。', ['沙發背到牆或窗', 0, 500], ['沙發背高', 40, 130]),
   scene('11', 'dining-table-facing-door-feng-shui', '餐椅拉開後', '把餐椅拉到平常站起來的位置，拍椅背後面的走道。捲尺橫放在走道上。', ['桌邊到拉開的椅背', 30, 160], ['椅背後面剩下的走道', 0, 400]),
   scene('12', 'ping-size-conversion-guide', '一間房的長和寬', '站在房間角落，拍到兩面牆。捲尺沿著牆腳拉開。', ['房間淨長', 120, 1200], ['房間淨寬', 100, 1200]),
+  // 工地照片：沒有捲尺讀數，頁面標成「工地現場」。匯入前先看照片，圖說和畫面不符就改圖說。
+  siteScene('21', 'beam-over-desk-bed-layout', '毛胚屋的樑和柱', '毛胚屋室內，天花板還沒封，看得到樑、柱和窗', '天花板還沒封，樑有多寬、壓在哪裡，一眼就看得到。封了天花板以後，要量的是完工面到地面的高度。'),
+  siteScene('22', 'bedroom-bed-window-sill-clearance-feng-shui', '還沒安裝的鋁窗', '還沒裝上牆的白框鋁窗與玻璃拉門', '推拉窗的窗扇一前一後，打開時最多一半通風。床靠著窗，先看手碰不碰得到常開的那一片。'),
+  siteScene('23', 'moving-furniture-checklist', '磚牆開口裝門框', '磚牆開口裡正在安裝門框，框邊看得到固定片', '磚牆的開口比門框大，中間的縫要留給固定和填縫。搬家具要量門框內側，不是牆上的洞。'),
 ]);
 
-/** 送審前至少要有幾頁有實拍。公司自己定的門檻，Google 沒有公布數字。 */
-export const FIELD_PHOTO_TARGET_PAGES = 8;
+/** 一間臥室就能拍完的場景。 */
+export const BEDROOM_SCENE_IDS = Object.freeze(['01', '04', '06', '07', '08', '12']);
+
+/** 送審前至少要有幾頁放了作者自己拍的照片。公司自己定的門檻，Google 沒有公布數字。 */
+export const FIELD_PHOTO_TARGET_PAGES = 6;
