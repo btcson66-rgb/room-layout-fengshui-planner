@@ -1,3 +1,5 @@
+import { walkPanel } from './walkPanel';
+import { shareRoom } from './shareRoom';
 import type { Station } from './standingPoint';
 import { motionControl } from './motionControl';
 import { savedRooms } from './savedRooms';
@@ -12,6 +14,7 @@ export function modelView(
   en: boolean,
   names: PlannerStrings['furniture'],
   restore: (design: Design) => void,
+  sharedFinish?: number,
 ) {
   const text = (zh: string, us: string) => (en ? us : zh);
   const views = document.createElement('div');
@@ -30,6 +33,12 @@ export function modelView(
         <button type="button">${text('換個位置','Next spot')}</button>
         <button type="button" aria-pressed="false">${text('跟著手機轉','Motion')}</button>
       </div>
+      <details class="cabinet-test" hidden>
+        <summary>${text('衣櫃門打得開嗎？','Test wardrobe doors')}</summary>
+        <label>${text('開門角度','Opening angle')} <input type="range" min="0" max="90" value="90"></label>
+        <output aria-live="polite"></output>
+        <small>${text('預設第一座衣櫃，點其他衣櫃可切換。依櫃寬等分門片，估算正前方空間。把手、房門與轉身空間請另量。','Select another wardrobe to switch. Assumes equal leaves and uses the closest facing edge. Check handles, entry door and turning space separately.')}</small>
+      </details>
       <div class="studio-camera"></div>
       <div class="studio-finish" role="group" aria-label="${text('配色','Finishes')}">
         <button type="button" aria-pressed="true">${text('橡木綠','Oak & sage')}</button>
@@ -52,6 +61,8 @@ export function modelView(
     finishes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
   }
   finishes.forEach((button, index) => { button.onclick = () => applyFinish(index); });
+  if (sharedFinish !== undefined) applyFinish(sharedFinish);
+  shareRoom(views, en, () => ({ design: state.design, finish }));
   const compare = document.createElement('div');
   compare.className = 'studio-compare';
   compare.innerHTML = `<button type="button">${text('複製配置，試排 B','Copy layout to try B')}</button>
@@ -176,13 +187,45 @@ export function modelView(
   // Keep the scene directly below its view selector.
   views.querySelector('.studio-switch')!.after(stage, svg);
   const map = stage.querySelector<HTMLButtonElement>('.studio-map')!;
+  if (sharedFinish !== undefined) {
+    const label = document.createElement('small');
+    label.className = 'shared-notice';
+    label.textContent = text('這是分享副本，原草稿已保留。要留在這台裝置，請用下方「我的房間」另存。','Shared copy. Your draft is safe. Save a copy in My rooms below to keep it.');
+    views.querySelector('.studio-switch')!.before(label);
+  }
   const tour = views.querySelector<HTMLElement>('.studio-tour')!;
   const [next, motion] = tour.querySelectorAll('button');
   const help = stage.querySelector('p')!;
   const editHint = help.textContent;
+  const cabinet = stage.querySelector<HTMLDetailsElement>('.cabinet-test')!;
+  const angle = cabinet.querySelector('input')!;
+  const readout = cabinet.querySelector('output')!;
+  function showCabinet() {
+    const visible = !stage.hidden && tour.hidden && state.design.items.some(i=>i.type==='wardrobe');
+    cabinet.hidden = !visible;
+    if (!visible || !cabinet.open) {
+      if (cabinet.dataset.active) model?.cabinet(0);
+      delete cabinet.dataset.active;
+      return;
+    }
+    cabinet.dataset.active='1';
+    const space = model?.cabinet(angle.valueAsNumber);
+    if (!space) {
+      readout.value = text('先把衣櫃轉到與牆平行。','Align the wardrobe with a wall first.');
+      return;
+    }
+    const cm = (n:number) => en ? (n/2.54).toFixed(1)+'″' : n.toFixed(1)+' cm';
+    const remaining = Math.max(0,space.free-space.leaf*Math.sin(space.angle));
+    const degrees = Math.floor(space.angle*180/Math.PI+1e-6);
+    readout.value = degrees+'° · '+ text('門片約 ','Leaf ')+cm(space.leaf)+text('，櫃前剩 ',' · Clear ')+cm(remaining)
+      + (space.remaining<0 ? text('。全開還差 ',' · Short of full opening by ')+cm(-space.remaining) : '');
+  }
+  cabinet.ontoggle = showCabinet;
+  angle.oninput = showCabinet;
   const stopMotion = motionControl(motion, (x,y) => model?.look(x,y), () => {
     help.textContent = text('無法取得手機方向，請用手指滑動畫面環視。','Motion unavailable. Swipe to look around.');
   });
+  const route = walkPanel(svg, state, en, names, (point, target) => model?.walkTo(point,target));
   let station = 0;
   function position(index: Station) {
     station = typeof index === 'number' ? index : -1;
@@ -196,6 +239,7 @@ export function modelView(
     return !!ok;
   }
   map.onclick = event => {
+    route.close();
     if (map.getAttribute('aria-expanded') === 'false') {
       map.setAttribute('aria-expanded','true');
       map.setAttribute('aria-label', text('點圖移到附近空位，按 Enter 換位置','Tap to move to nearby free space or press Enter for the next spot'));
@@ -224,7 +268,7 @@ export function modelView(
       model?.look(x * Math.PI / 12, y * Math.PI / 18);
     }
   };
-  next.onclick = () => position((station + 1) % 3);
+  next.onclick = () => { route.close(); position((station + 1) % 3); };
   motion.hidden = !('DeviceOrientationEvent' in window) || !window.isSecureContext || navigator.maxTouchPoints === 0;
   function switchTo(on: boolean, walk = false) {
     stopMotion();
@@ -243,6 +287,8 @@ export function modelView(
     inside.setAttribute('aria-pressed', String(walk));
     canvas.setAttribute('aria-label', walk ? text('室內環視，滑動或用方向鍵轉向','Interior view. Drag or use arrow keys to look around.') : text('立體房間','3D room'));
     if (on) model?.resize();
+    route.display(on, walk);
+    showCabinet();
     info();
   }
   let wantsModel = false;
@@ -280,12 +326,19 @@ export function modelView(
   canvas.addEventListener('webglcontextrestored', () => {
     solid.disabled = inside.disabled = false;
   });
-  const initial = new URLSearchParams(location.search).get('view');
+  const initial = sharedFinish !== undefined ? 'inside' : new URLSearchParams(location.search).get('view');
   if (initial === '3d' || initial === 'inside') {
     let interacted = false;
     views.addEventListener('click', () => { interacted = true; }, { once: true });
     const start = () => requestAnimationFrame(() => {
-      if (!interacted && !model && !solid.disabled) open(initial === 'inside');
+      if (!interacted && !model && !solid.disabled) {
+        void open(initial === 'inside').then(() => {
+          if (stage.hidden || interacted) return;
+          const tool = new URLSearchParams(location.search).get('tool');
+          if (tool === 'cabinet' && !cabinet.hidden) cabinet.open = true;
+          if (tool === 'walk' && !tour.hidden) route.start();
+        });
+      }
     });
     if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
@@ -294,5 +347,7 @@ export function modelView(
     if (!solid.disabled) info();
     if (!tour.hidden && !model?.validatePosition()) switchTo(true, true);
     if (!stage.hidden) model?.update();
+    route.render();
+    showCabinet();
   };
 }

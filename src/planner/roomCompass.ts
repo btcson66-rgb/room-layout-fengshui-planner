@@ -19,6 +19,7 @@ export function roomCompass(map: SVGSVGElement) {
       map.style.setProperty('--map-width', String(w / Math.max(w,h)));
       map.style.setProperty('--map-height', String(h / Math.max(w,h)));
       map.setAttribute('viewBox',`0 0 ${w} ${h}`);
+      const route = map.querySelector('polyline');
       map.replaceChildren();
       for (const item of items) {
         const box = footprint(item);
@@ -30,6 +31,7 @@ export function roomCompass(map: SVGSVGElement) {
         rect.setAttribute('fill', item.type === 'door' ? '#b66c39' : item.type === 'window' ? '#809fb1' : '#91a89b');
         map.append(rect);
       }
+      if (route) map.append(route);
       map.append(marker);
     },
     point(x: number,z: number,yaw: number) {

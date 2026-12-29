@@ -70,7 +70,7 @@ try {
     const fromMap = await heading();
     await scene.press('ArrowRight');
     assert.notEqual(await heading(),fromMap);
-    const buttons = page.locator('.studio-switch button');
+    const buttons = page.locator('.studio-switch button[aria-pressed]');
     await buttons.nth(1).click();
     await page.locator('.studio-stage:not(.inside) canvas').waitFor();
     await buttons.first().click();

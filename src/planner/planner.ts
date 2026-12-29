@@ -1,3 +1,5 @@
+import { sizes } from './furnitureSizes';
+import { decodeRoom } from './shareCodec';
 import { modelView } from './modelView';
 import '../styles/studio.css';
 import { roomExample } from './roomExamples';
@@ -395,9 +397,13 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
   const strings = options.strings;
   const baseKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
   const params = new URLSearchParams(location.search);
-  const handoff = openHandoff(baseKey + ':example:handoff', strings);
+  const inbox = window as Window & { __rfIncomingRoom?: string };
+  const payload = inbox.__rfIncomingRoom;
+  delete inbox.__rfIncomingRoom;
+  const shared = payload === undefined ? null : decodeRoom(payload);
+  const handoff = shared ? { design: shared.design, fresh: true } : openHandoff(baseKey + ':example:handoff', strings);
   const preset = handoff ? null : presetFromLocation(strings);
-  const key = handoff ? 'handoff' : params.get('preset');
+  const key = shared ? 'shared' : handoff ? 'handoff' : params.get('preset');
   const exampleMode = handoff || (preset && /\/(zh|en)\/room-layout-planner\//.test(location.pathname));
   const storageKey = exampleMode ? baseKey + ':example:' + key : baseKey;
   const opened = handoff?.design ?? preset;
@@ -530,6 +536,12 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     const status = controls.querySelector<HTMLElement>('.planner-save-status');
     if (status) status.textContent = english ? 'Export failed. Check the room size and try again.' : '匯出失敗，請核對房間尺寸後再試一次。';
   };
+  if (payload !== undefined && !shared) {
+    const error = document.createElement('p');
+    error.setAttribute('role','alert');
+    error.textContent = english ? 'Invalid room link. Your draft is unchanged.' : '房間連結不完整，未匯入配置。原有草稿不受影響。';
+    container.prepend(error);
+  }
   if (exampleMode) {
     const resume = document.createElement('button');
     resume.className = 'button secondary';
@@ -549,6 +561,11 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     back.textContent = english ? 'Back to my room' : '回到我的房間';
     const draftActions = document.createElement('div');
     draftActions.style.cssText = 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0';
+    if (shared) {
+      const note = document.createElement('strong');
+      note.textContent = english ? 'Shared copy' : '收到的房間副本';
+      draftActions.append(note);
+    }
     draftActions.append(resume, back);
     container.prepend(draftActions);
   }
@@ -559,16 +576,44 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
   const updateTools = options.fengShui && location.pathname.startsWith('/zh/room-layout-planner/')
     ? quickTools(svg, strings, state, () => rerender(), anchor => void exportPng(svg, anchor, state.design, strings).catch(exportFailed))
     : undefined;
+  let trace: {url:string; room:Design['room']; w:number; h:number} | undefined;
+  const removeTrace = () => {
+    if (trace) URL.revokeObjectURL(trace.url);
+    trace = undefined;
+  };
+  const traceBar = document.createElement('div');
+  traceBar.className = 'trace-bar';
+  traceBar.hidden = true;
+  const opacity = document.createElement('input');
+  opacity.type = 'range';
+  opacity.min = '0';
+  opacity.max = '100';
+  opacity.value = '45';
+  opacity.oninput = () => svg.querySelector('.trace-image')?.setAttribute('opacity', String(opacity.valueAsNumber/100));
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.textContent = english ? 'Remove image' : '移除底圖';
+  remove.onclick = () => { removeTrace(); rerender(); };
+  traceBar.append(createLabeledInput(english ? 'Image opacity' : '底圖濃度',opacity),remove);
   const updateModel = /\/(zh|en)\/room-layout-planner\//.test(location.pathname)
     ? modelView(svg, state, () => rerender(), english, strings.furniture, design => {
         state.design = design;
         state.selectedId = null;
         renderControls();
         rerender();
-      }) : undefined;
+      }, shared?.finish) : undefined;
+  if (updateModel) svg.after(traceBar);
   const rerender = (): void => {
     renderSvg(svg, state, strings);
-    if (state.design.items.length === 0) {
+    const room = state.design.room;
+    if (trace && (trace.room !== room || trace.w !== room.w || trace.h !== room.h)) removeTrace();
+    traceBar.hidden = !trace;
+    if (trace) {
+      const image = svgEl('image', { x:PAD,y:PAD,width:room.w,height:room.h,href:trace.url,
+        class:'trace-image',opacity:opacity.valueAsNumber/100,'pointer-events':'none',preserveAspectRatio:'none' });
+      svg.insertBefore(image,svg.querySelector('g'));
+    }
+    if (!trace && state.design.items.length === 0) {
       renderEmptyHint(svg, state.design.room, strings.emptyHint ?? strings.navigation.furniture);
     }
     areaLine.textContent = `${strings.area}: ${formatArea(state.design.room.w, state.design.room.h, state.design.room.unit)}`;
@@ -651,6 +696,33 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     });
     roomGrid.append(createLabeledInput(strings.roomLength, lengthInput), createLabeledInput(strings.roomWidth, widthInput), createLabeledInput(strings.unit, unitSelect));
     roomPanel.append(roomGrid, sizeNote);
+    if (updateModel) {
+      const traceButton = document.createElement('button');
+      traceButton.type = 'button';
+      traceButton.className = 'button secondary trace-open';
+      traceButton.textContent = english ? 'Trace a floor plan image' : '用現有平面圖描房間';
+      traceButton.setAttribute('aria-haspopup','dialog');
+      traceButton.onclick = async () => {
+        traceButton.disabled = true;
+        try {
+          const {traceDialog} = await import('./traceDialog');
+          traceDialog(english,state.design.room.w,(url,w,h) => {
+            removeTrace();
+            const room = state.design.room;
+            Object.assign(room,{w,h});
+            trace = {url,room,w,h};
+            closeDrawer();
+            renderControls();
+            rerender();
+            container.querySelector<HTMLButtonElement>('.studio-switch button')?.click();
+            container.querySelector('.studio-switch')?.scrollIntoView({block:'start',behavior:'instant'});
+          });
+        } catch {
+          sizeNote.textContent = english ? 'Could not load the image tool. Please retry.' : '底圖工具載入失敗，請重試。';
+        } finally { traceButton.disabled = false; }
+      };
+      roomPanel.append(traceButton);
+    }
 
     const palette = document.createElement('div');
     palette.className = 'planner-button-row';
@@ -668,6 +740,43 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
       palette.append(button);
     });
     furniturePanel.append(palette);
+    if (updateModel) {
+      const library = document.createElement('div');
+      library.className = 'size-library';
+      const pick = document.createElement('select');
+      const choices: Array<{type:FurnitureType; w:number; h:number}> = [];
+      for (const type of FURNITURE_TYPES) {
+        if (!sizes[type]) continue;
+        const group = document.createElement('optgroup');
+        group.label = strings.furniture[type];
+        for (const [w,h] of sizes[type]) {
+          const label = english ? (w / 2.54).toFixed(1)+' × '+(h / 2.54).toFixed(1)+' in' : w+' × '+h+' cm';
+          group.append(new Option(group.label+' '+label, String(choices.length)));
+          choices.push({type,w,h});
+        }
+        pick.append(group);
+      }
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'button planner-small-button';
+      add.textContent = english ? 'Add this size' : '加入這個尺寸';
+      const note = document.createElement('small');
+      note.textContent = english ? 'Editable examples. Measure the outside of your furniture, including the frame.' : '尺寸可修改。請量家具外緣，床要包含床框。';
+      add.onclick = () => {
+        const {type,w,h} = choices[Number(pick.value)];
+        const item = makeItem(type, strings.furniture[type], 35, 35);
+        Object.assign(item,{w,h});
+        keepInside(item,state.design.room);
+        state.design.items.push(item);
+        state.selectedId = item.id;
+        closeDrawer();
+        rerender();
+        container.querySelector<HTMLButtonElement>('.studio-switch button')?.click();
+        container.querySelector('.studio-switch')?.scrollIntoView({block:'start',behavior:'instant'});
+      };
+      library.append(createLabeledInput(english ? 'Furniture sizes' : '常用家具尺寸',pick),add,note);
+      furniturePanel.append(library);
+    }
 
     const customForm = document.createElement('div');
     customForm.className = 'planner-custom-form';
@@ -978,6 +1087,9 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
 
   renderControls();
   rerender();
+  if (updateModel && params.get('tool') === 'trace' && !shared) {
+    controls.querySelector<HTMLButtonElement>('.trace-open')?.click();
+  }
   container.dataset.plannerReady = 'true';
   window.dispatchEvent(new CustomEvent('roomfeng:planner-ready'));
 }

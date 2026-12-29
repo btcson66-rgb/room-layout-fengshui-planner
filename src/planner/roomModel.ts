@@ -1,3 +1,5 @@
+import { leaves, sideTurn, cabinetSpace } from './cabinetSpace';
+import type { WalkPoint } from './walkPath';
 import { roomCompass } from './roomCompass';
 import { standingPoint, type Station } from './standingPoint';
 import * as T from 'three';
@@ -119,7 +121,7 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
     const side = item.type === 'wardrobe' && item.h > item.w;
     const w = side ? item.h : item.w,
       d = side ? item.w : item.h;
-    if (side) g.rotation.y = item.x > state.design.room.w / 2 ? -Math.PI / 2 : Math.PI / 2;
+    if (side) g.rotation.y = sideTurn(item, state.design.room.w)*Math.PI/180;
     const build = part.bind(null, g);
     const legs = (h: number) => {
       for (const x of [-0.42, 0.42]) for (const z of [-0.39, 0.39]) build(x * w, h / 2, z * d, 5, h, 5, edge);
@@ -167,14 +169,25 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
         break;
       }
       case 'wardrobe': {
-        build(0, 104, 0, w, 208, d, edge);
-        const n = Math.max(2, Math.round(w / 48));
-        for (let i = 0; i < n; i++) {
-          const x = ((i + 0.5) / n - 0.5) * w;
-          build(x, 107, d * 0.5, w / n - 1.4, 202, 3, i % 2 ? '#ba895c' : '#c29162');
-          build(x + (w / n) * 0.33, 102, d * 0.5 + 3, 1.8, 22, 2.5, dark);
+        const n = leaves(w), leaf = w/n;
+        build(0,104,-d*.5+1,w,208,2,edge);
+        for (const sign of [-1,1]) build(sign*(w/2-1),104,0,2,208,d,timber);
+        for (const y of [4,51,99,153,207]) build(0,y,0,w,3,d,edge);
+        for (let i=0;i<n;i++) {
+          const left = i*leaf-w/2;
+          if (i>0) build(left,104,0,2,208,d,edge);
+          for (let k=0;k<3;k++) build(left+leaf/2,57+k*8,0,leaf*.72,7,d*.72,k===1?sage:linen);
+          build(left+leaf/2,115,0,leaf*.77,26,d*.8,'#d3bda1');
+          build(left+leaf/2,117,d*.4,leaf*.26,3,1,edge);
+          const pivot = new T.Group();
+          pivot.name = 'cabinet-hinge';
+          pivot.position.set(left,0,d/2);
+          g.add(pivot);
+          part(pivot,leaf/2,107,0,Math.max(1,leaf-1.4),202,3,i%2?'#ba895c':'#c29162');
+          part(pivot,leaf*.83,102,3,1.8,22,2.5,dark);
+          for (let j=1;j<8;j++) part(pivot,leaf*j/8,105,1.57,.32,199,.3,'#a67852');
         }
-        build(0, 209, 0, w + 1, 3, d + 2, timber);
+        build(0,209,0,w+1,3,d+2,timber);
         break;
       }
       case 'sofa': {
@@ -208,9 +221,6 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
         break;
       default:
         build(0, 30, 0, w, 60, d, timber, 'soft');
-    }
-    if (item.type === 'wardrobe') {
-      for (let j = 0; j < 24; j++) build(w * (j / 24 - 0.5), 105, d * 0.5 + 1.57, 0.32, 199, 0.3, '#a67852');
     }
     if (item.type === 'bed') {
       for (const sign of [-1, 1]) build(sign * w * 0.39, 52, d * 0.02, 1, 1, d * 0.37, '#cfbeaa');
@@ -371,6 +381,20 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
     sides.forEach((s, i) => (s.visible = [z, -x, -z, x][i] > 0.025));
     renderer.render(scene, camera);
   }
+  let cabinetAngle = 0;
+  function swing() {
+    const all = state.design.items.filter(item=>item.type==='wardrobe');
+    const active = all.find(i=>i.id===state.selectedId) ?? all[0];
+    if (!active) return null;
+    const space = cabinetSpace(state.design,active);
+    const angle = space ? Math.min(cabinetAngle,Math.asin(Math.min(1,space.free/space.leaf))) : 0;
+    for (const item of all) {
+      objects.get(item.id)?.root.traverse(node=>{
+        if (node.name==='cabinet-hinge') node.rotation.y = item===active ? -angle : 0;
+      });
+    }
+    return space && {...space,angle};
+  }
   function update() {
     if (canvas.hidden) return;
     if (spot) compass.update(state.design);
@@ -402,6 +426,7 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
       root.rotation.y = (-rotation * Math.PI) / 180;
       root.getObjectByName('selection')!.visible = !spot && state.selectedId === it.id;
     }
+    if (cabinetAngle) swing();
     paint();
   }
   function modelKey(it: FurnitureItem) {
@@ -485,6 +510,18 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
     resize,
     update,
     look,
+    cabinet(degrees: number) {
+      cabinetAngle = degrees*Math.PI/180;
+      const result=swing();
+      paint();
+      return result;
+    },
+    walkTo(point: WalkPoint, target: WalkPoint) {
+      if (!spot) return;
+      yaw = Math.atan2(target.x - point.x, target.z - point.z);
+      spot = { ...point, yaw };
+      paint();
+    },
     interior(index: Station) {
       drag = undefined;
       if (typeof index === 'number' && index < 0) spot = undefined;
