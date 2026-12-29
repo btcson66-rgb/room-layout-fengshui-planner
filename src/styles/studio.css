@@ -161,3 +161,37 @@
 .room-library li span {min-width:0; overflow-wrap:anywhere;}
 .room-library canvas {width:clamp(52px,16vw,88px); height:auto; flex:none;}
 .room-library :focus-visible {outline:2px solid #996431; outline-offset:-3px;}
+
+.studio-view > .planner-svg {margin-block:10px}
+.studio-stage canvas:focus-visible {outline:3px solid #235742;outline-offset:-3px}
+.studio-stage .room-compass {overflow:visible}
+.studio-stage button {line-height:1.3}
+@media(max-width:640px) {
+  #room-planner .planner-mobile-actions {background:#1d4238;box-shadow:none;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+  #room-planner .planner-mobile-action {background:transparent;color:white;font-size:.95rem;font-weight:600}
+  #room-planner .planner-mobile-action:focus-visible {outline:2px solid white;outline-offset:-4px}
+}
+.studio-tour:not([hidden]) { display:flex; justify-content:center; gap:8px; margin:8px 0; }
+.studio-tour button {
+  cursor:pointer; color:#214337; background:#fffdf8; font:inherit;
+  min-height:44px; padding:4px 14px; border:1px solid #85988d; border-radius:4px;
+}
+.studio-tour button[aria-pressed=true] { color:white; background:#204739; }
+.studio-stage { overflow:hidden; position:relative; }
+.studio-map {
+  position:absolute; top:12px; right:12px; padding:0; cursor:zoom-in;
+  background:#fffdf6; color:#183c30; border:2px solid #335343; border-radius:0;
+}
+.studio-map .room-compass {display:block; --edge:min(22vw,90px); width:calc(var(--map-width) * var(--edge)); height:calc(var(--map-height) * var(--edge))}
+.studio-map[aria-expanded=true] {cursor:crosshair; top:18px; right:18px}
+.studio-map[aria-expanded=true] .room-compass {--edge:min(64vw,32svh,270px)}
+@media (max-height:520px) and (orientation:landscape) {
+  .studio-stage.inside canvas {height:65svh}
+  .studio-map .room-compass {--edge:65px}
+}
+.studio-camera { padding-top:6px; }
+.studio-switch button { border-radius:2px; }
+@media(max-width:640px) {
+  .studio-switch button { flex:1 1 auto; padding-inline:4px; font-size:clamp(.75rem,3.5vw,.92rem); }
+  .studio-stage { margin-top:6px; }
+}

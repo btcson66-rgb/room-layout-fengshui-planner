@@ -19,10 +19,13 @@ if (compact) examples.push({key:'living', name:'小客餐廳', design:templateDe
   .examples a {display:flex;align-items:center;flex-direction:column;text-align:center;gap:6px;text-decoration:none;color:#183f39;background:#f8f7ef;border:1px solid #cedbd1;border-radius:12px;padding:10px 4px}
   .examples a:is(:hover,:focus-visible,[aria-current]) {background:#e0f1e8;outline:2px solid #116859}
   img {width:100%;height:auto;mix-blend-mode:multiply}
+  .examples.compact a {border:0;border-radius:0;background:transparent;padding:6px 4px;gap:3px}
+  .examples.compact a:is(:hover,:focus-visible,[aria-current]) {background:#e4ebe5;outline:2px solid #236353;outline-offset:-2px}
   .compact strong {font-size:.9rem}
   small {display:block;font-size:.84rem}
-  .compact img {width:96px;height:auto}
+  .compact img {width:min(85px,100%);height:auto}
   @media(max-width:720px){
+    .compact img {width:72px}
     .compact {display:flex;overflow:auto;padding:4px;scroll-snap-type:x proximity}
     .compact a {flex:0 0 calc((100% - 16px)/3);scroll-snap-align:center}
   }

@@ -1,8 +1,9 @@
+import { isLiveMeasurementUrl, withoutLiveMeasurement } from '../lib/block-live-measurement.mjs';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import assert from 'node:assert/strict';
 const server = await preview({ preview: { host: '127.0.0.1', port: 4960, strictPort: true } });
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+const browser = withoutLiveMeasurement(await chromium.launch({ args: ['--enable-unsafe-swiftshader'] }));
 const errors = [];
 const base = 'http://127.0.0.1:4960';
 try {
@@ -10,7 +11,10 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 890 }, hasTouch: width === 390 });
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (e) => {
-      if (e.type() === 'error') errors.push(e.text());
+      if (e.type() !== 'error') return;
+      // Only ignore requests deliberately blocked by our analytics/ad test guard.
+      if (e.text().includes('ERR_BLOCKED_BY_CLIENT') && isLiveMeasurementUrl(e.location().url)) return;
+      errors.push(e.text());
     });
     page.setDefaultTimeout(6000);
     const visit = async (path) => {
@@ -46,10 +50,10 @@ try {
           performance.getEntriesByType('resource').some((r) => r.name.includes('roomModel.')),
         )),
       );
-      await page.locator('.studio-switch button').last().click();
+      await page.locator('.studio-switch button').nth(1).click();
       const canvas = page.locator('.studio-stage canvas');
       await canvas.waitFor();
-      await canvas.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await canvas.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await page.waitForTimeout(400);
       const pos = () => page.locator('[data-id=' + key + '-bed]').getAttribute('transform');
       const old = await pos();
@@ -62,7 +66,7 @@ try {
       if (route === 'en') {
         assert((await page.locator('.planner-report-summary').first().textContent()).includes('14.00 ft × 25.00 ft'));
       }
-      await canvas.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await canvas.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       const bounds = await canvas.boundingBox();
       const { x, y, width: w, height: h } = bounds;
       let selected = false;
@@ -90,7 +94,7 @@ try {
       assert.equal(await pos(), old);
       await compare.nth(2).click();
       assert.equal(await pos(), edited);
-      await canvas.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await canvas.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
       await page.waitForTimeout(450);
       if (process.env.RF_SCREENSHOTS) await page.screenshot({path: process.env.RF_SCREENSHOTS + '/' + key + '-' + width + '.png'});
       const pixels = await page.evaluate(async () => {
