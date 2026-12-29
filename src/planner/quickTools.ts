@@ -1,3 +1,4 @@
+import { sizes } from './furnitureSizes';
 import type { Design, PlannerStrings } from './types';
 import { closestGap, runFengShuiChecks, runStructuralChecks, TIGHT_GAP_CM } from './checks';
 import './quickTools.css';
@@ -59,29 +60,6 @@ export function quickTools(
     button.setAttribute('aria-label', name + (name.endsWith('移') ? ' 5 公分' : ''));
     buttons.append(button);
   }
-  const sizes: Record<string, number[][]> = {
-    bed: [
-      [100, 188],
-      [152, 188],
-      [182, 188],
-    ],
-    desk: [
-      [100, 50],
-      [120, 60],
-    ],
-    wardrobe: [
-      [120, 60],
-      [150, 60],
-    ],
-    sofa: [
-      [160, 85],
-      [200, 90],
-    ],
-    diningTable: [
-      [120, 75],
-      [150, 90],
-    ],
-  };
   const selected = () => state.design.items.find((i) => i.id === state.selectedId);
   buttons.addEventListener('click', (event) => {
     const action = (event.target as HTMLElement).dataset.move;

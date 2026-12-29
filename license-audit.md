@@ -43,3 +43,6 @@ The product direction may be informed by `fedepaj/arcada-planner`, which is MIT 
 
 ## Interactive room model
 Three.js (three, MIT) including RoundedBoxGeometry, loaded on request. Furniture is built from original procedural geometry. Type declarations @types/three (MIT) use @types/stats.js, @types/webxr, @tweenjs/tween.js, meshoptimizer (MIT) and @dimforge/rapier3d-compat (Apache-2.0) as development dependencies. Studio editorial model image generated for RoomFeng, no external stock assets.
+
+## Room sharing
+qrcode-generator 2.0.4 (MIT, Kazuhiko Arase) is dynamically loaded when the visitor opens the sharing dialog. The QR code is generated on the device.

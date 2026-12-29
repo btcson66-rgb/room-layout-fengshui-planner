@@ -36,6 +36,19 @@ const noindex = Astro.props.noindex || adsenseReviewNoindexPaths.includes(canoni
     {(canonical === '/' || canonical === '/en/') && (
       <link rel="preload" as="image" type="image/webp" imagesrcset={studioImage.srcset} imagesizes={studioImage.sizes} fetchpriority="high" />
     )}
+    {['/zh/room-layout-planner/', '/en/room-layout-planner/'].includes(canonical) && (
+      <script is:inline>
+        // Remove the fragment before analytics or other page scripts read the URL.
+        window.addEventListener('hashchange', () => {
+          if (location.hash.startsWith('#rf1=')) location.reload();
+        });
+        if (location.hash.startsWith('#rf1=')) {
+          const payload = location.hash.slice(5);
+          history.replaceState(history.state, '', location.pathname);
+          window.__rfIncomingRoom = payload.length <= 1750 ? payload : '';
+        }
+      </script>
+    )}
     <BaseHead title={title} description={description} canonical={canonical} lang={lang} ogImage={ogImage} ogType={ogType} alternates={alternates} jsonLd={jsonLd} noindex={noindex} adsenseDeferred={adsenseDeferred} />
   </head>
   <body>

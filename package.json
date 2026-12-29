@@ -53,6 +53,7 @@
     "astro": "^7.2.8",
     "exceljs": "^4.4.0",
     "jspdf": "^4.2.1",
+    "qrcode-generator": "2.0.4",
     "three": "0.187.0",
     "typescript": "^6.0.3"
   },

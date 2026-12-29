@@ -133,14 +133,13 @@ const tools = [
       )}
 
       <section class="card editorial-section" aria-labelledby="how-heading">
-        <h2 id="how-heading">Room Planner 怎麼用</h2>
+        <h2 id="how-heading">把房間量好，再來試擺</h2>
         <ol class="how-steps">
-          <li><strong>量三件事</strong>：房間內徑長寬、門片開啟方向與寬度、窗戶位置。有橫樑時再加樑的兩條投影線。</li>
-          <li><strong>拖進家具</strong>：床、書桌、衣櫃、沙發、門、窗、鏡子都可以旋轉與改尺寸，數字直接以公分輸入。</li>
-          <li><strong>看警示</strong>：工具會標出家具超出房間、門口被擋住、主要走道低於 60 公分，中文版另有床對門、鏡子對床、床頭無支撐等民俗參考提醒。</li>
-          <li><strong>匯出</strong>：存成 PNG 或 PDF，買家具、搬家或跟房東溝通時直接拿出來對。</li>
+          <li><strong>先量兩道牆。</strong>有租屋格局圖，可以<a href="/zh/room-layout-planner/?tool=trace#room-planner">選圖描出一間房</a>，輸入實際寬度，再核對另一邊。</li>
+          <li><strong>標上門窗。</strong>床要量到床框最外側。打開「家具」，選一組接近的尺寸，再改成手上量到的數字。</li>
+          <li><strong>走一趟。</strong>在平面圖選「從門口試走動線」，換個通道寬度看看。切換到 360°，拖動滑桿就能沿著路線看房。</li>
+          <li><strong>和家人一起看。</strong>用手機掃「分享房間」的 QR Code，或匯出 PNG、PDF 帶去家具行。任何拿到連結的人都能看到這份配置。</li>
         </ol>
-        <p class="muted">全部在瀏覽器裡運算，不需要註冊、沒有資料庫，草稿存在你自己的瀏覽器裡。</p>
       </section>
 
       <PlannerCta
@@ -203,6 +202,9 @@ const tools = [
 </Layout>
 
 <style>
+  .how-steps {padding-left:1.6rem;max-width:46rem;line-height:1.9}
+  .how-steps li {padding:0 0 1em .5rem}
+  .how-steps li::marker {font:600 1.18rem var(--serif);color:#80502f}
   .home-section { padding-block: var(--space-5); }
   .section-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
   .section-heading h2 { margin: 0; }

@@ -39,7 +39,7 @@ export function roomExample(key: string): Design | undefined {
       y,
       w: a,
       h: b,
-      rotation: 0,
+      rotation: type === 'bed' && Math.abs(y + b - h) < 1 ? 180 : 0,
     });
     return {
       room: { w, h, unit: 'ft' },
@@ -69,7 +69,7 @@ export function roomExample(key: string): Design | undefined {
     y,
     w: width,
     h: height,
-    rotation: 0,
+    rotation: type === 'bed' ? 180 : 0,
   });
   return {
     room: { w, h, unit: 'cm' },
