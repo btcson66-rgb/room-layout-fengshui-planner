@@ -11,11 +11,11 @@ export function shareRoom(views: HTMLElement, en: boolean, current: () => Shared
   const dialog = document.createElement('dialog');
   dialog.className = 'room-share';
   dialog.setAttribute('aria-labelledby', 'room-share-title');
-  dialog.innerHTML = `<form method="dialog"><h2 id="room-share-title">${t('用手機看這間房', 'Open on a phone')}</h2>
+  dialog.innerHTML = `<form method="dialog"><h2 id="room-share-title">${t('分享房間', 'Share room')}</h2>
     <button aria-label="${t('關閉', 'Close')}" autofocus>×</button></form>
     <p class="share-intro"></p>
-    <div class="share-code"></div>
-    <p class="share-note">${t('任何拿到連結的人都能看這份配置。只包含目前的尺寸、家具類型、位置、方向與配色，不含自訂名稱。連結無法撤回，之後的修改不會同步。', 'Anyone with this link can view the current dimensions, furniture, placement and finish. No custom names or future edits. Links cannot be revoked.')}</p>
+    <button type="button" class="share-code" hidden aria-expanded="false"></button>
+    <p class="share-note">${t('任何拿到連結的人都能看這份配置。包含尺寸、家具配置與配色，不含底圖或自訂名稱。連結無法撤回，之後的修改不會同步。', 'Anyone with this link can view the current dimensions, furniture, placement and finish. No reference image, custom names or future edits. Links cannot be revoked.')}</p>
     <div class="share-actions">
       <input readonly aria-label="${t('房間連結', 'Room link')}"/>
       <button type="button" class="share-copy">${t('複製連結', 'Copy link')}</button>
@@ -52,16 +52,43 @@ export function shareRoom(views: HTMLElement, en: boolean, current: () => Shared
       }
     }
   };
+  let modules = 0;
+  function sizeCode() {
+    const canvas = code.querySelector('canvas');
+    if (!canvas || !modules) return;
+    const large = code.getAttribute('aria-expanded') === 'true';
+    const available = Math.min(code.clientWidth, large ? Math.max(160, innerHeight * .9 - 116) : innerHeight * .46, large ? 720 : 340);
+    const ratio = window.devicePixelRatio || 1;
+    const step = Math.floor(available * ratio / modules);
+    canvas.style.width = (step >= 2 ? step * modules / ratio : available) + 'px';
+  }
+  const observer = new ResizeObserver(sizeCode);
+  function zoom(large: boolean) {
+    code.setAttribute('aria-expanded', String(large));
+    const caption = code.querySelector('span');
+    if (caption) caption.textContent = large ? t('縮小 QR Code','Shrink QR code') : t('放大 QR Code','Enlarge QR code');
+    dialog.classList.toggle('expanded-code', large);
+    sizeCode();
+  }
+  code.onclick = () => zoom(code.getAttribute('aria-expanded') !== 'true');
   dialog.onclose = () => {
+    observer.disconnect();
+    code.hidden = true;
+    zoom(false);
     code.replaceChildren();
     input.value = '';
   };
   button.onclick = async () => {
-    const data = encodeRoom(current());
+    const room = current();
+    const data = encodeRoom(room);
     status.textContent = '';
     code.replaceChildren();
     dialog.querySelectorAll<HTMLElement>('.share-actions,.share-note').forEach((el) => (el.hidden = !data));
+    const compact = window.matchMedia('(max-width: 600px), (max-height: 620px)').matches;
+    if (compact) dialog.append(code);
+    else intro.after(code);
     dialog.showModal();
+    dialog.scrollTop = 0;
     if (!data) {
       intro.textContent = t(
         '此配置超出分享限制。請確認房間和家具尺寸，或減少家具數量後再試。',
@@ -72,7 +99,10 @@ export function shareRoom(views: HTMLElement, en: boolean, current: () => Shared
     const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
     intro.textContent = local
       ? t('本機預覽連結只適用於這台電腦。', 'This preview only works on this computer.')
-      : t('用手機相機掃描，打開後就能環視。', 'Scan the code to look around in 360°.');
+      : compact
+        ? t('把連結傳給朋友，對方就能環視房間。','Send the link for a 360° tour.')
+        : t('用手機相機掃描，打開後就能環視。', 'Scan the code to look around in 360°.');
+    if (room.view) intro.textContent += t(' 會從你現在的視角開始。',' Opens at your current viewpoint.');
     const url = location.origin + location.pathname + '#rf1=' + data;
     input.value = url;
     try {
@@ -94,7 +124,11 @@ export function shareRoom(views: HTMLElement, en: boolean, current: () => Shared
         for (let x = 0; x < count; x++) {
           if (matrix.isDark(y, x)) ctx.fillRect((x + 4) * 6, (y + 4) * 6, 6, 6);
         }
-      code.replaceChildren(canvas);
+      modules = count + 8;
+      code.replaceChildren(canvas, document.createElement('span'));
+      code.hidden = false;
+      zoom(false);
+      observer.observe(code);
     } catch {
       intro.textContent = t(
         '無法產生 QR Code，仍可複製連結。',

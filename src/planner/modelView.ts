@@ -1,4 +1,5 @@
 import { walkPanel } from './walkPanel';
+import type { Viewpoint } from './shareCodec';
 import { shareRoom } from './shareRoom';
 import type { Station } from './standingPoint';
 import { motionControl } from './motionControl';
@@ -15,6 +16,7 @@ export function modelView(
   names: PlannerStrings['furniture'],
   restore: (design: Design) => void,
   sharedFinish?: number,
+  sharedView?: Viewpoint,
 ) {
   const text = (zh: string, us: string) => (en ? us : zh);
   const views = document.createElement('div');
@@ -62,7 +64,10 @@ export function modelView(
   }
   finishes.forEach((button, index) => { button.onclick = () => applyFinish(index); });
   if (sharedFinish !== undefined) applyFinish(sharedFinish);
-  shareRoom(views, en, () => ({ design: state.design, finish }));
+  shareRoom(views, en, () => {
+    stopMotion();
+    return { design: state.design, finish, view: model?.viewpoint() };
+  });
   const compare = document.createElement('div');
   compare.className = 'studio-compare';
   compare.innerHTML = `<button type="button">${text('複製配置，試排 B','Copy layout to try B')}</button>
@@ -334,6 +339,13 @@ export function modelView(
       if (!interacted && !model && !solid.disabled) {
         void open(initial === 'inside').then(() => {
           if (stage.hidden || interacted) return;
+          if (sharedFinish !== undefined) {
+            if (sharedView && model?.restoreView(sharedView)) {
+              station = -1;
+              help.textContent = text('分享者的視角。滑動環視，點小圖換位置。','Shared viewpoint. Swipe to look around or tap the map to move.');
+            }
+            return;
+          }
           const tool = new URLSearchParams(location.search).get('tool');
           if (tool === 'cabinet' && !cabinet.hidden) cabinet.open = true;
           if (tool === 'walk' && !tour.hidden) route.start();

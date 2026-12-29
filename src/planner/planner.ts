@@ -601,7 +601,7 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
         state.selectedId = null;
         renderControls();
         rerender();
-      }, shared?.finish) : undefined;
+      }, shared?.finish, shared?.view) : undefined;
   if (updateModel) svg.after(traceBar);
   const rerender = (): void => {
     renderSvg(svg, state, strings);

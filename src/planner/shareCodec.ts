@@ -14,12 +14,19 @@ const kinds: FurnitureType[] = [
   'custom',
 ];
 const units: Unit[] = ['cm', 'm', 'ft'];
-export type SharedRoom = { design: Design; finish: number };
+export type Viewpoint = { x: number; z: number; yaw: number; pitch: number; fov: number };
+export type SharedRoom = { design: Design; finish: number; view?: Viewpoint };
 const field = (value: number) => Math.round(value * 100).toString(36);
 
-export function encodeRoom({ design: { room, items }, finish }: SharedRoom) {
+export function encodeRoom({ design: { room, items }, finish, view }: SharedRoom) {
   if (items.length > 60) return null;
-  const header = [units.indexOf(room.unit), finish, field(room.w), field(room.h)].join('.');
+  const fields = [units.indexOf(room.unit), finish, field(room.w), field(room.h)];
+  // Optional virtual camera, angles in milliradians. Never store raw device readings.
+  if (view) {
+    const yaw = Math.abs(view.yaw) <= 3.142 ? view.yaw : Math.atan2(Math.sin(view.yaw), Math.cos(view.yaw));
+    fields.push(field(view.x), field(view.z), field(yaw * 10), field(view.pitch * 10), field(view.fov));
+  }
+  const header = fields.join('.');
   const pieces = items.map((i) =>
     [kinds.indexOf(i.type), ...[i.x, i.y, i.w, i.h, i.rotation].map(field)].join('.'),
   );
@@ -31,7 +38,7 @@ export function decodeRoom(payload: string): SharedRoom | null {
   if (!payload || payload.length > 1750 || !/^[0-9a-z._-]+$/.test(payload)) return null;
   const [first, ...pieces] = payload.split('_');
   const header = first.split('.');
-  if (pieces.length > 60 || header.length !== 4 || !/^[0-2]$/.test(header[0]) || !/^[0-2]$/.test(header[1]))
+  if (pieces.length > 60 || ![4, 9].includes(header.length) || !/^[0-2]$/.test(header[0]) || !/^[0-2]$/.test(header[1]))
     return null;
   const parse = (v: string) => (/^-?[0-9a-z]{1,5}$/.test(v) ? parseInt(v, 36) / 100 : NaN);
   const w = parse(header[2]),
@@ -58,5 +65,12 @@ export function decodeRoom(payload: string): SharedRoom | null {
       rotation,
     });
   }
-  return { design, finish: Number(header[1]) };
+  const shared: SharedRoom = { design, finish: Number(header[1]) };
+  if (header.length === 9) {
+    const [x, z, turn, tilt, fov] = header.slice(4).map(parse);
+    if (!(x >= 1 && x <= w - 1 && z >= 1 && z <= h - 1 &&
+        Math.abs(turn) <= 31.42 && Math.abs(tilt) <= 14.8 && fov >= 40 && fov <= 96)) return null;
+    shared.view = { x, z, yaw: turn / 10, pitch: tilt / 10, fov };
+  }
+  return shared;
 }
