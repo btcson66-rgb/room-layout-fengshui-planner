@@ -93,11 +93,13 @@ function bedHeadOutlet() {
   body += t(x(40), y(tableH) - 22, '← 手機放邊桌上充電', { size: 17, fill: C.greenText, weight: 700 });
   // 尺寸
   body += hdim(floor + 34, wallX, x(gap), '10 公分縫', { fill: C.greenText, size: 17, weight: 700 });
-  body += hdim(floor + 34, x(gap + 6), x(gap + bedLen), '床 205 公分，床尾到 215 公分', { size: 17 });
+  body += hdim(floor + 34, x(gap), x(gap + bedLen), '床長 205（含床頭板），10 + 205 = 215', { size: 17 });
   body += vdim(x(gap + bedLen) + 20, y(mattressTop), floor, '床墊面 55', { fill: C.muted });
-  body += t(W / 2 + 40, 120, '線只在牆和邊桌之間垂下', { size: 20, fill: C.greenText, weight: 700 });
-  body += t(W / 2 + 40, 150, '不跨過床邊走道，也不夾在床頭板後面', { size: 18, fill: C.muted });
-  body += t(W / 2 + 40, 180, '床頭留縫，擦牆角、檢查插頭都不用搬床', { size: 18, fill: C.muted });
+  body += t(W / 2 + 40, 104, '線只在牆和邊桌之間垂下', { size: 20, fill: C.greenText, weight: 700 });
+  body += t(W / 2 + 40, 132, '不跨過床邊走道，也不夾在床頭板後面', { size: 18, fill: C.muted });
+  body += t(W / 2 + 40, 160, '床頭留縫，擦牆角、檢查插頭都不用搬床', { size: 18, fill: C.muted });
+  body += t(W / 2 + 40, 198, '虛線框的邊桌、插座和線都在床的右側，', { size: 17, fill: C.brown });
+  body += t(W / 2 + 40, 222, '跟床頭板不在同一個平面，只是畫在前景重疊。', { size: 17, fill: C.brown });
   return svg(W, H, '床頭插座側視剖面圖', '300 × 330 公分臥室的選定方案，從東側看：床頭離北牆 10 公分，205 公分長的床尾落在 215 公分；右側 40 公分深的床邊桌靠牆，插座在桌子後方的牆面，充電線只在牆與桌子之間，手機放桌上充電。床墊面 55 公分是示意高度。', body);
 }
 
@@ -155,8 +157,8 @@ function clockHeadWall() {
   body += t(x(wallW) + 34, y(150) + 28, '靜音機芯；', { size: 17, fill: C.muted });
   body += t(x(wallW) + 34, y(150) + 56, '躺下時在頭的側後方', { size: 17, fill: C.muted });
   body += t(x(wallW) + 34, y(150) + 84, '看不到也不擋視線。', { size: 17, fill: C.muted });
-  body += t(x(wallW) + 34, y(150) + 130, '牆面上緣只是畫面邊界，', { size: 16, fill: C.muted });
-  body += t(x(wallW) + 34, y(150) + 154, '不代表天花板高度。', { size: 16, fill: C.muted });
+  body += t(x(wallW) + 34, y(150) + 130, '牆面上緣是畫面邊界，', { size: 16, fill: C.muted });
+  body += t(x(wallW) + 34, y(150) + 154, '不是天花板高度。', { size: 16, fill: C.muted });
   return svg(W, H, '臥室床頭牆時鐘位置立面圖', '300 × 360 公分臥室的北牆立面：152 公分寬的雙人床從離西牆 130 公分處開始，床頭正上方標示為不掛鐘的區域；A 位置的鐘掛在牆的西側，直徑 30 公分，中心離地 170 公分，鐘的邊緣離床頭板 80 公分。床頭板高 95 公分是示意值。', body);
 }
 
