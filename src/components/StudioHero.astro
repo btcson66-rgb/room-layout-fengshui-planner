@@ -69,6 +69,10 @@ const links = en ? [
 </script>
 <style>
   .start-trace {color:#234738;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+  :global(body:has(.atelier)) {--color-muted:#404d46}
+  :global(body .page-grid:has(.atelier) .faq-item) {background:transparent;padding-inline:0}
+  :global(body .page-grid:has(.atelier) .faq-item h3) {color:#244534}
+  :global(body .page-grid:has(.atelier) .faq-item p) {color:#303d36}
   .room-width {max-width:26rem;margin-top:1rem}
   fieldset {padding:0;border:0;margin:0;display:flex;flex-wrap:wrap;gap:0 1.1rem;min-width:0}
   legend {font-size:.875rem;color:#445247;padding:0}
@@ -82,6 +86,25 @@ const links = en ? [
     output {transition:grid-template-columns .32s ease}
     @keyframes arrive {from{transform:translateY(14px)}to{transform:none}}
     .atelier h1,.atelier p,.atelier figure,.studies a {animation:arrive .55s ease-out both}
+    @keyframes measure {from {transform:scaleX(.72)} to {transform:scaleX(1)}}
+    @keyframes settle-room {from {transform:scale(1.035)} to {transform:scale(1)}}
+    output span {animation:measure .48s ease-out both;transform-origin:left}
+    output span:last-child {transform-origin:right}
+    output strong {animation:arrive .45s .12s ease-out both}
+    .launch a,.start-trace,.atelier figcaption {animation:arrive .5s .14s ease-out both}
+    .atelier figure a {overflow:hidden}
+    .atelier figure img {animation:settle-room 1.4s ease-out}
+    .launch a,.studies a {transition:color .2s,background-color .2s}
+    .launch a:active,.studies a:active {opacity:.8}
+    @supports (animation-timeline:view()) {
+      :global(.page-grid:has(.atelier) .feature-story div),
+      :global(.page-grid:has(.atelier) .post-list article),
+      :global(.page-grid:has(.atelier) .section-heading) {
+        animation:arrive linear both;
+        animation-timeline:view();
+        animation-range:entry 0% entry 75%;
+      }
+    }
     .studies a:nth-child(2) {animation-delay:.09s}
     .studies a:last-child {animation-delay:.18s}
     .studies img {transition:transform .25s}
