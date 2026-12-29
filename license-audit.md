@@ -17,6 +17,8 @@ This audit covers the direct dependencies installed for this project. Licenses w
 
 All furniture, door, window, mirror, UI logo/icon, favicon, Apple touch icon, Moving OS floor-plan diagrams, and Open Graph image representations in this project are self-made SVG or CSS shapes (see `src/planner/`, `src/moving-os/`, the shared components, and `scripts/generate-brand-assets.mjs`). No third-party icon set, font, or unclear visual asset is used. Third-party photos are listed below. The site uses commercially available system fonts only.
 
+The bedroom elevation and section diagrams in `public/images/diagrams/` are drawn by `scripts/draw-bedroom-diagrams.mjs` from the worked examples in their articles. Each one says it is a diagram with example dimensions, not a photo or a measurement.
+
 ## Third-Party Photos
 
 Checked on Wikimedia Commons on 2026-12-26. Cropped to 600 × 720 and converted to WebP. Neither licence requires credit; the article credits the photographers anyway. These are never labelled as our own field photos.
