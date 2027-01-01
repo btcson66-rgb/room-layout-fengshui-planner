@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import subsetFont from 'subset-font';
-import { importPaths, isChinesePage, kaiChars, readingText, scriptPaths, sharedChars, unicodeRange } from '../postbuild-kai-font.mjs';
+import { importPaths, isChinesePage, kaiChars, loaderScript, readingText, scriptPaths, sharedChars, unicodeRange } from '../postbuild-kai-font.mjs';
 
 const read = (rel) => readFileSync(new URL(`../../${rel}`, import.meta.url));
 
@@ -32,4 +32,36 @@ test('the source font covers the site and stays out of public', async () => {
   const font = await subsetFont(read('scripts/fonts/iansui-common.woff2'), text, { targetFormat: 'woff2' });
   assert.ok(font.length > text.length * 100, 'glyphs are present');
   assert.match(read('public/fonts/OFL.txt').toString('utf8'), /SIL OPEN FONT LICENSE Version 1\.1/);
+});
+
+test('fonts load after the page, all at once, and only without a local Kai font', async () => {
+  const code = loaderScript([['/_astro/a.woff2', 'U+4E00'], ['/_astro/b.woff2', 'U+5E74']]).replace(/<\/?script[^>]*>/g, '');
+  const run = async (localKai, failing = '') => {
+    const added = [];
+    const asked = [];
+    let onLoad;
+    class FontFace {
+      constructor(family, source) { this.source = source; }
+      load() {
+        if (this.source.startsWith('local')) return localKai ? Promise.resolve(this) : Promise.reject(new Error('no'));
+        asked.push(this.source);
+        return failing && this.source.includes(failing) ? Promise.reject(new Error('network')) : Promise.resolve(this);
+      }
+    }
+    const document = { readyState: 'loading', fonts: { add: (font) => added.push(font.source) } };
+    new Function('window', 'FontFace', 'document', 'addEventListener', code)({ FontFace }, FontFace, document, (_, callback) => { onLoad = callback; });
+    assert.equal(asked.length, 0, 'nothing loads before the page');
+    onLoad();
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    return { asked: asked.length, added: added.length };
+  };
+  assert.deepEqual(await run(false), { asked: 2, added: 2 });
+  assert.deepEqual(await run(true), { asked: 0, added: 0 });
+  assert.deepEqual(await run(false, 'b.woff2'), { asked: 2, added: 0 }, 'never mixes two fonts when a file fails');
+});
+
+test('the reading stack names Times New Roman once', () => {
+  const stack = read('src/styles/atelier.css').toString('utf8').match(/--serif:([^;]+);/)[1].split(',').map((name) => name.trim().replace(/'/g, ''));
+  assert.ok(stack.includes('Times New Roman') && stack.includes('RoomFeng Kai'));
+  assert.ok(!stack.includes('Times'), 'Times repeats the same font and makes Chrome skip a web font file');
 });

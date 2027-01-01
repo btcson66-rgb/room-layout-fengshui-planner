@@ -3,8 +3,9 @@
  *
  * A full Chinese font is several megabytes, so after each build every Chinese page gets two small files:
  * the characters most pages share (cached between pages) and the rest of that page's own characters.
- * The @font-face rules are written into the page. Browsers that already have 標楷體 download nothing,
- * because 'RoomFeng Kai' comes after it in --serif (src/styles/atelier.css).
+ * A short script in the page loads them after the page itself, so they never compete with the main picture,
+ * and shows them together, so a line never mixes two fonts while loading. Browsers that already have a Kai
+ * font download nothing.
  */
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -55,7 +56,11 @@ export const sharedChars = (pages) => {
   return new Set([...counts].filter(([, count]) => count >= pages.length * SHARED_FROM).map(([char]) => char).sort());
 };
 
-const face = (url, chars) => `@font-face{font-family:"${FAMILY}";font-display:swap;src:url(${url}) format("woff2");unicode-range:${unicodeRange(chars)}}`;
+/** Full and PostScript names of the Kai fonts that come before 'RoomFeng Kai' in --serif (src/styles/atelier.css). */
+const LOCAL_KAI = ['DFKai-SB', '標楷體', 'BiauKaiTC-Regular', 'BiauKai', 'STKaitiTC-Regular'];
+
+/** faces = [[url, unicodeRange], ...] */
+export const loaderScript = (faces) => `<script data-kai-font>(function(){var f=${JSON.stringify(faces)};function go(){if(!window.FontFace||!Promise.any)return;Promise.any(${JSON.stringify(LOCAL_KAI)}.map(function(n){return new FontFace("kai-check",'local("'+n+'")').load()})).catch(function(){return Promise.all(f.map(function(x){return new FontFace("${FAMILY}","url("+x[0]+")",{unicodeRange:x[1]}).load()})).then(function(a){a.forEach(function(x){document.fonts.add(x)})})}).catch(function(){})}document.readyState==="complete"?go():addEventListener("load",go)})()</script>`;
 
 async function main() {
   const source = await readFile(SOURCE);
@@ -81,7 +86,7 @@ async function main() {
   const pages = [];
   for (const file of files) {
     const html = await readFile(join(dist, file), 'utf8');
-    if (!isChinesePage(html) || html.includes(FAMILY + '";font-display')) continue;
+    if (!isChinesePage(html) || html.includes('<script data-kai-font>')) continue;
     pages.push({ file, html, chars: kaiChars(readingText(html) + await scriptText(html)) });
   }
   if (!pages.length) throw new Error('postbuild-kai-font: no Chinese pages found in dist');
@@ -106,15 +111,15 @@ async function main() {
   const weights = [];
   for (const page of pages) {
     const own = new Set([...page.chars].filter((char) => !shared.has(char)));
-    const rules = [face(common.url, shared)];
+    const faces = [[common.url, unicodeRange(shared)]];
     let weight = common.size;
     if (own.size) {
       const font = await cut(own, 'page');
-      rules.push(face(font.url, own));
+      faces.push([font.url, unicodeRange(own)]);
       weight += font.size;
     }
     weights.push(weight);
-    await writeFile(join(dist, page.file), page.html.replace('</head>', `<style>${rules.join('')}</style></head>`));
+    await writeFile(join(dist, page.file), page.html.replace('</body>', () => `${loaderScript(faces)}</body>`));
   }
   weights.sort((a, b) => a - b);
   const kb = (value) => Math.round(value / 1024);
