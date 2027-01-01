@@ -93,37 +93,38 @@
       };
     })();
 
-    const relevantForScreen = relation === 'foot' ? footClearance : sideClearance;
+    const facing = relation === 'side' ? '床側' : relation === 'head' ? '床頭' : '床尾';
+    const toDoor = relation === 'side' ? sideClearance : footClearance;
     const screen = (() => {
+      const spare = toDoor - 0.8 - 0.4;
       let tier;
       let reason;
-      if (relevantForScreen >= 0.7) {
+      if (toDoor >= 1.4) {
         tier = 'recommended';
-        reason = `相關方向淨深約 ${cm(relevantForScreen)}，足夠放置屏風或隔屏，且不至於擋住主要走道。`;
-      } else if (relevantForScreen >= 0.45) {
+        reason = `${facing}到門約 ${cm(toDoor)}，扣掉門片 80 cm 和屏風 40 cm，還有 ${cm(spare)} 的餘裕。`;
+      } else if (toDoor >= 1.2) {
         tier = 'possible';
-        reason = `相關方向淨深約 ${cm(relevantForScreen)}，只能放較窄的隔屏，且要特別確認沒有擋到門片開闔弧線。`;
+        reason = `${facing}到門約 ${cm(toDoor)}，只放得下 30 cm 深以內的隔屏，先把門開到底試一次。`;
       } else {
         tier = 'unlikely';
-        reason = `相關方向淨深僅約 ${cm(relevantForScreen)}，放屏風容易擋到動線，這招目前不建議。`;
+        reason = `${facing}到門只有約 ${cm(toDoor)}，門片一開就會碰到屏風，改用門簾或床簾。`;
       }
       return {
         key: 'screen',
         name: '屏風或隔屏',
         reason,
         tier,
-        minSize: '屏風／隔屏占地約寬 80–120 cm、深 30–40 cm，且不能擋住門片開闔弧線與逃生動線。',
+        minSize: '門片 80 cm＋屏風 40 cm＋緩衝 20 cm，一共 140 cm。120–140 cm 改用 30 cm 深以內的隔屏。也不能擋住逃生的路。',
         fallback: '床簾',
       };
     })();
 
-    const relevantForCurtain = relation === 'foot' ? footClearance : sideClearance;
     const curtain = (() => {
       let tier;
       let reason;
-      if (relevantForCurtain >= 0.15) {
+      if (toDoor >= 0.15) {
         tier = 'recommended';
-        reason = `免鑽自立桿床簾只需約 15 cm 空間即可安裝，相關方向淨深約 ${cm(relevantForCurtain)}，可行。`;
+        reason = `免鑽自立桿床簾只需約 15 cm 空間即可安裝，${facing}到門約 ${cm(toDoor)}，放得下。`;
       } else {
         tier = 'possible';
         reason = '空間非常緊繃，建議改用較窄的半幅簾或床頭簾片，並確認掛桿不會突出到走道上。';
@@ -154,7 +155,7 @@
       } else if (footClearance >= needed) {
         tier = 'recommended';
         reason = `床尾到門之間約 ${cm(footClearance)}，足夠放低櫃並保留門片開闔弧線。`;
-      } else if (footClearance >= 1.0) {
+      } else if (footClearance >= 1.2) {
         tier = 'possible';
         reason = `床尾到門之間約 ${cm(footClearance)}，需改用深度 30 cm 以下的矮櫃，並重新確認門片能否完整開闔。`;
       } else {
@@ -166,7 +167,7 @@
         name: '床尾櫃體擋煞',
         reason,
         tier,
-        minSize: '建議床尾到門之間至少 140 cm（低櫃深 40 cm＋門片開闔弧線 80 cm＋緩衝 20 cm）；100–140 cm 需改用 30 cm 以下矮櫃並重新確認開門。',
+        minSize: '建議床尾到門之間至少 140 cm（低櫃深 40 cm＋門片開闔弧線 80 cm＋緩衝 20 cm）；120–140 cm 需改用 30 cm 以下矮櫃並重新確認開門。',
         fallback: canMajorConstruction ? '開門方向調整' : '屏風＋床簾組合',
       };
     })();
@@ -218,6 +219,10 @@
     const shortSide = Math.min(roomLength, roomWidth);
     const sideClearance = shortSide - bedWidth;
     const footClearance = longSide - bedLength;
+    if (sideClearance < 0 || footClearance < 0) {
+      result.innerHTML = `<p class="result-warning">這張床放不進去：床約 ${Math.round(bedWidth * 100)} × ${Math.round(bedLength * 100)} 公分，房間是 ${Math.round(roomLength * 100)} × ${Math.round(roomWidth * 100)} 公分。請換小一點的床，或再量一次房間。</p>`;
+      return;
+    }
 
     const tierOrder: Record<string, number> = { recommended: 0, possible: 1, unlikely: 2 };
     const remedies = buildRemedies({ relation, sideClearance, footClearance, movable, housing })

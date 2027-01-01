@@ -212,7 +212,7 @@ function maximumShift(rects: Rect[], direction: Wall, input: BeamLayoutInput) {
 function placementReasons(
   furniture: Rect,
   activityZone: Rect,
-  otherFurniture: Rect,
+  otherZones: Rect[],
   input: BeamLayoutInput,
 ) {
   const reasons = new Set<MovementOption['reasons'][number]>();
@@ -221,9 +221,9 @@ function placementReasons(
   if (!isInside(furniture, input.roomWidth, input.roomLength) || !isInside(activityZone, input.roomWidth, input.roomLength)) {
     reasons.add('room');
   }
-  if (intersects(furniture, otherFurniture) || intersects(activityZone, otherFurniture)) reasons.add('furniture');
+  if (otherZones.some((zone) => intersects(furniture, zone) || intersects(activityZone, zone))) reasons.add('furniture');
   if (intersectsDoorSwing(furniture, input) || intersectsDoorSwing(activityZone, input)) reasons.add('door');
-  const availableWalkway = accessClearance(activityEnvelope, [otherFurniture], input.roomWidth, input.roomLength);
+  const availableWalkway = accessClearance(activityEnvelope, otherZones, input.roomWidth, input.roomLength);
   if (availableWalkway < input.walkwayWidth) {
     reasons.add('walkway');
     walkwayShortfall = Math.ceil(input.walkwayWidth - availableWalkway);
@@ -234,7 +234,7 @@ function placementReasons(
 function buildMoves(
   furniture: Rect,
   activityZone: Rect,
-  otherFurniture: Rect,
+  otherZones: Rect[],
   beam: Rect,
   input: BeamLayoutInput,
 ): MovementOption[] {
@@ -259,7 +259,7 @@ function buildMoves(
     for (let shift = requiredShift; shift <= maxShift; shift += 1) {
       const movedFurniture = translate(furniture, direction, shift);
       const movedActivity = translate(activityZone, direction, shift);
-      const check = placementReasons(movedFurniture, movedActivity, otherFurniture, input);
+      const check = placementReasons(movedFurniture, movedActivity, otherZones, input);
       if (check.reasons.length === 0) {
         return {
           direction,
@@ -393,8 +393,8 @@ export function analyzeBeamLayout(input: BeamLayoutInput): BeamLayoutAnalysis {
     bedHead,
     bedBody,
     deskSeat,
-    bedMoves: buildMoves(input.bed, input.bed, input.desk, beam, input),
-    deskMoves: buildMoves(input.desk, seat, input.bed, beam, input),
+    bedMoves: buildMoves(input.bed, input.bed, [input.desk, seat], beam, input),
+    deskMoves: buildMoves(input.desk, seat, [input.bed], beam, input),
     currentDoorConflict: intersectsDoorSwing(input.bed, input)
       || intersectsDoorSwing(input.desk, input)
       || intersectsDoorSwing(seat, input),

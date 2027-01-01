@@ -59,8 +59,8 @@ test('Chinese Furniture Fit has no known English operation sentences', () => {
   }
   assert.match(source, /本體適配/);
   assert.match(source, /要求淨空/);
-  assert.match(source, /把這組尺寸帶入 Room Planner/);
-  assert.match(source, /在 Planner 試這個尺寸/);
+  assert.match(source, /帶到房間家具配置工具畫出來/);
+  assert.match(source, /用這個尺寸畫平面圖/);
 });
 
 test('Header uses the measured 1200px desktop breakpoint and preserves touch sizing', () => {

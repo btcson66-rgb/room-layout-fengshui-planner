@@ -114,7 +114,7 @@
   const rectText = (rect: { x: number; y: number; width: number; height: number }) =>
     `X ${Math.round(rect.x)}～${Math.round(rect.x + rect.width)}、Y ${Math.round(rect.y)}～${Math.round(rect.y + rect.height)} cm`;
 
-  function movementCard(title: string, movement: MovementResult | null, clearText: string) {
+  function movementCard(title: string, movement: MovementResult | null, clearText: string, stuckText = '四個方向都會讓桌面或椅子活動區超出房間。') {
     if (!movement) {
       return `<article class="result-card is-clear"><h4>${title}</h4><p>${clearText}</p></article>`;
     }
@@ -130,7 +130,7 @@
     }).join('');
     const best = movement.best?.feasibleShift !== null && movement.best
       ? `<p class="result-answer"><strong>最小可行做法：</strong>往${directionLabel[movement.best.direction]}移 ${movement.best.feasibleShift} cm，房內有空間。</p>`
-      : '<p class="result-warning"><strong>目前沒有可行平移：</strong>四個方向都會讓桌面或椅子活動區超出房間。</p>';
+      : `<p class="result-warning"><strong>目前沒有可行平移：</strong>${stuckText}</p>`;
     return `<article class="result-card is-warn"><h4>${title}</h4>${best}<ul>${optionItems}</ul></article>`;
   }
 
@@ -201,7 +201,7 @@
         || analysis.window.relation === 'back';
       const alternatives = hasBlockedCondition ? `
         <section class="alternative-box">
-          <h3>不平移或平移不可行時</h3>
+          <h3>不平移的三種做法</h3>
           <ol>
             <li><strong>轉 90° 改成側向採光：</strong>旋轉後的桌椅活動區至少需要 ${analysis.alternatives.rotate.requiredWidth} × ${analysis.alternatives.rotate.requiredLength} cm；目前原地旋轉${analysis.alternatives.rotate.feasible ? `可行，可面向${directionLabel[analysis.alternatives.rotate.facing!]}` : '仍會碰門口動線、直對窗或超出房間'}。</li>
             <li><strong>椅後加低層架／穩固隔屏：</strong>本工具以層架深 25 cm 計；若後方仍是走道，還要另保留 ${input.circulationWidth} cm，所以共需 ${analysis.alternatives.shelf.requiredBehind} cm。現有 ${analysis.alternatives.shelf.availableBehind} cm，${analysis.alternatives.shelf.feasible ? '空間足夠，但仍要做傾倒與通行測試' : `還差 ${analysis.alternatives.shelf.shortfall} cm，不應硬塞進走道`}。</li>
@@ -221,7 +221,7 @@
         <div class="move-grid">
           ${movementCard('清除門片／走路帶重疊', analysis.movements.door, '目前不必為門口動線移桌。')}
           ${movementCard('不再背對門口／主要動線', analysis.movements.back, '目前座位背後不直接接門口動線。')}
-          ${movementCard('不再正面或背面直對窗戶', analysis.movements.window, '目前不必為窗光方向平移書桌。')}
+          ${movementCard('不再正面或背面直對窗戶', analysis.movements.window, '目前不必為窗光方向平移書桌。', '只平移沒辦法同時避開窗和門，請看下面三種不平移的做法。')}
         </div>
         ${alternatives}
         <p class="result-note">數字以矩形房、直牆、1 公分步進與完整椅子拉出深度計算；「剛好不重疊」不是施工誤差。請另加踢腳板、門把、桌腳外張與量尺誤差，並以現場完整開門、坐下、起身測試為準。</p>`;

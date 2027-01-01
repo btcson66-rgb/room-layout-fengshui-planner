@@ -8,7 +8,7 @@
 export const WALKWAY_CM = 60;
 export const DOOR_CM = 90;
 const DOOR_OFFSET_CM = 10;
-const CHAIR_CM = 60;
+const CHAIR_CM = 75;
 const PING_PER_SQUARE_CM = 3025 / 100000000;
 /** 超過這個坪數，通常是一整戶而不是一個房間。 */
 export const WHOLE_HOME_PING = 15;

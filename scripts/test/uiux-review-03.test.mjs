@@ -116,8 +116,8 @@ test('Bedroom measured route and displayed clearance derive from the same geomet
   const deskY = Number(source.match(/yCm: (\d+)/g)?.[1].match(/\d+/)?.[0]);
   const bedY = Number(source.match(/yCm: (\d+)/)?.[1]);
   const bedDepth = Number(source.match(/depthCm: (\d+)/)?.[1]);
-  assert.equal(roomWidth - bed.x - bed.width, 127);
-  assert.equal(deskY - bedY - bedDepth, 47);
+  assert.equal(roomWidth - bed.x - bed.width, 143);
+  assert.equal(deskY - bedY - bedDepth, 167);
   assert.match(source, /bedroomRightRouteCm/);
   assert.match(source, /bedroomBedToDeskGapCm/);
 });

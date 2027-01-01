@@ -156,14 +156,14 @@ try {
   for (const [locale, bedroomRoute, studioRoute] of [['zh', '/zh/small-bedroom-layout/', '/zh/studio-apartment-layout/'], ['en', '/en/small-bedroom-layout-planner/', '/en/studio-apartment-layout/']]) {
     const bedroom = await browser.newPage({ viewport: { width: 1024, height: 900 } });
     await open(bedroom, bedroomRoute);
-    assert.equal(await bedroom.locator('[data-measured-plan]').getAttribute('viewBox'), '0 0 248 400');
+    assert.deepEqual(await bedroom.locator('[data-measured-plan]').evaluate((el) => [el.dataset.roomWidth, el.dataset.roomLength]), ['248', '400']);
     assert.equal(await bedroom.locator('a[data-planner-handoff]').getAttribute('data-planner-handoff').then((value) => JSON.parse(value).room.widthCm), 248);
-    assert.match(await bedroom.locator('.measured-check').textContent(), locale === 'zh' ? /127 cm/ : /127 cm/);
+    assert.match(await bedroom.locator('.measured-check').textContent(), locale === 'zh' ? /143 公分/ : /143 cm/);
     await screenshot(bedroom, `bedroom-${locale}-measured-1024.png`);
     await bedroom.close();
     const studio = await browser.newPage({ viewport: { width: 1024, height: 900 } });
     await open(studio, studioRoute);
-    assert.equal(await studio.locator('[data-measured-plan]').getAttribute('viewBox'), '0 0 560 500');
+    assert.deepEqual(await studio.locator('[data-measured-plan]').evaluate((el) => [el.dataset.roomWidth, el.dataset.roomLength]), ['560', '500']);
     const studioPayload = JSON.parse(await studio.locator('a[data-planner-handoff]').getAttribute('data-planner-handoff'));
     assert.deepEqual(studioPayload.items.map((item) => [item.widthCm, item.depthCm]), [[150, 190], [100, 50], [120, 45]]);
     await screenshot(studio, `studio-${locale}-measured-1024.png`);

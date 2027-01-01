@@ -176,7 +176,7 @@ const relatedLinks = [
         bedLabel: '單人床（約 106 × 188 cm）',
         secondaryDepth: 0.5,
         secondaryLabel: '書桌',
-        mistake: '常見錯誤：直接搬進 120 × 60 cm 標準書桌，深度超出試算上限，走道被壓縮到 45 cm 以下才發現椅子拉不開；小坪數建議先用深度 45–50 cm 的窄桌。',
+        mistake: '常見錯誤：只算桌深，沒算椅子。人要站起來，椅後要留 75 公分；後面還有人要走，就要 135 公分。',
       },
       storage: {
         label: '睡＋收納',
@@ -191,10 +191,10 @@ const relatedLinks = [
         label: '雙人上下舖',
         bedWidth: 1.0,
         bedLength: 2.0,
-        bedLabel: '雙層床／上下舖（約 100 × 200 cm footprint）',
+        bedLabel: '雙層床／上下舖（占地約 100 × 200 cm）',
         secondaryDepth: 0.5,
         secondaryLabel: '共用書桌收納複合家具',
-        mistake: '常見錯誤：只算上下舖床架本身的地板面積，忽略上舖爬梯的迴轉空間與樓板淨高（建議至少 260 cm 樓高），也沒有替兩人分配各自的置物角落。',
+        mistake: '常見錯誤：只算上下舖床架本身的地板面積，忽略上舖爬梯的迴轉空間和天花板高度，也沒有替兩人分配各自的置物角落。樓高至少 230 公分（上舖床面約 155 公分，加上 75 公分空間），想在上舖坐直就抓 260 公分。',
       },
     };
 
@@ -264,7 +264,7 @@ const relatedLinks = [
         <p class="result-note">假設房間約 ${pingInfo.long.toFixed(2)} × ${pingInfo.short.toFixed(2)} m；家具採 ${need.bedLabel} ＋ ${need.secondaryLabel}（假設深度 ${cm(need.secondaryDepth)}）試算。</p>
         ${bunkCaution}
         <div class="variant-grid">${variantCard(v1)}${variantCard(v2)}</div>
-        <p class="result-note"><strong>${need.secondaryLabel}深度上限（維持至少 60 cm 走道回推）：</strong>約 ${cm(furnitureCap)}</p>
+        <p class="result-note">${furnitureCap > 0.6 ? `${need.secondaryLabel}用一般的 60 公分深就放得下，走道還有 60 公分以上。${needKey === 'study' ? '這是椅子收好時的寬度，坐下或站起來要再扣 75 公分。' : ''}` : `<strong>${need.secondaryLabel}深度上限（走道至少留 60 公分）：</strong>約 ${cm(furnitureCap)}`}</p>
         <p class="result-note">${need.mistake}</p>
         <p class="result-note">以上為矩形房、家具靠牆的簡化試算，未計入樑柱、插座、窗戶與門片開闔弧線。請把數字帶進下方工具實際畫一次。</p>
         <a class="button" href="/zh/room-layout-planner/">用平面圖工具細調</a>

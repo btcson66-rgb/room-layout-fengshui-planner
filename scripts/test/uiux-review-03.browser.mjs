@@ -80,17 +80,17 @@ try {
   const bedroom = await browser.newPage({ viewport: { width: 1024, height: 900 } });
   await open(bedroom, '/zh/small-bedroom-layout/');
   assert.equal(await bedroom.locator('h1').first().textContent(), '小房間配置指南｜床、書桌、衣櫃怎麼放才不擠');
-  assert.equal(await bedroom.locator('[data-measured-plan]').getAttribute('viewBox'), '0 0 248 400');
+  assert.deepEqual(await bedroom.locator('[data-measured-plan]').evaluate((el) => [el.dataset.roomWidth, el.dataset.roomLength]), ['248', '400']);
   assert.equal(await bedroom.locator('a[data-planner-handoff]').getAttribute('data-planner-handoff').then((value) => JSON.parse(value).room.widthCm), 248);
-  assert.match(await bedroom.locator('.measured-check').textContent(), /127 cm/);
-  assert.match(await bedroom.locator('.measured-check').textContent(), /47 cm/);
+  assert.match(await bedroom.locator('.measured-check').textContent(), /143 公分/);
+  assert.match(await bedroom.locator('.measured-check').textContent(), /167 公分/);
   await screenshot(bedroom, 'bedroom-landing-1024.png');
   await bedroom.close();
 
   const studio = await browser.newPage({ viewport: { width: 1024, height: 900 } });
   await open(studio, '/zh/studio-apartment-layout/');
   assert.equal(await studio.locator('h1').first().textContent(), '套房格局配置｜單房空間分出睡眠、工作與用餐區');
-  assert.equal(await studio.locator('[data-measured-plan]').getAttribute('viewBox'), '0 0 560 500');
+  assert.deepEqual(await studio.locator('[data-measured-plan]').evaluate((el) => [el.dataset.roomWidth, el.dataset.roomLength]), ['560', '500']);
   const studioPayload = JSON.parse(await studio.locator('a[data-planner-handoff]').getAttribute('data-planner-handoff'));
   assert.deepEqual(studioPayload.items.map((item) => [item.widthCm, item.depthCm]), [[150, 190], [100, 50], [120, 45]]);
   await screenshot(studio, 'studio-landing-1024.png');

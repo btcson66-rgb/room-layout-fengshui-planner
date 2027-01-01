@@ -38,7 +38,7 @@ const jsonLd = [
 ];
 const relatedLinks = [
   { href: '/en/studio-apartment-layout/', title: 'Studio apartment layout guide' },
-  { href: '/en/apartment-furniture-planner/', title: 'Apartment furniture planner' },
+  { href: '/en/apartment-furniture-planner/', title: 'Apartment furniture sizes' },
   { href: '/en/small-bedroom-layout-planner/', title: 'Small bedroom layout planner' },
   { href: '/en/furniture-fit-checker/', title: 'Furniture fit checker' },
   { href: '/en/room-layout-planner/', title: 'Free drag-and-drop room planner' },
@@ -162,7 +162,7 @@ const relatedLinks = [
           </div>
           <p><strong>Bed:</strong> ${variant.bed}</p>
           <p><strong>Second zone:</strong> ${variant.furniture}</p>
-          <p><strong>Calculated clear width:</strong> ${variant.clearWidth} in (${Math.round(variant.clearWidth * 2.54)} cm)</p>
+          <p><strong>${variant.clearLabel}:</strong> ${variant.clearWidth} in (${Math.round(variant.clearWidth * 2.54)} cm)</p>
           <p>${variant.note}</p>
         </article>`).join('');
 

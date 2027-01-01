@@ -146,7 +146,7 @@ howToSteps:
 
 先確認兩個人是真的會同時使用，還是時段幾乎不重疊。
 
-- **同時使用**：兩張椅子往後退的範圍不能重疊。示意例兩人並排，各留 70 公分寬。
+- **同時使用**：兩張椅子往後退的範圍不能重疊。
 - **設一個交班位**：不屬於任何人，放待處理的文件和共用的充電器。
 - **離座前三個動作**：線材收回、文件歸位、椅子推回。
 - **事先講好**：視訊和講電話的時段。
@@ -165,7 +165,7 @@ howToSteps:
 - [房間家具配置工具](/zh/room-layout-planner/)
 - [小房間配置指南](/zh/small-bedroom-layout/)
 - [書桌對門 3 天分心測試](/zh/blog/desk-facing-door-layout/)
-- [房間走道寬度實測](/zh/blog/room-circulation-width-guide/)
+- [走道寬度對照表](/zh/blog/room-circulation-width-guide/)
 
 ## 常見問題
 

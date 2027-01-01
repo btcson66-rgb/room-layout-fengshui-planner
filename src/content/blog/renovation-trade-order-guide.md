@@ -119,7 +119,7 @@ relatedPosts: ["ceiling-height-beam-aircon-guide", "door-size-measuring-guide", 
 
 ## 自己發包前，先查要不要申請
 
-[建築物室內裝修管理辦法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070148)第 3 條，把固定的天花板、內部牆面、高過 1.2 公尺的固定隔屏和櫥櫃、分間牆變更，算作室內裝修。只貼壁紙、換窗簾、換家具不算。
+[建築物室內裝修管理辦法](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070148)第 3 條，把固定的天花板、內部牆面、高過 1.2 公尺的固定隔屏（當櫥櫃用的隔屏也算）、分間牆變更，算作室內裝修。只貼壁紙、換窗簾、換家具不算。
 
 哪些住家要申請，看房子的樣子和你要做什麼。[新北市工務局的問答](https://www.publicwork.ntpc.gov.tw/userfiles/1060400/files/%E6%96%B0%E5%8C%97%E5%B8%82%E8%AE%8A%E6%9B%B4%E4%BD%BF%E7%94%A8%E5%8F%8A%E5%AE%A4%E5%85%A7%E8%A3%9D%E4%BF%AEQ%26A.odt)說明，六層以上的集合住宅要申請；集合住宅多做一間浴室、廁所，或多隔出兩間以上的房間，也要申請。沒申請可以罰 6 萬到 30 萬元。其他縣市請問當地的建管單位。
 

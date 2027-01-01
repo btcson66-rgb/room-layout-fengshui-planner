@@ -275,7 +275,7 @@ const faq = [
 
       const issueSummary = issueIds.length > 0
         ? `<h3>發現 ${issueIds.length} 個需要再檢查的項目</h3>${issueItems}`
-        : '<h3>目前沒有勾選「有此狀況」</h3><p>這只表示已回答的六項中沒有發現對應格局，不代表房間得到吉凶認證，也不能排除潮濕、噪音、結構或其他現場問題。</p>';
+        : `<h3>目前沒有勾選「有此狀況」</h3><p>這只表示你答「沒有」的 ${clearCount} 題沒有發現對應格局，不代表房間得到吉凶認證，也不能排除潮濕、噪音、結構或其他現場問題。</p>`;
       const unknownSummary = unknownIds.length > 0
         ? `<h3>還有 ${unknownIds.length} 個不確定項目</h3><ul>${unknownItems}</ul>`
         : '';
@@ -284,7 +284,7 @@ const faq = [
         : `<p><strong>已確認為「沒有」：${clearCount} 項。</strong>若房間或家具之後更動，建議重新檢查。</p>`;
 
       result.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:8px;font-weight:700">
-        <span style="padding:10px;background:#fce8de;color:#82321b">需調整 ${issueIds.length}</span>
+        <span style="padding:10px;background:#fce8de;color:#82321b">要再檢查 ${issueIds.length}</span>
         <span style="padding:10px;background:#fff3c9;color:#674908">待量測 ${unknownIds.length}</span>
         <span style="padding:10px;background:#e0f4e8;color:#10533c">已排除 ${clearCount}</span>
       </div><p>以下結果只作民俗文化與空間舒適度參考，不是命理、醫療或安全鑑定，沒有任何結果保證。詳見 <a href="/disclaimer/">免責聲明</a>。</p>${unfinishedSummary}${issueSummary}${unknownSummary}`;

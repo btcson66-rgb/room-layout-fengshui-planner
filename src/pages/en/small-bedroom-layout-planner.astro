@@ -37,7 +37,7 @@ const jsonLd = [
 const faq = [
   { q: 'What should I place first in a small bedroom?', a: 'Place the bed first because it is usually the largest item and determines the remaining walkway, desk, and storage options.' },
   { q: 'Can a desk fit in a small bedroom?', a: 'Often yes, but include chair pull-back space. A narrow desk, wall-facing desk, or window-side desk can work better than a deep desk in a tight room.' },
-  { q: 'How much space should I leave beside a bed?', a: 'Aim for a usable route on at least one side. Around 24 inches (60 cm) is a helpful target, but smaller rooms may require a tighter compromise.' },
+  { q: 'How much space should I leave beside a bed?', a: 'Aim for 30 in (76 cm) on each side you use. 24 in (60 cm) is the least that still lets you walk past.' },
   { q: 'Is it better to use a smaller bed?', a: 'If the larger bed blocks wardrobe access or leaves no walkway, a smaller bed can make the whole room easier to live in.' },
 ];
 const relatedLinks = [
@@ -47,8 +47,8 @@ const relatedLinks = [
   { href: '/en/studio-apartment-layout/', title: 'Studio apartment layout' },
 ];
 const bedroomItems = [
-  { id: 'bedroom-bed', type: 'bed' as const, label: 'Single bed', widthCm: 105, depthCm: 188, xCm: 16, yCm: 45, rotationDeg: 0 },
-  { id: 'bedroom-desk', type: 'desk' as const, label: 'Narrow desk', widthCm: 100, depthCm: 45, xCm: 16, yCm: 280, rotationDeg: 0 },
+  { id: 'bedroom-bed', type: 'bed' as const, label: 'Single bed', widthCm: 105, depthCm: 188, xCm: 0, yCm: 0, rotationDeg: 0 },
+  { id: 'bedroom-desk', type: 'desk' as const, label: 'Narrow desk', widthCm: 100, depthCm: 45, xCm: 0, yCm: 355, rotationDeg: 0 },
 ];
 const bedroomRoomWidthCm = 248;
 const bedroomRoomLengthCm = 400;
@@ -64,19 +64,19 @@ const bedroomBedToDeskGapCm = bedroomDesk.yCm - (bedroomBed.yCm + bedroomBed.dep
       <header class="landing-intro card">
         <p class="eyebrow">SMALL BEDROOMS</p>
         <h1>Small bedroom layout planner</h1>
-        <p class="lead">In a narrow 8′ 2″ × 13′ 1″ bedroom, a single bed and desk can share one long wall. For a square room, try moving a queen bed to one side to make space for a desk.</p>
+        <p class="lead">In a narrow 8′ 2″ × 13′ 1″ bedroom, a single bed goes in the corner and a desk against the far wall. For a square room, try moving a queen bed to one side to make space for a desk.</p>
         <nav class="us-examples" aria-label="Bedroom layouts">
           <a href="/en/room-layout-planner/?preset=queen10&view=3d#room-planner">Try a 10 × 10 ft bedroom in 3D</a>
           <a href="/en/layout-guides/10x10-bedroom-layout/">Compare three queen bed layouts</a>
         </nav>
       </header>
       <section class="measured-landing" aria-labelledby="bedroom-prototype-heading">
-        <header class="measured-landing-header"><div><h2 id="bedroom-prototype-heading">A small bedroom: protect the route you use every day</h2></div><p>This plan puts a 41 × 74 in bed and a 39 × 18 in desk along the left wall. The gap between them is about 18.5 in. Pull out the chair and check that you can still reach the door. Diagram dimensions are in centimeters.</p></header>
+        <header class="measured-landing-header"><div><h2 id="bedroom-prototype-heading">A small bedroom: protect the route you use every day</h2></div><p>This plan puts a 41 × 74 in bed in the corner and a 39 × 18 in desk against the far wall. That leaves 66 in between them, enough to pull out the chair and still walk behind it. Diagram dimensions are in centimeters.</p></header>
         <div class="measured-layout-grid">
-          <div class="measured-plan" aria-label="248 by 400 centimetre small bedroom measured diagram">
-            <MeasuredPlan roomWidthCm={bedroomRoomWidthCm} roomLengthCm={bedroomRoomLengthCm} ariaLabel="248 by 400 centimetre small bedroom with 105 by 188 single bed, 100 by 45 narrow desk, and route" furniture={[{ x: 16, y: 45, width: 105, depth: 188, label: 'BED', className: 'bed' }, { x: 16, y: 280, width: 100, depth: 45, label: 'DESK', className: 'desk' }]} route="M 220 370 L 220 20" />
+          <div class="measured-plan" aria-label="248 by 400 centimetre small bedroom plan">
+            <MeasuredPlan roomWidthCm={bedroomRoomWidthCm} roomLengthCm={bedroomRoomLengthCm} ariaLabel="248 by 400 centimetre small bedroom with 105 by 188 single bed, 100 by 45 narrow desk, and route" furniture={[{ x: 0, y: 0, width: 105, depth: 188, label: 'BED', className: 'bed' }, { x: 0, y: 355, width: 100, depth: 45, label: 'DESK', className: 'desk' }]} route="M 220 370 L 220 20" />
           </div>
-          <div class="measured-facts"><dl><dt>Clear room</dt><dd>{bedroomRoomWidthCm} × {bedroomRoomLengthCm} cm</dd><dt>Sleep anchor</dt><dd>105 × 188 cm</dd><dt>Narrow desk</dt><dd>100 × 45 cm</dd><dt>Right route</dt><dd>{bedroomRightRouteCm} cm</dd></dl><div class="measured-check"><strong>Check this first</strong><span>The right route is {bedroomRoomWidthCm} − ({bedroomBed.xCm} + {bedroomBed.widthCm}) = {bedroomRightRouteCm} cm; the bed-to-desk gap is {bedroomBedToDeskGapCm} cm. Add your real door, window, and chair pull-back zone before treating it as usable.</span></div><PlannerHandoffLink href="/en/room-layout-planner/?rf_quick_handoff=1" label="Try this size in Planner" roomWidthCm={bedroomRoomWidthCm} roomLengthCm={bedroomRoomLengthCm} source="small-bedroom-layout" items={bedroomItems} /></div>
+          <div class="measured-facts"><dl><dt>Clear room</dt><dd>{bedroomRoomWidthCm} × {bedroomRoomLengthCm} cm</dd><dt>Single bed</dt><dd>105 × 188 cm</dd><dt>Narrow desk</dt><dd>100 × 45 cm</dd><dt>Beside the bed</dt><dd>{bedroomRightRouteCm} cm</dd></dl><div class="measured-check"><strong>Check this first</strong><span>There is {bedroomRightRouteCm} cm (56 in) beside the bed and {bedroomBedToDeskGapCm} cm (66 in) between the bed and the desk. Draw your own door and window before you copy it.</span></div><PlannerHandoffLink href="/en/room-layout-planner/?rf_quick_handoff=1" label="Try this size in Planner" roomWidthCm={bedroomRoomWidthCm} roomLengthCm={bedroomRoomLengthCm} source="small-bedroom-layout" items={bedroomItems} /></div>
         </div>
         <div class="measured-flow"><div><span>01 · MEASURE</span><strong>Measure clear room and obstacles</strong></div><div><span>02 · PLAN</span><strong>Place the largest item first</strong></div><div><span>03 · CHECK</span><strong>Check chair and door space</strong></div></div>
       </section>
@@ -99,7 +99,7 @@ const bedroomBedToDeskGapCm = bedroomDesk.yCm - (bedroomBed.yCm + bedroomBed.dep
             </tbody>
           </table>
         </div>
-        <p>If your required furniture set is specifically a bed, desk and wardrobe, use the <a href="/en/bed-desk-wardrobe-layout/">measured bed + desk + wardrobe guide</a> rather than treating this general planner page as the answer to every three-piece layout. Start with the general small-bedroom planning workflow here when your furniture set or room shape is still open.</p>
+        <p>If your required furniture set is specifically a bed, desk and wardrobe, use the <a href="/en/bed-desk-wardrobe-layout/">bed, desk and wardrobe guide</a> rather than treating this general planner page as the answer to every three-piece layout. Start with the general small-bedroom planning workflow here when your furniture set or room shape is still open.</p>
         <p class="lead">A small bedroom works best when the large items are honest about space. Plan the bed, desk, wardrobe, and walking route together instead of squeezing each piece in one by one.</p>
         <p>
           The usual small-bedroom mistake is choosing furniture by wall length alone. A bed may fit against the long wall, a wardrobe may fit beside the door, and a desk may fit under the window, but the room can still feel cramped if every action overlaps. You need space to enter the room, open storage, sit at the desk, make the bed, and move around without stepping sideways all the time. A simple to-scale plan helps you see those conflicts before moving furniture repeatedly.

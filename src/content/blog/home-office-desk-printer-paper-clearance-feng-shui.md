@@ -38,7 +38,7 @@ plans:
 
 書桌印表機最省事的放法，是貼牆放在桌子旁邊的窄層架上，而不是桌面中間或房門旁。量外框時別只量機身：以機身 40 × 35 公分、出紙托盤向前伸出 20 公分為例，實際佔用是 40 × 55 公分；再加上取紙時人要站的位置，約 60 公分深。這個站位不能落在房門掃過的範圍裡，也不能壓到椅子後面，否則每次列印都會有人堵路。
 
-辦公風水說桌面要清楚、工作區要有靠，這是常見說法，只當文化參考，不推導升遷或專注結果，見 [免責聲明](/disclaimer/)。能量的是設備外框、站位和電源線。畫自己的工作區用 [房間配置規劃器](/zh/room-layout-planner/)，輸入托盤與紙盒深度用 [家具尺寸適配檢查器](/zh/furniture-fit-checker/)，取紙路線用 [房間動線檢查](/zh/blog/room-circulation-width-guide/)。
+辦公風水說桌面要清楚、工作區要有靠，這是常見說法，只當文化參考，不推導升遷或專注結果，見 [免責聲明](/disclaimer/)。能量的是設備外框、站位和電源線。
 
 ## 先量印表機真正會佔多大
 
@@ -103,4 +103,4 @@ OSHA 的工作站資料提醒常用物品要放在容易拿到的地方、桌下
 ## 參考資料
 
 - [OSHA：Computer Workstations — Purchasing Guide](https://www.osha.gov/etools/computer-workstations/checklists/purchasing-guide)：桌面深度要讓螢幕離眼睛至少 20 英吋。它沒有談印表機。
-- [OSHA：Computer Workstations — Workstation Environment](https://www.osha.gov/etools/computer-workstations/workstation-environment)：電腦周邊設備（例如雷射印表機）可能釋放污染物，要放在通風良好處。文中印表機、鍵盤與矮櫃尺寸是示意例的假設，不是標準。本文僅作空間安排與民俗參考，不保證任何運勢，也不取代產品說明與專業意見。
+- [OSHA：Computer Workstations — Workstation Environment](https://www.osha.gov/etools/computer-workstations/workstation-environment)：電腦周邊設備（例如雷射印表機）可能釋放污染物，要放在通風良好處。文中印表機、鍵盤與矮櫃尺寸是例子的假設，不是標準。本文僅作空間安排與民俗參考，不保證任何運勢，也不取代產品說明與專業意見。

@@ -5,7 +5,7 @@ import {
 } from '../../src/scripts/pingRoom.ts';
 
 const SIZE = {
-  雙人床: [152, 188], 單人床: [105, 188], 衣櫃: [60, 120], 書桌: [60, 120], 椅子: [60, 120], 三人沙發: [90, 210],
+  雙人床: [152, 188], 單人床: [105, 188], 衣櫃: [60, 120], 書桌: [60, 120], 椅子: [75, 120], 三人沙發: [90, 210],
 };
 const placed = (layout) => layout.items.map((item) => item.label);
 const layouts = [];

@@ -2,7 +2,7 @@
 title: "床架比床墊大怎麼辦？台規與歐規尺寸對照、縫隙填補與床墊比床架大的處理"
 description: "床架比床墊大，最常見的原因是台灣床墊（188 公分長）配上歐規床架（200 公分長）。本文附台規／歐規尺寸對照表，整理床架比床墊大的四種補救（止滑墊、填縫墊、擋條、換對尺寸），床墊比床架大時可以突出多少，以及買床前的外框量法。"
 date: 2026-09-03
-updated: "2026-11-10"
+updated: "2027-01-01"
 category: bedroom
 structure: "answer-first"
 tags: [床尺寸, 床架, 床墊, 房間風水]
@@ -52,7 +52,7 @@ plans:
 | 雙人加大 | 6 尺：約 182 × 188 公分 | 180 × 200 公分 |
 | 特大 | 6 × 7 尺：約 182 × 212 公分 | — |
 
-台規床墊放進歐規床架，長度會差約 12 公分、寬度差 2～8 公分——這就是「床架比床墊大」最常見的來源。各品牌實際尺寸仍有 1～3 公分差異，以商品標示為準。
+台規床墊放進歐規床架，長度會差約 12 公分、寬度差 2～8 公分——這就是「床架比床墊大」最常見的來源。各品牌實際尺寸仍有 1～3 公分差異，以商品標示為準。12 公分已經超過 10 公分，所以台規床墊配歐規床架，換成 200 公分長的床墊比塞填縫墊好。
 
 **縫隙在 3 公分以內**：鋪床墊止滑墊即可，床包會把縫蓋住。
 **縫隙 3～10 公分**：用床縫填充墊（泡棉條）或在床尾加一塊木條擋板，把床墊推到床頭側固定。
@@ -114,7 +114,4 @@ plans:
 
 用 [家具尺寸適配檢查](/zh/furniture-fit-checker/)輸入床架而非床墊尺寸，再讀 [小房間單人床外框](/zh/blog/bed-size-room-guide/)和 [小房間雙人床走道](/zh/blog/bed-size-room-guide/#小房間放雙人床)。床尾有抽屜時也可參考 [床對門床尾抽屜](/zh/blog/bed-facing-door-feng-shui/)。風水內容屬民俗與空間安排參考，請閱讀 [使用說明與免責聲明](/disclaimer/)。
 
-### 參考資料
-
-- [IKEA 台灣：逐步找到合適的衣物收納系統](https://www.ikea.com.tw/zh/rooms/bedroom/how-to/step-by-step-find-your-perfect-clothes-storage-system)
-- [U.S. Consumer Product Safety Commission：Anchor It!](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/AnchorItgov)
+文中的縫隙分級與三種床架外框是本文的假設，請以商品標示為準。

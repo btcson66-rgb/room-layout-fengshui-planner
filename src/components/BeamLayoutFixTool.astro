@@ -202,7 +202,7 @@ const zh = lang === 'zh';
           <p>${check.underBeam
             ? (lang === 'zh'
               ? `投影重疊 ${check.overlap} 公分；移到最近樑緣外還差 ${check.clearanceNeeded} 公分。`
-              : `Projection overlap: ${check.overlap} cm. The nearest beam edge is ${check.clearanceNeeded} cm away.`)
+              : `${check.overlap} cm of it is under the beam. Move it ${check.clearanceNeeded} cm to clear the nearest beam edge.`)
             : (lang === 'zh' ? '目前與樑的水平投影沒有重疊。' : 'Its current horizontal projection does not overlap the beam.')}</p>
         </article>`;
 
@@ -210,17 +210,23 @@ const zh = lang === 'zh';
         if (moves.length === 0) return `<section><h4>${label}</h4><p>${lang === 'zh' ? '目前不必為避樑移動。' : 'No beam-clearance move is needed.'}</p></section>`;
         return `<section><h4>${label}</h4><ul>${moves.map((move) => {
           const direction = directionLabel[lang][move.direction];
+          if (lang === 'en') {
+            const side = direction.charAt(0).toUpperCase() + direction.slice(1);
+            if (move.feasible) return `<li><strong>${side} works.</strong> Move it ${move.recommendedShift} cm to clear the beam${move.recommendedShift !== move.requiredShift ? ' and the other obstacles' : ''}.</li>`;
+            const short = move.shortfall > 0 ? ` and the room or walkway is ${move.shortfall} cm short` : '';
+            return `<li><strong>${side} does not work.</strong> It needs ${move.requiredShift} cm${short}. Blocked by: ${move.reasons.map((reason) => reasonLabel.en[reason]).join(', ')}.</li>`;
+          }
           if (move.feasible) {
             const extra = move.recommendedShift !== move.requiredShift
-              ? (lang === 'zh' ? `；避開其他障礙後建議移 ${move.recommendedShift} 公分` : `; after other obstacles, move ${move.recommendedShift} cm`)
+              ? `；避開其他障礙後建議移 ${move.recommendedShift} 公分`
               : '';
-            return `<li><strong>${lang === 'zh' ? `往${direction}可行` : `${direction} works`}：</strong>${lang === 'zh' ? `避開樑本身差 ${move.requiredShift} 公分` : `${move.requiredShift} cm to clear the beam`}${extra}。</li>`;
+            return `<li><strong>往${direction}可行：</strong>避開樑本身差 ${move.requiredShift} 公分${extra}。</li>`;
           }
-          const reasons = move.reasons.map((reason) => reasonLabel[lang][reason]).join(lang === 'zh' ? '、' : ', ');
+          const reasons = move.reasons.map((reason) => reasonLabel[lang][reason]).join('、');
           const shortfall = move.shortfall > 0
-            ? (lang === 'zh' ? `；房間／走道條件另差 ${move.shortfall} 公分` : `; room or walkway shortfall: ${move.shortfall} cm`)
+            ? `；房間／走道條件另差 ${move.shortfall} 公分`
             : '';
-          return `<li><strong>${lang === 'zh' ? `往${direction}不可行` : `${direction} does not work`}：</strong>${lang === 'zh' ? `避開樑本身差 ${move.requiredShift} 公分` : `${move.requiredShift} cm is needed for the beam`}${shortfall}；${lang === 'zh' ? '卡在' : 'blocked by'} ${reasons}。</li>`;
+          return `<li><strong>往${direction}不可行：</strong>避開樑本身差 ${move.requiredShift} 公分${shortfall}；卡在${reasons}。</li>`;
         }).join('')}</ul></section>`;
       };
 
@@ -230,10 +236,10 @@ const zh = lang === 'zh';
         <section class="alternative-box">
           <h3>${lang === 'zh' ? '平移不通過時，依序比較' : 'If sliding fails, compare these in order'}</h3>
           <ol>
-            <li><strong>${lang === 'zh' ? '改變床／桌朝向' : 'Rotate the bed or desk'}：</strong>${lang === 'zh' ? '適合轉 90° 後仍能保留門片與走道；若旋轉外框會撞牆或另一件家具，就不適用。' : 'Use when a 90° turn still preserves the door swing and walkway; skip it when the rotated footprint hits a wall or the other item.'}</li>
-            <li><strong>${lang === 'zh' ? '天花板包覆修飾' : 'A ceiling enclosure or visual treatment'}：</strong>${lang === 'zh' ? '適合樑下淨高足夠、問題主要是視覺分割，且屋主與專業人員確認可施工；若會遮擋設備、降低必要淨高或租約不允許，就不適用。' : 'Use when underside height is adequate, the issue is mainly visual, and the owner and a qualified professional approve the work; skip it when services would be covered, useful height would be lost, or the lease forbids it.'}</li>
-            <li><strong>${lang === 'zh' ? '換家具尺寸' : 'Choose smaller furniture'}：</strong>${lang === 'zh' ? '適合差距來自床或桌外框太長；若真正卡住的是門位、固定牆柱或使用者座位，就不一定有效。' : 'Use when the missing centimeters come from the bed or desk footprint; it may not help when the fixed door, structure, or seated position is the real constraint.'}</li>
-            <li><strong>${lang === 'zh' ? '調整使用位置' : 'Adjust the occupied position'}：</strong>${lang === 'zh' ? '適合只差枕頭區或椅子位置，且改後仍能正常坐起、起身；若整張床身都跨過樑帶，就不能只移枕頭當成完全避開。' : 'Use when only the pillow or chair zone is affected and the new position remains usable; it is not a full clearance fix when the whole bed still crosses the beam strip.'}</li>
+            <li><strong>${lang === 'zh' ? '改變床／桌朝向' : 'Rotate the bed or desk'}${lang === 'zh' ? '：' : ':'}</strong> ${lang === 'zh' ? '適合轉 90° 後仍能保留門片與走道；若旋轉外框會撞牆或另一件家具，就不適用。' : 'Use when a 90° turn still preserves the door swing and walkway; skip it when the rotated footprint hits a wall or the other item.'}</li>
+            <li><strong>${lang === 'zh' ? '天花板包覆修飾' : 'A ceiling enclosure or visual treatment'}${lang === 'zh' ? '：' : ':'}</strong> ${lang === 'zh' ? '適合樑下淨高足夠、問題主要是視覺分割，且屋主與專業人員確認可施工；若會遮擋設備、降低必要淨高或租約不允許，就不適用。' : 'Use when underside height is adequate, the issue is mainly visual, and the owner and a qualified professional approve the work; skip it when services would be covered, useful height would be lost, or the lease forbids it.'}</li>
+            <li><strong>${lang === 'zh' ? '換家具尺寸' : 'Choose smaller furniture'}${lang === 'zh' ? '：' : ':'}</strong> ${lang === 'zh' ? '適合差距來自床或桌外框太長；若真正卡住的是門位、固定牆柱或使用者座位，就不一定有效。' : 'Use when the missing centimeters come from the bed or desk footprint; it may not help when the fixed door, structure, or seated position is the real constraint.'}</li>
+            <li><strong>${lang === 'zh' ? '調整使用位置' : 'Adjust the occupied position'}${lang === 'zh' ? '：' : ':'}</strong> ${lang === 'zh' ? '適合只差枕頭區或椅子位置，且改後仍能正常坐起、起身；若整張床身都跨過樑帶，就不能只移枕頭當成完全避開。' : 'Use when only the pillow or chair zone is affected and the new position remains usable; it is not a full clearance fix when the whole bed still crosses the beam strip.'}</li>
           </ol>
         </section>` : '';
 

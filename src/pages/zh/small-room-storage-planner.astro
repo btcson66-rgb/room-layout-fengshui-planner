@@ -120,9 +120,9 @@ const relatedLinks = [
     const dimensionFields = document.querySelector('[data-dimension-fields]');
     const pingField = document.querySelector('[data-ping-field]');
     const bedSizes = {
-      single: { label: '單人床', area: 1.06 * 1.88 },
-      double: { label: '雙人床', area: 1.52 * 1.88 },
-      queen: { label: '加大床', area: 1.82 * 1.88 },
+      single: { label: '單人床', width: 1.06, area: 1.06 * 1.88 },
+      double: { label: '雙人床', width: 1.52, area: 1.52 * 1.88 },
+      queen: { label: '加大床', width: 1.82, area: 1.82 * 1.88 },
     };
 
     function setMode() {
@@ -168,6 +168,13 @@ const relatedLinks = [
         return;
       }
       const bed = bedSizes[form.elements.bedType.value];
+      const sides = [Number(form.elements.roomLength.value), Number(form.elements.roomWidth.value)].sort((a, b) => a - b);
+      const bedFits = mode === 'ping' ? roomArea >= bed.area : sides[0] >= bed.width && sides[1] >= 1.88;
+      if (!bedFits) {
+        const roomText = mode === 'ping' ? `只有 ${roomArea.toFixed(1)} 平方公尺` : `是 ${Math.round(sides[0] * 100)} × ${Math.round(sides[1] * 100)} 公分`;
+        result.innerHTML = `<p class="result-warning">這張床放不進去：${bed.label}約 ${Math.round(bed.width * 100)} × 188 公分，房間${roomText}。請換小一點的床，或再量一次房間。</p>`;
+        return;
+      }
       const hasWardrobe = form.elements.hasWardrobe.checked;
       const wardrobeArea = hasWardrobe ? 0.72 : 0;
       const activityReserve = Math.max(roomArea * 0.22, 1.2);

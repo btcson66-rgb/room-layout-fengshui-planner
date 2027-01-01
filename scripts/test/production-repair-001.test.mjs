@@ -32,16 +32,17 @@ test('English trust pages have reciprocal language links and unique self canonic
 
 test('English 10 ft and both retained 3 m guides preserve distinct room envelopes', async () => {
   const feet = await html('/en/layout-guides/10x10-bedroom-layout/');
-  assert.equal((feet.match(/3048 × 3048 mm<\/figcaption>/g) || []).length, 3);
-  assert.doesNotMatch(feet, /3000 × 3000 mm<\/figcaption>/);
+  assert.equal((feet.match(/3048 × 3048 mm\)<\/figcaption>/g) || []).length, 3);
+  assert.doesNotMatch(feet, /3000 × 3000 mm\)<\/figcaption>/);
   for (const locale of ['en', 'zh']) {
     const metres = await html(`/${locale}/layout-guides/3x3m-bedroom-layout/`);
-    assert.equal((metres.match(/3000 × 3000 mm<\/figcaption>/g) || []).length, 3, locale);
+    const caption = locale === 'zh' ? /300 × 300 公分<\/figcaption>/g : /3000 × 3000 mm\)<\/figcaption>/g;
+    assert.equal((metres.match(caption) || []).length, 3, locale);
   }
 });
 
 test('home count and visitor-facing contact and privacy copy match the current site', async () => {
-  assert.match(await html('/'), />19 個免費工具<\/span>/);
+  assert.match(await html('/'), />16 個免費工具<\/span>/);
   const contact = await html('/contact/');
   assert.doesNotMatch(contact, /license-audit\.md|reference repo|靜態網站骨架|部署文件|MIT repository/);
   const privacy = await html('/privacy/');
