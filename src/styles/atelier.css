@@ -1,7 +1,7 @@
 :root {
-  /* Latin: Times New Roman. Chinese: 標楷體 (Windows DFKai-SB, macOS BiauKai / Kaiti TC; phones get 'RoomFeng Kai' from scripts/postbuild-kai-font.mjs).
+  /* Latin: Times New Roman. Chinese: 標楷體 (Windows DFKai-SB, macOS BiauKai / Kaiti TC).
      Do not add Times: it is the same font as Times New Roman, and the repeat makes Chrome skip a web font file. */
-  --serif: 'Times New Roman', 'DFKai-SB', '標楷體', 'BiauKaiTC', 'BiauKai', 'Kaiti TC', 'RoomFeng Kai', 'Noto Serif TC', serif;
+  --serif: 'Times New Roman', 'DFKai-SB', '標楷體', 'BiauKaiTC', 'BiauKai', 'Kaiti TC', 'Noto Serif TC', serif;
   --color-bg: #f9f7f1;
   --color-surface: #fcfaf6;
   --color-surface-muted: #f1eee6;
@@ -16,6 +16,15 @@
   --radius-md: 8px;
   --radius-lg: 10px;
   --container: 1232px;
+}
+/* Phones have no 標楷體. scripts/postbuild-kai-font.mjs marks each part of the page when it comes near the screen,
+   so the browser never has to lay out the whole page again at once. */
+[data-kai] {
+  --serif: 'Times New Roman', 'RoomFeng Kai', 'Noto Serif TC', serif;
+}
+/* Only parts that already read in the serif stack; parts set in --font-sans keep it. */
+:where([data-kai='text']) {
+  font-family: var(--serif);
 }
 html {
   scroll-padding-top: 96px;
