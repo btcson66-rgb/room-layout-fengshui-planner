@@ -1,4 +1,4 @@
-<section class="card desk-door-tool" aria-labelledby="desk-door-tool-heading">
+<section class="card desk-door-tool" id="desk-door-tool" aria-labelledby="desk-door-tool-heading">
   <h2 id="desk-door-tool-heading">輸入房間、門窗與桌椅位置</h2>
   <p>座標從房間西北角起算：X 是離西牆距離，Y 是離北牆距離。門窗位置填「從西牆／北牆到開口起點」；所有數字都是完成面實測公分。</p>
 
@@ -232,8 +232,8 @@
 <style>
   .desk-door-form,
   .field-grid,
-  .result-grid,
-  .move-grid {
+  :global(.desk-door-result .result-grid),
+  :global(.desk-door-result .move-grid) {
     display: grid;
     gap: var(--space-4);
   }
@@ -288,6 +288,10 @@
     overflow-wrap: anywhere;
   }
 
+  :global(.desk-door-result > * + *) {
+    margin-top: var(--space-4);
+  }
+
   :global(.desk-door-result .result-card),
   :global(.desk-door-result .alternative-box),
   :global(.desk-door-result .tool-error) {
@@ -316,12 +320,12 @@
 
   @media (min-width: 48rem) {
     .field-grid,
-    .result-grid,
-    .move-grid {
+    :global(.desk-door-result .result-grid),
+    :global(.desk-door-result .move-grid) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .result-grid > :first-child {
+    :global(.desk-door-result .result-grid > :first-child) {
       grid-column: span 2;
     }
   }

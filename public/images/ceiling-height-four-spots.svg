@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 732" role="img" aria-labelledby="title desc" font-family="sans-serif">
+  <title id="title">同一間房子，四個位置的天花板高度</title>
+  <desc id="desc">照比例繪製，單位公分。樓板底離地 285。平的地方扣骨架 5，剩 280。放吊隱式冷氣扣 40，剩 245。樑下扣 55，剩 230。冷氣管從樑下過扣 65，剩 220。法規最低 210。</desc>
+  <rect width="640" height="732" rx="20" fill="#f7f4eb"/>
+  <text x="26" y="48" font-size="28" font-weight="700" text-anchor="start" fill="#245b42">樓板底離地 285，四個位置扣多少</text>
+  <rect x="26" y="86" width="588" height="26" rx="0" fill="#33443b"/>
+  <text x="320" y="106" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">樓板</text>
+  <rect x="26" y="112" width="130" height="427.5" rx="0" fill="#fff" stroke="#33443b" stroke-width="3"/>
+  <rect x="27.5" y="112" width="127" height="7.5" rx="0" fill="#8a6410"/>
+  <text x="91" y="412" font-size="40" font-weight="700" text-anchor="middle" fill="#245b42">280</text>
+  <path d="M91 127.5V374M83 137.5l8 -10l8 10M91 424V531.5M83 521.5l8 10l8 -10" stroke="#245b42" stroke-width="3" fill="none"/>
+  <text x="91" y="573.5" font-size="25" font-weight="700" text-anchor="middle" fill="#26352e">平的地方</text>
+  <text x="91" y="603.5" font-size="24" font-weight="400" text-anchor="middle" fill="#54615a">沒有管線</text>
+  <text x="91" y="635.5" font-size="25" font-weight="700" text-anchor="middle" fill="#8a6410">扣 5</text>
+  <rect x="178.7" y="112" width="130" height="427.5" rx="0" fill="#fff" stroke="#33443b" stroke-width="3"/>
+  <rect x="180.2" y="112" width="127" height="52.5" rx="0" fill="#bcd3dd"/>
+  <text x="243.7" y="147.25" font-size="25" font-weight="700" text-anchor="middle" fill="#26352e">冷氣 35</text>
+  <rect x="180.2" y="164.5" width="127" height="7.5" rx="0" fill="#8a6410"/>
+  <text x="243.7" y="412" font-size="40" font-weight="700" text-anchor="middle" fill="#245b42">245</text>
+  <path d="M243.7 180V374M235.7 190l8 -10l8 10M243.7 424V531.5M235.7 521.5l8 10l8 -10" stroke="#245b42" stroke-width="3" fill="none"/>
+  <text x="243.7" y="573.5" font-size="25" font-weight="700" text-anchor="middle" fill="#26352e">冷氣下面</text>
+  <text x="243.7" y="603.5" font-size="24" font-weight="400" text-anchor="middle" fill="#54615a">吊隱式</text>
+  <text x="243.7" y="635.5" font-size="25" font-weight="700" text-anchor="middle" fill="#8a6410">扣 40</text>
+  <rect x="331.4" y="112" width="130" height="427.5" rx="0" fill="#fff" stroke="#33443b" stroke-width="3"/>
+  <rect x="332.9" y="112" width="127" height="75" rx="0" fill="#b9b2a4"/>
+  <text x="396.4" y="158.5" font-size="25" font-weight="700" text-anchor="middle" fill="#26352e">樑 50</text>
+  <rect x="332.9" y="187" width="127" height="7.5" rx="0" fill="#8a6410"/>
+  <text x="396.4" y="412" font-size="40" font-weight="700" text-anchor="middle" fill="#245b42">230</text>
+  <path d="M396.4 202.5V374M388.4 212.5l8 -10l8 10M396.4 424V531.5M388.4 521.5l8 10l8 -10" stroke="#245b42" stroke-width="3" fill="none"/>
+  <text x="396.4" y="573.5" font-size="25" font-weight="700" text-anchor="middle" fill="#26352e">樑下</text>
+  <text x="396.4" y="603.5" font-size="24" font-weight="400" text-anchor="middle" fill="#54615a">包起來</text>
+  <text x="396.4" y="635.5" font-size="25" font-weight="700" text-anchor="middle" fill="#8a6410">扣 55</text>
+  <rect x="484.1" y="112" width="130" height="427.5" rx="0" fill="#fff" stroke="#33443b" stroke-width="3"/>
+  <rect x="485.6" y="112" width="127" height="75" rx="0" fill="#b9b2a4"/>
+  <text x="549.1" y="158.5" font-size="25" font-weight="700" text-anchor="middle" fill="#26352e">樑 50</text>
+  <rect x="485.6" y="187" width="127" height="15" rx="0" fill="#bcd3dd"/>
+  <rect x="485.6" y="202" width="127" height="7.5" rx="0" fill="#8a6410"/>
+  <text x="549.1" y="412" font-size="40" font-weight="700" text-anchor="middle" fill="#245b42">220</text>
+  <path d="M549.1 217.5V374M541.1 227.5l8 -10l8 10M549.1 424V531.5M541.1 521.5l8 10l8 -10" stroke="#245b42" stroke-width="3" fill="none"/>
+  <text x="549.1" y="573.5" font-size="25" font-weight="700" text-anchor="middle" fill="#26352e">樑下</text>
+  <text x="549.1" y="603.5" font-size="24" font-weight="400" text-anchor="middle" fill="#54615a">再過冷氣管</text>
+  <text x="549.1" y="635.5" font-size="25" font-weight="700" text-anchor="middle" fill="#8a6410">扣 65</text>
+  <path d="M26 224.5H614" stroke="#913835" stroke-width="4" stroke-dasharray="12 8"/>
+  <path d="M20 539.5H620" stroke="#33443b" stroke-width="7"/>
+  <text x="26" y="677.5" font-size="24" font-weight="700" text-anchor="start" fill="#913835">紅色虛線：法規最低 210</text>
+  <text x="26" y="709.5" font-size="24" font-weight="400" text-anchor="start" fill="#54615a">棕色：骨架加板子 5。單位：公分</text>
+</svg>

@@ -4670,6 +4670,16 @@ export const redirects = [
     "to": "/privacy/",
     "note": "2026-12-26 中文信任頁在根目錄"
   },
+  {
+    "from": "/zh/bed-door-fix-selector/",
+    "to": "/zh/blog/bed-facing-door-feng-shui/",
+    "note": "2027-01-01 工具併入同題文章"
+  },
+  {
+    "from": "/zh/desk-door-fix-check/",
+    "to": "/zh/blog/desk-facing-door-layout/",
+    "note": "2027-01-01 工具併入同題文章"
+  },
   ...legacyCoverageRedirects,
 ];
 export const redirectSources = new Set(redirects.map((entry) => entry.from));

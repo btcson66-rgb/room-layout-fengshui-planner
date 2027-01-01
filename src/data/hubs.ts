@@ -74,9 +74,9 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/doorway-sightline-check/', title: '開門見什麼：移位與屏風尺寸計算', note: '衣櫃角、餐桌、床或爐台對門，算要移幾公分' },
       { href: '/zh/wall-hanging-height-calculator/', title: '掛鐘、掛畫、電視、鏡子高度計算器', note: '算出中心、上下緣和釘子離地幾公分' },
       { href: '/zh/feng-shui-bedroom-checker/', title: '臥室風水格局檢查', note: '床、門、窗、鏡子與樑一次檢查' },
-      { href: '/zh/bed-door-fix-selector/', title: '床對門化解方案選擇器', note: '依可行性排序化解做法並附最小尺寸' },
+      { href: '/zh/blog/bed-facing-door-feng-shui/#bed-door-tool', title: '床對門做法試算', note: '依可行性排序化解做法並附最小尺寸' },
       { href: '/zh/beam-layout-fix-check/', title: '樑下配置化解檢查器' },
-      { href: '/zh/desk-door-fix-check/', title: '書桌對門化解檢查' },
+      { href: '/zh/blog/desk-facing-door-layout/#desk-door-tool', title: '書桌對門要移幾公分' },
     ],
     faq: [
       { q: '這裡的風水建議可以當成保證嗎？', a: '不可以。所有內容都是民俗文化與空間舒適度參考，不保證財運、健康、感情或任何人生結果，請以實際安全、採光、通風、動線與個人需求為準。' },
@@ -173,7 +173,10 @@ export const hubContent: Record<string, HubContent> = {
       { q: '長型房間怎麼分段？', a: '把長邊切成睡眠、通行與工作三段，避免全部沿同一面牆排開。', href: '/zh/blog/long-narrow-bedroom-layout/', linkText: '長型房間怎麼擺' },
     ],
     featured: [
-      { href: '/zh/blog/room-circulation-width-guide/', title: '房間走道要留多寬', note: '用門片、抽屜與椅子實測動線' },
+      { href: '/zh/blog/room-circulation-width-guide/', title: '走道寬度要留多少', note: '客廳、廚房、床邊和衣櫃前的公分數' },
+      { href: '/zh/blog/renovation-trade-order-guide/', title: '裝潢順序怎麼排', note: '自己發包的工班進場表' },
+      { href: '/zh/blog/ceiling-height-beam-aircon-guide/', title: '天花板高度怎麼算', note: '從樓板往下扣樑、冷氣和管線' },
+      { href: '/zh/blog/door-size-measuring-guide/', title: '門的尺寸怎麼量', note: '門片、門框、門洞差幾公分' },
       { href: '/zh/blog/round-dining-table-size-guide/', title: '圓桌尺寸與人數對照', note: '4 到 10 人要幾公分，連椅子要多大' },
       { href: '/zh/blog/square-bedroom-layout/', title: '正方形房間怎麼規劃', note: '床位、衣櫃、書桌三版比較法' },
       { href: '/zh/blog/long-narrow-bedroom-layout/', title: '長型房間怎麼擺' },

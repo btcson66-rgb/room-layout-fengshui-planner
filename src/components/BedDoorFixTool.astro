@@ -1,0 +1,373 @@
+---
+// 床對門做法排序。原本是獨立頁 /zh/bed-door-fix-selector/，2027-01-01 併入「床對門」文章。
+---
+<section class="card bed-door-tool" id="bed-door-tool" aria-labelledby="bed-door-tool-heading">
+  <h2 id="bed-door-tool-heading">填你家的尺寸，排出做得到的方法</h2>
+  <p>量牆到牆的淨長和淨寬，不要用坪數換算。做得到的排在前面，做不到的會寫出原因和需要的尺寸。</p>
+  <form class="selector-form" data-fix-form>
+    <label>床型
+      <select name="bedType">
+        <option value="single">單人床（約 106 × 188 cm）</option>
+        <option value="double" selected>雙人床（約 152 × 188 cm）</option>
+        <option value="queen">加大床（約 182 × 188 cm）</option>
+      </select>
+    </label>
+    <label>床與門的相對關係
+      <select name="relation">
+        <option value="foot">床尾正對門</option>
+        <option value="side">床側正對門（床身側邊面向門）</option>
+        <option value="head">床頭正對門（較少見）</option>
+      </select>
+    </label>
+    <label>房間長（m，室內淨長）<input type="number" name="roomLength" min="1.8" max="10" step="0.01" value="3.6" required /></label>
+    <label>房間寬（m，室內淨寬）<input type="number" name="roomWidth" min="1.8" max="10" step="0.01" value="2.8" required /></label>
+    <label>床可移動程度
+      <select name="movable">
+        <option value="free">可自由移動或轉向</option>
+        <option value="limited">只能小範圍移動或轉向</option>
+        <option value="fixed">完全不能移動（嵌入式、架高床、空間限制死）</option>
+      </select>
+    </label>
+    <label>房型／施工條件
+      <select name="housing">
+        <option value="owned">自有住宅，可自由施工</option>
+        <option value="rentalOK">租屋，房東同意小幅施工／鑽牆</option>
+        <option value="rentalNo" selected>租屋，不可鑽牆或大幅施工</option>
+      </select>
+    </label>
+    <button class="button" type="submit">取得排序後的化解方案</button>
+  </form>
+  <div class="selector-result" data-fix-result aria-live="polite">
+    <p>填好條件後按「取得排序後的化解方案」，這裡會顯示依可行性排序的做法清單。</p>
+  </div>
+  <p class="result-note">算法是房間短邊減床寬、長邊減床長，只適用長方形房間。樑柱、插座和門片掃過的範圍沒有算進去，買東西之前要在現場再量一次。</p>
+</section>
+
+<script>
+  import { markStaleOnEdit } from '../scripts/staleResult';
+
+  const form = document.querySelector<HTMLFormElement>('[data-fix-form]')!;
+  const result = document.querySelector<HTMLElement>('[data-fix-result]')!;
+  markStaleOnEdit(form, result);
+  const bedWidths: Record<string, number> = { single: 1.06, double: 1.52, queen: 1.82 };
+  const bedLength = 1.88;
+  const relationLabels: Record<string, string> = { foot: '床尾正對門', side: '床側正對門', head: '床頭正對門' };
+
+  function cm(value: number) {
+    return `${Math.max(0, Math.round(value * 100))} cm`;
+  }
+
+  function tierMeta(tier: string) {
+    if (tier === 'recommended') return { label: '適合，可優先考慮', cls: 'is-ok' };
+    if (tier === 'possible') return { label: '空間偏緊，建議先實測', cls: 'is-warn' };
+    return { label: '目前條件較不建議', cls: 'is-bad' };
+  }
+
+  function buildRemedies({ relation, sideClearance, footClearance, movable, housing }: { relation: string; sideClearance: number; footClearance: number; movable: string; housing: string }) {
+    const canMinorDrill = housing !== 'rentalNo';
+    const canMajorConstruction = housing === 'owned';
+
+    const moveBed = (() => {
+      let tier;
+      let reason;
+      if (movable !== 'free') {
+        tier = 'unlikely';
+        reason = '床目前無法自由移動或轉向，這招在現況下不可行；若日後家具鬆動或想搬動，可再回來檢查一次側邊淨寬。';
+      } else if (sideClearance >= 0.9) {
+        tier = 'recommended';
+        reason = `側邊還有約 ${cm(sideClearance)} 淨寬，足夠把床側移，並在移動後保留基本走道。`;
+      } else if (sideClearance >= 0.6) {
+        tier = 'possible';
+        reason = `側邊約 ${cm(sideClearance)} 淨寬，側移後走道會偏窄，建議先用紙膠帶在地上模擬，確認日常通行不受影響。`;
+      } else {
+        tier = 'unlikely';
+        reason = `側邊僅約 ${cm(sideClearance)} 淨寬，扣掉床寬後幾乎沒有位移空間，這招目前不可行。`;
+      }
+      return {
+        key: 'moveBed',
+        name: '移床位／調整床的角度',
+        reason,
+        tier,
+        minSize: '建議側邊至少留 90 cm（30 cm 位移＋60 cm 走道），有 60 cm 也可勉強執行，低於 60 cm 不建議。',
+        fallback: '屏風或隔屏',
+      };
+    })();
+
+    const relevantForScreen = relation === 'foot' ? footClearance : sideClearance;
+    const screen = (() => {
+      let tier;
+      let reason;
+      if (relevantForScreen >= 0.7) {
+        tier = 'recommended';
+        reason = `相關方向淨深約 ${cm(relevantForScreen)}，足夠放置屏風或隔屏，且不至於擋住主要走道。`;
+      } else if (relevantForScreen >= 0.45) {
+        tier = 'possible';
+        reason = `相關方向淨深約 ${cm(relevantForScreen)}，只能放較窄的隔屏，且要特別確認沒有擋到門片開闔弧線。`;
+      } else {
+        tier = 'unlikely';
+        reason = `相關方向淨深僅約 ${cm(relevantForScreen)}，放屏風容易擋到動線，這招目前不建議。`;
+      }
+      return {
+        key: 'screen',
+        name: '屏風或隔屏',
+        reason,
+        tier,
+        minSize: '屏風／隔屏占地約寬 80–120 cm、深 30–40 cm，且不能擋住門片開闔弧線與逃生動線。',
+        fallback: '床簾',
+      };
+    })();
+
+    const relevantForCurtain = relation === 'foot' ? footClearance : sideClearance;
+    const curtain = (() => {
+      let tier;
+      let reason;
+      if (relevantForCurtain >= 0.15) {
+        tier = 'recommended';
+        reason = `免鑽自立桿床簾只需約 15 cm 空間即可安裝，相關方向淨深約 ${cm(relevantForCurtain)}，可行。`;
+      } else {
+        tier = 'possible';
+        reason = '空間非常緊繃，建議改用較窄的半幅簾或床頭簾片，並確認掛桿不會突出到走道上。';
+      }
+      if (housing === 'rentalNo') {
+        reason += ' 租屋不可施工時，優先選免鑽自立桿或床架夾式桿件，不需要鑽牆或黏貼天花板。';
+      }
+      return {
+        key: 'curtain',
+        name: '床簾',
+        reason,
+        tier,
+        minSize: '免鑽自立桿款約需床頭或床側多留 10–15 cm 空間；固定吊掛桿款則需要天花板或牆面可施工。',
+        fallback: '床尾櫃體擋煞',
+      };
+    })();
+
+    const cabinet = (() => {
+      const doorSwing = 0.8;
+      const cabinetDepth = 0.4;
+      const buffer = 0.2;
+      const needed = doorSwing + cabinetDepth + buffer;
+      let tier;
+      let reason;
+      if (relation !== 'foot') {
+        tier = 'unlikely';
+        reason = `此招主要處理床尾正對門的情況，你選的是「${relationLabels[relation]}」，實際效果有限，優先參考其他方案。`;
+      } else if (footClearance >= needed) {
+        tier = 'recommended';
+        reason = `床尾到門之間約 ${cm(footClearance)}，足夠放低櫃並保留門片開闔弧線。`;
+      } else if (footClearance >= 1.0) {
+        tier = 'possible';
+        reason = `床尾到門之間約 ${cm(footClearance)}，需改用深度 30 cm 以下的矮櫃，並重新確認門片能否完整開闔。`;
+      } else {
+        tier = 'unlikely';
+        reason = `床尾到門之間僅約 ${cm(footClearance)}，放低櫃很可能擋住門片，這招目前不建議。`;
+      }
+      return {
+        key: 'cabinet',
+        name: '床尾櫃體擋煞',
+        reason,
+        tier,
+        minSize: '建議床尾到門之間至少 140 cm（低櫃深 40 cm＋門片開闔弧線 80 cm＋緩衝 20 cm）；100–140 cm 需改用 30 cm 以下矮櫃並重新確認開門。',
+        fallback: canMajorConstruction ? '開門方向調整' : '屏風＋床簾組合',
+      };
+    })();
+
+    const doorSwing = (() => {
+      let tier;
+      let reason;
+      if (!canMinorDrill) {
+        tier = 'unlikely';
+        reason = '租屋且不可施工，這招現況不可行，需先和房東確認或改用其他方案。';
+      } else if (canMajorConstruction) {
+        tier = 'recommended';
+        reason = '自有住宅可施工，若其他方案空間都不理想，改門片開闔方向或推拉門是最直接的做法。';
+      } else {
+        tier = 'possible';
+        reason = '房東同意的「小幅施工」多半不包含更換門片或改變開門方向，執行前務必先確認施工範圍與是否需要恢復原狀。';
+      }
+      return {
+        key: 'doorSwing',
+        name: '開門方向調整（改推拉門或改鉸鏈側）',
+        reason,
+        tier,
+        minSize: '改推拉門需門側牆面至少「門寬＋10 cm」的滑動軌道空間；改開門方向需確認鉸鏈側牆有對應側牆寬度，且不影響逃生動線。',
+        fallback: '屏風＋床簾組合',
+      };
+    })();
+
+    return [moveBed, screen, curtain, cabinet, doorSwing];
+  }
+
+  function render(event: Event) {
+    event.preventDefault();
+    const data = new FormData(form);
+    const field = (name: string) => String(data.get(name));
+    const bedType = field('bedType');
+    const relation = field('relation');
+    const roomLength = Number(field('roomLength'));
+    const roomWidth = Number(field('roomWidth'));
+    const movable = field('movable');
+    const housing = field('housing');
+
+    if (![roomLength, roomWidth].every((value) => Number.isFinite(value) && value > 0)) {
+      result.innerHTML = '<p class="result-warning">請輸入有效的房間長寬。</p>';
+      return;
+    }
+
+    const bedWidth = bedWidths[bedType];
+    const longSide = Math.max(roomLength, roomWidth);
+    const shortSide = Math.min(roomLength, roomWidth);
+    const sideClearance = shortSide - bedWidth;
+    const footClearance = longSide - bedLength;
+
+    const tierOrder: Record<string, number> = { recommended: 0, possible: 1, unlikely: 2 };
+    const remedies = buildRemedies({ relation, sideClearance, footClearance, movable, housing })
+      .map((item, index) => ({ ...item, index }))
+      .sort((a, b) => tierOrder[a.tier] - tierOrder[b.tier] || a.index - b.index);
+
+    const cards = remedies
+      .map((item) => {
+        const meta = tierMeta(item.tier);
+        return `
+          <article class="remedy-card">
+            <div class="remedy-head">
+              <h3>${item.name}</h3>
+              <span class="tier-badge ${meta.cls}">${meta.label}</span>
+            </div>
+            <p>${item.reason}</p>
+            <p class="result-note"><strong>最小尺寸需求：</strong>${item.minSize}</p>
+            <p class="result-note"><strong>這招不可行時 → </strong>改用「${item.fallback}」</p>
+          </article>`;
+      })
+      .join('');
+
+    result.innerHTML = `
+      <h3>房間試算：${relationLabels[relation]}</h3>
+      <div class="stat-grid">
+        <p><strong>${cm(sideClearance)}</strong><span>側邊淨寬（短邊－床寬）</span></p>
+        <p><strong>${cm(footClearance)}</strong><span>床尾／床頭淨深（長邊－床長）</span></p>
+      </div>
+      <p class="result-note">以下依可行性排序，排在前面的方案在你目前的房間與條件下較容易執行；排在後面的仍列出原因與替代做法，方便你比較取捨。</p>
+      <div class="remedy-list">${cards}</div>
+      <p class="result-note">此為矩形房、家具靠牆的簡化試算，未計入樑柱、插座、床架外框與門片實際開闔角度。請把候選方案放進房間平面圖驗證。</p>
+      <a class="button" href="/zh/room-layout-planner/">用平面圖驗證方案</a>
+    `;
+  }
+
+  form.addEventListener('submit', render);
+</script>
+
+<style>
+  .selector-form,
+  .selector-result :global(.stat-grid),
+  .selector-result :global(.remedy-list) {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .selector-form label {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .selector-form input,
+  .selector-form select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: inherit;
+  }
+
+  .selector-result {
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-5);
+  }
+
+  .selector-result > :global(* + *),
+  .selector-result + p {
+    margin-top: var(--space-4);
+  }
+
+  .selector-result :global(.stat-grid p) {
+    display: grid;
+    margin: 0;
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-muted, #f7f6f3);
+  }
+
+  .selector-result :global(.stat-grid strong) {
+    font-size: var(--text-xl);
+  }
+
+  .selector-result :global(.stat-grid span),
+  .selector-result :global(.result-note) {
+    color: var(--color-muted);
+  }
+
+  .selector-result :global(.remedy-card) {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .selector-result :global(.remedy-card p) {
+    margin: 0;
+  }
+
+  .selector-result :global(.remedy-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .selector-result :global(.remedy-head h3) {
+    margin: 0;
+  }
+
+  .selector-result :global(.tier-badge) {
+    font-size: var(--text-xs);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .selector-result :global(.is-ok) {
+    color: #236347;
+    background: rgba(35, 99, 71, 0.12);
+  }
+
+  .selector-result :global(.is-warn) {
+    color: #6f4b00;
+    background: var(--color-warning-bg);
+  }
+
+  .selector-result :global(.is-bad),
+  .selector-result :global(.result-warning) {
+    color: #9b2c2c;
+    background: rgba(155, 44, 44, 0.1);
+  }
+
+  @media (min-width: 640px) {
+    .selector-form {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .selector-form .button {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .selector-result :global(.stat-grid) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

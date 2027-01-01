@@ -36,5 +36,53 @@
         "alt": "靠牆放著、還沒裝上的白框鋁門窗扇"
       }
     ]
+  },
+  {
+    "scene": "24",
+    "slug": "renovation-trade-order-guide",
+    "title": "拆到一半的房間",
+    "caption": "磚塊清走、地面和牆面都看得到了，再檢查樑、柱和樓板。這一步做完，水電才進場。",
+    "measuredOn": "2027-01-01",
+    "readings": [],
+    "photos": [
+      {
+        "src": "/field-photos/renovation-trade-order-guide-a.webp",
+        "width": 1125,
+        "height": 725,
+        "alt": "拆除中的房間，地磚上堆著磚塊，旁邊有一段鋼筋和手推車"
+      }
+    ]
+  },
+  {
+    "scene": "25",
+    "slug": "ceiling-height-beam-aircon-guide",
+    "title": "還沒做天花板的房子",
+    "caption": "樑底比旁邊的樓板低一截。天花板還沒封，每一支樑都量得到，冷氣管要從哪裡過也看得出來。",
+    "measuredOn": "2027-01-01",
+    "readings": [],
+    "photos": [
+      {
+        "src": "/field-photos/ceiling-height-beam-aircon-guide-a.webp",
+        "width": 1098,
+        "height": 660,
+        "alt": "毛胚屋的天花板，幾支樑在柱子上方交會，樑底比樓板低一截"
+      }
+    ]
+  },
+  {
+    "scene": "26",
+    "slug": "door-size-measuring-guide",
+    "title": "鋁窗外框的一角",
+    "caption": "這是窗框，門框也一樣：框料自己就有寬度。量外緣和量內側，兩個數字會差一截。",
+    "measuredOn": "2027-01-01",
+    "readings": [],
+    "photos": [
+      {
+        "src": "/field-photos/door-size-measuring-guide-a.webp",
+        "width": 925,
+        "height": 645,
+        "alt": "立著的鋁窗外框，框料包著保護膜，看得到框有好幾公分寬"
+      }
+    ]
   }
 ]

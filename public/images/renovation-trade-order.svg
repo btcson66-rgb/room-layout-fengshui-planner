@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 618" role="img" aria-labelledby="title desc" font-family="sans-serif">
+  <title id="title">裝潢各工程的先後順序</title>
+  <desc id="desc">照 PRO360 的天數往長的抓。拆除第 1 週，水電和冷氣管第 2 週，泥作和鋁窗第 3 到 5 週，木工第 6 到 7 週，系統櫃第 8 到 9 週，油漆第 10 週，地板第 11 週，地板完成後裝窗簾和清潔。</desc>
+  <rect width="640" height="618" rx="20" fill="#f7f4eb"/>
+  <text x="26" y="48" font-size="28" font-weight="700" text-anchor="start" fill="#245b42">會弄髒的先做，怕刮的後做</text>
+  <path d="M188.0 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M226.7 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M265.5 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M304.2 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M342.9 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M381.6 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M420.4 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M459.1 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M497.8 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M536.5 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M575.3 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <path d="M614.0 98V468" stroke="#d8d2c0" stroke-width="2"/>
+  <text x="207.4" y="90" font-size="24" font-weight="700" text-anchor="middle" fill="#54615a">1</text>
+  <text x="284.8" y="90" font-size="24" font-weight="700" text-anchor="middle" fill="#54615a">3</text>
+  <text x="362.3" y="90" font-size="24" font-weight="700" text-anchor="middle" fill="#54615a">5</text>
+  <text x="439.7" y="90" font-size="24" font-weight="700" text-anchor="middle" fill="#54615a">7</text>
+  <text x="517.2" y="90" font-size="24" font-weight="700" text-anchor="middle" fill="#54615a">9</text>
+  <text x="594.6" y="90" font-size="24" font-weight="700" text-anchor="middle" fill="#54615a">11</text>
+  <text x="178" y="90" font-size="24" font-weight="700" text-anchor="end" fill="#54615a">第幾週</text>
+  <text x="178" y="138" font-size="24" font-weight="700" text-anchor="end" fill="#26352e">拆除</text>
+  <rect x="188.0" y="110" width="38.7" height="40" rx="6" fill="#a9c3b1" stroke="#33443b" stroke-width="2"/>
+  <text x="178" y="190" font-size="24" font-weight="700" text-anchor="end" fill="#26352e">水電、冷氣管</text>
+  <rect x="226.7" y="162" width="38.7" height="40" rx="6" fill="#a9c3b1" stroke="#33443b" stroke-width="2"/>
+  <text x="178" y="242" font-size="24" font-weight="700" text-anchor="end" fill="#26352e">泥作、鋁窗</text>
+  <rect x="265.5" y="214" width="116.2" height="40" rx="6" fill="#a9c3b1" stroke="#33443b" stroke-width="2"/>
+  <text x="178" y="294" font-size="24" font-weight="700" text-anchor="end" fill="#26352e">木工</text>
+  <rect x="381.6" y="266" width="77.5" height="40" rx="6" fill="#a9c3b1" stroke="#33443b" stroke-width="2"/>
+  <text x="178" y="346" font-size="24" font-weight="700" text-anchor="end" fill="#26352e">系統櫃</text>
+  <rect x="459.1" y="318" width="77.5" height="40" rx="6" fill="#e6c977" stroke="#33443b" stroke-width="2"/>
+  <text x="178" y="398" font-size="24" font-weight="700" text-anchor="end" fill="#26352e">油漆</text>
+  <rect x="536.5" y="370" width="38.7" height="40" rx="6" fill="#e6c977" stroke="#33443b" stroke-width="2"/>
+  <text x="178" y="450" font-size="24" font-weight="700" text-anchor="end" fill="#26352e">地板</text>
+  <rect x="575.3" y="422" width="38.7" height="40" rx="6" fill="#e6c977" stroke="#33443b" stroke-width="2"/>
+  <text x="178" y="502" font-size="24" font-weight="700" text-anchor="end" fill="#26352e">窗簾、清潔</text>
+  <text x="614" y="502" font-size="24" font-weight="700" text-anchor="end" fill="#8a6410">地板完成後</text>
+  <rect x="26" y="532" width="26" height="26" rx="5" fill="#a9c3b1" stroke="#33443b" stroke-width="2"/>
+  <text x="62" y="554" font-size="24" font-weight="400" text-anchor="start" fill="#26352e">會敲打、會弄髒</text>
+  <rect x="300" y="532" width="26" height="26" rx="5" fill="#e6c977" stroke="#33443b" stroke-width="2"/>
+  <text x="336" y="554" font-size="24" font-weight="400" text-anchor="start" fill="#26352e">怕刮、怕髒</text>
+  <text x="26" y="596" font-size="24" font-weight="400" text-anchor="start" fill="#54615a">天數往長的抓，不含設計、申請和等料</text>
+</svg>
