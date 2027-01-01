@@ -1,6 +1,7 @@
 :root {
-  /* Latin: Times New Roman. Chinese: 標楷體 (Windows DFKai-SB, macOS BiauKai / Kaiti TC; phones get 'RoomFeng Kai' from scripts/postbuild-kai-font.mjs). */
-  --serif: 'Times New Roman', Times, 'DFKai-SB', '標楷體', 'BiauKaiTC', 'BiauKai', 'Kaiti TC', 'RoomFeng Kai', 'Noto Serif TC', serif;
+  /* Latin: Times New Roman. Chinese: 標楷體 (Windows DFKai-SB, macOS BiauKai / Kaiti TC; phones get 'RoomFeng Kai' from scripts/postbuild-kai-font.mjs).
+     Do not add Times: it is the same font as Times New Roman, and the repeat makes Chrome skip a web font file. */
+  --serif: 'Times New Roman', 'DFKai-SB', '標楷體', 'BiauKaiTC', 'BiauKai', 'Kaiti TC', 'RoomFeng Kai', 'Noto Serif TC', serif;
   --color-bg: #f9f7f1;
   --color-surface: #fcfaf6;
   --color-surface-muted: #f1eee6;
