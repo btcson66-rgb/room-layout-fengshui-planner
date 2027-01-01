@@ -17,8 +17,8 @@ const both = moveInOff.filter((day) => day.y.includes('B'));
 const breakers = moveIn.filter(isYearBreaker);
 const ghost = moveIn.filter(isGhostMonth);
 
-const title = '2027 入厝搬家吉日查詢｜排除家人生肖、只看假日，附安床吉日';
-const description = `2027 年宜入宅 ${moveIn.length} 天，其中週末與國定假日 ${moveInOff.length} 天。勾選同住家人的生肖，排除相沖的日子，再依搬家日排出 30 天準備倒數。附每月入厝與安床吉日表。`;
+const title = '2027 年安床、入厝吉日表｜可排除家人生肖、只看假日';
+const description = `2027 年宜安床 ${bed.length} 天、宜入宅 ${moveIn.length} 天，逐月列出日期和沖的生肖。入宅又宜安床的假日只有 ${both.length} 天。勾選家人生肖就能排除相沖的日子，選好再往回排 30 天準備。`;
 const canonical = '/zh/lunar-moving-date-picker/';
 const chart = '/images/2027-moving-weekend-dates.webp';
 const months = Array.from({ length: 12 }, (_, index) => index + 1);
@@ -61,9 +61,9 @@ const relatedLinks = [
   <section class="section">
     <div class="container page-grid">
       <header class="card">
-        <h1>2027 入厝搬家吉日：選出你家真的能搬的那幾天</h1>
-        <p class="lead"><strong>2027 年宜入宅的日子有 {moveIn.length} 天，遇到週末或國定假日的只有 {moveInOff.length} 天。</strong>同一天也宜安床的假日剩 {both.length} 天：{dates(both)}。</p>
-        <ArticleByline lang="zh" datePublished="2026-12-22" dateModified="2026-12-23" />
+        <h1>2027 年安床、入厝吉日：選出你家真的能用的那幾天</h1>
+        <p class="lead"><strong>2027 年宜入宅的日子有 {moveIn.length} 天，遇到週末或國定假日的只有 {moveInOff.length} 天。</strong>同一天也宜安床的假日剩 {both.length} 天：{dates(both)}。只換床，直接看<a href="#bed-heading">安床吉日表</a>，共 {bed.length} 天。</p>
+        <ArticleByline lang="zh" datePublished="2026-12-22" dateModified="2027-01-01" />
         <p>日子很多，難的是同時配合家人生肖、放假和搬家公司。下面先篩日子，再從選定的那天往回排 30 天。想在除夕前搬完，先看<a href="/zh/blog/moving-before-lunar-new-year/">過年前搬家的 30 天時間表</a>。內容屬民俗參考，不保證任何結果，請見<a href="/disclaimer/">免責聲明</a>。</p>
       </header>
 
