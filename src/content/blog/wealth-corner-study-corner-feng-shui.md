@@ -2,7 +2,7 @@
 title: "財位怎麼找？明財位、流年財位與文昌位畫在同一張圖"
 description: "明財位看門：門開左邊看右前角，開右邊看左前角。流年財位看方位，2027 年在東南。文昌位再分宅文昌與流年文昌。用一間 360 × 420 公分客廳比給你看。"
 date: "2026-12-22"
-updated: "2026-12-22"
+updated: "2027-01-01"
 category: "feng-shui"
 structure: "answer-first"
 tags:
@@ -105,6 +105,8 @@ plans:
 這張表核對自[LINE TODAY 的文昌位整理](https://today.line.me/tw/v2/article/rnvMVY)，八個方位和九宮順飛推算的結果一致。文昌位落在中央時，書桌通常擺不了，因為房子中間多半是走道。這時不要硬放，照[書桌背後要不要靠牆](/zh/blog/desk-placement-wall-support-feng-shui/)的順序找一面實牆更好用。
 
 ## 財位放什麼？先看重量、插座和走道
+
+想放聚寶盆或鹽燈，櫃子高度、深度和用電安全另外整理在[聚寶盆放哪裡](/zh/blog/treasure-bowl-placement-guide/)。
 
 民俗上偏好讓財位明亮、整潔、有靠牆。換成可以檢查的條件：
 

@@ -84,5 +84,17 @@
       "/zh/blog/door-window-room-layout/",
       "/zh/blog/furniture-measurement-checklist/"
     ]
+  },
+  {
+    "id": "m-new-year-4",
+    "appliedOn": "2027-01-01",
+    "previousBuildPages": 203,
+    "previousSitemapUrls": 173,
+    "addedRoutes": [
+      "/zh/blog/new-year-bedding-change-guide/",
+      "/zh/blog/treasure-bowl-placement-guide/",
+      "/zh/blog/new-year-home-decoration-guide/"
+    ],
+    "removedRoutes": []
   }
 ]
