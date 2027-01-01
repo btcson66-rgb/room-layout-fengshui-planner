@@ -34,12 +34,19 @@ test('the source font covers the site and stays out of public', async () => {
   assert.match(read('public/fonts/OFL.txt').toString('utf8'), /SIL OPEN FONT LICENSE Version 1\.1/);
 });
 
-test('fonts load after the page, all at once, and only without a local Kai font', async () => {
+test('fonts load after the page, only without a local Kai font, and mark parts as they come into view', async () => {
   const code = loaderScript([['/_astro/a.woff2', 'U+4E00'], ['/_astro/b.woff2', 'U+5E74']]).replace(/<\/?script[^>]*>/g, '');
   const run = async (localKai, failing = '') => {
     const added = [];
     const asked = [];
+    const marked = [];
     let onLoad;
+    let onView;
+    const part = (name, font) => ({ name, font, childNodes: [{ nodeType: 3, data: name }], children: [], setAttribute: (key, value) => marked.push(`${name} ${key}=${value}`) });
+    const parts = [part('intro', '"Times New Roman", serif'), part('buttons', 'Arial'), part('end', '"Times New Roman", serif')];
+    const contents = { childNodes: [], children: parts, offsetHeight: 0, display: 'contents' };
+    const wrapper = { childNodes: [], children: [contents], offsetHeight: 9000 };
+    const main = { childNodes: [], children: [wrapper], offsetHeight: 9000 };
     class FontFace {
       constructor(family, source) { this.source = source; }
       load() {
@@ -48,20 +55,31 @@ test('fonts load after the page, all at once, and only without a local Kai font'
         return failing && this.source.includes(failing) ? Promise.reject(new Error('network')) : Promise.resolve(this);
       }
     }
-    const document = { readyState: 'loading', fonts: { add: (font) => added.push(font.source) } };
-    new Function('window', 'FontFace', 'document', 'addEventListener', code)({ FontFace }, FontFace, document, (_, callback) => { onLoad = callback; });
+    class IntersectionObserver { constructor(callback) { onView = callback; } observe() {} unobserve() {} }
+    class MutationObserver { observe() {} }
+    const document = { readyState: 'loading', fonts: { add: (font) => added.push(font.source) }, querySelectorAll: () => [main] };
+    const on = (type, callback) => { if (type === 'load') onLoad = callback; };
+    new Function('window', 'FontFace', 'IntersectionObserver', 'MutationObserver', 'getComputedStyle', 'document', 'addEventListener', code)(
+      { FontFace, IntersectionObserver }, FontFace, IntersectionObserver, MutationObserver, (element) => ({ fontFamily: element.font, display: element.display }), document, on,
+    );
     assert.equal(asked.length, 0, 'nothing loads before the page');
     onLoad();
     await new Promise((resolve) => setTimeout(resolve, 5));
-    return { asked: asked.length, added: added.length };
+    assert.deepEqual(marked, [], 'no text changes before it comes near the screen');
+    onView?.([{ isIntersecting: true, target: parts[0] }, { isIntersecting: true, target: parts[1] }, { isIntersecting: false, target: parts[2] }]);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    return { asked: asked.length, added: added.length, marked };
   };
-  assert.deepEqual(await run(false), { asked: 2, added: 2 });
-  assert.deepEqual(await run(true), { asked: 0, added: 0 });
-  assert.deepEqual(await run(false, 'b.woff2'), { asked: 2, added: 0 }, 'never mixes two fonts when a file fails');
+  assert.deepEqual(await run(false), { asked: 2, added: 2, marked: ['intro data-kai=text', 'buttons data-kai='] });
+  assert.deepEqual(await run(true), { asked: 0, added: 0, marked: [] });
+  assert.deepEqual(await run(false, 'b.woff2'), { asked: 2, added: 0, marked: [] }, 'never mixes two fonts when a file fails');
 });
 
-test('the reading stack names Times New Roman once', () => {
-  const stack = read('src/styles/atelier.css').toString('utf8').match(/--serif:([^;]+);/)[1].split(',').map((name) => name.trim().replace(/'/g, ''));
-  assert.ok(stack.includes('Times New Roman') && stack.includes('RoomFeng Kai'));
-  assert.ok(!stack.includes('Times'), 'Times repeats the same font and makes Chrome skip a web font file');
+test('the reading stacks name Times New Roman once, and only marked parts use the web font', () => {
+  const stacks = [...read('src/styles/atelier.css').toString('utf8').matchAll(/--serif:([^;]+);/g)].map((match) => match[1].split(',').map((name) => name.trim().replace(/'/g, '')));
+  assert.deepEqual(stacks.map((stack) => stack.includes('RoomFeng Kai')), [false, true]);
+  for (const stack of stacks) {
+    assert.equal(stack[0], 'Times New Roman');
+    assert.ok(!stack.includes('Times'), 'Times repeats the same font and makes Chrome skip a web font file');
+  }
 });

@@ -4,8 +4,8 @@
  * A full Chinese font is several megabytes, so after each build every Chinese page gets two small files:
  * the characters most pages share (cached between pages) and the rest of that page's own characters.
  * A short script in the page loads them after the page itself, so they never compete with the main picture,
- * and shows them together, so a line never mixes two fonts while loading. Browsers that already have a Kai
- * font download nothing.
+ * and uses them part by part as the visitor scrolls: changing a whole page at once blocks a phone for too long.
+ * Browsers that already have a Kai font download nothing.
  */
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
@@ -59,8 +59,51 @@ export const sharedChars = (pages) => {
 /** Full and PostScript names of the Kai fonts that come before 'RoomFeng Kai' in --serif (src/styles/atelier.css). */
 const LOCAL_KAI = ['DFKai-SB', '標楷體', 'BiauKaiTC-Regular', 'BiauKai', 'STKaitiTC-Regular'];
 
+/** Runs in the page. Written as a function so it can be read and tested; loaderScript turns it into text. */
+/* c8 ignore start */
+function showKai(faces, names, family) {
+  const parts = (element, list) => {
+    const text = [...element.childNodes].some((node) => node.nodeType === 3 && node.data.trim());
+    /* An element with display: contents has no box, so it never comes into view; its children do. */
+    const small = element.offsetHeight < 500 && getComputedStyle(element).display !== 'contents';
+    if (text || !element.children.length || small) list.push(element);
+    else for (const child of element.children) parts(child, list);
+    return list;
+  };
+  const isSerif = (element) => getComputedStyle(element).fontFamily.includes('Times New Roman');
+  const mark = (element, serif) => element.setAttribute('data-kai', serif ? 'text' : '');
+  const start = () => {
+    if (!window.FontFace || !window.IntersectionObserver || !Promise.any) return;
+    Promise.any(names.map((name) => new FontFace('kai-check', `local("${name}")`).load()))
+      .catch(() => Promise.all(faces.map(([url, unicodeRange]) => new FontFace(family, `url(${url})`, { unicodeRange }).load())).then((fonts) => {
+        fonts.forEach((font) => document.fonts.add(font));
+        const areas = [...document.querySelectorAll('main, footer')];
+        const waiting = new Map(areas.flatMap((element) => parts(element, [])).map((element) => [element, isSerif(element)]));
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          const serif = waiting.get(entry.target);
+          waiting.delete(entry.target);
+          /* One part per task, so that touches are answered in between. */
+          setTimeout(() => mark(entry.target, serif));
+        }), { rootMargin: '400px 0px' });
+        waiting.forEach((serif, element) => observer.observe(element));
+        addEventListener('beforeprint', () => waiting.forEach((serif, element) => mark(element, serif)));
+        /* Results that a tool adds later, outside every marked part. */
+        const added = new MutationObserver((records) => records.forEach((record) => record.addedNodes.forEach((node) => {
+          if (node.nodeType === 1 && node.isConnected && !node.closest('[data-kai]')) mark(node, isSerif(node));
+        })));
+        areas.forEach((element) => added.observe(element, { childList: true, subtree: true }));
+      }))
+      .catch(() => {});
+  };
+  if (document.readyState === 'complete') start();
+  else addEventListener('load', start);
+}
+/* c8 ignore stop */
+
 /** faces = [[url, unicodeRange], ...] */
-export const loaderScript = (faces) => `<script data-kai-font>(function(){var f=${JSON.stringify(faces)};function go(){if(!window.FontFace||!Promise.any)return;Promise.any(${JSON.stringify(LOCAL_KAI)}.map(function(n){return new FontFace("kai-check",'local("'+n+'")').load()})).catch(function(){return Promise.all(f.map(function(x){return new FontFace("${FAMILY}","url("+x[0]+")",{unicodeRange:x[1]}).load()})).then(function(a){a.forEach(function(x){document.fonts.add(x)})})}).catch(function(){})}document.readyState==="complete"?go():addEventListener("load",go)})()</script>`;
+export const loaderScript = (faces) => `<script data-kai-font>(${showKai.toString().replace(/\s*\n\s*/g, ' ')})(${JSON.stringify(faces)},${JSON.stringify(LOCAL_KAI)},${JSON.stringify(FAMILY)})</script>`;
 
 async function main() {
   const source = await readFile(SOURCE);
