@@ -211,7 +211,17 @@
 .room-share button,.room-share input {min-width:44px;min-height:44px;font:inherit;border:0;border-radius:3px}
 .room-share button {cursor:pointer;background:#204738;color:white;padding:6px 12px}
 .room-share form button {font-size:1.6rem;background:transparent;color:inherit}
-.room-share .share-code canvas {display:block;margin:10px auto;width:min(100%,285px,40svh);height:auto;image-rendering:pixelated}
+.room-share .share-code {width:100%;padding:0;background:transparent;cursor:zoom-in}
+.room-share .share-code span {display:block;font-size:.88rem;text-decoration:underline;color:#204738}
+.room-share .share-code canvas {display:block;margin:10px auto;max-width:100%;height:auto;image-rendering:pixelated}
+.room-share.expanded-code {width:min(780px,calc(100vw - 12px));padding:6px;background:white}
+.room-share.expanded-code .share-code {cursor:zoom-out}
+.room-share.expanded-code :is(.share-note,.share-intro,.share-actions:not([hidden]),[role=status]) {display:none}
+@media(max-width:600px) {
+  .room-share {padding:14px}
+  .room-share .share-actions button {white-space:nowrap;padding-inline:6px}
+  .room-share .share-code {margin-top:8px}
+}
 .room-share .share-actions:not([hidden]) {display:flex;gap:8px;flex-wrap:wrap}
 .room-share input {flex:1 0 100%;width:100%;padding:8px;background:white;border:1px solid #8b9e93;color:#33493e}
 .room-share .share-actions button {flex:1}

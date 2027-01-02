@@ -60,10 +60,36 @@ try {
       await sender.locator('.planner-item').count(),
     );
     assert.ok(await receiver.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await receiver.locator('.studio-tour button').first().click();
+    const scene = receiver.locator('.studio-stage canvas');
+    await scene.press('ArrowLeft');
+    await scene.press('ArrowUp');
+    await receiver.locator('.studio-camera button').nth(3).click();
+    const marker = page => page.locator('.room-compass g').evaluate(el =>
+      Array.from(el.transform.baseVal).flatMap(t => [t.matrix.e, t.matrix.f, t.angle]));
+    const expected = await marker(receiver);
     await receiver.click('.room-send');
-    assert.equal(await receiver.inputValue('.room-share input'), link);
+    const cameraLink = await receiver.inputValue('.room-share input');
+    assert.notEqual(cameraLink, link);
+    await sender.goto(cameraLink);
+    await sender.locator('.studio-stage.inside canvas').waitFor();
+    const actual = await marker(sender);
+    assert.ok(actual.length && actual.every((n,i) => Math.abs(n - expected[i]) < 0.04));
+    await sender.click('.room-send');
+    await sender.locator('.share-code canvas').waitFor();
+    assert.equal(await sender.inputValue('.room-share input'), cameraLink);
+    if (path) {
+      await sender.screenshot({ path: path + '/camera-' + lang + '.png' });
+      writeFileSync(path + '/camera-' + lang + '.txt', cameraLink);
+    }
+    await sender.click('.share-code');
+    await sender.waitForFunction(() => document.querySelector('.share-code canvas').clientWidth > 350);
+    if (path) await sender.screenshot({ path: path + '/large-' + lang + '.png' });
+    await sender.click('.share-code');
+    assert.equal(await sender.getAttribute('.share-code', 'aria-expanded'), 'false');
     await receiver.locator('.share-code canvas').waitFor();
     assert.ok(await receiver.locator('.room-share').evaluate((el) => el.scrollWidth <= el.clientWidth));
+    assert.ok((await receiver.locator('.share-copy').boundingBox()).y < (await receiver.locator('.share-code').boundingBox()).y);
     if (path) await receiver.screenshot({ path: path + '/received-' + lang + '.png' });
     await receiver.keyboard.press('Escape');
     await receiver.goto('about:blank');

@@ -1,6 +1,7 @@
 import { leaves, sideTurn, cabinetSpace } from './cabinetSpace';
 import type { WalkPoint } from './walkPath';
 import { roomCompass } from './roomCompass';
+import type { Viewpoint } from './shareCodec';
 import { standingPoint, type Station } from './standingPoint';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -515,6 +516,27 @@ export function createModel(canvas: HTMLCanvasElement, state: State, refresh: ()
       const result=swing();
       paint();
       return result;
+    },
+    viewpoint(): Viewpoint | undefined {
+      if (spot) return { x: spot.x, z: spot.z, yaw, pitch, fov: eye.fov };
+    },
+    restoreView(view: Viewpoint) {
+      if (!spot) return false;
+      const { x, z } = view;
+      const { room, items } = state.design;
+      // Ignore a stale or obstructed camera while keeping the usable room.
+      if (items.some(item => {
+        if (item.type === 'window' || item.type === 'door') return false;
+        const box = footprint(item);
+        return x > box.x - 1 && x < box.x + box.w + 1 && z > box.y - 1 && z < box.y + box.h + 1;
+      })) return false;
+      station = { left: x / room.w, top: z / room.h };
+      spot = { x, z, yaw: view.yaw };
+      yaw = view.yaw;
+      pitch = view.pitch;
+      eye.fov = view.fov;
+      paint();
+      return true;
     },
     walkTo(point: WalkPoint, target: WalkPoint) {
       if (!spot) return;

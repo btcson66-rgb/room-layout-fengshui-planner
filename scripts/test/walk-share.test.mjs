@@ -89,3 +89,15 @@ test('wardrobe leaf travel uses front-facing clearance, following rotation', () 
   assert.equal(blocked.free, 27);
   assert.equal(blocked.remaining, -23);
 });
+test('virtual viewpoint round-trips with bounded camera fields and no other metadata', () => {
+  const design = roomExample('ping5');
+  const view = { x: 138.55, z: 67, yaw: Math.PI * 4 + 0.125, pitch: -0.4, fov: 64, label: 'PRIVATE' };
+  const data = encodeRoom({ design, finish: 1, view });
+  assert.ok(data && !data.includes('PRIVATE'));
+  const decoded = decodeRoom(data);
+  assert.deepEqual(decoded.view, { x: 138.55, z: 67, yaw: 0.125, pitch: -0.4, fov: 64 });
+  assert.equal(encodeRoom(decoded), data);
+  for (const bad of [{ x: -1 }, { z: 501 }, { pitch: 2 }, { fov: 100 }, { yaw: Infinity }])
+    assert.equal(encodeRoom({ design, finish: 1, view: { ...view, ...bad } }), null);
+  assert.equal(decodeRoom(encodeRoom({ design, finish: 0 })).view, undefined);
+});
