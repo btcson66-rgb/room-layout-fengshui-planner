@@ -4,7 +4,10 @@ import { siteUrl } from '../data/site';
  * Byline shared by every public page: the person who runs the site, linked to the About page.
  * Do not add education, job titles or experience here unless the owner supplies them.
  */
-export const SITE_AUTHOR_NAME = '賴佑齊';
+export const SITE_AUTHOR_NAME = 'Btcson Lai';
+/** What the owner said they do for work (2026-12-26). Keep it to this; no titles or years. */
+export const SITE_AUTHOR_WORK = '房屋設計、統包';
+export const SITE_AUTHOR_WORK_EN = 'home design and general contracting';
 export const SITE_AUTHOR_PATH = '/about/#author';
 export const SITE_AUTHOR_PATH_EN = '/en/about/#author';
 export const HOW_WE_CHECK_PATH = '/about/#how-we-check';

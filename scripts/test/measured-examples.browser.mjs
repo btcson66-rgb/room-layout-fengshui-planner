@@ -47,7 +47,7 @@ try {
       await page.locator('a[href*="preset=' + key + '"]').click();
       await checkScene(key);
       const report = await page.locator('.planner-report-summary').first().textContent();
-      assert(report.includes(dimensions) && report.includes('300.00 ft²'), report);
+      assert(report.includes(dimensions) && report.includes('300 sq ft'), report);
       console.log(width,key,report);
     }
     await page.close();

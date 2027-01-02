@@ -8,8 +8,8 @@ import MeasuredPlan from '../../components/MeasuredPlan.astro';
 import { en } from '../../i18n/en';
 import '../../styles/uiux-prototypes.css';
 
-const title = 'Small Bedroom Layout with Bed, Desk & Wardrobe | Measured Setups';
-const description = 'Compare measured 8x10, 9x10 and 10x10 bedroom setups with a bed, desk and wardrobe. See tradeoffs in walkway, chair and storage clearance.';
+const title = 'Small Bedroom Layout with Bed, Desk & Wardrobe | 3 Room Sizes';
+const description = 'Compare 8x10, 9x10 and 10x10 bedroom setups with a bed, desk and wardrobe. See tradeoffs in walkway, chair and storage clearance.';
 const canonical = '/en/bed-desk-wardrobe-layout/';
 const alternates = { zh: '/zh/bed-desk-wardrobe-layout/', en: '/en/bed-desk-wardrobe-layout/' };
 const siteUrl = 'https://roomfeng.win';
@@ -45,9 +45,9 @@ const relatedLinks = [
   { href: '/en/moving-furniture-size-check/', title: 'Moving furniture size check' },
 ];
 const measuredRoomCm = 304.8;
-const measuredBedCm = { x: 12, y: 24, width: 152.4, depth: 203.2 };
-const measuredWardrobeCm = { x: 232, y: 24, width: 60, depth: 121.9 };
-const measuredDeskCm = { x: 12, y: 245, width: 106.7, depth: 50.8 };
+const measuredBedCm = { x: 0, y: 0, width: 152.4, depth: 203.2 };
+const measuredWardrobeCm = { x: 243.84, y: 0, width: 60.96, depth: 121.92 };
+const measuredDeskCm = { x: 254, y: 198.1, width: 50.8, depth: 106.7 };
 const measuredBedToWardrobeGapCm = measuredWardrobeCm.x - (measuredBedCm.x + measuredBedCm.width);
 const measuredBedToWardrobeGapIn = measuredBedToWardrobeGapCm / 2.54;
 const measuredBedToWardrobeGapInDisplay = measuredBedToWardrobeGapIn.toFixed(1);
@@ -68,30 +68,30 @@ const measuredBedToWardrobeGapInDisplay = measuredBedToWardrobeGapIn.toFixed(1);
           The bed usually comes first because its size is hardest to ignore. Check whether it should run along the longest wall, sit under a window, or be centered with access on one or both sides. Then place the wardrobe where clothing access is convenient and door or drawer clearance does not collide with the bed. Finally, place the desk where the chair can move without blocking the wardrobe or the main route from the door. If you work or study daily, the desk may deserve more space than a small bedside table.
         </p>
 
-        <h2>Three measured room-size checks</h2>
+        <h2>Three room sizes, worked out</h2>
         <h3>8 × 10 ft room</h3>
-        <p>Room: <strong>96 × 120 in</strong>. Illustrative items: Full mattress 54 × 75 in, wardrobe depth 24 in, and compact desk 36 × 18 in.</p>
-        <p>Cross-room screening: <strong>96 − 54 − 24 = 18 in</strong>. That 18 in is a very tight leftover strip before actual bed-frame thickness, baseboards, door position, and chair movement. An 8×10 room may physically hold all three pieces, but placing the wardrobe directly opposite a Full bed creates a poor cross-room route. It is not a recommended walkway.</p>
+        <p>Room: <strong>96 × 120 in</strong>. Furniture: Full mattress 54 × 75 in, wardrobe depth 24 in, and compact desk 36 × 18 in.</p>
+        <p>Across the room: <strong>96 − 54 − 24 = 18 in</strong>. 18 in is too narrow to walk through comfortably. All three pieces fit on the floor, but do not put the wardrobe straight across from the bed in an 8×10 room.</p>
 
         <h3>9 × 10 ft room</h3>
-        <p>Room: <strong>108 × 120 in</strong>. Illustrative items: Queen mattress 60 × 80 in, wardrobe depth 24 in, and compact desk 40 × 18 in.</p>
-        <p>Cross-room screening: <strong>108 − 60 − 24 = 24 in</strong>. This is better than 8×10, but still tight if the same strip serves chair movement, wardrobe access, and the main entry route.</p>
+        <p>Room: <strong>108 × 120 in</strong>. Furniture: Queen mattress 60 × 80 in, wardrobe depth 24 in, and compact desk 40 × 18 in.</p>
+        <p>Across the room: <strong>108 − 60 − 24 = 24 in</strong>. 24 in is the least that lets you walk past. Use sliding wardrobe doors, and keep the desk chair out of this strip.</p>
 
         <h3>10 × 10 ft room</h3>
-        <p>Room: <strong>120 × 120 in</strong>. Illustrative items: Queen mattress 60 × 80 in, wardrobe depth 24 in, and desk 42 × 20 in.</p>
-        <p>The <strong>idealized cross-room arithmetic screen</strong> is <strong>120 − 60 − 24 = 36 in</strong>. That simple number ignores placement offsets and does not describe the exact gap drawn below. It provides a useful first screen before the real bed frame and room obstacles are included; the layout still needs to be tested against the door, window, chair zone, and wardrobe operation.</p>
+        <p>Room: <strong>120 × 120 in</strong>. Furniture: Queen mattress 60 × 80 in, wardrobe depth 24 in, and desk 42 × 20 in.</p>
+        <p>Across the room: <strong>120 − 60 − 24 = 36 in</strong> between the bed and the wardrobe. That is a comfortable path. The drawing below uses the same sizes. Check it against your bed frame, door, window and wardrobe doors.</p>
 
         <div class="measured-landing" aria-labelledby="bedroom-measured-plan-heading">
-          <header class="measured-landing-header"><div><h2 id="bedroom-measured-plan-heading">10 × 10 ft measured screening diagram</h2></div><p>This original geometry study shows one possible Queen, wardrobe, desk, and route arrangement. It is a planning study, not a universal room standard.</p></header>
+          <header class="measured-landing-header"><div><h2 id="bedroom-measured-plan-heading">10 × 10 ft plan with a queen, wardrobe and desk</h2></div><p>One way to place all three. The drawing is to scale, in centimeters.</p></header>
           <div class="measured-layout-grid">
-            <div class="measured-plan" aria-label="10 by 10 foot bedroom screening diagram with Queen bed, wardrobe, compact desk, and route">
-              <MeasuredPlan roomWidthCm={measuredRoomCm} roomLengthCm={measuredRoomCm} ariaLabel="304.8 by 304.8 centimetre room with 152.4 by 203.2 Queen bed, wardrobe, compact desk, and remaining route" furniture={[{ x: measuredBedCm.x, y: measuredBedCm.y, width: measuredBedCm.width, depth: measuredBedCm.depth, label: 'QUEEN', className: 'bed' }, { x: measuredWardrobeCm.x, y: measuredWardrobeCm.y, width: measuredWardrobeCm.width, depth: measuredWardrobeCm.depth, label: 'WARDROBE', className: 'storage' }, { x: measuredDeskCm.x, y: measuredDeskCm.y, width: measuredDeskCm.width, depth: measuredDeskCm.depth, label: 'DESK', className: 'desk' }]} route="M 200 295 L 200 220 L 200 24" />
+            <div class="measured-plan" aria-label="10 by 10 foot bedroom plan with Queen bed, wardrobe, compact desk, and route">
+              <MeasuredPlan roomWidthCm={measuredRoomCm} roomLengthCm={measuredRoomCm} ariaLabel="304.8 by 304.8 centimetre room with 152.4 by 203.2 Queen bed, wardrobe, compact desk, and remaining route" furniture={[{ x: measuredBedCm.x, y: measuredBedCm.y, width: measuredBedCm.width, depth: measuredBedCm.depth, label: 'QUEEN', className: 'bed' }, { x: measuredWardrobeCm.x, y: measuredWardrobeCm.y, width: measuredWardrobeCm.width, depth: measuredWardrobeCm.depth, label: 'WARDROBE', className: 'storage' }, { x: measuredDeskCm.x, y: measuredDeskCm.y, width: measuredDeskCm.width, depth: measuredDeskCm.depth, label: 'DESK', className: 'desk' }]} route="M 200 295 L 200 20" />
             </div>
-            <div class="measured-facts" data-bed-to-wardrobe-gap-cm={measuredBedToWardrobeGapCm} data-bed-to-wardrobe-gap-in={measuredBedToWardrobeGapInDisplay}><dl><dt>Room</dt><dd>120 × 120 in</dd><dt>Queen mattress</dt><dd>60 × 80 in</dd><dt>Wardrobe depth</dt><dd>24 in</dd><dt>Idealized arithmetic screen</dt><dd>36 in before placement offsets</dd><dt>Actual bed-to-wardrobe gap</dt><dd>≈ {measuredBedToWardrobeGapInDisplay} in ({measuredBedToWardrobeGapCm.toFixed(1)} cm)</dd></dl><div class="measured-check"><strong>Check this first</strong><span>The 36 in value is a simple mathematical screen; this SVG is one actual placement example with an approximately {measuredBedToWardrobeGapInDisplay} in bed-to-wardrobe gap. Check the actual bed frame, baseboards, door swing, window, wardrobe operation, and desk/chair zone. Mathematical fit ≠ usable layout clearance.</span></div></div>
+            <div class="measured-facts" data-bed-to-wardrobe-gap-cm={measuredBedToWardrobeGapCm} data-bed-to-wardrobe-gap-in={measuredBedToWardrobeGapInDisplay}><dl><dt>Room</dt><dd>120 × 120 in</dd><dt>Queen mattress</dt><dd>60 × 80 in</dd><dt>Wardrobe depth</dt><dd>24 in</dd><dt>Bed to wardrobe</dt><dd>≈ {measuredBedToWardrobeGapInDisplay} in ({measuredBedToWardrobeGapCm.toFixed(1)} cm)</dd></dl><div class="measured-check"><strong>Check this first</strong><span>With the bed and the wardrobe against opposite walls, 36 in is left between them. The desk stands on the wardrobe wall with at least 40 in in front of it for the chair. Draw your own door and window before you copy this.</span></div></div>
           </div>
         </div>
 
-        <p><strong>Important:</strong> mattress dimensions are not necessarily bed-frame dimensions. Actual frames can be larger. These examples are planning studies, not universal room standards.</p>
+        <p><strong>Important:</strong> mattress dimensions are not necessarily bed-frame dimensions. Actual frames can be larger. These are examples, not rules.</p>
 
         <h2>Clearance tips for the three-piece layout</h2>
         <p>

@@ -160,4 +160,6 @@ export interface PlannerOptions {
   strings: PlannerStrings;
   fengShui: boolean;
   storageKey?: string;
+  /** Unit of a new, empty-draft plan. Saved and shared plans keep their own. */
+  defaultUnit?: Unit;
 }

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 468" role="img" aria-labelledby="title desc" font-family="sans-serif">
+  <title id="title">門的四個寬度</title>
+  <desc id="desc">由上往下看關著的門，單位公分。由寬到窄是牆洞 93、門框外緣 90、門框內側 80、門片 79.5。</desc>
+  <rect width="640" height="468" rx="20" fill="#f7f4eb"/>
+  <text x="26" y="48" font-size="28" font-weight="700" text-anchor="start" fill="#245b42">同一扇門，四個寬度</text>
+  <rect x="26" y="80" width="70.8" height="62" rx="0" fill="#33443b"/>
+  <rect x="543.2" y="80" width="70.8" height="62" rx="0" fill="#33443b"/>
+  <text x="61.4" y="120" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">牆</text>
+  <text x="578.6" y="120" font-size="26" font-weight="700" text-anchor="middle" fill="#fff">牆</text>
+  <rect x="104" y="76" width="24" height="70" rx="0" fill="#cfb893" stroke="#33443b" stroke-width="3"/>
+  <rect x="512" y="76" width="24" height="70" rx="0" fill="#cfb893" stroke="#33443b" stroke-width="3"/>
+  <rect x="129.2" y="98" width="381.6" height="24" rx="0" fill="#ecebe3" stroke="#33443b" stroke-width="3"/>
+  <text x="320" y="88" font-size="24" font-weight="700" text-anchor="middle" fill="#26352e">門片（關著）</text>
+  <path d="M129.2 148V222M510.8 148V222" stroke="#b9b29f" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M129.2 212H510.8M129.2 203v18M510.8 203v18" stroke="#54615a" stroke-width="3" fill="none"/>
+  <text x="320" y="200" font-size="27" font-weight="700" text-anchor="middle" fill="#54615a">門片 79.5</text>
+  <path d="M128 222V284M512 222V284" stroke="#b9b29f" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M128 274H512M128 265v18M512 265v18" stroke="#245b42" stroke-width="3" fill="none"/>
+  <text x="320" y="262" font-size="27" font-weight="700" text-anchor="middle" fill="#245b42">門框內側 80</text>
+  <path d="M104 284V346M536 284V346" stroke="#b9b29f" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M104 336H536M104 327v18M536 327v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="320" y="324" font-size="27" font-weight="700" text-anchor="middle" fill="#8a6410">門框外緣 90</text>
+  <path d="M96.8 346V408M543.2 346V408" stroke="#b9b29f" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M96.8 398H543.2M96.8 389v18M543.2 389v18" stroke="#913835" stroke-width="3" fill="none"/>
+  <text x="320" y="386" font-size="27" font-weight="700" text-anchor="middle" fill="#913835">牆洞 93</text>
+  <text x="26" y="446" font-size="24" font-weight="400" text-anchor="start" fill="#54615a">單位：公分。門框每邊 5、填縫每邊 1.5 是假設</text>
+</svg>

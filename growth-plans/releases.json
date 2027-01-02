@@ -96,5 +96,21 @@
       "/zh/blog/new-year-home-decoration-guide/"
     ],
     "removedRoutes": []
+  },
+  {
+    "id": "author-experience-w1",
+    "kind": "tools",
+    "appliedOn": "2027-01-01",
+    "previousBuildPages": 206,
+    "previousSitemapUrls": 176,
+    "addedRoutes": [
+      "/zh/blog/renovation-trade-order-guide/",
+      "/zh/blog/ceiling-height-beam-aircon-guide/",
+      "/zh/blog/door-size-measuring-guide/"
+    ],
+    "removedRoutes": [
+      "/zh/bed-door-fix-selector/",
+      "/zh/desk-door-fix-check/"
+    ]
   }
 ]

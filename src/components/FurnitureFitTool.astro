@@ -15,7 +15,7 @@ const copy = en ? {
   unit: 'Unit', roomWidth: 'Room width', roomLength: 'Room length', furnitureWidth: 'Furniture width', furnitureDepth: 'Furniture depth', furnitureType: 'Furniture type',
   clearance: 'Requested clearance (optional)', left: 'Left', right: 'Right', front: 'Front', back: 'Back', calculate: 'Calculate Fit / Clearance',
   diagramLabel: 'Furniture fit diagram drawn to the entered dimensions', trySize: 'TRY THIS SIZE', tryHeading: 'Start with a labelled measured size', load: 'Load into checker', planner: 'Try this size in Planner',
-  physical: 'Physical fit', requested: 'Requested clearance', available: 'Available orientation', none: 'None', note: 'Orientation results compare the room plane and entered footprint only. Check door width, turns, stairs, fire access, and on-site tolerance separately.',
+  physical: 'Physical fit', requested: 'Requested clearance', available: 'Suggested direction', none: 'None', note: 'Orientation results compare the room plane and entered footprint only. Check door width, turns, stairs, fire access, and on-site tolerance separately.',
   invalid: 'Enter positive room and furniture dimensions; clearances cannot be negative.', exact: 'Open this exact configuration in Room Planner',
   furniture: { bed: 'Bed', sofa: 'Sofa', desk: 'Desk', wardrobe: 'Wardrobe', custom: 'Custom furniture' },
   presets: [
@@ -24,13 +24,13 @@ const copy = en ? {
     { id: 'studio-sofa-preset', title: '300 × 300 cm room · Sofa 180 × 85 cm', description: 'Check sofa depth and the entry route.', type: 'sofa' as const, width: 180, depth: 85, itemLabel: 'Sofa', source: 'furniture-fit-checker:studio-sofa' },
   ],
 } : {
-  eyebrow: 'MEASURED FIT CHECK', heading: '輸入房間與家具外框，直接看 Fit / Clearance',
+  eyebrow: '量好尺寸再檢查', heading: '看放不放得下、空間夠不夠',
   intro: '這裡只做幾何初檢：先確認家具本體能不能放進房間，再看你要求的左右、前後淨空是否也保留。結果不是安全、搬運或建築認證。',
   dimensions: '房間與家具尺寸', unit: '單位', roomWidth: '房間寬', roomLength: '房間長', furnitureWidth: '家具寬', furnitureDepth: '家具深', furnitureType: '家具類型',
-  clearance: '想保留的淨空（可選）', left: '左側', right: '右側', front: '前方', back: '後方', calculate: '計算 Fit / Clearance',
-  diagramLabel: '依實際尺寸比例繪製的家具適配圖', trySize: '試試這個尺寸', tryHeading: '先用一組有標示的尺寸', load: '載入到檢查器', planner: '在 Planner 試這個尺寸',
-  physical: '本體適配', requested: '要求淨空', available: '可用方向', none: '無', note: '方向結果只比較房間平面與你輸入的外框；門寬、轉角、樓梯、消防與現場誤差仍需另外核對。',
-  invalid: '請輸入有效的正數房間、家具尺寸；淨空不可小於 0。', exact: '把這組尺寸帶入 Room Planner',
+  clearance: '想保留的淨空（可選）', left: '左側', right: '右側', front: '前方', back: '後方', calculate: '計算',
+  diagramLabel: '依實際尺寸比例繪製的家具適配圖', trySize: '試試這個尺寸', tryHeading: '先用一組有標示的尺寸', load: '載入到檢查器', planner: '用這個尺寸畫平面圖',
+  physical: '本體適配', requested: '要求淨空', available: '建議方向', none: '無', note: '方向結果只比較房間平面與你輸入的外框；門寬、轉角、樓梯、消防與現場誤差仍需另外核對。',
+  invalid: '請輸入有效的正數房間、家具尺寸；淨空不可小於 0。', exact: '帶到房間家具配置工具畫出來',
   furniture: { bed: '床', sofa: '沙發', desk: '書桌', wardrobe: '衣櫃', custom: '自訂家具' },
   presets: [
     { id: 'single-bed-preset', title: '300 × 300 房間 · 單人床 105 × 188 cm', description: '檢查床邊走道與桌前空間。', type: 'bed' as const, width: 105, depth: 188, itemLabel: '單人床', source: 'furniture-fit-checker:single-bed' },
@@ -73,9 +73,10 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
   {!en && <fieldset>
     <legend>搬運路線初篩（公分，選填）</legend>
     <div class="fit-form-grid">
+      <label>家具高<input type="number" min="1" step="any" data-route-height /></label>
       {['門框淨寬','電梯開口','樓梯最窄處'].map(name => <label>{name}<input type="number" min="1" step="any" data-route-width /></label>)}
     </div>
-    <p>以家具平放時的短邊對照直線淨寬。另量包裝、門高、轎廂深度與樓梯平台，寬度足夠仍可能無法轉彎。</p>
+    <p>先填家具高。算法是拿家具最短的一邊對照門寬，所以床墊、桌板可以立起來算。另外量包裝、門高、電梯深度與樓梯平台，寬度夠仍可能轉不過去。</p>
   </fieldset>}
   <div class="furniture-fit-result" data-fit-result aria-live="polite"></div>
   <div class="furniture-fit-diagram" data-fit-diagram aria-label={copy.diagramLabel}></div>
@@ -114,9 +115,9 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
     const isEnglish = root.dataset.fitLocale === 'en';
     const labels = isEnglish ? { bed: 'Bed', sofa: 'Sofa', desk: 'Desk', wardrobe: 'Wardrobe', custom: 'Custom furniture' } : { bed: '床', sofa: '沙發', desk: '書桌', wardrobe: '衣櫃', custom: '自訂家具' };
     const copy = isEnglish ? {
-      pass: 'PASS', fail: 'FAIL', available: 'Available orientation', none: 'None', physical: 'Physical fit', requested: 'Requested clearance', note: 'Orientation results compare the room plane and entered footprint only. Check door width, turns, stairs, fire access, and on-site tolerance separately.', invalid: 'Enter positive room and furniture dimensions; clearances cannot be negative.', exact: 'Open this exact configuration in Room Planner', room: 'room', furniture: 'furniture', clearance: 'requested clearance',
+      pass: 'PASS', fail: 'FAIL', available: 'Suggested direction', none: 'None', physical: 'Physical fit', requested: 'Requested clearance', note: 'Orientation results compare the room plane and entered footprint only. Check door width, turns, stairs, fire access, and on-site tolerance separately.', invalid: 'Enter positive room and furniture dimensions; clearances cannot be negative.', exact: 'Open this exact configuration in Room Planner', room: 'room', furniture: 'furniture', clearance: 'requested clearance',
     } : {
-      pass: '放得下', fail: '放不下', available: '可用方向', none: '無', physical: '本體適配', requested: '要求淨空', note: '方向結果只比較房間平面與你輸入的外框；門寬、轉角、樓梯、消防與現場誤差仍需另外核對。', invalid: '請輸入有效的正數房間、家具尺寸；淨空不可小於 0。', exact: '把這組尺寸帶入 Room Planner', room: '房間', furniture: '家具', clearance: '要求淨空',
+      pass: '放得下', fail: '放不下', available: '建議方向', none: '無', physical: '本體適配', requested: '要求淨空', note: '方向結果只比較房間平面與你輸入的外框；門寬、轉角、樓梯、消防與現場誤差仍需另外核對。', invalid: '請輸入有效的正數房間、家具尺寸；淨空不可小於 0。', exact: '帶到房間家具配置工具畫出來', room: '房間', furniture: '家具', clearance: '要求淨空',
     };
     const status = (pass: boolean): string => `<strong class="fit-status ${pass ? 'is-pass' : 'is-fail'}">${pass ? copy.pass : copy.fail}</strong>`;
     const displayValue = (value: number): string => String(Math.round(value * 1000000) / 1000000);
@@ -154,7 +155,8 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
       if (result) result.innerHTML = `<div class="fit-result-summary"><div><span>${copy.physical}</span>${status(fit.physicalFit)}</div><div><span>${copy.requested}</span>${status(fit.requestedClearanceFit)}</div><div><span>${copy.available}</span><strong>${fit.recommendedRotation === null ? copy.none : `${fit.recommendedRotation}°`}</strong></div></div><ul class="fit-orientation-list">${orientations}</ul><p class="planner-muted">${copy.note}</p>`;
       renderDiagram(input, fit.recommendedRotation);
       if (result && !isEnglish) {
-        const short = Math.min(input.furnitureWidthCm, input.furnitureDepthCm);
+        const height = root.querySelector<HTMLInputElement>('[data-route-height]')?.valueAsNumber ?? NaN;
+        const short = Math.min(input.furnitureWidthCm, input.furnitureDepthCm, height);
         const placed = getFurnitureFitPlacement(input, fit.recommendedRotation);
         function gauge(label: string, used: number, available: number) {
           const row = document.createElement('div');
@@ -171,7 +173,7 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
         gauge('房間左右合計', placed.widthCm, input.roomWidthCm);
         gauge('房間前後合計', placed.depthCm, input.roomLengthCm);
         root.querySelectorAll<HTMLInputElement>('[data-route-width]').forEach(field => {
-          if (field.valueAsNumber > 0) gauge(field.parentElement?.textContent ?? '', short, field.valueAsNumber);
+          if (field.valueAsNumber > 0 && height > 0) gauge(field.parentElement?.textContent ?? '', short, field.valueAsNumber);
         });
       }
       const itemType = (type?.value ?? 'custom') as 'bed' | 'sofa' | 'desk' | 'wardrobe' | 'custom';
@@ -183,7 +185,7 @@ const handoffHref = en ? '/en/room-layout-planner/?rf_quick_handoff=1' : '/zh/ro
     type?.addEventListener('change', calculate);
     form?.addEventListener('submit', (event) => { event.preventDefault(); calculate(); result?.scrollIntoView({ block: 'nearest' }); });
     inputs.forEach((input) => input.addEventListener('change', calculate));
-    root.querySelectorAll('[data-route-width]').forEach(field => field.addEventListener('input', calculate));
+    root.querySelectorAll('[data-route-width], [data-route-height]').forEach(field => field.addEventListener('input', calculate));
     root.querySelectorAll<HTMLButtonElement>('[data-fit-preset]').forEach((button) => button.addEventListener('click', () => { const selectedUnit = (unit?.value ?? 'cm') as FurnitureFitUnit; ['roomWidth', 'roomLength', 'furnitureWidth', 'furnitureDepth'].forEach((name) => { const source = name === 'roomWidth' ? button.dataset.roomWidth : name === 'roomLength' ? button.dataset.roomLength : name === 'furnitureWidth' ? button.dataset.furnitureWidth : button.dataset.furnitureDepth; const input = getInput(name); if (input && source) input.value = displayValue(fromFurnitureFitCm(Number(source), selectedUnit)); }); if (type && button.dataset.furnitureType) type.value = button.dataset.furnitureType; calculate(); result?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }));
     markStaleOnEdit(form, result);
     calculate();

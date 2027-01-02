@@ -86,7 +86,7 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
   const mattressLength = input.shared ? 190 : 188;
   const frameWidth = mattressWidth + 6;
   const frameLength = mattressLength + 6;
-  const deskZone = input.needsDesk ? { w: 100, h: 120 } : undefined;
+  const deskZone = input.needsDesk ? { w: 100, h: 135 } : undefined;
   const seatedHeadTop = Math.round(input.userHeight * 0.52 + 45);
   const loftDeskHeadroom = 145 - seatedHeadTop;
 
@@ -117,6 +117,7 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
   const bunkZone = { w: 175, h: 206 };
   const bunkFloorFits = fitsRectangle(input.roomWidth, input.roomLength, bunkZone);
   const bunkTopClearance = input.ceilingHeight - 155;
+  const bunkCanSitUp = bunkTopClearance >= 105;
   const bunkVerticalFits = bunkTopClearance >= 75 && input.shared;
 
   const results: StorageBedResult[] = [
@@ -124,7 +125,7 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
       id: 'drawer',
       name: '抽屜床',
       bedSize: `${mattressWidth} × ${mattressLength} 公分床墊；試算床架 ${frameWidth} × ${frameLength} 公分`,
-      minimumClearance: `床架加單側抽屜操作區約 ${frameWidth + 70} × ${frameLength} 公分${input.needsDesk ? '，另以 100 × 120 公分桌椅操作區一起排入房間' : ''}。`,
+      minimumClearance: `床架加單側抽屜操作區約 ${frameWidth + 70} × ${frameLength} 公分${input.needsDesk ? '，另以 100 × 135 公分桌椅操作區一起排入房間' : ''}。`,
       openingEnvelope: '本次以抽屜完全拉出 60 公分，再加 10 公分手部餘量試算；真正需要的不是弧形半徑，而是直線抽拉深度。',
       reason: drawerFits ? '地面尺寸可排入房間，且不受天花板高度影響。' : '抽屜全開操作區與其他需求無法一起排入目前房間。',
       notSuitable: '床側緊貼牆、床邊有固定櫃，或商品抽屜深度超過試算的 60 公分時不適用。',
@@ -134,7 +135,7 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
       id: 'side-lift',
       name: '側掀床',
       bedSize: `${mattressWidth} × ${mattressLength} 公分床墊；試算床架 ${frameWidth} × ${frameLength} 公分`,
-      minimumClearance: `床架加可操作長側約 ${frameWidth + 60} × ${frameLength} 公分${input.needsDesk ? '，並另排 100 × 120 公分桌椅區' : ''}。`,
+      minimumClearance: `床架加可操作長側約 ${frameWidth + 60} × ${frameLength} 公分${input.needsDesk ? '，並另排 100 × 135 公分桌椅區' : ''}。`,
       openingEnvelope: `承板以長邊為軸掀起，迴旋半徑約等於床寬 ${mattressWidth} 公分；實際最高點依五金限制角度、床墊厚度與床箱高度而變。`,
       reason: reasonFor('可保留一側 60 公分站立操作區，側掀方向有選擇空間。', [!sideFits && '無法同時容納床架、長側站立區與其他需求。', tooLow(190)]),
       notSuitable: '只有床尾能站立、兩側都被牆或櫃夾住，或使用者難以從長側抬起床板時不適用。',
@@ -144,7 +145,7 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
       id: 'top-lift',
       name: '上掀床',
       bedSize: `${mattressWidth} × ${mattressLength} 公分床墊；試算床架 ${frameWidth} × ${frameLength} 公分`,
-      minimumClearance: `床架加床尾站立區約 ${frameWidth} × ${frameLength + 60} 公分${input.needsDesk ? '，並另排 100 × 120 公分桌椅區' : ''}。`,
+      minimumClearance: `床架加床尾站立區約 ${frameWidth} × ${frameLength + 60} 公分${input.needsDesk ? '，並另排 100 × 135 公分桌椅區' : ''}。`,
       openingEnvelope: `承板以床頭短邊為軸，迴旋半徑約等於床長 ${mattressLength} 公分；實際掀起角度通常由五金限制，務必查商品開啟圖的最高點。`,
       reason: reasonFor('床尾可保留 60 公分操作區，床側不必預留抽屜全開深度。', [!topFits && '床尾操作區與其他家具無法一起排入目前房間。', tooLow(195)]),
       notSuitable: '床尾緊鄰牆、矮櫃或書桌，或天花板有低樑且商品未標最高點時不適用。',
@@ -176,14 +177,14 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
       bedSize: '以兩張 90 × 190 公分床墊、床架約 105 × 200 公分試算',
       minimumClearance: `含梯側操作區約 175 × 206 公分；上舖床面假設高 155 公分，床面到天花板約 ${bunkTopClearance} 公分。`,
       openingEnvelope: '沒有掀床弧線；梯子與上下床動作以床側 70 公分操作區試算。',
-      reason: reasonFor('兩人共用且上舖床面到天花板達 75 公分初篩值。', [
+      reason: reasonFor(bunkCanSitUp ? '兩人共用，天花板也夠高。' : '躺得下，但在上舖坐直可能會碰到天花板。', [
         !input.shared && '單人使用不需要用上下舖換取第二個睡眠位。',
         !bunkFloorFits && `房間地面排不下含梯側操作區的 ${bunkZone.w} × ${bunkZone.h} 公分。`,
         bunkTopClearance < 75 && '上舖床面到天花板不足 75 公分。',
       ]),
       notSuitable: '只有一人使用、樓高不足、使用者不適合攀爬，或無法固定防傾倒時不適用。',
       alternative: '兩人共用可比較雙人掀床；需要書桌時改看兩張單人床或符合使用者身高的高架床。',
-    }, bunkFloorFits, bunkVerticalFits, input.shared ? 24 : -8),
+    }, bunkFloorFits, bunkVerticalFits, input.shared ? (bunkCanSitUp ? 24 : 0) : -8),
   ];
 
   return {
@@ -192,7 +193,7 @@ export function rankStorageBeds(input: StorageBedInput): StorageBedSelection {
     assumptions: [
       '單人試算採台灣常見 3.5 × 6.2 尺名義床墊約 105 × 188 公分；兩人試算採 5 × 6.2 尺約 150 × 190 公分。',
       '床架外尺寸暫以床墊四周合計增加 6 公分估算；厚床頭、軟包邊與特殊五金可能更大。',
-      '書桌需求以桌面 100 × 60 公分加椅後 60 公分，合計 100 × 120 公分操作區試算。',
+      '書桌需求以桌面 100 × 60 公分加椅後 75 公分，合計 100 × 135 公分操作區試算。',
     ],
   };
 }

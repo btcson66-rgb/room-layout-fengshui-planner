@@ -29,9 +29,9 @@ const presetLabels: Record<PlannerPreset, string> = {
   living: '客廳範例',
 };
 
-const { preset, text, label, heading = '在 Room Planner 裡實際試一次' } = Astro.props;
+const { preset, text, label, heading = '用你家的尺寸畫一次' } = Astro.props;
 const plannerHref = preset ? `/zh/room-layout-planner/?preset=${preset}` : '/zh/room-layout-planner/';
-const primaryLabel = label ?? (preset ? `載入${presetLabels[preset]}到 Room Planner` : '開啟 Room Planner');
+const primaryLabel = label ?? (preset ? `載入${presetLabels[preset]}` : '開啟房間家具配置工具');
 ---
 
 <aside class="planner-cta" aria-labelledby="planner-cta-heading">

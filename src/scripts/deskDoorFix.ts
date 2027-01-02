@@ -427,7 +427,10 @@ export function analyzeDeskDoor(input: DeskDoorInput): DeskDoorAnalysis {
   const windowMovement = currentWindow.relation === 'front' || currentWindow.relation === 'back'
     ? buildMovement(input, (candidate) => {
         const relation = windowStatus(candidate).relation;
-        return relation !== 'front' && relation !== 'back';
+        const candidateActivity = activityRect(candidate);
+        return relation !== 'front' && relation !== 'back'
+          && !doorPathStatus(candidateActivity, candidate).pathIntersects
+          && !backStatus(candidateActivity, candidate).toDoorOrWalkway;
       })
     : null;
 

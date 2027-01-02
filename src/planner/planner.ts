@@ -407,10 +407,23 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
   const exampleMode = handoff || (preset && /\/(zh|en)\/room-layout-planner\//.test(location.pathname));
   const storageKey = exampleMode ? baseKey + ':example:' + key : baseKey;
   const opened = handoff?.design ?? preset;
+  const freshDesign = () => {
+    const design = defaultDesign(strings.furniture);
+    if (options.defaultUnit === 'ft') {
+      // 12 × 10 ft reads better than 11.81 × 9.84 ft. Keep the bed and desk against their walls.
+      const room = { w: 365.76, h: 304.8, unit: 'ft' as const };
+      for (const item of design.items) {
+        if (item.id === 'bed-default') item.x += room.w - design.room.w;
+        if (item.id === 'bed-default' || item.id === 'desk-default') item.y += room.h - design.room.h;
+      }
+      design.room = room;
+    }
+    return design;
+  };
   // Designs that can be replaced without asking: nothing in them was drawn by the visitor.
-  const untouched = [defaultDesign(strings.furniture), ...Object.values(templateDesigns(strings.furniture)), ...(opened && handoff?.fresh !== false ? [cloneDesign(opened)] : [])];
+  const untouched = [defaultDesign(strings.furniture), freshDesign(), ...Object.values(templateDesigns(strings.furniture)), ...(opened && handoff?.fresh !== false ? [cloneDesign(opened)] : [])];
   const state: PlannerState = {
-    design: opened ?? storedDesign(storageKey) ?? defaultDesign(strings.furniture),
+    design: opened ?? storedDesign(storageKey) ?? freshDesign(),
     selectedId: null,
     dragging: null,
     resizing: null,
@@ -617,7 +630,7 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
       renderEmptyHint(svg, state.design.room, strings.emptyHint ?? strings.navigation.furniture);
     }
     areaLine.textContent = `${strings.area}: ${formatArea(state.design.room.w, state.design.room.h, state.design.room.unit)}`;
-    if (updateTools) areaLine.textContent += ' · 約 ' + (state.design.room.w * state.design.room.h * 0.00003025).toFixed(2) + ' 坪';
+    if (updateTools) areaLine.textContent += '，約 ' + (state.design.room.w * state.design.room.h * 0.00003025).toFixed(2) + ' 坪';
     renderReportPreview(reportPreview, state, strings);
     renderReportPreview(drawerReport, state, strings);
     renderSelection();
@@ -853,7 +866,7 @@ export function initPlanner(container: HTMLElement, options: PlannerOptions): vo
     clearButton.addEventListener('click', () => {
       if (window.confirm(strings.confirmClear)) {
         try { localStorage.removeItem(storageKey); } catch { /* Keep editing in memory. */ }
-        state.design = defaultDesign(strings.furniture);
+        state.design = freshDesign();
         state.selectedId = null;
         renderControls();
         rerender();

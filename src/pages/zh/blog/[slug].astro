@@ -1,5 +1,5 @@
 ---
-import { HOW_WE_CHECK_PATH, SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, siteAuthorSchema, sitePublisherSchema } from '../../../lib/articleSchema';
+import { HOW_WE_CHECK_PATH, SITE_AUTHOR_NAME, SITE_AUTHOR_PATH, SITE_AUTHOR_WORK, siteAuthorSchema, sitePublisherSchema } from '../../../lib/articleSchema';
 import { getCollection, render } from 'astro:content';
 import guides from '../../../data/roomGuides.json';
 import EntrySightline from '../../../components/EntrySightline.astro';
@@ -12,6 +12,8 @@ import RelatedLinks from '../../../components/RelatedLinks.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import PlannerCta from '../../../components/PlannerCta.astro';
 import { hubContent } from '../../../data/hubs';
+import BedDoorFixTool from '../../../components/BedDoorFixTool.astro';
+import DeskDoorFixTool from '../../../components/DeskDoorFixTool.astro';
 import WardrobeClearance from '../../../components/WardrobeClearance.astro';
 import { isReviewReadyBlogSlug } from '../../../data/contentQuality.mjs';
 import { categoryMeta, formatDate, siteUrl } from '../../../data/site';
@@ -65,8 +67,6 @@ const TOOL_TITLES: Record<string, string> = {
   '/zh/room-size-layout-templates/': '房型配置範本',
   '/zh/storage-bed-selector/': '收納床選擇器',
   '/zh/desk-placement-feng-shui/': '書桌位置風水',
-  '/zh/bed-door-fix-selector/': '床對門化解選擇器',
-  '/zh/desk-door-fix-check/': '書桌對門化解檢查',
   '/zh/blog/mirror-facing-bed-bedroom/#三個站位測試鏡子到底照到哪裡': '鏡子對床風水',
   '/zh/blog/': '房間規劃文章',
 };
@@ -106,7 +106,7 @@ if (relatedPostLinks.length < 3) {
 // 有平面圖的文章才放大張的 Room Planner 入口：那些尺寸搬進工具就能用。
 // 其他文章的工具入口在「延伸閱讀」的 relatedTools，不重複放。preset 用分類對應到最接近的房型範例，
 // CTA 文案則依 tag/標題裡真正出現的家具決定，避免千篇一律的「開啟工具」。
-const plannerPreset = hubContent[post.data.category]?.plannerPreset ?? 'studio';
+const plannerPreset = hubContent[post.data.category]?.plannerPreset;
 const ctaSubjects = [
   { pattern: /床|寢具|睡/, label: '床' },
   { pattern: /書桌|工作|辦公|螢幕/, label: '書桌' },
@@ -120,7 +120,7 @@ const ctaSubjects = [
 const ctaHaystack = [post.data.title, post.data.description, ...post.data.tags].join(' ');
 const ctaMatched = ctaSubjects.filter((subject) => subject.pattern.test(ctaHaystack)).map((subject) => subject.label);
 const ctaItems = (ctaMatched.length > 0 ? ctaMatched : ['床', '書桌', '門片開啟範圍']).slice(0, 3);
-const plannerCtaText = `照這篇量到的尺寸，用 Room Planner 把${ctaItems.join('、')}的位置畫進平面圖，工具會即時檢查走道寬度、門口是否被擋住${post.data.category === 'bedroom' || post.data.category === 'feng-shui' ? '，並列出床對門、鏡子對床等格局提醒' : ''}。`;
+const plannerCtaText = `照這篇量到的尺寸，用房間家具配置工具把${ctaItems.join('、')}的位置畫進平面圖，它會即時檢查走道寬度、門口是否被擋住${post.data.category === 'bedroom' || post.data.category === 'feng-shui' ? '，並列出床對門、鏡子對床等格局提醒' : ''}。`;
 
 const relatedLinks = [
   ...post.data.relatedTools
@@ -196,13 +196,13 @@ if (faqMatches.length > 0) {
       <header class="card article-meta">
         <p><a href="/zh/blog/">文章</a> / <a href={`/zh/category/${post.data.category}/`}>{category?.title ?? post.data.category}</a></p>
         <h1 class="guide-title" id={titleHeading.slug}>{guide || doorGuide ? post.data.title : titleHeading.text}</h1>
-        <p class="lead">{post.data.description}</p>
-        {guide && image && <RoomGuide guide={guide} image={image} />}
         <p class="byline">
-          作者：<a rel="author" href={SITE_AUTHOR_PATH}>{SITE_AUTHOR_NAME}</a>（<a href={HOW_WE_CHECK_PATH}>數字怎麼核對</a>） ·
+          作者：<a rel="author" href={SITE_AUTHOR_PATH}>{SITE_AUTHOR_NAME}</a>，{SITE_AUTHOR_WORK}（<a href={HOW_WE_CHECK_PATH}>數字怎麼核對</a>） ·
           發布時間：<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> ·
           更新時間：<time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time>
         </p>
+        <p class="lead">{post.data.description}</p>
+        {guide && image && <RoomGuide guide={guide} image={image} />}
         <p class="tag-list">{post.data.tags.map((tag: string) => <span>{tag}</span>)}</p>
       </header>
 
@@ -223,6 +223,8 @@ if (faqMatches.length > 0) {
         )}
       </div>
 
+      {post.id === 'bed-facing-door-feng-shui' && <BedDoorFixTool />}
+      {post.id === 'desk-facing-door-layout' && <DeskDoorFixTool />}
       <FieldPhotos slug={post.id} />
       {articlePlans.length > 0 && <PlannerCta preset={plannerPreset} text={plannerCtaText} />}
 
@@ -278,6 +280,7 @@ if (faqMatches.length > 0) {
     display: block;
     width: 100%;
     max-width: 100%;
+    margin-block: var(--space-4);
     overflow-x: auto;
     border-collapse: collapse;
     -webkit-overflow-scrolling: touch;

@@ -60,7 +60,8 @@ export function validateSides(width: number, length: number): string {
   if (![width, length].every(Number.isFinite)) return 'Enter a number in every box.';
   if (Math.min(width, length) < 3 || Math.max(width, length) > 150) return 'Keep each side between 3 and 150 feet.';
   const area = width * length;
-  return area < MIN_SQFT || area > MAX_SQFT ? `Keep the area between ${MIN_SQFT} and ${MAX_SQFT.toLocaleString('en-US')} square feet.` : '';
+  // Sides are rounded to the nearest inch or so, which can push an exact 5,000 slightly over.
+  return area < MIN_SQFT - 1 || area > MAX_SQFT + 15 ? `Keep the area between ${MIN_SQFT} and ${MAX_SQFT.toLocaleString('en-US')} square feet.` : '';
 }
 
 export const planRoom = (width: number, length: number): PingLayout => planPing(width * CM_PER_FT, length * CM_PER_FT, US_SPEC);

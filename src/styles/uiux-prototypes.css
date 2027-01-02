@@ -16,9 +16,9 @@
 .measured-furniture.storage rect { fill: #ecebe3; stroke: var(--color-accent); }
 .measured-zone rect { fill: rgba(82, 106, 93, .04); stroke: var(--color-border); stroke-width: 1.5; stroke-dasharray: 8 6; }
 .measured-route { fill: none; stroke: var(--color-primary); stroke-width: 5; stroke-dasharray: 14 10; }
-.measured-plan-svg text { fill: var(--color-text); font: 700 12px var(--font-sans); }
-.measured-plan-svg .measured-dimension-label { fill: var(--color-primary-strong); font-size: 14px; }
-.measured-plan-svg .measured-furniture-size { fill: var(--color-muted); font-size: 10px; }
+.measured-plan-svg text { fill: var(--color-text); font: 700 var(--plan-font, 12px) var(--font-sans); }
+.measured-plan-svg .measured-dimension-label { fill: var(--color-primary-strong); }
+.measured-plan-svg .measured-furniture-size { fill: var(--color-muted); font-size: calc(var(--plan-font, 12px) * 0.84); }
 .measured-facts { display: grid; gap: var(--space-3); }
 .measured-facts dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem .9rem; margin: 0; }
 .measured-facts dt { color: var(--color-muted); font-size: var(--text-sm); }

@@ -140,8 +140,8 @@ test('the walkway note follows a walk from the door, not a straight strip', () =
 });
 test('the check list and the closest-gap summary agree on the default room', () => {
   const design = defaultDesign(labels);
-  assert.equal(closestGap(design).distance, 30);
-  assert.ok(ids(design).includes('gap'));
+  assert.ok(closestGap(design).distance >= 60);
+  assert.deepEqual(ids(design), []);
 });
 
 // T14

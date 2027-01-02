@@ -194,7 +194,7 @@ async function inspectLocalization(page, locale, route) {
       forbiddenFound: forbidden.filter((item) => haystack.includes(item)),
       faqExpected: currentLocale === 'en' ? 'Frequently asked questions' : '常見問題',
       relatedExpected: currentLocale === 'en' ? 'Related pages' : '相關頁面',
-      fitExpected: currentLocale === 'en' ? ['Physical fit', 'Requested clearance'] : ['本體適配', '要求淨空', '把這組尺寸帶入 Room Planner', '在 Planner 試這個尺寸'],
+      fitExpected: currentLocale === 'en' ? ['Physical fit', 'Requested clearance'] : ['本體適配', '要求淨空', '帶到房間家具配置工具畫出來', '用這個尺寸畫平面圖'],
       fitText: fit,
       pass: (currentLocale === 'en' ? !forbidden.filter((item) => haystack.includes(item)).length : !forbidden.filter((item) => haystack.includes(item)).length),
     };

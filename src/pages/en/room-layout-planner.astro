@@ -42,7 +42,7 @@ const faqItems = [
   },
   {
     q: 'Does the English planner include feng shui checks?',
-    a: 'No. The English tool shows structural checks only: room bounds, blocked door clearance, and narrow walkway warnings.',
+    a: 'No. The English tool checks the layout only: room bounds, blocked door clearance, and narrow walkway warnings.',
   },
 ];
 const relatedLinks = [
@@ -111,7 +111,7 @@ const relatedLinks = [
     rotation: 'Angle',
     rotationSliderLabel: 'Angle slider',
     area: 'Room area',
-    checksTitle: 'Structural checks',
+    checksTitle: 'Layout checks',
     severity: { warn: 'Warning', info: 'Note' },
     noWarnings: 'No obvious layout warnings right now.',
     saveStatus: 'Draft saved',
@@ -156,11 +156,11 @@ const relatedLinks = [
     report: {
       eyebrow: 'EXPORT REPORT · LOCAL PREVIEW', title: 'RoomFeng dimension plan report', status: 'Local draft', room: 'Room', area: 'Area', furniture: 'Furniture', checks: 'Checks',
       checksPass: 'Ready to review', checksNeedsReview: (count: number) => `${count} to review`, moreItems: (count: number) => `${count} more furniture items`,
-      note: 'The report keeps room dimensions, furniture footprints, and structural checks. Verify door widths, turns, and actual outside dimensions before buying or moving.',
+      note: 'The report keeps room dimensions, furniture footprints, and layout checks. Verify door widths, turns, and actual outside dimensions before buying or moving.',
     },
     accessibility: { selectedSuffix: ', selected' },
     exportReport: {
-      title: 'RoomFeng dimension plan report', exportedAt: 'Exported', room: 'Room dimensions', area: 'Area', furniture: 'Furniture footprints (current design)', noFurniture: 'No furniture yet', checks: 'Dimension checks', noChecks: 'No structural warnings right now; verify on site.',
+      title: 'RoomFeng dimension plan report', exportedAt: 'Exported', room: 'Room dimensions', area: 'Area', furniture: 'Furniture footprints (current design)', noFurniture: 'No furniture yet', checks: 'Dimension checks', noChecks: 'No layout warnings right now; verify on site.',
       disclaimer: 'Planning reference only. Verify actual on-site dimensions before purchase, installation, moving, or construction.', pngSubtitle: 'MEASURE · PLAN · CHECK',
     },
     templates: {
@@ -189,7 +189,7 @@ const relatedLinks = [
 
   const target = document.querySelector('[data-planner]');
   if (target instanceof HTMLElement) {
-    initPlanner(target, { strings, fengShui: false, storageKey: 'room-layout-planner:en' });
+    initPlanner(target, { strings, fengShui: false, storageKey: 'room-layout-planner:en', defaultUnit: 'ft' });
   }
 </script>
 

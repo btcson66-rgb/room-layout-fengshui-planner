@@ -31,8 +31,8 @@
     },
     {
       "file": "scripts/test/production-repair-001.test.mjs",
-      "find": ">19 個免費工具<",
-      "replace": ">20 個免費工具<"
+      "find": ">16 個免費工具<",
+      "replace": ">17 個免費工具<"
     },
     {
       "file": "src/content/blog/moving-furniture-checklist.md",

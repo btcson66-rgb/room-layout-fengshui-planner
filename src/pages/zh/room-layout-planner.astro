@@ -85,14 +85,14 @@ const relatedArticles = [
         <div class="next-steps-grid">
           <article class="next-step-card">
             <div class="next-step-icon" aria-hidden="true">01</div>
-            <h3>取得文字規劃建議</h3>
-            <p>用表單填入門窗條件與家具需求，取得配置、動線、收納與風水參考的文字建議。</p>
+            <h3>看走道要留多寬</h3>
+            <p>床邊、椅後、衣櫃前各要留幾公分，用表格對照你的平面圖。</p>
             <a class="button secondary" href="/zh/blog/room-circulation-width-guide/">每個位置要留幾公分</a>
           </article>
           <article class="next-step-card">
             <div class="next-step-icon" aria-hidden="true">02</div>
             <h3>臥室風水格局檢查</h3>
-            <p>用 checklist 參考床對門、鏡子對床、床頭靠窗與動線的民俗說法與空間舒適度提醒。</p>
+            <p>逐項檢查床對門、鏡子對床、床頭靠窗和走道，附民俗說法。</p>
             <a class="button secondary" href="/zh/feng-shui-bedroom-checker/">前往風水檢查工具</a>
           </article>
           <article class="next-step-card">
@@ -119,7 +119,7 @@ const relatedArticles = [
             <tbody>
               <tr><th scope="row">標準雙人床</th><td>152 × 188</td><td>單側上下床走道 60～80</td></tr>
               <tr><th scope="row">單人加大床</th><td>106 × 188</td><td>單側走道 60</td></tr>
-              <tr><th scope="row">衣櫃</th><td>深 60，寬 120～180</td><td>櫃前站位 60～80；開門式再加門片弧線</td></tr>
+              <tr><th scope="row">衣櫃</th><td>深 60，寬 120～180</td><td>推拉門櫃前 60；開門式 100</td></tr>
               <tr><th scope="row">書桌</th><td>120 × 60</td><td>椅子後退 75；後面還要走人 135</td></tr>
               <tr><th scope="row">房門（單開）</th><td>寬 80～90</td><td>門片掃過的 80～90 公分半徑內不放家具</td></tr>
               <tr><th scope="row">主要走道</th><td>–</td><td>最窄處建議 60，工具預設以約 60 提示過窄</td></tr>
@@ -243,7 +243,7 @@ const relatedArticles = [
     rotation: '角度',
     rotationSliderLabel: '角度滑桿',
     area: '房間面積',
-    checksTitle: '結構檢查',
+    checksTitle: '尺寸與動線檢查',
     severity: { warn: '注意', info: '提醒' },
     noWarnings: '目前沒有明顯的尺寸或動線警示。',
     saveStatus: '已儲存草稿',
@@ -286,13 +286,13 @@ const relatedArticles = [
     },
     drawer: { roomTitle: '房間設定', furnitureTitle: '加入家具', templatesTitle: '範例格局', checksTitle: '尺寸檢查', reportTitle: '匯出報告' },
     report: {
-      eyebrow: 'EXPORT REPORT · LOCAL PREVIEW', title: 'RoomFeng 尺寸規劃報告', status: '本機草稿', room: '房間', area: '面積', furniture: '家具', checks: '檢查',
+      eyebrow: '匯出報告預覽', title: 'RoomFeng 尺寸規劃報告', status: '本機草稿', room: '房間', area: '面積', furniture: '家具', checks: '檢查',
       checksPass: '可繼續核對', checksNeedsReview: (count: number) => `${count} 項需複核`, moreItems: (count: number) => `另有 ${count} 件家具未展開`,
-      note: '報告會保留房間尺寸、家具外框與結構檢查；下單或搬家前仍需核對現場門寬、轉角與實體外尺寸。',
+      note: '報告會保留房間尺寸、家具外框、尺寸與動線檢查；下單或搬家前仍需核對現場門寬、轉角與實體外尺寸。',
     },
     accessibility: { selectedSuffix: '，已選取' },
     exportReport: {
-      title: 'RoomFeng 尺寸規劃報告', exportedAt: '匯出日期', room: '房間尺寸', area: '面積', furniture: '家具外框（依目前設計）', noFurniture: '目前沒有家具', checks: '尺寸檢查', noChecks: '目前沒有結構性警示；仍需現場核對。',
+      title: 'RoomFeng 尺寸規劃報告', exportedAt: '匯出日期', room: '房間尺寸', area: '面積', furniture: '家具外框（依目前設計）', noFurniture: '目前沒有家具', checks: '尺寸檢查', noChecks: '目前沒有尺寸或動線警示；仍需現場核對。',
       culturalHeading: '民俗文化參考', culturalReference: '中文風水提示僅作民俗文化與空間舒適度參考，不是尺寸或安全檢查結果。', disclaimer: '規劃僅供參考。購買、安裝、搬家或施工前，請核對現場實際尺寸。', pngSubtitle: 'MEASURE · PLAN · CHECK',
     },
     templates: {

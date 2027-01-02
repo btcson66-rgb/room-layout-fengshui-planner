@@ -81,7 +81,7 @@ const relatedLinks = [
               <tr><th scope="row">單人床</th><td>約 106 × 188 cm</td><td>學生房、單人小臥室</td><td>床架外框與至少一側上下床空間</td></tr>
               <tr><th scope="row">雙人床</th><td>約 152 × 188 cm</td><td>一至兩人使用、一般臥室</td><td>兩人使用時盡量保留兩側通行</td></tr>
               <tr><th scope="row">加大床</th><td>約 182 × 188 cm</td><td>房間短邊較充裕</td><td>先檢查床尾、衣櫃與門口動線</td></tr>
-              <tr><th scope="row">小型書桌</th><td>約 80–100 × 45–50 cm</td><td>筆電、短時間閱讀</td><td>椅後至少檢查 60 cm，常用可再增加</td></tr>
+              <tr><th scope="row">小型書桌</th><td>約 80–100 × 45–50 cm</td><td>筆電、短時間閱讀</td><td>椅後至少留 75 cm 才站得起來；後面還要走人，留 135 cm</td></tr>
               <tr><th scope="row">標準書桌</th><td>約 120 × 60 cm</td><td>螢幕、長時間工作或讀書</td><td>確認螢幕視距、椅子與抽屜開啟</td></tr>
               <tr><th scope="row">吊衣衣櫃</th><td>深約 55–60 cm</td><td>一般橫向衣架</td><td>平開門前方需加門片與站立空間</td></tr>
               <tr><th scope="row">淺型衣櫃</th><td>深約 45–50 cm</td><td>窄房、摺衣或特定吊掛方式</td><td>先確認衣架方向與衣物不夾門</td></tr>
@@ -131,6 +131,10 @@ const relatedLinks = [
       const area = length * width;
       const wardrobeDepth = shortSide < 2.35 ? 0.45 : shortSide < 2.8 ? 0.55 : 0.6;
       const bed = beds.find((item) => shortSide - item.width - wardrobeDepth >= 0.6 && longSide - item.length >= 0.6) || beds[beds.length - 1];
+      if (shortSide < bed.width || longSide < bed.length) {
+        result.innerHTML = `<p class="result-warning">連${bed.label}都放不下：床約 ${Math.round(bed.width * 100)} × ${Math.round(bed.length * 100)} 公分，房間是 ${Math.round(length * 100)} × ${Math.round(width * 100)} 公分。請再量一次房間。</p>`;
+        return;
+      }
       const aisle = shortSide - bed.width - wardrobeDepth;
       const desk = area < 7 ? { size: '80 × 45 cm', note: '適合筆電與基本閱讀；先控制桌面設備數量。' }
         : area < 10 ? { size: '90–100 × 50 cm', note: '可容納筆電或單螢幕，仍要檢查椅後距離。' }

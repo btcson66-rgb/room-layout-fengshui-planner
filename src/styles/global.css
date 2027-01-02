@@ -215,3 +215,22 @@ p { margin: 0 0 var(--space-4); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Phone tables. Up to four columns fit the screen; wider ones still scroll and say so.
+   !important: page styles set desktop minimum widths (480-700px) that cut the last columns off. */
+@media (max-width: 600px) {
+  main table { min-width: 0 !important; }
+  main table :is(th, td) { min-width: 4.4rem !important; padding: 0.45rem 0.4rem !important; font-size: 0.9rem; line-height: 1.5; }
+  main table:has(tr > :nth-child(5)) :is(th, td) { min-width: 5.2rem !important; }
+  :is(.article-body table, main :is(.table-wrap, .table-scroll, .calc-table, .us-seo-table-wrap)):has(tr > :nth-child(5))::before {
+    content: '左右滑動看整張表 →' / '';
+    position: sticky;
+    left: 0;
+    display: block;
+    width: max-content;
+    padding: 0.25rem 0.4rem;
+    color: var(--color-muted);
+    font: 0.8rem/1.4 system-ui, sans-serif;
+  }
+  :is(.article-body table, main :is(.table-wrap, .table-scroll, .calc-table, .us-seo-table-wrap)):has(tr > :nth-child(5)):lang(en)::before { content: 'Swipe sideways for the full table →' / ''; }
+}

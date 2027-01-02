@@ -38,8 +38,8 @@ export function defaultDesign(labels: Record<FurnitureType, string>): Design {
     items: [
       { ...makeItem('door', labels.door, 0, 35), id: 'door-default', rotation: 0 },
       { ...makeItem('window', labels.window, 120, 0), id: 'window-default' },
-      { ...makeItem('bed', labels.bed, 185, 70), id: 'bed-default' },
-      { ...makeItem('desk', labels.desk, 35, 200), id: 'desk-default' },
+      { ...makeItem('bed', labels.bed, 210, 100), id: 'bed-default', rotation: 180 },
+      { ...makeItem('desk', labels.desk, 0, 240), id: 'desk-default', rotation: 180 },
     ],
   };
 }

@@ -10,6 +10,7 @@ export interface LayoutVariant {
   name: string;
   bed: string;
   furniture: string;
+  clearLabel: string;
   clearWidth: number;
   status: 'comfortable' | 'tight' | 'does-not-fit';
   note: string;
@@ -32,7 +33,7 @@ const rooms = {
 
 const priorities = {
   sleep: { label: 'sleep and closed storage', secondary: '18 in deep wardrobe/storage wall' },
-  work: { label: 'sleep and work', secondary: '24 in deep desk; the chair uses part of the remaining clear width' },
+  work: { label: 'sleep and work', secondary: '24 in deep desk' },
   hosting: { label: 'sleep and occasional guests', secondary: '36 in deep loveseat or lounge chair zone' },
 } as const;
 
@@ -62,14 +63,16 @@ export function buildRoomTemplates(input: RoomTemplateInput): RoomTemplateResult
   const variants: LayoutVariant[] = [
     {
       name: 'Opposite-wall layout',
+      clearLabel: 'Clear width',
       bed: `${bed.name} mattress (${bed.width} × ${bed.length} in)`,
       furniture: priority.secondary,
       clearWidth: acrossRoomClear,
       status: classify(acrossRoomClear),
-      note: `The bed and ${priority.secondary} sit on opposite long walls. Clear width is room width ${room.width} in minus ${bed.width} in bed width minus ${secondaryDepth} in furniture depth.`,
+      note: `The bed and ${priority.secondary} sit on opposite long walls. Clear width is room width ${room.width} in minus ${bed.width} in bed width minus ${secondaryDepth} in furniture depth.${input.priority === 'work' ? ' Pull the chair out 30 in to stand up. That space comes out of the clear width.' : ''}`,
     },
     {
       name: 'End-zone layout',
+      clearLabel: 'Length left over',
       bed: `${bed.name} mattress (${bed.width} × ${bed.length} in)`,
       furniture: `${endZoneDepth} in deep activity zone at the foot of the bed`,
       clearWidth: endClear,

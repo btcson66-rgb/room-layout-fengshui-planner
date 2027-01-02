@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="title desc" font-family="sans-serif">
+  <title id="title">四人餐桌兩側要留多少公分</title>
+  <desc id="desc">由上往下看，照比例繪製，單位公分。餐廳寬 260。左邊桌緣到牆 75，只夠坐下和站起來。桌子寬 80、長 140。右邊椅子和坐著的人 45，再加走道 60，共 105。</desc>
+  <rect width="640" height="560" rx="20" fill="#f7f4eb"/>
+  <text x="26" y="48" font-size="28" font-weight="700" text-anchor="start" fill="#245b42">四人桌，餐廳寬 260 公分</text>
+  <rect x="26" y="64" width="588" height="330" rx="0" fill="#fff"/>
+  <rect x="26" y="64" width="169.615" height="330" rx="0" fill="#dce7df"/>
+  <rect x="376.538" y="64" width="101.769" height="330" rx="0" fill="#dce7df"/>
+  <rect x="478.308" y="64" width="135.692" height="330" rx="0" fill="#f3e6c8"/>
+  <path d="M26 64v330M614 64v330" stroke="#33443b" stroke-width="7"/>
+  <rect x="195.615" y="71" width="180.923" height="316.615" rx="6" fill="#ecebe3" stroke="#33443b" stroke-width="3"/>
+  <rect x="97.8462" y="110.486" width="97.7692" height="92" rx="14" fill="#fff" stroke="#33443b" stroke-width="3"/>
+  <text x="146.731" y="165.486" font-size="24" font-weight="700" text-anchor="middle" fill="#26352e">椅 45</text>
+  <rect x="376.538" y="110.486" width="97.7692" height="92" rx="14" fill="#fff" stroke="#33443b" stroke-width="3"/>
+  <text x="425.423" y="165.486" font-size="24" font-weight="700" text-anchor="middle" fill="#26352e">椅 45</text>
+  <rect x="97.8462" y="256.129" width="97.7692" height="92" rx="14" fill="#fff" stroke="#33443b" stroke-width="3"/>
+  <text x="146.731" y="311.129" font-size="24" font-weight="700" text-anchor="middle" fill="#26352e">椅 45</text>
+  <rect x="376.538" y="256.129" width="97.7692" height="92" rx="14" fill="#fff" stroke="#33443b" stroke-width="3"/>
+  <text x="425.423" y="311.129" font-size="24" font-weight="700" text-anchor="middle" fill="#26352e">椅 45</text>
+  <text x="286.077" y="221.308" font-size="26" font-weight="700" text-anchor="middle" fill="#26352e">餐桌</text>
+  <text x="286.077" y="255.308" font-size="26" font-weight="700" text-anchor="middle" fill="#26352e">140 長</text>
+  <ellipse cx="546.154" cy="229" rx="34" ry="62" fill="#a9b8ae"/><circle cx="546.154" cy="229" r="26" fill="#7f9388"/>
+  <text x="546.154" y="330" font-size="26" font-weight="700" text-anchor="middle" fill="#26352e">走道</text>
+  <path d="M28 414H193.615M28 405v18M193.615 405v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="110.808" y="446" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">75</text>
+  <path d="M197.615 414H374.538M197.615 405v18M374.538 405v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="286.077" y="446" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">80</text>
+  <path d="M378.538 414H476.308M378.538 405v18M476.308 405v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="427.423" y="446" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">45</text>
+  <path d="M480.308 414H612M480.308 405v18M612 405v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="546.154" y="446" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">60</text>
+  <path d="M378.538 468H612M378.538 459v18M612 459v18" stroke="#8a6410" stroke-width="3" fill="none"/>
+  <text x="495.269" y="500" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">有人走：105</text>
+  <text x="110.808" y="500" font-size="26" font-weight="700" text-anchor="middle" fill="#8a6410">只起身</text>
+  <text x="26" y="540" font-size="24" font-weight="400" text-anchor="start" fill="#54615a">單位：公分</text>
+</svg>

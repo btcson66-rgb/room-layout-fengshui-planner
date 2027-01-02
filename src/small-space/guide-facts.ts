@@ -18,6 +18,7 @@ export type GuideLocale = 'zh' | 'en';
 export interface GuideClearanceFact {
   label: string;
   mm: number;
+  size: string;
   severity: ClearanceSeverity;
   severityLabel: string;
 }
@@ -25,7 +26,7 @@ export interface GuideClearanceFact {
 export interface GuideLayoutFacts {
   id: string;
   archetype: string;
-  roomMm: string;
+  room: string;
   area: string;
   items: string;
   clearances: GuideClearanceFact[];
@@ -96,6 +97,25 @@ export function describeArea(widthMm: number, lengthMm: number, locale: GuideLoc
   return `${sqm.toFixed(2)} m², about ${Math.round(sqft)} sq ft (${(sqm / SQM_PER_PING).toFixed(2)} ping)`;
 }
 
+/** Feet and inches, e.g. "9 ft 10 in"; whole feet stay "10 ft". */
+function feetInches(mm: number): string {
+  const inches = Math.round(mm / 25.4);
+  const rest = inches % 12;
+  return rest === 0 ? `${inches / 12} ft` : `${Math.floor(inches / 12)} ft ${rest} in`;
+}
+
+/** Half-inch steps, so 750 mm reads 29.5 in and stays below the 30 in grade. */
+const clearanceInches = (mm: number) => Math.round((mm / 25.4) * 2) / 2;
+
+/** Room size in the reader's units: feet and inches first in English, centimetres in Chinese. */
+export function roomSizeText(widthMm: number, lengthMm: number, locale: GuideLocale): string {
+  if (locale === 'zh') return `${Math.round(widthMm / 10)} × ${Math.round(lengthMm / 10)} 公分`;
+  const width = feetInches(widthMm);
+  const length = feetInches(lengthMm);
+  const bothWhole = !width.includes(' in') && !length.includes(' in');
+  return `${bothWhole ? width.replace(' ft', '') : width} × ${length} (${widthMm} × ${lengthMm} mm)`;
+}
+
 export function describeGuideLayouts(layouts: LayoutRecord[], locale: GuideLocale): GuideLayoutFacts[] {
   return layouts.map((layout) => {
     const furniture = layout.furniture.filter((item) => item.type !== 'door' && item.type !== 'window');
@@ -103,24 +123,26 @@ export function describeGuideLayouts(layouts: LayoutRecord[], locale: GuideLocal
       .map((item) => {
         const name = itemLabels[locale][item.type] ?? item.type;
         const preset = item.type === 'bed' && item.presetId ? bedPresetLabels[locale][item.presetId] : undefined;
-        const label = preset ? `${name}（${preset}）` : name;
-        return `${label} ${item.widthMm} × ${item.depthMm}`;
+        if (locale === 'zh') return `${preset ? `${name}（${preset}）` : name} ${Math.round(item.widthMm / 10)} × ${Math.round(item.depthMm / 10)}`;
+        const label = preset ? `${preset} bed` : name;
+        return `${label} ${Math.round(item.widthMm / 25.4)} × ${Math.round(item.depthMm / 25.4)} in (${item.widthMm} × ${item.depthMm} mm)`;
       });
     const items = [...new Set(names)]
       .map((name) => {
         const count = names.filter((entry) => entry === name).length;
         if (count === 1) return name;
-        return locale === 'zh' ? `${name}（${count} 件）` : `${name} (${count} pieces)`;
+        return locale === 'zh' ? `${name}（${count} 件）` : `${count} × ${name}`;
       })
       .join(locale === 'zh' ? '；' : '; ');
     const clearances = Object.entries(layout.clearances).map(([key, mm]) => {
       const severity = clearanceClass(mm);
-      return { label: clearanceLabels[locale][key] ?? key, mm, severity, severityLabel: severityLabels[locale][severity] };
+      const size = locale === 'zh' ? `${Math.round(mm / 10)}` : `${clearanceInches(mm)} in (${mm} mm)`;
+      return { label: clearanceLabels[locale][key] ?? key, mm, size, severity, severityLabel: severityLabels[locale][severity] };
     });
     return {
       id: layout.id,
       archetype: (locale === 'zh' ? layout.zh?.archetype : undefined) ?? layout.archetype ?? layout.id,
-      roomMm: `${layout.roomWidthMm} × ${layout.roomLengthMm} mm`,
+      room: roomSizeText(layout.roomWidthMm, layout.roomLengthMm, locale),
       area: describeArea(layout.roomWidthMm, layout.roomLengthMm, locale),
       items,
       clearances,

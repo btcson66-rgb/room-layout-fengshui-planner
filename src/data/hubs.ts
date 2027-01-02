@@ -36,7 +36,8 @@ export interface HubContent {
   featured: HubLink[];
   tools: HubLink[];
   faq: { q: string; a: string }[];
-  plannerPreset: PlannerPreset;
+  /** 沒有對應範例的分類（廚房、浴室、玄關）不填，按鈕會開空白工具。 */
+  plannerPreset?: PlannerPreset;
   plannerCta: string;
 }
 
@@ -74,9 +75,9 @@ export const hubContent: Record<string, HubContent> = {
       { href: '/zh/doorway-sightline-check/', title: '開門見什麼：移位與屏風尺寸計算', note: '衣櫃角、餐桌、床或爐台對門，算要移幾公分' },
       { href: '/zh/wall-hanging-height-calculator/', title: '掛鐘、掛畫、電視、鏡子高度計算器', note: '算出中心、上下緣和釘子離地幾公分' },
       { href: '/zh/feng-shui-bedroom-checker/', title: '臥室風水格局檢查', note: '床、門、窗、鏡子與樑一次檢查' },
-      { href: '/zh/bed-door-fix-selector/', title: '床對門化解方案選擇器', note: '依可行性排序化解做法並附最小尺寸' },
+      { href: '/zh/blog/bed-facing-door-feng-shui/#bed-door-tool', title: '床對門做法試算', note: '依可行性排序化解做法並附最小尺寸' },
       { href: '/zh/beam-layout-fix-check/', title: '樑下配置化解檢查器' },
-      { href: '/zh/desk-door-fix-check/', title: '書桌對門化解檢查' },
+      { href: '/zh/blog/desk-facing-door-layout/#desk-door-tool', title: '書桌對門要移幾公分' },
     ],
     faq: [
       { q: '這裡的風水建議可以當成保證嗎？', a: '不可以。所有內容都是民俗文化與空間舒適度參考，不保證財運、健康、感情或任何人生結果，請以實際安全、採光、通風、動線與個人需求為準。' },
@@ -84,7 +85,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '租屋不能施工，還能改善嗎？', a: '可以。家具位置、布簾、床頭板、矮櫃、收納盒與可移動燈具都是可恢復的調整，退租時能還原，不需要動到牆面或天花板。' },
     ],
     plannerPreset: 'double',
-    plannerCta: '用 Room Planner 把床、門、窗與鏡子的實際位置畫出來，工具會直接標出床對門、鏡子對床與動線過窄的地方。',
+    plannerCta: '用房間家具配置工具把床、門、窗與鏡子的實際位置畫出來，工具會直接標出床對門、鏡子對床與動線過窄的地方。',
   },
 
   bedroom: {
@@ -124,7 +125,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '書桌一定要靠窗嗎？', a: '不一定。靠窗採光好但容易在螢幕上造成反光，先在早、午、晚各測一次視線再決定。' },
     ],
     plannerPreset: 'double',
-    plannerCta: '用 Room Planner 模擬你的床、書桌與衣櫃位置，工具會即時檢查走道寬度與門片開啟範圍。',
+    plannerCta: '用房間家具配置工具模擬你的床、書桌與衣櫃位置，工具會即時檢查走道寬度與門片開啟範圍。',
   },
 
   'small-room': {
@@ -157,7 +158,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '床下收納會不會潮濕？', a: '床下通風較差，建議放不怕潮的物品並定期通風清潔；濕度高的房間先處理除濕，再考慮床下收納量。' },
     ],
     plannerPreset: 'student',
-    plannerCta: '用 Room Planner 輸入你的房間長寬，把床、書桌與衣櫃拖進去，馬上看得出哪一條走道被壓到 60 公分以下。',
+    plannerCta: '用房間家具配置工具輸入你的房間長寬，把床、書桌與衣櫃拖進去，馬上看得出哪一條走道被壓到 60 公分以下。',
   },
 
   'room-planning': {
@@ -173,7 +174,10 @@ export const hubContent: Record<string, HubContent> = {
       { q: '長型房間怎麼分段？', a: '把長邊切成睡眠、通行與工作三段，避免全部沿同一面牆排開。', href: '/zh/blog/long-narrow-bedroom-layout/', linkText: '長型房間怎麼擺' },
     ],
     featured: [
-      { href: '/zh/blog/room-circulation-width-guide/', title: '房間走道要留多寬', note: '用門片、抽屜與椅子實測動線' },
+      { href: '/zh/blog/room-circulation-width-guide/', title: '走道寬度要留多少', note: '客廳、廚房、床邊和衣櫃前的公分數' },
+      { href: '/zh/blog/renovation-trade-order-guide/', title: '裝潢順序怎麼排', note: '自己發包的工班進場表' },
+      { href: '/zh/blog/ceiling-height-beam-aircon-guide/', title: '天花板高度怎麼算', note: '從樓板往下扣樑、冷氣和管線' },
+      { href: '/zh/blog/door-size-measuring-guide/', title: '門的尺寸怎麼量', note: '門片、門框、門洞差幾公分' },
       { href: '/zh/blog/round-dining-table-size-guide/', title: '圓桌尺寸與人數對照', note: '4 到 10 人要幾公分，連椅子要多大' },
       { href: '/zh/blog/square-bedroom-layout/', title: '正方形房間怎麼規劃', note: '床位、衣櫃、書桌三版比較法' },
       { href: '/zh/blog/long-narrow-bedroom-layout/', title: '長型房間怎麼擺' },
@@ -195,7 +199,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '平面圖一定要按比例畫嗎？', a: '要。不按比例的草圖看不出走道被壓縮，用工具直接輸入實際公分數最快也最不會出錯。' },
     ],
     plannerPreset: 'studio',
-    plannerCta: '把量到的房間長寬直接輸入 Room Planner，拖進床、書桌與衣櫃，工具會自動算面積並標出過窄的走道。',
+    plannerCta: '把量到的房間長寬直接輸入房間家具配置工具，拖進床、書桌與衣櫃，工具會自動算面積並標出過窄的走道。',
   },
 
   storage: {
@@ -229,7 +233,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '衣櫃前面要留多少空間？', a: '開門式至少要留門片深度加一個人站的位置；推拉門可以少留，但要確認滑軌與旁邊家具不互相卡住。' },
     ],
     plannerPreset: 'student',
-    plannerCta: '用 Room Planner 把衣櫃與收納櫃放進平面圖，先確認門片開啟後還走得過去，再決定買哪一種櫃子。',
+    plannerCta: '用房間家具配置工具把衣櫃與收納櫃放進平面圖，先確認門片開啟後還走得過去，再決定買哪一種櫃子。',
   },
 
   moving: {
@@ -245,7 +249,7 @@ export const hubContent: Record<string, HubContent> = {
     ],
     featured: [
       { href: '/zh/blog/moving-furniture-checklist/', title: '搬家、買家具前要量什麼', note: '本體、紙箱、路線、使用空間四組數字' },
-      { href: '/zh/blog/moving-before-lunar-new-year/', title: '過年前搬家好嗎', note: '2027 元旦到除夕的入宅日與 30 天時間表' },
+      { href: '/zh/blog/moving-before-lunar-new-year/', title: '過年前搬家好嗎', note: '2027 元旦到除夕的入宅日與搬家倒數表' },
       { href: '/zh/blog/bed-size-room-guide/#租屋買床搬得進拆得出', title: '租屋買床要注意什麼' },
     ],
     tools: [
@@ -261,14 +265,14 @@ export const hubContent: Record<string, HubContent> = {
       { q: '搬入順序怎麼排？', a: '從最大、最難移動的家具開始（通常是床與衣櫃），最後才放小件與收納盒。' },
     ],
     plannerPreset: 'studio',
-    plannerCta: '搬家前先用 Room Planner 把新家的房間畫出來，把要帶走的家具外框放進去，確認每一件都有位置再打包。',
+    plannerCta: '搬家前先用房間家具配置工具把新家的房間畫出來，把要帶走的家具外框放進去，確認每一件都有位置再打包。',
   },
 
   'living-room': {
     lead: [
       '客廳與沙發配置要同時處理通行、視線、收納與使用習慣。沙發是全家最常坐的家具，位置一旦選錯，每天都會用繞路與伸手不順來付代價。',
       '判斷順序通常是：先確定主要通行帶（大門到各房間的那條線）不能被家具切斷，再決定沙發面向哪裡、茶几留多少距離、電視或投影的視距是否舒適，最後才處理收納與裝飾。套房裡的沙發還多一層任務——它常常同時是隔斷，要一併考慮兩側的視線與噪音。臥室放沙發的情境也在這個主題裡，前提是不擋住床邊通道與衣櫃門片。',
-      '客廳的風水說法多半落在具體的物件上：茶几、電視與電視櫃、落地燈、冷氣與吊扇、窗戶、植物與展示櫃，還有「沙發背後是窗戶或門」這類常被問的位置。文章把這些說法拆成視距、反光、散熱、電線、採光與通風等可以觀察的條件，並涵蓋投影機、喇叭、Wi-Fi 路由器、掃地機器人充電座與空氣清淨機這些現代客廳常見的設備。',
+      '客廳的風水說法多半落在具體的物件上：茶几、電視與電視櫃、冷氣與吊扇、窗戶、過年植物，還有「沙發背後是窗戶或門」這類常被問的位置。文章把這些說法拆成視距、反光、散熱、電線、採光與通風等可以觀察的條件，並涵蓋投影機、喇叭、Wi-Fi 路由器、掃地機器人充電座與空氣清淨機這些現代客廳常見的設備。',
       '風水內容只作民俗文化與空間舒適度參考，不保證任何結果；吊扇、壁掛電視與高櫃的固定與用電，請依產品說明並交由合格人員處理。',
     ],
     coreQuestions: [
@@ -299,7 +303,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '客廳的風水說法可以當成保證嗎？', a: '不可以。茶几、電視、植物與燈具的擺法都只是民俗文化與空間舒適度參考，不保證任何結果；請以安全、採光、通風與動線為準。' },
     ],
     plannerPreset: 'living',
-    plannerCta: '用 Room Planner 把沙發、茶几與餐桌放進客廳平面圖，先確認主要通行帶沒有被切斷。',
+    plannerCta: '用房間家具配置工具把沙發、茶几與餐桌放進客廳平面圖，先確認主要通行帶沒有被切斷。',
   },
 
   kitchen: {
@@ -333,14 +337,13 @@ export const hubContent: Record<string, HubContent> = {
       { q: '為什麼文章都先談通風與排水？', a: '因為用火與用水的風險是實際發生的：油煙、積水、漏水與異味。這些問題用擺設化解不了，需要先檢查設備與管線，必要時請合格人員處理。' },
       { q: '租屋廚房不能施工怎麼辦？', a: '可移動的收納、檯面分區、乾燥架與垃圾桶位置都能調整；管線、瓦斯、插座與固定櫃體的更動需要房東同意，並由合格人員處理。' },
     ],
-    plannerPreset: 'studio',
-    plannerCta: 'Room Planner 沒有廚房專用的範例格局，但可以輸入你的廚房長寬，把櫃體、冰箱與餐桌外框放進去，檢查門片掃掠與走道是否被壓縮。',
+    plannerCta: '房間家具配置工具沒有廚房專用的範例格局，但可以輸入你的廚房長寬，把櫃體、冰箱與餐桌外框放進去，檢查門片掃掠與走道是否被壓縮。',
   },
 
   bathroom: {
     lead: [
       '浴室在風水說法裡常被歸為濕氣與穢氣的位置，但居住上真正的問題很具體：通風夠不夠、乾濕有沒有分開、地面會不會滑、毛巾與牙刷放在哪一側。這個主題把「廁所門對床」「馬桶蓋要不要蓋」這類說法，拆成可以觀察的條件——水氣往哪裡排、濺水落在哪、物品有沒有乾燥的機會、家人進出會不會碰撞。',
-      '文章分成兩條線。空間與設備：通風扇、浴簾、淋浴門檻、毛巾架與防滑墊、鏡面結露、馬桶水箱與排水。日常收納與清潔：牙刷、拖鞋、衛生紙、吹風機、馬桶刷與清潔劑怎麼放，以及洗手台與蓮蓬頭的清潔。多數文章附以公分標示的假設浴室案例，並建議用幾天的觀察記錄判斷擺法是否真的比較乾燥、好清。',
+      '文章分成兩條線。空間與設備：通風扇、浴簾、淋浴門檻、毛巾架與防滑墊、馬桶水箱與排水。日常收納與清潔：牙刷、拖鞋、衛生紙、吹風機、馬桶刷與清潔劑怎麼放。多數文章附以公分標示的假設浴室案例。',
       '浴室同時有水與電，插座、排風扇、暖風機與熱水器的安裝請由合格人員處理；防水層與排水管的問題不能用擺設化解。所有風水內容僅作民俗文化與空間使用參考，不保證財運、健康或任何結果。',
     ],
     coreQuestions: [
@@ -364,14 +367,13 @@ export const hubContent: Record<string, HubContent> = {
       { q: '吹風機、電動牙刷可以放浴室嗎？', a: '要看插座位置與濺水範圍。文章依各項物品說明收納與乾髮區的安排；用電與安裝請依產品說明，必要時請合格人員處理。' },
       { q: '租屋不能改設備怎麼辦？', a: '浴簾、可移動置物架、防滑墊與乾濕分區的收納都可以調整；防水、管線與固定設備的更動需要房東同意。' },
     ],
-    plannerPreset: 'studio',
-    plannerCta: 'Room Planner 沒有浴室專用的範例格局，但可以輸入你的浴室長寬，放進置物櫃或洗衣籃的外框，檢查門片掃掠與走道是否被壓縮。',
+    plannerCta: '房間家具配置工具沒有浴室專用的範例格局，但可以輸入你的浴室長寬，放進置物櫃或洗衣籃的外框，檢查門片掃掠與走道是否被壓縮。',
   },
 
   entryway: {
     lead: [
       '玄關是進門後第一個決定動線的地方：鞋要脫在哪、傘與包裹放哪、門開到多大、人站著換鞋時背後有沒有東西。民俗風水對玄關的說法很多，例如「鏡子對大門」「開門見灶」「開門見餐桌」，這個主題逐條拆成可以量的東西：門扇弧線、換鞋站位、視線與採光、潮濕與排水。',
-      '文章分成兩條線。空間與家具：鞋櫃、穿鞋椅、門扇開啟半徑、屏風、鏡子、地墊、傘架與衣帽架，多數附以公分標示的假設玄關案例。日常落點：包裹、書包、鑰匙、安全帽、嬰兒車、寵物牽繩與資源回收的暫放位置，以及門框、門鈴、門檻等常被忽略的清潔項目。',
+      '文章分成兩條線。空間與家具：鞋櫃、穿鞋椅、門扇開啟半徑、屏風、鏡子、地墊、傘架與衣帽架，多數附以公分標示的假設玄關案例。日常落點：包裹、書包、鑰匙、安全帽、嬰兒車、寵物牽繩與資源回收的暫放位置。',
       '大門與玄關同時是出入口與逃生路線，擺放東西前要先確認門能完整開啟、走道不被堵住；滅火器等消防設備與公共走道的規定，以社區管理規約與法規為準。風水內容僅作民俗文化與空間使用參考，不保證財運、平安或任何結果。',
     ],
     coreQuestions: [
@@ -401,8 +403,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '小玄關放不下鞋櫃怎麼辦？', a: '先決定門扇弧線與換鞋站位要留多少，再把鞋量與鞋櫃深度放進剩餘空間；穿鞋椅與傘架也要算進門扇開啟範圍。' },
       { q: '租屋怎麼改善玄關？', a: '地墊、掛鉤、可移動鞋架與屏風都是可還原的做法；門、門框與固定五金的更動需要房東同意。' },
     ],
-    plannerPreset: 'studio',
-    plannerCta: 'Room Planner 沒有玄關專用的範例格局，但可以輸入你的玄關長寬，放進鞋櫃與穿鞋椅的外框，檢查門扇開啟後是否還走得過去。',
+    plannerCta: '房間家具配置工具沒有玄關專用的範例格局，但可以輸入你的玄關長寬，放進鞋櫃與穿鞋椅的外框，檢查門扇開啟後是否還走得過去。',
   },
 
   tutorial: {
@@ -426,7 +427,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '畫好的房間會存起來嗎？', a: '草稿存在你自己瀏覽器的 localStorage，不會上傳到伺服器；換瀏覽器或清除資料後就會消失，建議匯出 PNG 或 PDF 保存。' },
     ],
     plannerPreset: 'studio',
-    plannerCta: '直接開 Room Planner 跟著操作一次：輸入長寬、拖進家具、看警示、匯出 PDF。',
+    plannerCta: '直接開房間家具配置工具跟著操作一次：輸入長寬、拖進家具、看警示、匯出 PDF。',
   },
 
   faq: {
@@ -451,7 +452,7 @@ export const hubContent: Record<string, HubContent> = {
       { q: '租屋能改的範圍到哪裡？', a: '家具位置、可移動燈具、布簾、免釘收納都可以；鑽孔、油漆與固定照明改動需要房東同意，退租時通常要還原。' },
     ],
     plannerPreset: 'studio',
-    plannerCta: '有具體房間要規劃時，直接用 Room Planner 畫出來比看文字更快得到答案。',
+    plannerCta: '有具體房間要規劃時，直接用房間家具配置工具畫出來比看文字更快得到答案。',
   },
 };
 

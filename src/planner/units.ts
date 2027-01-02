@@ -34,7 +34,6 @@ export function formatLength(value: number, unit: Unit): string {
 
 export function formatArea(widthCm: number, heightCm: number, unit: Unit): string {
   const cm2 = widthCm * heightCm;
-  if (unit === 'cm') return `${Math.round(cm2).toLocaleString()} cm²`;
-  if (unit === 'ft') return `${(cm2 / (30.48 * 30.48)).toFixed(2)} ft²`;
-  return `${(cm2 / 10000).toFixed(2)} m²`;
+  if (unit === 'ft') return `${Math.round(cm2 / (30.48 * 30.48)).toLocaleString('en-US')} sq ft`;
+  return `${(cm2 / 10000).toFixed(1)} m²`;
 }
